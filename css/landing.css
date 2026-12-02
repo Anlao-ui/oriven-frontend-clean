@@ -974,3 +974,255 @@ a.ik-chip:hover .ik-glyph { color: var(--ac, var(--silver)); }
   .ik-4steps::after { transition: none; }
   .ik-price__c, .ik-hero__shot .ik-shotframe { transition: none; }
 }
+
+/* ── Hero: from advertising chaos (top left) to clarity (bottom right) ──
+   A full-viewport split along the diagonal from the top-right to the
+   bottom-left corner. Chaos: illustrative fragments of separate ad tools
+   (no figures). Clarity: the real Dashboard, calm, in OrivenAI's dark and
+   Volt. The copy sits on a soft scrim so it reads on both sides. */
+.ik-hero.ik-hero--split {
+  --split-chaos: #121410; --split-calm: #090A08;
+  min-height: 0; height: calc(100vh - 64px); padding: 0; display: block;
+  background: var(--split-calm);
+}
+@supports (height: 100svh) { .ik-hero.ik-hero--split { height: calc(100svh - 64px); } }
+.ik-hero--split { min-height: 560px !important; }
+.ik-hero--split::before { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.ik-hero--split > .ik-field { clip-path: polygon(100% 0, 100% 100%, 0 100%); opacity: .55; }
+.ik-split { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ik-split__chaos, .ik-split__calm { position: absolute; inset: 0; }
+.ik-split__chaos { clip-path: polygon(0 0, 100% 0, 0 100%); background: var(--split-chaos); }
+.ik-split__chaos::after { /* the sheet's grid lines, only on the chaos side */
+  content: ""; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, .03) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(255, 255, 255, .03) 79px 80px);
+  -webkit-mask-image: linear-gradient(135deg, #000 20%, transparent 62%); mask-image: linear-gradient(135deg, #000 20%, transparent 62%);
+}
+.ik-split__calm { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.ik-split__shot {
+  position: absolute; left: 49%; top: 27%; width: min(60vw, 1100px); height: auto;
+  border-radius: 14px; border: 1px solid var(--line-strong);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .6);
+}
+.ik-split__edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ik-split__edge line { stroke: var(--volt); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .85; }
+.ik-split__tag {
+  position: absolute; z-index: 2; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  padding: 7px 10px; border-radius: 99px;
+}
+.ik-split__tag--chaos { left: 56%; top: 33%; color: var(--text-3); border: 1px dashed var(--line-strong); background: var(--split-chaos); transform: translate(-100%, 0) rotate(-1.5deg); }
+.ik-split__tag--calm { left: 47%; top: 22%; color: var(--volt); border: 1px solid rgba(234, 253, 19, .35); background: var(--split-calm); }
+
+/* Fragments of separate tools: busy, slightly rotated, never readable data. */
+.ik-frag {
+  position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r));
+  background: #1A1D17; border: 1px solid #2E332A; border-radius: 10px; padding: 12px 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45); color: var(--text-2); font-size: 12px;
+}
+.ik-frag__t { margin: 0 0 8px; display: flex; align-items: center; gap: 7px; font: 500 11px/1.2 var(--mono); color: var(--text-3); letter-spacing: .02em; }
+.ik-frag__t i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); flex: none; }
+.ik-frag--table { width: 260px; }
+.ik-frag__rows { display: grid; gap: 7px; }
+.ik-frag__rows span { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.ik-frag__rows b { height: 7px; width: var(--w, 78%); border-radius: 4px; background: #2F352B; }
+.ik-frag__rows em { font: 500 10px/1 var(--mono); font-style: normal; padding: 3px 6px; border-radius: 4px; background: rgba(91, 141, 239, .14); color: #8FB1F5; }
+.ik-frag__rows em.is-warn { background: rgba(232, 106, 106, .14); color: #EE9A9A; }
+.ik-frag--chart { width: 220px; }
+.ik-frag--chart svg { width: 100%; height: 48px; display: block; }
+.ik-frag--chart polyline { fill: none; stroke: #F2B33D; stroke-width: 2; vector-effect: non-scaling-stroke; opacity: .8; }
+.ik-frag--tabs { display: flex; gap: 2px; padding: 5px; border-radius: 9px; }
+.ik-frag--tabs span { font: 500 11px/1 var(--mono); padding: 7px 9px; border-radius: 6px; color: var(--text-3); white-space: nowrap; }
+.ik-frag--tabs span.is-on { background: #262B22; color: var(--text-2); }
+.ik-frag--alert { display: flex; align-items: center; gap: 8px; padding: 10px 13px; border-color: rgba(232, 106, 106, .35); color: #EEB0B0; white-space: nowrap; }
+.ik-frag__dot { width: 8px; height: 8px; border-radius: 50%; background: #E86A6A; box-shadow: 0 0 0 4px rgba(232, 106, 106, .15); }
+.ik-frag--sheet { width: 230px; padding: 10px 12px; }
+.ik-frag__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #2E332A; border: 1px solid #2E332A; }
+.ik-frag__grid span { height: 15px; background: #161913; }
+.ik-frag__grid span:nth-child(-n+4) { background: #20241C; }
+.ik-frag--donut { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; }
+.ik-frag--donut .ik-frag__t { margin: 0; }
+.ik-frag--donut svg { width: 42px; height: 42px; transform: rotate(-90deg); }
+.ik-frag--donut circle { fill: none; stroke: var(--c); stroke-width: 6; stroke-dasharray: var(--a) 100; stroke-dashoffset: calc(var(--o, 0) * -1); opacity: .8; }
+.ik-frag--note { width: 170px; padding: 14px; background: #2A2A1C; border-color: #3B3A24; color: #D9D4A6; font-size: 13px; line-height: 1.35; }
+
+/* Copy: left, vertically centred, on a soft scrim so it reads over both sides. */
+.ik-split__in { position: relative; z-index: 3; height: 100%; display: flex; align-items: center; max-width: var(--max-wide); }
+.ik-hero--split .ik-hero__copy { position: relative; max-width: 620px; gap: 22px; padding-top: 8vh; }
+.ik-hero--split .ik-hero__copy::before {
+  content: ""; position: absolute; inset: -12% -22% -14% -30%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(9, 10, 8, .92), rgba(9, 10, 8, .7) 55%, transparent);
+}
+.ik-hero--split .ik-h1 { font-size: clamp(44px, 5.6vw, 88px); }
+.ik-hero--split .ik-h1 span { display: block; }
+.ik-hero--split .ik-h1 span:last-child { color: var(--volt); }
+.ik-hero--split .ik-hero__sub { max-width: 40ch; }
+.ik-hero--split .ik-hero__fine { color: var(--text-3); font-size: 13px; max-width: 52ch; }
+
+/* Entrance: the fragments scatter in, the edge draws, the Dashboard settles. */
+.ik-motion .ik-frag { animation: ik-frag-in .9s var(--ease-out) both; animation-delay: calc(.15s + var(--d) * 70ms); }
+@keyframes ik-frag-in { from { opacity: 0; transform: translate3d(-24px, -16px, 0) rotate(calc(var(--r) * 2.4)); } to { opacity: 1; transform: rotate(var(--r)); } }
+.ik-motion .ik-split__edge line { stroke-dasharray: 100 100; animation: ik-edge 1.2s var(--ease-out) .2s both; }
+@keyframes ik-edge { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.ik-motion .ik-split__shot { animation: ik-calm-in 1.2s var(--ease-out) .55s both; }
+@keyframes ik-calm-in { from { opacity: 0; transform: translate3d(30px, 40px, 0); } to { opacity: 1; transform: none; } }
+.ik-motion .ik-split__tag { animation: ik-rise .8s var(--ease-out) 1s both; }
+
+/* Tablet: fewer fragments, the Dashboard lower. */
+@media (max-width: 1080px) {
+  .ik-frag--sheet, .ik-frag--donut { display: none; }
+  .ik-split__shot { left: 44%; top: 46%; width: 78vw; }
+  .ik-split__tag--calm { left: 42%; top: 40%; }
+  .ik-split__tag--chaos { left: 64%; top: 26%; }
+  .ik-hero--split .ik-hero__copy { padding-top: 4vh; }
+}
+/* Phone: the same idea, designed for the height. Chaos above, clarity below,
+   copy in the middle on its scrim. */
+@media (max-width: 640px) {
+  .ik-hero.ik-hero--split { min-height: 620px !important; }
+  .ik-frag { transform: rotate(var(--r)) scale(.78); transform-origin: top left; }
+  .ik-frag--table { --x: 4% !important; --y: 4% !important; }
+  .ik-frag--chart { --x: 50% !important; --y: 3% !important; width: 170px; }
+  .ik-frag--tabs, .ik-frag--alert, .ik-frag--note { display: none; }
+  .ik-split__shot { left: 30%; top: 72%; width: 150vw; border-radius: 10px; }
+  .ik-split__tag--chaos { left: auto; right: 6%; top: 19%; transform: rotate(-1.5deg); }
+  .ik-split__tag--calm { left: auto; right: 6%; top: 66%; }
+  .ik-split__in { align-items: flex-start; padding-top: 24vh; }
+  @supports (height: 100svh) { .ik-split__in { padding-top: 24svh; } }
+  .ik-hero--split .ik-hero__copy { padding-top: 0; gap: 16px; }
+  .ik-hero--split .ik-hero__copy::before { inset: -8% -10% -10% -10%; }
+  .ik-hero--split .ik-h1 { font-size: clamp(38px, 11vw, 52px); }
+  .ik-hero--split .ik-hero__fine { font-size: 12px; }
+  .ik-motion .ik-frag { animation-name: ik-frag-in-sm; }
+  @keyframes ik-frag-in-sm { from { opacity: 0; transform: translate3d(-16px, -10px, 0) rotate(var(--r)) scale(.78); } to { opacity: 1; transform: rotate(var(--r)) scale(.78); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-motion .ik-frag, .ik-motion .ik-split__shot, .ik-motion .ik-split__tag, .ik-motion .ik-split__edge line { animation: none; }
+}
+
+/* Hero, composition pass: the Dashboard sits wholly on the calm side
+   (cropped only by the viewport), fragments stay in a band above the copy. */
+.ik-split__shot { left: auto; top: auto; right: -2vw; bottom: -5%; width: 52vw; max-width: 1060px; }
+.ik-split__tag--calm { left: auto; right: 7%; top: 41%; }
+.ik-split__tag--chaos { left: 63%; top: 25%; transform: translate(-100%, 0) rotate(-1.5deg); }
+.ik-frag--sheet { display: none; }
+.ik-frag--table { --y: 6% !important; }
+.ik-frag--tabs { --x: 38% !important; --y: 18% !important; }
+.ik-frag--donut { --x: 58% !important; --y: 27% !important; }
+.ik-hero--split .ik-h1 { font-size: clamp(44px, 5.2vw, 80px); }
+.ik-hero--split .ik-hero__copy { padding-top: 10vh; }
+.ik-hero--split .ik-hero__copy::before { background: radial-gradient(closest-side, rgba(9, 10, 8, .96), rgba(9, 10, 8, .86) 60%, transparent); }
+@media (min-width: 1700px) { .ik-frag--sheet { display: block; --x: 74% !important; --y: 2% !important; } }
+@media (max-width: 1080px) {
+  .ik-split__shot { left: auto; top: auto; right: -4vw; bottom: -4%; width: 58vw; }
+  .ik-split__tag--calm { right: 6%; left: auto; top: 46%; }
+  .ik-split__tag--chaos { left: 72%; top: 29%; }
+  .ik-frag--tabs { --x: 34% !important; --y: 17% !important; }
+  .ik-hero--split .ik-hero__copy { max-width: 520px; padding-top: 8vh; }
+  .ik-hero--split .ik-h1 { font-size: clamp(40px, 6vw, 60px); }
+}
+@media (max-width: 640px) {
+  .ik-split__tag { display: none; }
+  .ik-split__shot { right: auto; left: 22%; bottom: auto; top: 79%; width: 150vw; }
+  .ik-split__in { padding-top: 17vh; }
+  @supports (height: 100svh) { .ik-split__in { padding-top: 17svh; } }
+  .ik-hero--split .ik-hero__copy { padding-top: 0; }
+  .ik-hero--split .ik-hero__fine { display: none; }
+  .ik-hero--split .ik-actions { gap: 10px; }
+}
+/* The diagonal fades under the copy column, so it never runs through text. */
+.ik-split__edge { -webkit-mask-image: radial-gradient(ellipse 36% 34% at 24% 62%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 36% 34% at 24% 62%, transparent 55%, #000 100%); }
+@media (max-width: 1080px) { .ik-split__shot { right: -12vw; width: 62vw; } }
+
+/* ── Trust: one compact strip ── */
+.ik-trust.ik-trust--strip { padding-block: clamp(36px, 4vw, 56px); border-block: 1px solid var(--line); background: var(--ink-2); }
+.ik-trust__in { display: grid; grid-template-columns: minmax(180px, .7fr) 4fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.ik-trust__h { margin: 0; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.02em; line-height: 1.15; color: var(--text); }
+.ik-trust__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ik-trust__list li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; padding: 2px 22px; }
+.ik-trust__list li + li { border-left: 1px solid var(--line); }
+.ik-trust__list svg { width: 20px; height: 20px; color: var(--volt); margin-top: 1px; }
+.ik-trust__list p { margin: 0; display: grid; gap: 4px; }
+.ik-trust__list b { font-weight: 600; font-size: 14.5px; color: var(--text); letter-spacing: -.005em; }
+.ik-trust__list span { font-size: 13px; line-height: 1.45; color: var(--text-3); }
+.ik-trust__list a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.ik-trust__list a:hover { color: var(--volt); }
+@media (max-width: 1080px) {
+  .ik-trust__in { grid-template-columns: 1fr; }
+  .ik-trust__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .ik-trust__list li { padding-left: 0; }
+  .ik-trust__list li + li { border-left: 0; }
+  .ik-trust__list li:nth-child(even) { padding-left: 22px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .ik-trust__list { grid-template-columns: 1fr; row-gap: 18px; }
+  .ik-trust__list li:nth-child(even) { padding-left: 0; border-left: 0; }
+}
+
+/* ── The six sections: the real screen of the active section ── */
+.ik-loop__visual { gap: 22px; }
+.ik-loop__ringbox { width: min(100%, 300px); }
+.ik-loop__screen { position: relative; margin: 0; width: min(100%, 540px); aspect-ratio: 16 / 9; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--line-strong); background: var(--ink-2); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.ik-loop__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform: scale(1.015); transition: opacity .55s var(--ease), transform .8s var(--ease-out); }
+.ik-loop__screen img.is-on { opacity: 1; transform: none; }
+.ik-loop__screen figcaption { position: absolute; left: 10px; bottom: 10px; padding: 5px 9px; border-radius: 99px; background: rgba(9, 10, 8, .8); font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.ik-step { padding: clamp(24px, 3vw, 36px) 0; }
+.ik-step h3 { font-size: clamp(22px, 2vw, 28px); }
+.ik-step p { font-size: 15.5px; }
+@media (max-width: 900px) {
+  .ik-loop__screen { display: none; }
+  .ik-loop__visual { gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ik-loop__screen img { transition: none; } }
+
+/* ── AI: understand → analyze → recommend, each with its real screen ── */
+.ik-ai3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); position: relative; }
+.ik-ai3::before { /* the connecting line through the three numbers */
+  content: ""; position: absolute; left: 22px; right: 22px; top: 14px; height: 1px;
+  background: linear-gradient(90deg, var(--volt), rgba(234, 253, 19, .25) 70%, var(--line-strong));
+}
+.ik-ai3 > li { position: relative; display: grid; grid-template-rows: auto auto 1fr; gap: 10px; align-content: start; }
+.ik-ai3__n { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+.ik-ai3__n span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); border: 1px solid var(--volt); font: 500 11px/1 var(--mono); color: var(--volt); position: relative; z-index: 1; }
+.ik-ai3__t { margin: 0 0 6px; color: var(--text-2); font-size: 15px; line-height: 1.5; max-width: 36ch; }
+.ik-ai3__fig { margin: 0; align-self: start; padding: 14px; border-radius: var(--r-l); border: 1px solid var(--line); background: #15171A; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); transition: transform .5s var(--ease-out), border-color .3s; }
+.ik-ai3__fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.ik-ai3 > li:hover .ik-ai3__fig { transform: translateY(-3px); border-color: var(--line-strong); }
+.ik-ai3__note { margin-top: clamp(24px, 3vw, 36px); }
+@media (max-width: 900px) {
+  .ik-ai3 { grid-template-columns: 1fr; gap: 34px; padding-left: 0; }
+  .ik-ai3::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 1px; height: auto; background: linear-gradient(180deg, var(--volt), var(--line-strong)); }
+  .ik-ai3 > li { padding-left: 46px; }
+  .ik-ai3__n { margin-left: -46px; }
+  .ik-ai3__fig { max-width: 560px; }
+}
+
+/* ── Why: one comparison, two sides ── */
+.ik-vs { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: stretch; max-width: 1040px; margin-inline: auto; }
+.ik-vs__side { padding: clamp(22px, 2.6vw, 34px); border-radius: var(--r-l); }
+.ik-vs__side h3 { margin: 0 0 18px; font: 500 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.ik-vs__side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.ik-vs__side li { display: grid; grid-template-columns: 14px 1fr; gap: 14px; align-items: baseline; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.4; letter-spacing: -.01em; }
+.ik-vs__mark { width: 10px; height: 10px; border-radius: 2px; transform: translateY(1px); }
+.ik-vs__side--without { border: 1px dashed var(--line-strong); color: var(--text-3); }
+.ik-vs__side--without h3 { color: var(--text-3); }
+.ik-vs__side--without .ik-vs__mark { border: 1px solid var(--text-3); }
+.ik-vs__side--without li:nth-child(1) { transform: rotate(-.6deg); }
+.ik-vs__side--without li:nth-child(3) { transform: translateX(6px) rotate(.5deg); }
+.ik-vs__side--with { border: 1px solid rgba(234, 253, 19, .32); background: linear-gradient(180deg, rgba(234, 253, 19, .05), transparent 70%), var(--ink-2); color: var(--text); }
+.ik-vs__side--with h3 { color: var(--volt); }
+.ik-vs__side--with .ik-vs__mark { background: var(--volt); }
+.ik-vs__mid { display: grid; place-items: center; color: var(--volt); }
+.ik-vs__mid svg { width: 26px; height: 26px; }
+@media (max-width: 760px) {
+  .ik-vs { grid-template-columns: 1fr; }
+  .ik-vs__mid { padding: 10px 0; }
+  .ik-vs__mid svg { transform: rotate(90deg); }
+}
+
+/* ── Assistants: the related-sections chips move to the full profile. ── */
+
+.ik-agent .ik-with { display: none; }
+.ik-agents .ik-head__aside .ik-lead { font-size: clamp(16px, 1.25vw, 18px); }
+.ik-ai3__n { width: fit-content; padding-right: 14px; background: var(--ink); position: relative; z-index: 1; }
+@media (max-width: 400px) { .ik-price__cards { grid-template-columns: 1fr 1fr; } .ik-price__c { padding: 14px 12px; } .ik-price__p { font-size: 24px; } }

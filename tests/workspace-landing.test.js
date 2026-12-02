@@ -29,47 +29,36 @@ const srv = http.createServer((q, r) => {
   const open = async (w, h, p) => { const page = await browser.newPage({ viewport: { width: w, height: h } }); page.on('pageerror', (e) => errors.push(e.message)); await page.goto(BASE + (p || '/'), { waitUntil: 'load' }); await page.addStyleTag({ content: '.orv-cc{display:none!important}' }); await page.waitForTimeout(900); return page; };
   const scrollTo = (page, id) => page.evaluate((id) => { const v = document.getElementById('view-landing'); v.scrollTop += document.getElementById(id).getBoundingClientRect().top - 80; }, id);
   try {
-    console.log('\n1. The workspace section');
+    console.log('\n1. The six-section workspace (2026-12 visual pass)');
     let page = await open(1440, 900);
     const ws = await page.evaluate(() => {
-      const s = document.getElementById('workspace');
-      return { h2: s.querySelector('h2').textContent, steps: [...s.querySelectorAll('.ik-ws__step')].map((li) => { const a = li.querySelector('a.ik-ws__block'); return { t: li.querySelector('h3').textContent, href: a && a.getAttribute('href'), num: (li.querySelector('.ik-ws__num') || {}).textContent, icon: !!li.querySelector('.ik-ws__ico svg'), paras: li.querySelectorAll('p').length }; }),
-        // Everything in the section besides the eyebrow, the heading and the seven blocks.
-        extra: [...s.querySelectorAll('p, ul, .ow-lead, .ik-ws__legend, .ik-ws__honest')].filter((e) => !e.classList.contains('ow-eyebrow') && !e.closest('.ik-ws__flow')).map((e) => e.className || e.tagName),
+      const s = document.getElementById('how');
+      return { h2: s.querySelector('h2').textContent,
+        steps: [...s.querySelectorAll('.ik-step')].map((li) => ({ name: li.querySelector('.ik-step__num').textContent.replace(/^\d+\s*·\s*/, '').trim(), num: li.querySelector('.ik-step__num').textContent.trim().slice(0, 2), line: (li.querySelector('h3 + p') || {}).textContent || '', pages: li.querySelectorAll('.ik-step__pages li').length, youGet: !!li.querySelector('.ik-step__out') })),
+        legend: !!s.querySelector('.ik-legend'), workspaceGone: !document.getElementById('workspace'),
+        shots: [...s.querySelectorAll('[data-ik-loop-screen] img')].map((i) => ({ src: i.getAttribute('src'), on: i.classList.contains('is-on'), alt: i.alt })),
         ow: !!document.querySelector('link[href="/css/ow-system.css"]'), owJs: !!window.owUI,
         heroCta: [...document.querySelectorAll('.ik-hero .ik-btn')].map((a) => a.getAttribute('href')) };
     });
-    check('1.1 exactly seven workflow blocks, in order: Understand your business … Optimize and scale', ws.steps.map((x) => x.t).join('|') === 'Understand your business|Plan your strategy|Research the market|Create the ads|Prepare the campaign|Launch and follow results|Optimize and scale', ws.steps.map((x) => x.t));
-    check('1.2 the section is only its heading and the seven blocks: no intro, legend, notes or paragraphs; each block is a number, an icon and a title', ws.h2 === 'Everything your advertising needs, in one place.' && ws.extra.length === 0 && ws.steps.every((x, i) => x.num === String(i + 1).padStart(2, '0') && x.icon && x.paras === 0), { extra: ws.extra, steps: ws.steps });
-    const known = ['/business', '/research', '/create', '/launch', '/campaigns', '/autopilot'];
-    check('1.3 each block opens the real section page for that step', ws.steps.map((x) => x.href).join() === '/business,/business,/research,/create,/launch,/campaigns,/autopilot' && known.every((k) => fs.existsSync(path.join(ROOT, k.slice(1) + '.html'))), ws.steps.map((x) => x.href));
-    check('1.5 the hero leads to the workspace; the shared design layer (css/ow-system.css, js/ow-ui.js) is loaded', ws.heroCta.join() === '/signup,#workspace' && ws.ow && ws.owJs, ws);
-    await scrollTo(page, 'workspace'); await page.waitForTimeout(900);
-    const lay = await page.evaluate(() => { const c = [...document.querySelectorAll('.ik-ws__block')].map((x) => x.getBoundingClientRect()); const head = document.querySelector('#workspace h2').getBoundingClientRect(); return { tops: [...new Set(c.map((r) => Math.round(r.top)))], heights: [...new Set(c.map((r) => Math.round(r.height)))], widths: [...new Set(c.map((r) => Math.round(r.width)))], left: Math.round(c[0].left), right: Math.round(c[6].right), headLeft: Math.round(head.left), vw: innerWidth }; });
-    check('1.6 at 1440 px all seven blocks sit in one row, one width and one height each, aligned with the heading and spanning the content width', lay.tops.length === 1 && lay.heights.length === 1 && lay.widths.length === 1 && lay.left === lay.headLeft && lay.right - lay.left > lay.vw * 0.85, lay);
-    // Hover with the real mouse, then keyboard focus: the block lifts, gains a shadow; focus also shows an outline.
-    const b4 = await page.locator('#workspace .ik-ws__block').nth(3).boundingBox();
-    await page.mouse.move(b4.x + b4.width / 2, b4.y + b4.height / 2); await page.waitForTimeout(450);
-    const hov = await page.evaluate(() => { const s = getComputedStyle(document.querySelectorAll('#workspace .ik-ws__block')[3]); return { y: new DOMMatrix(s.transform).m42, shadow: s.boxShadow !== 'none', transition: /transform/.test(s.transitionProperty) }; });
-    await page.mouse.move(5, 5); await page.waitForTimeout(400);
-    await page.focus('#workspace .ik-ws__block >> nth=5'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); await page.waitForTimeout(450);
-    const foc = await page.evaluate(() => { const a = document.activeElement; const s = getComputedStyle(a); return { isBlock: a.classList.contains('ik-ws__block'), y: new DOMMatrix(s.transform).m42, outline: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 }; });
-    check('1.4 hover lifts a block with a soft shadow (animated); keyboard focus gives the same lift plus an outline', hov.y < 0 && hov.y >= -6 && hov.shadow && hov.transition && foc.isBlock && foc.y < 0 && foc.outline, { hov, foc });
-    { const big = await open(1920, 1080); await scrollTo(big, 'workspace'); await big.waitForTimeout(700);
-      const l2 = await big.evaluate(() => { const c = [...document.querySelectorAll('.ik-ws__block')].map((x) => x.getBoundingClientRect()); return { tops: [...new Set(c.map((r) => Math.round(r.top)))], span: Math.round(c[6].right - c[0].left), vw: innerWidth }; });
-      check('1.7 at 1920 px still one row, using most of the screen width', l2.tops.length === 1 && l2.span > 1400, l2); await big.close(); }
+    check('1.1 "Everything your advertising needs, in one place." with the six sections in the app’s order; the old seven-step block is gone', ws.h2 === 'Everything your advertising needs, in one place.' && ws.steps.map((x) => x.name).join('|') === 'Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot' && ws.workspaceGone, ws.steps.map((x) => x.name));
+    check('1.2 each section: its number, one short line (under 60 characters), its pages; no legend and no "You get" lines', ws.steps.every((x, i) => x.num === String(i + 1).padStart(2, '0') && x.line.length > 0 && x.line.length < 60 && x.pages >= 2 && !x.youGet) && !ws.legend, ws.steps);
+    check('1.3 the real screen of each section (six recordings’ stills, files on disk), labelled as a sample workspace; the first one shows', ws.shots.length === 6 && ws.shots.every((x) => fs.existsSync(path.join(ROOT, x.src.slice(1))) && /sample workspace/.test(x.alt)) && ws.shots.filter((x) => x.on).length === 1 && ws.shots[0].on, ws.shots);
+    check('1.5 the hero offers Get started and the live demo; the shared design layer (css/ow-system.css, js/ow-ui.js) is loaded', ws.heroCta.join() === '/signup,/demo' && ws.ow && ws.owJs, ws);
+    await page.evaluate(() => { const v = document.getElementById('view-landing'); const st = document.querySelectorAll('#how .ik-step')[2]; v.scrollTop += st.getBoundingClientRect().top - innerHeight * 0.4; }); await page.waitForTimeout(900);
+    const on = await page.evaluate(() => [...document.querySelectorAll('#how [data-ik-loop-screen] img')].findIndex((i) => i.classList.contains('is-on')));
+    check('1.6 scrolling to Creative Studio shows its screen (the screen follows the active section)', on === 2, on);
 
-    console.log('\n2. The plan roadmap');
-    const plan = await page.evaluate(() => { const s = document.getElementById('plan'); return { h2: s.querySelector('h2').textContent, phases: s.querySelectorAll('.ik-road__phases li').length, now: (s.querySelector('.ik-road__phases [aria-current="step"]') || {}).textContent, tasks: [...s.querySelectorAll('.ik-road__task')].map((t) => t.className.replace('ik-road__task ', '')), dl: [...s.querySelectorAll('.ik-road__task.is-now dt')].map((d) => d.textContent), tool: (s.querySelector('.ik-road__tool') || {}).getAttribute && s.querySelector('.ik-road__tool').getAttribute('href'), label: /Illustrative example/.test(s.textContent), text: s.textContent }; });
-    check('2.1 "A plan built around your business." as a roadmap: phases, done / current / next tasks', plan.h2 === 'A plan built around your business.' && plan.phases === 4 && /Week 2/.test(plan.now) && plan.tasks.join() === 'is-done,is-now,is-next', plan);
-    check('2.2 the current task says why, what to do and the result, and opens its tool', plan.dl.join() === 'Why,Do,Result' && plan.tool === '/launch', plan);
-    check('2.3 labelled as an illustrative example; no "In development" or "undefined"', plan.label && !/In development|undefined/.test(plan.text));
+    console.log('\n2. AI: understand, analyze, recommend');
+    const ai = await page.evaluate(() => { const s = document.getElementById('ai'); return { h2: s.querySelector('h2').textContent, stages: [...s.querySelectorAll('.ik-ai3 > li')].map((li) => ({ n: li.querySelector('.ik-ai3__n').textContent.replace(/^\d+/, '').trim(), t: li.querySelector('.ik-ai3__t').textContent, img: li.querySelector('img').getAttribute('src'), alt: li.querySelector('img').alt })), words: s.innerText.split(/\s+/).length }; });
+    check('2.1 three connected stages, Understand → Analyze → Recommend, each one short line', ai.stages.map((x) => x.n).join() === 'Understand,Analyze,Recommend' && ai.stages.every((x) => x.t.length < 80), ai.stages);
+    check('2.2 each stage shows a real app screen (file on disk), labelled as a sample workspace', ai.stages.every((x) => fs.existsSync(path.join(ROOT, x.img.slice(1))) && /sample workspace/.test(x.alt)), ai.stages);
+    check('2.3 the section stays short (under 90 words)', ai.words < 90, ai.words);
 
     console.log('\n3. The assistant: facts first, profile in a drawer');
     await scrollTo(page, 'agents'); await page.waitForTimeout(1200);
     const ag = await page.evaluate(() => { const a = [...document.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const vis = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight && r.top >= 0; };
       return { name: a.querySelector('.ik-agent__name').textContent, nameVis: vis(a.querySelector('.ik-agent__name')), skillsVis: vis(a.querySelector('.ik-agent__skills')), moreVis: vis(a.querySelector('[data-ik-profile]')), chatHidden: getComputedStyle(a.querySelector('.ik-chat')).display === 'none', h2: document.getElementById('ik-agents-title').textContent }; });
-    check('3.1 heading frames the assistant as part of the workspace', ag.h2 === 'An assistant inside your workspace.', ag.h2);
+    check('3.1 heading (2026-12): "Meet your AI assistants."', ag.h2 === 'Meet your AI assistants.', ag.h2);
     check('3.2 at 1440×900 the name, strengths and "View full profile" are on screen without scrolling further', ag.nameVis && ag.skillsVis && ag.moreVis, ag);
     await page.click('.ik-agent:not([hidden]) [data-ik-profile]'); await page.waitForTimeout(400);
     const pr = await page.evaluate(() => { const d = document.getElementById('ikProfile'); return { open: d.classList.contains('is-open'), modal: d.getAttribute('aria-modal'), title: (document.getElementById('ikProfileTitle') || {}).textContent, story: /imagined backstory/i.test(d.textContent), chat: !!d.querySelector('.ik-chat'), focusIn: d.contains(document.activeElement), cta: (d.querySelector('.ik-profile__cta a') || {}).getAttribute && d.querySelector('.ik-profile__cta a').getAttribute('href'), dupIds: [...d.querySelectorAll('[id]')].map((x) => x.id).filter((id) => id !== 'ikProfile' && id !== 'ikProfileTitle' && document.querySelectorAll('#' + id).length > 1) }; });
@@ -80,17 +69,17 @@ const srv = http.createServer((q, r) => {
 
     console.log('\n4. Final call to action');
     const fin = await page.evaluate(() => { const s = document.getElementById('start'); return { h2: s.querySelector('h2').textContent, team: !!s.querySelector('.ik-team, [data-agent]'), h: Math.round(s.getBoundingClientRect().height), links: [...s.querySelectorAll('a')].map((a) => a.getAttribute('href')) }; });
-    check('4.1 "Start your ad workspace."; the list of six agents is gone; Get started and Log in stay', fin.h2 === 'Start your ad workspace.' && !fin.team && fin.links.join() === '/signup,/login', fin);
+    check('4.1 "Bring your advertising together."; no list of agents; Get started and Log in stay', fin.h2 === 'Bring your advertising together.' && !fin.team && fin.links.join() === '/signup,/login', fin);
     check('4.2 the section is shorter (under 640px at 1440 wide)', fin.h < 640, fin.h);
 
     console.log('\n5. Accuracy and layout');
     const html = ['index.html', 'home.html', 'product.html', 'business.html', 'create.html', 'research.html', 'campaigns.html', 'faq.html', 'solutions/connected-workflow.html', 'solutions/plan-to-content.html', 'solutions/advertising-campaigns.html'].map((f) => [f, fs.readFileSync(path.join(ROOT, f), 'utf8')]);
     const dev = html.filter(([, s]) => /In development|Not in the app yet|still in development|is in development/.test(s)).map(([f]) => f);
     check('5.1 no page claims that Progress, My Content, Insights or Campaign Builder are "in development" (they are in the app)', dev.length === 0, dev);
-    for (const [w, h, want] of [[1024, 768, 4], [800, 1000, 2], [390, 844, 1]]) {
+    for (const [w, h, want] of [[1440, 900, 4], [800, 1000, 2], [390, 844, 1]]) {
       const p2 = await open(w, h);
-      const m = await p2.evaluate(() => ({ ov: document.documentElement.scrollWidth - innerWidth, inner: (() => { const v = document.getElementById('view-landing'); return v.scrollWidth - v.clientWidth; })(), cols: getComputedStyle(document.querySelector('.ik-ws__flow')).gridTemplateColumns.split(' ').length, minW: Math.min(...[...document.querySelectorAll('.ik-ws__block')].map((b) => b.getBoundingClientRect().width)) }));
-      check(`5.${w} ${w}px: no horizontal overflow; the seven blocks reflow to ${want} column${want === 1 ? '' : 's'} (never narrower than 160 px)`, m.ov <= 0 && m.inner <= 0 && m.cols === want && m.minW >= 160, m);
+      const m = await p2.evaluate(() => ({ ov: document.documentElement.scrollWidth - innerWidth, inner: (() => { const v = document.getElementById('view-landing'); return v.scrollWidth - v.clientWidth; })(), trust: getComputedStyle(document.querySelector('.ik-trust__list')).gridTemplateColumns.split(' ').length }));
+      check(`5.${w} ${w}px: no horizontal overflow; the trust strip reflows to ${want} column${want === 1 ? '' : 's'}`, m.ov <= 0 && m.inner <= 0 && m.trust === want, m);
       await p2.close();
     }
     check('Z. no page errors', errors.length === 0, errors);

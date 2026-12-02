@@ -68,8 +68,8 @@
   function rel(el, field) { var a = el.getBoundingClientRect(), b = field.c.getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, w: a.width }; }
   function startFields() {
     if (!window.HTMLCanvasElement || !Field) return;
-    var hero = $('canvas[data-field="hero"]'), mark = $('.ik-hero__mark');
-    if (hero && hero.getContext) fields.push(new Field(hero, { tint: VOLT, focus: function (fl) { var p = rel(mark, fl); return { x: p.x, y: p.y, r: p.w * 0.7 }; } }));
+    var hero = $('canvas[data-field="hero"]'), mark = $('.ik-hero__mark') || $('.ik-split__shot');
+    if (hero && hero.getContext && mark) fields.push(new Field(hero, { tint: VOLT, focus: function (fl) { var p = rel(mark, fl); return { x: p.x, y: p.y, r: p.w * 0.7 }; } }));
     var prob = $('canvas[data-field="problem"]');
     if (prob && prob.getContext) {
       // The band: scatter stays inside it (sy), and once the dots are in
@@ -218,7 +218,7 @@
   }
 
   // ── Workflow loop: scroll-linked, Volt only ──────────────────────
-  var loopEl = $('[data-ik-loop]'), steps = $$('.ik-step'), loopSegs = $$('.ik-ring--loop .ik-seg'), loopTags = $$('.ik-loop__tag'), loopCount = $('[data-ik-loop-count]');
+  var loopEl = $('[data-ik-loop]'), steps = $$('.ik-step'), loopSegs = $$('.ik-ring--loop .ik-seg'), loopTags = $$('.ik-loop__tag'), loopCount = $('[data-ik-loop-count]'), loopShots = $$('[data-ik-loop-screen] img');
   var curStep = -2;
   function setStep(i) {
     if (i === curStep) return; curStep = i;
@@ -226,6 +226,8 @@
     loopSegs.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-done', j < i); });
     loopTags.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-done', j < i); });
     if (loopEl) loopEl.classList.toggle('has-active', i >= 0);
+    // The real screen of the active section (the first one until a step is reached).
+    loopShots.forEach(function (im, j) { im.classList.toggle('is-on', j === Math.max(0, i)); });
     if (loopCount) loopCount.textContent = (i < 0 ? '01' : String(i + 1).padStart(2, '0')) + ' / 06';
   }
   var stepList = $('.ik-steps');

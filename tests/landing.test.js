@@ -80,7 +80,7 @@ async function main() {
       landingCss: !!document.querySelector('#view-landing link[href="/css/landing.css"]'), oldLanding: !!document.getElementById('ov-system') || !!document.getElementById('ov-pillars'),
     };
   });
-  check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'trust', 'problem', 'workspace', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
+  check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'trust', 'problem', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
   check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
   check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if OrivenAI isn’t right for me?")', st.faq === 13, st.faq);
   check('exactly one H1: "All your advertising. One workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your advertising. One workspace.', st.h1);
@@ -188,8 +188,9 @@ async function main() {
   await page.mouse.move(20, 880, { steps: 3 }); await page.waitForTimeout(1800);
   const pout = await offs();
   check('creature: particles move away from the pointer (more than 1% of the creature’s width) and return to their shape after it leaves', pin > Math.max(2.5, cbox.width * 0.01) && pout < 0.5, { pin, pout, w: cbox.width });
-  const ruleState = () => page.evaluate(() => document.querySelector('.ik-rule').classList.contains('is-in'));
-  const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.ik-rules').getBoundingClientRect().top - 200; });
+  // 2026-12: the trust cards became one strip; its reveal is the element under test.
+  const ruleState = () => page.evaluate(() => document.querySelector('.ik-trust__in').classList.contains('is-in'));
+  const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.ik-trust__list').getBoundingClientRect().top - 200; });
   await toRules(); await page.waitForTimeout(1000); const rv1 = await ruleState();
   await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(700); const rv2 = await ruleState();
   await toRules(); await page.waitForTimeout(1000); const rv3 = await ruleState();
@@ -228,7 +229,7 @@ async function main() {
   const nav = await page.evaluate(() => { const a = document.querySelector('.ik-hero .ik-btn--ghost'); return { text: a && a.textContent.trim(), href: a && a.getAttribute('href') }; });
   check('hero secondary action "See the live demo" links to /demo', nav.text === 'See the live demo' && nav.href === '/demo', nav);
   // (as before: start from the workspace section, so the bands below have drawn once)
-  await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTo({ top: document.getElementById('workspace').offsetTop, behavior: 'smooth' }); }); await page.waitForTimeout(1800);
+  await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTo({ top: document.getElementById('how').offsetTop, behavior: 'smooth' }); }); await page.waitForTimeout(1800);
   // Pointer displacement, measured on the problem band (no waves, so it is deterministic once
   // the dots have settled into the grid): the lattice dot under the pointer moves away, then returns.
   await page.evaluate(() => { const v = document.getElementById('view-landing'), b = document.querySelector('.ik-band').getBoundingClientRect(); v.scrollTop += b.top + b.height / 2 - innerHeight * 0.4; });
@@ -248,7 +249,7 @@ async function main() {
   const snap = () => page.evaluate(() => document.querySelector('canvas[data-field="hero"]').toDataURL().length + ':' + document.querySelector('canvas[data-field="hero"]').toDataURL().slice(-60));
   const f1 = await snap(); await page.waitForTimeout(400); const f2 = await snap();
   check('hero dot field is drawn and animates while on screen', await page.evaluate(() => [...document.querySelectorAll('.ik-field')].every((c) => c.classList.contains('is-on'))) && f1 !== f2);
-  await scrollTo(page, 'trust'); await page.waitForTimeout(700); const g1 = await snap(); await page.waitForTimeout(500); const g2 = await snap();
+  await scrollTo(page, 'problem', 400); await page.waitForTimeout(700); const g1 = await snap(); await page.waitForTimeout(500); const g2 = await snap(); // well past the hero (the trust strip right under it is short)
   check('hero dot field stops drawing when scrolled off screen', g1 === g2);
   const dots = await page.evaluate(() => { const c = document.querySelector('canvas[data-field="hero"]'); return { w: c.width, h: c.height, dpr: devicePixelRatio, cssW: c.clientWidth }; });
   check('canvas backing store capped at DPR 2', dots.w <= Math.ceil(dots.cssW * 2), dots);

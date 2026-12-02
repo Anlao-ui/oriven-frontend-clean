@@ -66,12 +66,14 @@ const srv = http.createServer((q, r) => {
   check('footer: company and legal links as a compact wrapping row (fewer rows than links)', foot.display === 'flex' && foot.rows < foot.n && foot.overflow <= 0, foot);
   await p.close();
 
-  // 3. Two-column phones/tablets: the lone 07 block is centred
+  // 3. Tablet width (600 px): stacked sections
   const mid = await browser.newContext({ viewport: { width: 600, height: 900 }, isMobile: true, hasTouch: true });
   const q = await mid.newPage();
   await q.goto(BASE + '/', { waitUntil: 'load' }); await q.waitForTimeout(1200);
-  const ws = await q.evaluate(() => { const li = Array.from(document.querySelectorAll('.ik-ws__flow > li')); const flow = document.querySelector('.ik-ws__flow').getBoundingClientRect(); const last = li[li.length - 1].getBoundingClientRect(), first = li[0].getBoundingClientRect(); return { n: li.length, center: Math.round(last.left + last.width / 2), flowCenter: Math.round(flow.left + flow.width / 2), sameWidth: Math.abs(last.width - first.width) < 2 }; });
-  check('workspace (two columns): block 07 alone on its row is centred, same width as the others', ws.n === 7 && Math.abs(ws.center - ws.flowCenter) <= 2 && ws.sameWidth, ws);
+  // 2026-12: the seven-block workspace was replaced by the six-section loop; at this width the AI stages
+  // and the comparison stack into one column without overflow.
+  const st = await q.evaluate(() => { const ai = [...document.querySelectorAll('.ik-ai3 > li')].map((l) => Math.round(l.getBoundingClientRect().left)); const vs = getComputedStyle(document.querySelector('.ik-vs')).gridTemplateColumns.split(' ').length; return { aiLefts: [...new Set(ai)].length, n: ai.length, vs, ov: document.documentElement.scrollWidth - innerWidth }; });
+  check('600 px: the three AI stages stack in one column, the comparison stacks, nothing overflows', st.n === 3 && st.aiLefts === 1 && st.vs === 1 && st.ov <= 0, st);
   await mid.close(); await phone.close();
 
   await browser.close(); srv.close();
