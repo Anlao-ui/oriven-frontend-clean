@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   ORIVEN Workspace — one campaign thread, one state model.
+   CHAMO Workspace — one campaign thread, one state model.
 
    The six products (Business, Research, Create, Launch, Campaigns,
    Autopilot) each already fetch and render their own real data. This
@@ -193,10 +193,10 @@
     });
   }
 
-  // Explicit, user-initiated removal of Oriven's own record (the existing
+  // Explicit, user-initiated removal of CHAMO's own record (the existing
   // Delete actions). Recorded locally so hydration never resurrects it on
   // this browser, and archived durably (DELETE /api/campaigns/:id is a
-  // soft archive of OrivenAI's own row — it never touches a provider).
+  // soft archive of CHAMO's own row — it never touches a provider).
   C.removed = function (localId) {
     if (!localId) return;
     var t = tombstones(); t[localId] = new Date().toISOString(); writeJSON(tombKey(), t);
@@ -358,7 +358,7 @@
     return Object.assign({ key: 'draft' }, STAGES.draft);
   };
 
-  // Live campaigns across OrivenAI-launched and imported records, de-duplicated
+  // Live campaigns across CHAMO-launched and imported records, de-duplicated
   // by provider campaign id so the same ad is never counted twice.
   C.live = function () {
     var out = [], seen = {};
@@ -570,7 +570,7 @@
         id: 'unconf:' + c.id, tone: 'risk', source: 'Launch · ' + ((PLAT[c.platform] || {}).label || 'Publish'), srcKey: 'launch', srcExtra: (PLAT[c.platform] || {}).label || null,
         tKey: 'att.unconfTitle', tVars: { name: c.name || null }, whyKey: 'att.unconfWhy', actKey: 'checkStatus',
         title: 'Publishing “' + (c.name || 'Untitled') + '” wasn’t confirmed',
-        why: 'OrivenAI didn’t get an answer. Check the status before publishing again.',
+        why: 'CHAMO didn’t get an answer. Check the status before publishing again.',
         action: 'Check status', go: { page: 'launch', campaignId: c.id, platform: c.platform }
       });
     });
@@ -609,7 +609,7 @@
       items.push({
         id: 'tracking', tone: 'attention', source: 'Business context · Advertising', srcKey: 'bizAdv', tKey: 'att.tracking', tVars: { listArr: labels }, whyKey: 'att.trackingWhy', actKey: 'checkSetup',
         title: 'Conversion tracking isn’t verified for ' + labels.join(' and '),
-        why: 'OrivenAI can’t confirm pixel or conversion-event setup, so results and automation rules that rely on conversions may be incomplete.',
+        why: 'CHAMO can’t confirm pixel or conversion-event setup, so results and automation rules that rely on conversions may be incomplete.',
         action: 'Check setup', go: { page: 'business', tab: 'overview' }
       });
     }
@@ -689,7 +689,7 @@
       key: 'business', label: 'Control Center', go: { page: 'business', tab: 'overview' },
       tone: !hasBiz ? 'empty' : (bizAtt ? 'attention' : 'active'),
       state: !hasBiz ? 'Not set up' : (bizAtt ? 'Needs you' : 'In use'),
-      summary: !hasBiz ? 'Tell OrivenAI about your business' : ((overall !== null ? overall + '% complete' : 'Profile saved') + (bizAtt ? ' · ' + plural(bizAtt, 'issue') : ''))
+      summary: !hasBiz ? 'Tell CHAMO about your business' : ((overall !== null ? overall + '% complete' : 'Profile saved') + (bizAtt ? ' · ' + plural(bizAtt, 'issue') : ''))
     });
 
     // Research
@@ -883,7 +883,7 @@
     if (l && l.research) chips.push('<span class="ow-src ow-src-research" title="' + esc('Research: ' + (l.research.question || '')) + '">From Research</span>');
     if (l && l.business && l.business.name && opts.business !== false) chips.push('<span class="ow-src ow-src-business" title="' + esc('Business context: ' + l.business.name) + '">From Business</span>');
     if (c.manual) chips.push('<span class="ow-src ow-src-manual">Added manually</span>');
-    if (c._fromServer && opts.synced) chips.push('<span class="ow-src ow-src-muted" title="Restored from your OrivenAI account on this device">Synced</span>');
+    if (c._fromServer && opts.synced) chips.push('<span class="ow-src ow-src-muted" title="Restored from your CHAMO account on this device">Synced</span>');
     return chips.length ? '<span class="ow-srcs">' + chips.join('') + '</span>' : '';
   };
 
@@ -1040,7 +1040,7 @@
     renderKpis(n, att);
     renderNeeds(att);
     // Header: "running" only from the live platform read (orvCC.setRunning,
-    // orivenOpsPages.js); drafts from OrivenAI's records; attention from the
+    // orivenOpsPages.js); drafts from CHAMO's records; attention from the
     // merged Needs card (problems + warnings, both sources).
     var status = document.getElementById('owHomeStatus');
     if (CC) {
@@ -1228,7 +1228,7 @@
         live = !!si.delivered;
         tone = si.delivered ? 'live' : (si.key === 'issue' || si.key === 'in_review') ? 'attention' : 'muted';
         var local = C.findByExternal(plat, c.id, null);
-        meta = si.label + (local ? (local.manual ? ' · ' + tr('cmpAddedManually', 'Added manually') : ' · ' + tr('cmpMadeInOriven', 'Made in OrivenAI')) : '');
+        meta = si.label + (local ? (local.manual ? ' · ' + tr('cmpAddedManually', 'Added manually') : ' · ' + tr('cmpMadeInOriven', 'Made in CHAMO')) : '');
       }
       return { value: o.value, label: o.textContent, meta: meta, live: live, tone: tone, all: o.value === 'all' };
     });

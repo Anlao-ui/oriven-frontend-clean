@@ -154,7 +154,7 @@ function _mgShowGenerating(styleVal) {
   wrap.innerHTML =
     '<div class="ps-spinner"><div class="spin"></div></div>'
     + '<div class="ps-status-title">Generating ' + noun + '…</div>'
-    + '<div class="ps-status-sub">Oriven AI is writing a cinematic prompt and rendering your video. This usually takes 2–5 minutes.</div>';
+    + '<div class="ps-status-sub">CHAMO is writing a cinematic prompt and rendering your video. This usually takes 2–5 minutes.</div>';
 }
 
 function _mgShowVideo(videoUrl) {

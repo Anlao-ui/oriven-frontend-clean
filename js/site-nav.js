@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI — main navbar behaviour for the static pages (/learn/, /blog/…,
+   CHAMO — main navbar behaviour for the static pages (/learn/, /blog/…,
    solution pages). Same behaviour as the navbar scripts in index.html:
    desktop dropdowns open on hover (with a short close delay) or click, the
    hamburger opens the full-screen mobile menu, and its sections are

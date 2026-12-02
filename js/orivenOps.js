@@ -1,12 +1,12 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI Ops — shared advertising data layer behind Home's summary
+   CHAMO Ops — shared advertising data layer behind Home's summary
    blocks in Control Center and Control Center → Planning. The six pages
    (Control Center, Research, Create, Launch, Campaigns, Autopilot) keep
    their own navigation.
 
      1. Navigation — maps summary links to those mature pages, and keeps
                      old area-experiment keys routing somewhere real.
-     2. Capability — what OrivenAI can actually do on each ad platform,
+     2. Capability — what CHAMO can actually do on each ad platform,
                      derived from the real backend routes. The UI asks
                      this before showing any control.
      3. Data       — one cached reader over the EXISTING platform routes
@@ -23,7 +23,7 @@
                      via /api/user/preferences, cached locally).
      6. Actions    — pause / resume / budget changes through the existing
                      routes, always confirmed, with a change history.
-     7. AI         — contextual "Ask OrivenAI": opens the existing chat
+     7. AI         — contextual "Ask CHAMO": opens the existing chat
                      with the question prefilled and the on-screen data
                      attached; the user sends it (chat credits apply).
    ════════════════════════════════════════════════════════════════ */
@@ -128,7 +128,7 @@
       name: 'TikTok Ads', provider: 'TikTok', short: 'TikTok',
       campaignMetrics: true, accountMetrics: true, conversions: true, conversionValue: false, reach: true, frequency: true,
       structure: ['Campaign', 'Ad group', 'Ad'], readStructure: false, adMetrics: false, series: false,
-      pause: true, resume: true, budgetEdit: false, budgetNote: 'OrivenAI can’t change TikTok budgets yet — change them in TikTok Ads Manager.',
+      pause: true, resume: true, budgetEdit: false, budgetNote: 'CHAMO can’t change TikTok budgets yet — change them in TikTok Ads Manager.',
       rename: false, providerDelete: true, create: true, targeting: false, schedule: false,
       native: 'https://ads.tiktok.com/'
     },
@@ -136,7 +136,7 @@
       name: 'Pinterest Ads', provider: 'Pinterest', short: 'Pinterest',
       campaignMetrics: false, accountMetrics: true, conversions: true, conversionValue: false, reach: true, frequency: true,
       structure: ['Campaign', 'Ad group', 'Pin'], readStructure: true, adMetrics: false, series: true,
-      pause: true, resume: true, budgetEdit: false, budgetNote: 'OrivenAI can’t change Pinterest budgets yet — change them in Pinterest Ads.',
+      pause: true, resume: true, budgetEdit: false, budgetNote: 'CHAMO can’t change Pinterest budgets yet — change them in Pinterest Ads.',
       rename: false, providerDelete: false, create: true, targeting: false, schedule: false,
       native: 'https://ads.pinterest.com/'
     },
@@ -225,7 +225,7 @@
     if (st === 401 || st === 403 || /token|expired|reconnect|oauth/i.test(String((res && res.data && res.data.error) || (err && err.message) || ''))) {
       return name + ' needs to be reconnected — the connection expired or lost permission.';
     }
-    if (err) return 'Couldn’t reach OrivenAI to load ' + name + ' data.';
+    if (err) return 'Couldn’t reach CHAMO to load ' + name + ' data.';
     return name + ' didn’t return performance data right now.';
   }
 
@@ -312,7 +312,7 @@
       });
     },
     // Snapchat: per-campaign totals; clicks are swipe-ups; conversions aren't
-    // reported (no Snap Pixel in OrivenAI yet) — null, never 0.
+    // reported (no Snap Pixel in CHAMO yet) — null, never 0.
     snapchat: function (r) {
       return api('/api/snapchat/overview?' + D.qs(r)).then(function (res) {
         if (!res.ok || !res.data || !Array.isArray(res.data.campaigns)) return { error: errorFor('snapchat', res) };
@@ -471,7 +471,7 @@
       api('/api/user/preferences', { method: 'PUT', body: JSON.stringify(body) }).then(function (r) {
         if (!r.ok) toast('Saved on this device, but couldn’t sync to your account. It will retry on your next change.', 'warn');
         else if (r.data && r.data.columnMissing && !S._warnedColumn) { S._warnedColumn = true; toast('Saved on this device only — account sync for plans and settings isn’t enabled yet.', 'warn'); }
-      }).catch(function () { toast('Saved on this device, but couldn’t reach OrivenAI to sync it.', 'warn'); });
+      }).catch(function () { toast('Saved on this device, but couldn’t reach CHAMO to sync it.', 'warn'); });
     }, 600);
     listeners.forEach(function (fn) { try { fn(k); } catch (_) {} });
   };
@@ -753,7 +753,7 @@
         }
         logChange({ kind: action, platform: c.platform, campaignId: c.id, campaignName: c.name, from: c.status, to: action === 'pause' ? 'paused' : 'active', source: source || 'Campaigns', by: 'You' });
         c.status = action === 'pause' ? 'paused' : 'active';
-        // Keep OrivenAI's own record of a campaign it launched in step (Home,
+        // Keep CHAMO's own record of a campaign it launched in step (Home,
         // Continue and Replay read it) — the same update the Launch live card made.
         var rec = OW.campaigns && OW.campaigns.findByExternal ? OW.campaigns.findByExternal(c.platform, c.id, null) : null;
         if (rec) { rec.status = action === 'pause' ? 'paused' : 'published'; rec.providerStatus = action === 'pause' ? 'paused' : 'active'; rec.updated = new Date().toISOString(); if (typeof window._saveCamps === 'function') window._saveCamps(); }
@@ -800,14 +800,14 @@
           c.budget = v; D.invalidate();
           api2.close(true);
           toast('Daily budget changed to ' + money(v, c.currency) + ' on ' + cap.name + '.', 'ok');
-        }).catch(function () { api2.busy(false); err.textContent = 'Couldn’t reach OrivenAI — the budget wasn’t changed.'; err.hidden = false; });
+        }).catch(function () { api2.busy(false); err.textContent = 'Couldn’t reach CHAMO — the budget wasn’t changed.'; err.hidden = false; });
       }
     });
   };
   ACT.native = function (p) { var cap = CAP[p]; if (cap) window.open(cap.native, '_blank', 'noopener'); };
 
   // ════════════════════════════════════════════════════════════════
-  // 7. AI — contextual "Ask OrivenAI"
+  // 7. AI — contextual "Ask CHAMO"
   // ════════════════════════════════════════════════════════════════
   // The chat is opened with the question prefilled and the on-screen data
   // attached as context. Nothing is sent (and no credits are used) until
@@ -892,7 +892,7 @@
         '<table class="op-ev"><thead><tr><th scope="col">Data</th><th scope="col">Now</th><th scope="col">Before</th><th scope="col">Change</th></tr></thead><tbody>' +
         s.evidence.map(function (e) { return '<tr><th scope="row">' + esc(e.label) + '</th><td>' + esc(e.cur) + '</td><td>' + esc(e.prev == null ? '—' : e.prev) + '</td><td>' + esc(e.change == null ? '—' : e.change) + '</td></tr>'; }).join('') +
         '</tbody></table><p class="op-sig-rule"><b>Rule:</b> ' + esc(s.rule) + '</p></details>' +
-      '<p class="op-sig-rec"><b>OrivenAI suggests:</b> ' + esc(s.recommendation) + '</p>' +
+      '<p class="op-sig-rec"><b>CHAMO suggests:</b> ' + esc(s.recommendation) + '</p>' +
       '<div class="op-sig-actions">' + acts +
         (opts.manage ? '<button type="button" class="op-btn op-btn-text" onclick="orvWorkspace.ops.saveSignal(\'' + jsq(s.id) + '\')">' + (S.get('ops').saved[s.id] ? 'Saved' : 'Save') + '</button><button type="button" class="op-btn op-btn-text" onclick="orvWorkspace.ops.dismissSignal(\'' + jsq(s.id) + '\')">Dismiss for 7 days</button>' : '') +
       '</div></article>';
@@ -1040,7 +1040,7 @@
   //   • One product: every paid plan includes everything. Without a plan
   //     (never bought, or the period ended) Research and Automations keep
   //     their sidebar steps with a lock and the pages show the plans; the
-  //     Oriven Chat launcher and the notification bell are hidden.
+  //     CHAMO Chat launcher and the notification bell are hidden.
   // Plan state lives in _dbSubscriptionStatus (auth.js, from Supabase); while
   // it is still unknown nothing is locked and no premium surface is shown.
   // ════════════════════════════════════════════════════════════════
@@ -1077,7 +1077,7 @@
         '<div class="orv-gate-eyebrow"><span class="orv-gate-step">' + g.step + '</span><span class="orv-gate-lock">' + LOCK_SVG + ' ' + name + '</span></div>' +
         '<h1 class="orv-gate-title" id="orvGateT_' + g.key + '">' + g.title + '</h1>' +
         '<p class="orv-gate-lead">' + g.lead + '</p>' +
-        '<p class="orv-gate-text">' + g.title + ' is part of every OrivenAI plan. Choose how long you want access to use it.</p>' +
+        '<p class="orv-gate-text">' + g.title + ' is part of every CHAMO plan. Choose how long you want access to use it.</p>' +
         '<div class="orv-gate-actions"><button type="button" class="orv-gate-btn" onclick="orvOpenPlans()">View plans</button>' +
         (price ? '<span class="orv-gate-price">' + price + '</span>' : '') + '</div>' +
       '</div></section>';

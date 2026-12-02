@@ -54,7 +54,7 @@ for (const [key, data] of Object.entries(D)) {
   const groups = [
     ['Creating ads', [['Campaign draft (copy and structure)', C.campaignDraft], ['Image (per ad)', C.image], ['Video, 5 seconds', C.video], ['Video, 10 seconds', C.video10s]]],
     ['Research and analysis', [['Research report', C.researchRun], ['Analyze with AI', C.analysis], ['Website refresh', C.websiteRefresh]]],
-    ['Assistant and automation', [['Oriven Chat message', C.chatMessage, 'Each extra step in the same message, such as using a tool, is ' + C.chatStep + ' more; at most 2.'], ['New automation', C.automationCreate, 'Once; its checks and changes are free.']]],
+    ['Assistant and automation', [['CHAMO Chat message', C.chatMessage, 'Each extra step in the same message, such as using a tool, is ' + C.chatStep + ' more; at most 2.'], ['New automation', C.automationCreate, 'Once; its checks and changes are free.']]],
   ];
   const costList = groups.map(([g, items]) => `<div class="ov-pd-group"><h4>${g}</h4><dl>${items.map((i) => `<div><dt>${i[0]}${i[2] ? `<span>${i[2]}</span>` : ''}</dt><dd>${i[1]} credits</dd></div>`).join('')}</dl></div>`).join('');
   const block = `<!-- pricing-detail:start -->
@@ -67,7 +67,7 @@ for (const [key, data] of Object.entries(D)) {
       <div class="ov-pd-part" aria-labelledby="pd-plans-h">
         <h3 id="pd-plans-h">Plans side by side</h3>
         <div class="ov-pd-table-wrap"><table class="ov-pd-table"><thead><tr><th scope="col">Plan</th><th scope="col">Access</th><th scope="col" class="ov-pd-num">Price</th><th scope="col" class="ov-pd-num">Credits</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="ov-pd-shared"><span>Every plan</span>Every feature (Research, Create, Launch, Campaigns, Automations, Oriven Chat, Priority Support) · Renews automatically: no</p>
+        <p class="ov-pd-shared"><span>Every plan</span>Every feature (Research, Create, Launch, Campaigns, Automations, CHAMO Chat, Priority Support) · Renews automatically: no</p>
       </div>
 
       <div class="ov-pd-part ov-pd-credits" aria-labelledby="pd-credits-h">
@@ -83,7 +83,7 @@ for (const [key, data] of Object.entries(D)) {
 
       <div class="ov-pd-part ov-pd-know" aria-labelledby="pd-know-h">
         <h3 id="pd-know-h">Good to know</h3>
-        <ul><li><b>When your access ends</b>Nothing is charged: buy a new period whenever you want to continue. Your work stays in your account.</li><li><b>Before your access ends</b>Buying again adds the new period after the current one.</li><li><b>Your ad spend</b>Your ad spend is paid to the ad platforms directly; OrivenAI never charges ad budgets. Campaigns are created paused.</li></ul>
+        <ul><li><b>When your access ends</b>Nothing is charged: buy a new period whenever you want to continue. Your work stays in your account.</li><li><b>Before your access ends</b>Buying again adds the new period after the current one.</li><li><b>Your ad spend</b>Your ad spend is paid to the ad platforms directly; CHAMO never charges ad budgets. Campaigns are created paused.</li></ul>
       </div>
       <p class="ov-deep-links"><span>Questions</span><a href="/faq">Read the FAQ</a><a href="/refund-policy">Refund policy</a><a href="/contact">Contact us</a></p>
     </div>
@@ -97,14 +97,14 @@ for (const [key, data] of Object.entries(D)) {
   html = html.slice(0, a) + view + html.slice(b);
 }
 
-// Accuracy: the Meta page overstated Conversions API support. OrivenAI can
+// Accuracy: the Meta page overstated Conversions API support. CHAMO can
 // create a Pixel and send a test server event; it doesn't forward a site's
 // real conversions.
 const fixes = [
   ['<div class="ov-plat-connect-item"><span class="ov-plat-check">&#10003;</span>Send server-side conversion events</div>',
    '<div class="ov-plat-connect-item"><span class="ov-plat-check">&#10003;</span>Test server-side (Conversions API) events</div>'],
-  ['<div class="ov-plat-feat-desc">Oriven creates and verifies your Meta Pixel, then sends server-side conversion events so tracking stays reliable.</div>',
-   '<div class="ov-plat-feat-desc">Oriven finds or creates your Meta Pixel, checks that it receives events, and can send a test server-side event to confirm a Conversions API connection.</div>'],
+  ['<div class="ov-plat-feat-desc">CHAMO creates and verifies your Meta Pixel, then sends server-side conversion events so tracking stays reliable.</div>',
+   '<div class="ov-plat-feat-desc">CHAMO finds or creates your Meta Pixel, checks that it receives events, and can send a test server-side event to confirm a Conversions API connection.</div>'],
 ];
 for (const [x, y] of fixes) { if (html.includes(x)) html = html.replace(x, y); }
 

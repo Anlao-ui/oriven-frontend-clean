@@ -16,7 +16,7 @@
   'use strict';
   var PAGE = 'page-needs-attention', ROOT = 'ndaRoot';
   var CATS = [
-    ['accounts', 'Accounts & connections', 'Ad accounts OrivenAI works with'],
+    ['accounts', 'Accounts & connections', 'Ad accounts CHAMO works with'],
     ['tracking', 'Tracking & conversions', 'Pixels, tags and conversion actions'],
     ['performance', 'Performance', 'This week against the week before'],
     ['campaigns', 'Campaigns', 'Drafts, launches and campaign changes'],
@@ -47,10 +47,10 @@
       A.PLATFORMS.forEach(function (p) {
         var x = c[p] || {};
         if (x.conn === 'connected') any = true;
-        if (x.conn === 'expired') out.push({ sev: 'problem', cat: 'accounts', title: A.NAME[p] + ' needs to be reconnected', why: 'The connection expired. Campaigns keep running on ' + A.SHORT[p] + ', but OrivenAI can’t read or change them until you reconnect.', action: 'Reconnect', run: function () { if (window.orvPages) window.orvPages.open('ad-platforms'); } });
-        else if (x.conn === 'error' || x.conn === 'unavailable') out.push({ sev: 'warning', cat: 'accounts', title: A.NAME[p] + ' couldn’t be checked', why: 'OrivenAI didn’t get an answer from ' + A.SHORT[p] + ' just now. This is often temporary.', action: 'Open Ad Platforms', run: function () { if (window.orvPages) window.orvPages.open('ad-platforms'); } });
+        if (x.conn === 'expired') out.push({ sev: 'problem', cat: 'accounts', title: A.NAME[p] + ' needs to be reconnected', why: 'The connection expired. Campaigns keep running on ' + A.SHORT[p] + ', but CHAMO can’t read or change them until you reconnect.', action: 'Reconnect', run: function () { if (window.orvPages) window.orvPages.open('ad-platforms'); } });
+        else if (x.conn === 'error' || x.conn === 'unavailable') out.push({ sev: 'warning', cat: 'accounts', title: A.NAME[p] + ' couldn’t be checked', why: 'CHAMO didn’t get an answer from ' + A.SHORT[p] + ' just now. This is often temporary.', action: 'Open Ad Platforms', run: function () { if (window.orvPages) window.orvPages.open('ad-platforms'); } });
       });
-      if (!any && !out.length) out.push({ sev: 'warning', cat: 'accounts', title: 'No ad account connected', why: 'Connect Google, Meta, TikTok, Pinterest or Snapchat Ads so OrivenAI can show results and warn you about problems.', action: 'Connect a platform', run: function () { if (window.orvPages) window.orvPages.open('ad-platforms'); } });
+      if (!any && !out.length) out.push({ sev: 'warning', cat: 'accounts', title: 'No ad account connected', why: 'Connect Google, Meta, TikTok, Pinterest or Snapchat Ads so CHAMO can show results and warn you about problems.', action: 'Connect a platform', run: function () { if (window.orvPages) window.orvPages.open('ad-platforms'); } });
       return out;
     }, function () { return []; });
   }
@@ -143,7 +143,7 @@
       var body = items === null ? '<p class="nda-empty">Checking…</p>' : list.length ? '<ul class="nda-list">' + list.map(function (p) { return itemHtml(p[0], p[1]); }).join('') + '</ul>' : '<p class="nda-empty"><i aria-hidden="true">✓</i> Nothing needs your attention here.</p>';
       return '<section class="nda-card is-' + worst + '" aria-labelledby="ndaC_' + c[0] + '"><div class="nda-card__h"><h2 id="ndaC_' + c[0] + '">' + esc(c[1]) + '</h2><span class="nda-badge">' + (items === null ? '…' : list.length) + '</span></div><p class="nda-card__sub">' + esc(c[2]) + '</p>' + body + '</section>';
     }).join('');
-    root.innerHTML = head + tiles + '<div class="nda-grid">' + cards + '<section class="nda-card nda-how"><div class="nda-card__h"><h2>How this is checked</h2></div><ul class="nda-howl"><li><b>Signals</b> come from your accounts, campaigns and automations as OrivenAI sees them now.</li><li><b>Performance</b> compares the last 7 days with the 7 days before, per platform, from the figures each platform reports. No AI, no estimates.</li><li><b>Nothing is changed</b> from this page: each item opens the place where you can act.</li></ul></section></div>';
+    root.innerHTML = head + tiles + '<div class="nda-grid">' + cards + '<section class="nda-card nda-how"><div class="nda-card__h"><h2>How this is checked</h2></div><ul class="nda-howl"><li><b>Signals</b> come from your accounts, campaigns and automations as CHAMO sees them now.</li><li><b>Performance</b> compares the last 7 days with the 7 days before, per platform, from the figures each platform reports. No AI, no estimates.</li><li><b>Nothing is changed</b> from this page: each item opens the place where you can act.</li></ul></section></div>';
   }
 
   window.orvAttention = { collect: collect, items: function () { return S.items; } };

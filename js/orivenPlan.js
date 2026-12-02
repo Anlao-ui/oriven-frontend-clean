@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI — Planning (part of Control Center)
+   CHAMO — Planning (part of Control Center)
 
-   Advertising planning on top of what OrivenAI knows about the business:
+   Advertising planning on top of what CHAMO knows about the business:
    what to advertise next, when, on which platforms, with what budget and
    for which objective and audience. Plans, briefs, the monthly budget plan
    and naming/UTM templates are the user's own data, stored in
@@ -58,7 +58,7 @@
   //   Plan → brief → Create (the mature builder) → Launch → Campaigns.
   // Planning owns the intention; Campaigns owns the real campaign. A plan
   // can point at one of the user's own campaign records, nothing more.
-  // OrivenAI does not publish on a schedule: the planned start is a date
+  // CHAMO does not publish on a schedule: the planned start is a date
   // to work towards, and launching stays a deliberate step in Launch.
   // ════════════════════════════════════════════════════════════════
   var PL = OPS.planning = {};
@@ -257,7 +257,7 @@
         '<details class="op-field-wide op-more"' + (r.creative || r.notes ? ' open' : '') + '><summary>Creative requirements and notes</summary><div class="op-form">' +
         field('mpCreative', 'Creative requirements', r.creative, { type: 'textarea', wide: true, ph: 'Formats, sizes, number of variations, must-haves' }) +
         field('mpNotes', 'Notes', r.notes, { type: 'textarea', wide: true }) + '</div></details>' +
-        '<p class="op-hint op-field-wide">OrivenAI doesn’t publish on a schedule. The start date is your plan — launch the campaign from Launch when it’s ready.</p>' +
+        '<p class="op-hint op-field-wide">CHAMO doesn’t publish on a schedule. The start date is your plan — launch the campaign from Launch when it’s ready.</p>' +
         '<p class="op-err op-field-wide" role="alert" hidden></p></form>',
       actions: (id ? [{ label: 'Delete', kind: 'ghost', onClick: function (a) { a.close(false); PL.deletePlan(id); } }] : []).concat([
         { label: 'Cancel', kind: 'ghost', onClick: function (a) { a.close(false); } },

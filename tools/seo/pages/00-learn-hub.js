@@ -1,20 +1,20 @@
 // Hub — /learn/: every guide grouped by topic, links to the commercial
-// pages, and the canonical "About OrivenAI" answers (what it is, who it's
+// pages, and the canonical "About CHAMO" answers (what it is, who it's
 // for, what it can do, plans) in plain HTML for answer engines.
 const F = require('../facts');
 module.exports = {
   path: '/learn/',
   kind: 'hub',
   lastmod: '2026-10-14',
-  title: 'Learn AI Advertising: Guides and How-Tos | OrivenAI',
-  ogTitle: 'OrivenAI Learn: practical advertising guides',
+  title: 'Learn AI Advertising: Guides and How-Tos | CHAMO',
+  ogTitle: 'CHAMO Learn: practical advertising guides',
   description: 'Practical guides to AI advertising: creating and testing ads, competitor research, PPC automation, and Google, Meta, TikTok, Pinterest and Snapchat ads.',
   crumb: 'Learn',
   teaser: 'Guides to AI advertising, PPC automation and ad platforms.',
   eyebrow: 'Learn',
   h1: 'Practical guides to AI advertising and PPC',
   lede: 'Clear explanations of how AI advertising, PPC automation and the major ad platforms work, including where automation helps and where it needs limits.',
-  secondary: { href: '/', label: 'What is OrivenAI?' },
+  secondary: { href: '/', label: 'What is CHAMO?' },
   body: `
 <section class="sp-section" aria-labelledby="g1"><div class="sp-wrap">
   <div class="sp-hub-group"><h2 id="g1">AI advertising</h2><div class="sp-related">
@@ -47,26 +47,26 @@ module.exports = {
     <a href="/learn/google-ads-vs-meta-ads/"><strong>Google Ads vs Meta Ads</strong><span>Search intent vs discovery: how the two platforms differ and when to use each.</span></a>
     <a href="/learn/how-to-manage-multiple-ad-platforms/"><strong>How to manage multiple ad platforms</strong><span>Shared briefs, naming and UTMs, honest reporting and budget decisions.</span></a>
   </div></div>
-  <div class="sp-hub-group"><h2 id="g5">OrivenAI solutions</h2><div class="sp-related">
+  <div class="sp-hub-group"><h2 id="g5">CHAMO solutions</h2><div class="sp-related">
     <a href="/ppc-automation-software/"><strong>PPC automation software</strong><span>Rules that pause, resume, adjust budgets or ask first, on Google Ads and Meta Ads.</span></a>
     <a href="/cross-platform-ad-management/"><strong>Cross-platform ad management</strong><span>One brief, adapted per platform, launched and followed from one workspace.</span></a>
     <a href="/pricing"><strong>Pricing</strong><span>Five plans from 14 days to a year, the same product in each.</span></a>
   </div></div>
-  <div class="sp-hub-group"><h2 id="g7">From the OrivenAI blog</h2><div class="sp-related">
-    <a href="/blog/what-you-can-do-with-oriven"><strong>What you can do with OrivenAI</strong><span>A walkthrough of Control Center, Research, Create, Launch, Campaigns and Automations.</span></a>
-    <a href="/blog/why-we-built-oriven"><strong>Why we built OrivenAI</strong><span>The problem we saw, and the principles behind the product.</span></a>
-    <a href="/blog/oriven-ai-is-now-live"><strong>OrivenAI is now live</strong><span>What OrivenAI is, what it does today, and how to get started.</span></a>
+  <div class="sp-hub-group"><h2 id="g7">From the CHAMO blog</h2><div class="sp-related">
+    <a href="/blog/what-you-can-do-with-oriven"><strong>What you can do with CHAMO</strong><span>A walkthrough of Control Center, Research, Create, Launch, Campaigns and Automations.</span></a>
+    <a href="/blog/why-we-built-oriven"><strong>Why we built CHAMO</strong><span>The problem we saw, and the principles behind the product.</span></a>
+    <a href="/blog/oriven-ai-is-now-live"><strong>CHAMO is now live</strong><span>What CHAMO is, what it does today, and how to get started.</span></a>
   </div></div>
 </div></section>`,
-  faqTitle: 'About OrivenAI',
+  faqTitle: 'About CHAMO',
   faq: [
-    ['What is OrivenAI?', `<p>${F.canonical}</p>`],
-    ['How does OrivenAI work?', '<p>You describe your business once in Control Center. In Create, you write a short brief and choose a platform; OrivenAI builds a campaign in that platform’s structure, with ad copy, targeting and image or video creative. Launch shows whether each draft is ready and publishes it to your own ad account when you choose. Campaigns tracks results, and Automations can schedule campaigns and apply rules you set.</p>'],
-    ['Who is OrivenAI designed for?', '<p>Small businesses, founders and marketers who run ads on Google, Meta, TikTok, Pinterest or Snapchat and want to research, create, launch and follow campaigns in one place, without stitching together separate tools.</p>'],
-    ['Can OrivenAI create image and video ads?', `<p>Yes. Create generates image ads and video ads in each platform’s formats. A complete image ad uses ${F.costs.imageAd} credits and a video ad ${F.costs.videoAd} credits.</p>`],
-    ['Which ad platforms does OrivenAI support?', '<p>Google Ads (Search, Performance Max and Demand Gen), Meta Ads (Facebook and Instagram), TikTok Ads and Pinterest Ads. Campaigns are created and published through each platform’s official API. Automations work with campaigns in your connected ad accounts; what they can change depends on the platform and how the campaign is set up.</p>'],
-    ['Does OrivenAI have a free plan?', '<p>No. OrivenAI is paid-only. ' + F.planLine.replace('Every plan includes the full product: ', 'Every plan includes the full product (') .replace('Oriven Chat. ', 'Oriven Chat). ') + ' The shortest plan, Flex, is ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],
-    ['Is OrivenAI related to other companies named “Oriven”?', '<p>OrivenAI is the AI advertising platform at orivenai.com, operated from the Netherlands (KVK 42039993). It isn’t affiliated with other businesses that use the name Oriven.</p>'],
+    ['What is CHAMO?', `<p>${F.canonical}</p>`],
+    ['How does CHAMO work?', '<p>You describe your business once in Control Center. In Create, you write a short brief and choose a platform; CHAMO builds a campaign in that platform’s structure, with ad copy, targeting and image or video creative. Launch shows whether each draft is ready and publishes it to your own ad account when you choose. Campaigns tracks results, and Automations can schedule campaigns and apply rules you set.</p>'],
+    ['Who is CHAMO designed for?', '<p>Small businesses, founders and marketers who run ads on Google, Meta, TikTok, Pinterest or Snapchat and want to research, create, launch and follow campaigns in one place, without stitching together separate tools.</p>'],
+    ['Can CHAMO create image and video ads?', `<p>Yes. Create generates image ads and video ads in each platform’s formats. A complete image ad uses ${F.costs.imageAd} credits and a video ad ${F.costs.videoAd} credits.</p>`],
+    ['Which ad platforms does CHAMO support?', '<p>Google Ads (Search, Performance Max and Demand Gen), Meta Ads (Facebook and Instagram), TikTok Ads and Pinterest Ads. Campaigns are created and published through each platform’s official API. Automations work with campaigns in your connected ad accounts; what they can change depends on the platform and how the campaign is set up.</p>'],
+    ['Does CHAMO have a free plan?', '<p>No. CHAMO is paid-only. ' + F.planLine.replace('Every plan includes the full product: ', 'Every plan includes the full product (') .replace('CHAMO Chat. ', 'CHAMO Chat). ') + ' The shortest plan, Flex, is ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],
+    ['Is CHAMO the same product as OrivenAI?', '<p>Yes. CHAMO is the new name of the AI advertising platform previously called OrivenAI, at orivenai.com, operated from the Netherlands (KVK 42039993). It isn’t affiliated with other businesses that use the name Oriven.</p>'],
   ],
   related: [],
   cta: { title: 'Try what you’ve read about', text: 'Build your first campaign with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },

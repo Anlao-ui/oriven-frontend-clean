@@ -18,66 +18,66 @@ var S={
 var ID_PANELS = {
   campaign: {
     title: "Campaign",
-    color: "#A78BFA",
+    color: "#9578E5",
     dest:  "campaign",
     ideas: [
-      { label:"Luxury Launch",        desc:"Build anticipation around a premium product reveal. Teaser → reveal → educate → convert. Cinematic pacing, restrained aesthetic.", useLabel:"Build campaign", bg:"linear-gradient(140deg,#12053A,#0A0A0A)", accent:"#A78BFA", lbl:"LAUNCH",    hl:"Something arrives." },
-      { label:"Cinematic Product Drop",desc:"One hero visual. One product. No noise. Maximum impact, zero distraction. Designed to stop the scroll and command attention.",            useLabel:"Build campaign", bg:"linear-gradient(140deg,#1A1208,#0A0A0A)", accent:"#F59E0B", lbl:"DROP",      hl:"Define the moment." },
-      { label:"Minimal Brand Relaunch",desc:"Strip everything back. Reintroduce the brand with clarity, confidence, and a single strong visual statement.",                          useLabel:"Build campaign", bg:"linear-gradient(140deg,#0F0F0F,#1A1A1A)", accent:"#B7FF2A", lbl:"RELAUNCH",  hl:"Begin again." },
-      { label:"Emotional Storytelling",desc:"Move people before you sell to them. A five-act emotional arc designed to build deep brand connection through content.",               useLabel:"Build campaign", bg:"linear-gradient(140deg,#200A0A,#0A0A0A)", accent:"#F87171", lbl:"STORY",     hl:"Feel first. Then decide." },
-      { label:"Seasonal Reveal",       desc:"Anchor momentum to a cultural moment. Tease before the season, drop hard on the day, and close with urgency.",                        useLabel:"Build campaign", bg:"linear-gradient(140deg,#0A1828,#06091A)", accent:"#60A5FA", lbl:"SEASONAL",  hl:"The moment is now." },
-      { label:"Founder Manifesto",     desc:"The brand told by the person behind it. Raw, direct, personal. Creates trust and conviction that polished ads never can.",             useLabel:"Build campaign", bg:"linear-gradient(140deg,#1A1408,#0A0A0A)", accent:"#FBBF24", lbl:"FOUNDER",   hl:"This is why I built this." },
-      { label:"Social Proof Sprint",   desc:"Let customers lead. Real results, real faces, real words. A campaign built entirely on credibility and authentic voice.",             useLabel:"Build campaign", bg:"linear-gradient(140deg,#081A12,#0A0A0A)", accent:"#34D399", lbl:"PROOF",     hl:"They said it. Not us." },
-      { label:"Community-Led Drop",    desc:"Build hype through your community before you launch. User-generated content, shared tags, and collaborative anticipation.",           useLabel:"Build campaign", bg:"linear-gradient(140deg,#160833,#0A0A0A)", accent:"#C084FC", lbl:"COMMUNITY", hl:"Built together." },
-      { label:"Conversion Funnel",     desc:"Full-funnel campaign from awareness to action. Every touchpoint reduces friction and moves toward one clear outcome.",                useLabel:"Build campaign", bg:"linear-gradient(140deg,#070A1C,#121426)", accent:"#818CF8", lbl:"FUNNEL",    hl:"Every step counts." }
+      { label:"Luxury Launch",        desc:"Build anticipation around a premium product reveal. Teaser → reveal → educate → convert. Cinematic pacing, restrained aesthetic.", useLabel:"Build campaign", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#9578E5", lbl:"LAUNCH",    hl:"Something arrives." },
+      { label:"Cinematic Product Drop",desc:"One hero visual. One product. No noise. Maximum impact, zero distraction. Designed to stop the scroll and command attention.",            useLabel:"Build campaign", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#C77716", lbl:"DROP",      hl:"Define the moment." },
+      { label:"Minimal Brand Relaunch",desc:"Strip everything back. Reintroduce the brand with clarity, confidence, and a single strong visual statement.",                          useLabel:"Build campaign", bg:"linear-gradient(140deg,#FCFBFE,#F2F2FA)", accent:"#7041C8", lbl:"RELAUNCH",  hl:"Begin again." },
+      { label:"Emotional Storytelling",desc:"Move people before you sell to them. A five-act emotional arc designed to build deep brand connection through content.",               useLabel:"Build campaign", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#C43D4D", lbl:"STORY",     hl:"Feel first. Then decide." },
+      { label:"Seasonal Reveal",       desc:"Anchor momentum to a cultural moment. Tease before the season, drop hard on the day, and close with urgency.",                        useLabel:"Build campaign", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#5B5B70", lbl:"SEASONAL",  hl:"The moment is now." },
+      { label:"Founder Manifesto",     desc:"The brand told by the person behind it. Raw, direct, personal. Creates trust and conviction that polished ads never can.",             useLabel:"Build campaign", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#C77716", lbl:"FOUNDER",   hl:"This is why I built this." },
+      { label:"Social Proof Sprint",   desc:"Let customers lead. Real results, real faces, real words. A campaign built entirely on credibility and authentic voice.",             useLabel:"Build campaign", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#269B62", lbl:"PROOF",     hl:"They said it. Not us." },
+      { label:"Community-Led Drop",    desc:"Build hype through your community before you launch. User-generated content, shared tags, and collaborative anticipation.",           useLabel:"Build campaign", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#A86CE2", lbl:"COMMUNITY", hl:"Built together." },
+      { label:"Conversion Funnel",     desc:"Full-funnel campaign from awareness to action. Every touchpoint reduces friction and moves toward one clear outcome.",                useLabel:"Build campaign", bg:"linear-gradient(140deg,#FCFBFE,#F2F2FA)", accent:"#7A84EF", lbl:"FUNNEL",    hl:"Every step counts." }
     ]
   },
   visual: {
     title: "Visual",
-    color: "#3B82F6",
+    color: "#5B5B70",
     dest:  "image",
     ideas: [
-      { label:"Dark Luxury",           desc:"Near-black surfaces, refined gold or silver accents, editorial silence. Communicates premium without effort or noise.",               useLabel:"Use this style", bg:"linear-gradient(140deg,#100C04,#0A0A0A)", accent:"#C9AA71", lbl:"LUXURY",   hl:"Silence speaks." },
-      { label:"Futuristic Fashion",    desc:"Cool metallics, geometric cuts, cyber-adjacent styling. Feels ahead of its time. Commands attention without noise.",                  useLabel:"Use this style", bg:"linear-gradient(140deg,#040E20,#08101E)", accent:"#22D3EE", lbl:"FUTURE",   hl:"Wear the signal." },
-      { label:"Cinematic Sports",      desc:"Dynamic angles, motion intensity, raw energy visible in a static frame. Designed to feel like movement even when still.",             useLabel:"Use this style", bg:"linear-gradient(140deg,#1A0404,#0A0A0A)", accent:"#EF4444", lbl:"SPORT",    hl:"Pure velocity." },
-      { label:"Minimalist Product",    desc:"One object. Perfect light. Nothing else. The product as the sole hero. Restraint as the loudest design statement.",                   useLabel:"Use this style", bg:"linear-gradient(140deg,#181818,#0A0A0A)", accent:"#D1D5DB", lbl:"PRODUCT",  hl:"Nothing more needed." },
-      { label:"Editorial Warmth",      desc:"Warm tones, authentic textures, genuine moments captured with intention. Real over polished. Connection over perfection.",            useLabel:"Use this style", bg:"linear-gradient(140deg,#241408,#1A100A)", accent:"#F59E0B", lbl:"EDITORIAL",hl:"Made with feeling." },
-      { label:"Organic Botanical",     desc:"Earthy palette, natural textures, hand-finished details. Grounded and honest. Anti-corporate by design and by conviction.",          useLabel:"Use this style", bg:"linear-gradient(140deg,#081408,#0A1208)", accent:"#86EFAC", lbl:"ORGANIC",  hl:"Rooted in nature." },
-      { label:"Geometric Abstraction", desc:"Bold shapes, mathematical precision, confident composition. Strong visual impact with zero photography required.",                    useLabel:"Use this style", bg:"linear-gradient(140deg,#08081C,#0F0F14)", accent:"#B7FF2A", lbl:"ABSTRACT", hl:"Shape your world." },
-      { label:"Neon City",             desc:"Dark urban environments with neon glow and street energy. Bold, alive, and culturally aware. Energy as a visual element.",           useLabel:"Use this style", bg:"linear-gradient(140deg,#12021C,#1A021C)", accent:"#E879F9", lbl:"URBAN",    hl:"The city breathes." },
-      { label:"Pastel Premium",        desc:"Soft, elevated palette with refined typography. Quiet confidence and sophisticated warmth. Deceptively powerful in its subtlety.",    useLabel:"Use this style", bg:"linear-gradient(140deg,#181620,#141218)", accent:"#D8B4FE", lbl:"PASTEL",   hl:"Softly bold." }
+      { label:"Dark Luxury",           desc:"Near-black surfaces, refined gold or silver accents, editorial silence. Communicates premium without effort or noise.",               useLabel:"Use this style", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#A4864E", lbl:"LUXURY",   hl:"Silence speaks." },
+      { label:"Futuristic Fashion",    desc:"Cool metallics, geometric cuts, cyber-adjacent styling. Feels ahead of its time. Commands attention without noise.",                  useLabel:"Use this style", bg:"linear-gradient(140deg,#FCFBFE,#F2F2FA)", accent:"#009CB6", lbl:"FUTURE",   hl:"Wear the signal." },
+      { label:"Cinematic Sports",      desc:"Dynamic angles, motion intensity, raw energy visible in a static frame. Designed to feel like movement even when still.",             useLabel:"Use this style", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#C43D4D", lbl:"SPORT",    hl:"Pure velocity." },
+      { label:"Minimalist Product",    desc:"One object. Perfect light. Nothing else. The product as the sole hero. Restraint as the loudest design statement.",                   useLabel:"Use this style", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#171725", lbl:"PRODUCT",  hl:"Nothing more needed." },
+      { label:"Editorial Warmth",      desc:"Warm tones, authentic textures, genuine moments captured with intention. Real over polished. Connection over perfection.",            useLabel:"Use this style", bg:"linear-gradient(140deg,#F2F2FA,#F2F2FA)", accent:"#C77716", lbl:"EDITORIAL",hl:"Made with feeling." },
+      { label:"Organic Botanical",     desc:"Earthy palette, natural textures, hand-finished details. Grounded and honest. Anti-corporate by design and by conviction.",          useLabel:"Use this style", bg:"linear-gradient(140deg,#F2F2FA,#F2F2FA)", accent:"#269B62", lbl:"ORGANIC",  hl:"Rooted in nature." },
+      { label:"Geometric Abstraction", desc:"Bold shapes, mathematical precision, confident composition. Strong visual impact with zero photography required.",                    useLabel:"Use this style", bg:"linear-gradient(140deg,#FCFBFE,#F2F2FA)", accent:"#7041C8", lbl:"ABSTRACT", hl:"Shape your world." },
+      { label:"Neon City",             desc:"Dark urban environments with neon glow and street energy. Bold, alive, and culturally aware. Energy as a visual element.",           useLabel:"Use this style", bg:"linear-gradient(140deg,#FFF2FF,#FFEEFF)", accent:"#C355D4", lbl:"URBAN",    hl:"The city breathes." },
+      { label:"Pastel Premium",        desc:"Soft, elevated palette with refined typography. Quiet confidence and sophisticated warmth. Deceptively powerful in its subtlety.",    useLabel:"Use this style", bg:"linear-gradient(140deg,#F2F2FA,#F2F2FA)", accent:"#9674B9", lbl:"PASTEL",   hl:"Softly bold." }
     ]
   },
   web: {
     title: "Web",
-    color: "#22D3EE",
+    color: "#009CB6",
     dest:  "image",
     ideas: [
-      { label:"Cinematic Homepage",     desc:"Full-viewport hero, one commanding visual, minimal navigation. Immersive from the first second. Nothing competes for attention.",   useLabel:"Design this", bg:"linear-gradient(140deg,#100C1A,#0A0A14)", accent:"#A78BFA", lbl:"HOMEPAGE",  hl:"Enter the brand." },
-      { label:"Premium Startup Landing",desc:"Clean hierarchy, confident headline, social proof signals, and one conversion CTA. Everything optimized to earn the click.",        useLabel:"Design this", bg:"linear-gradient(140deg,#060E20,#040A18)", accent:"#3B82F6", lbl:"STARTUP",   hl:"Build what matters." },
-      { label:"Futuristic AI Interface",desc:"Dark surfaces, glowing data accents, technical precision layout. Designed to make intelligence feel tangible and visible.",          useLabel:"Design this", bg:"linear-gradient(140deg,#040E1C,#060A18)", accent:"#22D3EE", lbl:"INTERFACE", hl:"Intelligence, visible." },
-      { label:"Luxury E-Commerce",      desc:"Product-first grid, editorial photography, refined typography, seamless checkout. Shopping elevated into an experience.",            useLabel:"Design this", bg:"linear-gradient(140deg,#120E06,#0A0A0A)", accent:"#C9AA71", lbl:"E-COM",     hl:"Want it. Own it." },
-      { label:"Minimal Portfolio",      desc:"White space as the design. Work front and center. No distractions, no decoration. The work speaks entirely for itself.",            useLabel:"Design this", bg:"linear-gradient(140deg,#141414,#1A1A1A)", accent:"#D1D5DB", lbl:"PORTFOLIO", hl:"The work speaks." },
-      { label:"Bold SaaS Hero",         desc:"High-contrast headline, product preview, strong value proposition, and instant sign-up CTA. Every pixel designed to convert.",      useLabel:"Design this", bg:"linear-gradient(140deg,#081A08,#0A0A0A)", accent:"#B7FF2A", lbl:"SAAS",      hl:"Ship. Ship again." },
-      { label:"Editorial Magazine",     desc:"Long-form layout, cinematic imagery, intelligent type hierarchy. A content experience that rewards deep, unhurried attention.",      useLabel:"Design this", bg:"linear-gradient(140deg,#1A1206,#0A0A0A)", accent:"#F59E0B", lbl:"MAGAZINE",  hl:"Read every word." },
-      { label:"Clean Mobile-First",     desc:"Optimized for thumb navigation, large touch targets, progressive disclosure, and fast loading on any connection or device.",        useLabel:"Design this", bg:"linear-gradient(140deg,#080818,#10101E)", accent:"#818CF8", lbl:"MOBILE",    hl:"Fits in your hand." },
-      { label:"Immersive Scroll",       desc:"Each section is a full-screen moment. Scroll-triggered reveals create a cinematic, memorable journey through the brand's world.",   useLabel:"Design this", bg:"linear-gradient(140deg,#100518,#14040C)", accent:"#F472B6", lbl:"SCROLL",    hl:"Every scroll reveals." }
+      { label:"Cinematic Homepage",     desc:"Full-viewport hero, one commanding visual, minimal navigation. Immersive from the first second. Nothing competes for attention.",   useLabel:"Design this", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#9578E5", lbl:"HOMEPAGE",  hl:"Enter the brand." },
+      { label:"Premium Startup Landing",desc:"Clean hierarchy, confident headline, social proof signals, and one conversion CTA. Everything optimized to earn the click.",        useLabel:"Design this", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#5B5B70", lbl:"STARTUP",   hl:"Build what matters." },
+      { label:"Futuristic AI Interface",desc:"Dark surfaces, glowing data accents, technical precision layout. Designed to make intelligence feel tangible and visible.",          useLabel:"Design this", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#009CB6", lbl:"INTERFACE", hl:"Intelligence, visible." },
+      { label:"Luxury E-Commerce",      desc:"Product-first grid, editorial photography, refined typography, seamless checkout. Shopping elevated into an experience.",            useLabel:"Design this", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#A4864E", lbl:"E-COM",     hl:"Want it. Own it." },
+      { label:"Minimal Portfolio",      desc:"White space as the design. Work front and center. No distractions, no decoration. The work speaks entirely for itself.",            useLabel:"Design this", bg:"linear-gradient(140deg,#F2F2FA,#F2F2FA)", accent:"#171725", lbl:"PORTFOLIO", hl:"The work speaks." },
+      { label:"Bold SaaS Hero",         desc:"High-contrast headline, product preview, strong value proposition, and instant sign-up CTA. Every pixel designed to convert.",      useLabel:"Design this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#7041C8", lbl:"SAAS",      hl:"Ship. Ship again." },
+      { label:"Editorial Magazine",     desc:"Long-form layout, cinematic imagery, intelligent type hierarchy. A content experience that rewards deep, unhurried attention.",      useLabel:"Design this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#C77716", lbl:"MAGAZINE",  hl:"Read every word." },
+      { label:"Clean Mobile-First",     desc:"Optimized for thumb navigation, large touch targets, progressive disclosure, and fast loading on any connection or device.",        useLabel:"Design this", bg:"linear-gradient(140deg,#FCFBFE,#F2F2FA)", accent:"#7A84EF", lbl:"MOBILE",    hl:"Fits in your hand." },
+      { label:"Immersive Scroll",       desc:"Each section is a full-screen moment. Scroll-triggered reveals create a cinematic, memorable journey through the brand's world.",   useLabel:"Design this", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#D7589D", lbl:"SCROLL",    hl:"Every scroll reveals." }
     ]
   },
   text: {
     title: "Text",
-    color: "#B7FF2A",
+    color: "#7041C8",
     dest:  "text",
     ideas: [
-      { label:"Emotional Launch Copy",   desc:"Open with a feeling, not a feature. Create desire before describing the product. The emotion earns the attention, then the sale.", useLabel:"Write this", bg:"linear-gradient(140deg,#1C0A1C,#0A0A0A)", accent:"#E879F9", lbl:"EMOTION",   hl:"Feel it first." },
-      { label:"Bold Luxury Slogans",     desc:"Three words or fewer. Confident, unapologetic, unforgettable. Makes the reader feel something before they even begin to think.",   useLabel:"Write this", bg:"linear-gradient(140deg,#1A1206,#0A0A0A)", accent:"#F59E0B", lbl:"SLOGAN",    hl:"Less. But better." },
-      { label:"Cinematic Story Hook",    desc:"Start in the middle of something that matters. Drop the reader into a scene. Pull them through. Hold them to the final word.",     useLabel:"Write this", bg:"linear-gradient(140deg,#080818,#0F0F18)", accent:"#818CF8", lbl:"STORY",     hl:"It starts with one thing." },
-      { label:"Premium Positioning",     desc:"Language that frames your brand above the competition without ever naming them. Confidence without aggression. Category of one.",   useLabel:"Write this", bg:"linear-gradient(140deg,#120E04,#0A0A0A)", accent:"#C9AA71", lbl:"POSITION",  hl:"In a class of one." },
-      { label:"Founder Voice Manifesto", desc:"Direct, personal, conviction-driven. This is why we exist. What we stand for. What we will never compromise — under any pressure.", useLabel:"Write this", bg:"linear-gradient(140deg,#081806,#0A0A0A)", accent:"#34D399", lbl:"MANIFESTO", hl:"We built this because." },
-      { label:"Aspirational Tagline",    desc:"The brand promise compressed to a single line. Should be true, memorable, and emotionally resonant for years — not just the launch.", useLabel:"Write this", bg:"linear-gradient(140deg,#06101C,#080C18)", accent:"#60A5FA", lbl:"TAGLINE",   hl:"One line. Everything." },
-      { label:"Conversion-First Copy",   desc:"Every word earns its place. No fluff, no decoration. Designed to reduce friction and drive one specific action without compromise.", useLabel:"Write this", bg:"linear-gradient(140deg,#081606,#0A0A0A)", accent:"#B7FF2A", lbl:"CONVERT",   hl:"One action. Now." },
-      { label:"Community Tone",          desc:"Warm, inclusive, conversational. Makes the reader feel they already belong before they've committed to a single thing.",            useLabel:"Write this", bg:"linear-gradient(140deg,#1C0810,#0A0A0A)", accent:"#F472B6", lbl:"COMMUNITY", hl:"You belong here." },
-      { label:"Authority Statements",    desc:"Confident, direct declarations of expertise. Earns trust without asking for it. Leadership through language, not credentials.",    useLabel:"Write this", bg:"linear-gradient(140deg,#041818,#0A0A0A)", accent:"#22D3EE", lbl:"AUTHORITY", hl:"We know this field." }
+      { label:"Emotional Launch Copy",   desc:"Open with a feeling, not a feature. Create desire before describing the product. The emotion earns the attention, then the sale.", useLabel:"Write this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#C355D4", lbl:"EMOTION",   hl:"Feel it first." },
+      { label:"Bold Luxury Slogans",     desc:"Three words or fewer. Confident, unapologetic, unforgettable. Makes the reader feel something before they even begin to think.",   useLabel:"Write this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#C77716", lbl:"SLOGAN",    hl:"Less. But better." },
+      { label:"Cinematic Story Hook",    desc:"Start in the middle of something that matters. Drop the reader into a scene. Pull them through. Hold them to the final word.",     useLabel:"Write this", bg:"linear-gradient(140deg,#FCFBFE,#F2F2FA)", accent:"#7A84EF", lbl:"STORY",     hl:"It starts with one thing." },
+      { label:"Premium Positioning",     desc:"Language that frames your brand above the competition without ever naming them. Confidence without aggression. Category of one.",   useLabel:"Write this", bg:"linear-gradient(140deg,#FCFBFE,#FCFBFE)", accent:"#A4864E", lbl:"POSITION",  hl:"In a class of one." },
+      { label:"Founder Voice Manifesto", desc:"Direct, personal, conviction-driven. This is why we exist. What we stand for. What we will never compromise — under any pressure.", useLabel:"Write this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#269B62", lbl:"MANIFESTO", hl:"We built this because." },
+      { label:"Aspirational Tagline",    desc:"The brand promise compressed to a single line. Should be true, memorable, and emotionally resonant for years — not just the launch.", useLabel:"Write this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#5B5B70", lbl:"TAGLINE",   hl:"One line. Everything." },
+      { label:"Conversion-First Copy",   desc:"Every word earns its place. No fluff, no decoration. Designed to reduce friction and drive one specific action without compromise.", useLabel:"Write this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#7041C8", lbl:"CONVERT",   hl:"One action. Now." },
+      { label:"Community Tone",          desc:"Warm, inclusive, conversational. Makes the reader feel they already belong before they've committed to a single thing.",            useLabel:"Write this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#D7589D", lbl:"COMMUNITY", hl:"You belong here." },
+      { label:"Authority Statements",    desc:"Confident, direct declarations of expertise. Earns trust without asking for it. Leadership through language, not credentials.",    useLabel:"Write this", bg:"linear-gradient(140deg,#F2F2FA,#FCFBFE)", accent:"#009CB6", lbl:"AUTHORITY", hl:"We know this field." }
     ]
   },
   /* ── LEGACY PANELS — kept for idShowPanel() back-compat ── */
@@ -463,7 +463,7 @@ function navigate(page){
 
   // "soon" → coming soon toast
   if(page==="soon"){
-    if(typeof toast==="function") toast("Coming in Oriven 2.0 — stay tuned","info");
+    if(typeof toast==="function") toast("Coming in CHAMO 2.0 — stay tuned","info");
     return;
   }
   // "intelligence" → alias for competitor page
@@ -481,13 +481,13 @@ function navigate(page){
       if(typeof openPaywall==="function") openPaywall();
       return;
     }
-    // The assistant is Oriven Chat (every paid plan; the server enforces
+    // The assistant is CHAMO Chat (every paid plan; the server enforces
     // the same: /api/generate-text type 'assistant').
     if(typeof window.orvEntitled === "function" && window.orvEntitled("orivenChat") === false){
       if(typeof openLimitReached === "function") openLimitReached("chat");
       return;
     }
-    // One assistant: "Ask Oriven" buttons and the mobile nav item open the
+    // One assistant: "Ask CHAMO" buttons and the mobile nav item open the
     // user's personal assistant (app.html #orvAiPanel) instead of the old
     // separate chat page.
     if(typeof window.orvOpenAi === "function"){ window.orvOpenAi(); return; }
@@ -814,7 +814,7 @@ function _renderWebsiteReport(rep){
     var grade = rep.grade || "?";
     var circ  = 2 * Math.PI * 24; // r=24 → 150.8
     var offset= (circ * (1 - score/100)).toFixed(1);
-    var scoreColor = score>=80?"var(--gm)":score>=60?"#60a5fa":score>=40?"#fbbf24":"#ef4444";
+    var scoreColor = score>=80?"var(--gm)":score>=60?"#5B5B70":score>=40?"#C77716":"#C43D4D";
     band.innerHTML =
       '<div class="mon-score-ring">'
       + '<svg class="mon-score-ring-svg" viewBox="0 0 56 56">'
@@ -923,7 +923,7 @@ function refreshHealth(){
   var overall = Math.round(pillars.reduce(function(sum,p){ return sum + (p.score * p.weight / 100); }, 0));
   var circ = 2 * Math.PI * 28; // r=28 → 175.9
   var offset = (circ * (1-overall/100)).toFixed(1);
-  var color = overall>=80?"var(--gm)":overall>=60?"#60a5fa":overall>=40?"#fbbf24":"#ef4444";
+  var color = overall>=80?"var(--gm)":overall>=60?"#5B5B70":overall>=40?"#A86210":"#C43D4D";
   var statusMsg = overall>=80?"Your brand is in great shape."
     : overall>=60?"Good foundation — a few gaps to close."
     : overall>=40?"Growing — focus on the lower-scoring pillars."
@@ -948,7 +948,7 @@ function refreshHealth(){
 
   html += '<div class="health-pillars">';
   pillars.forEach(function(p){
-    var pColor = p.score>=80?"var(--gm)":p.score>=60?"#60a5fa":p.score>=40?"#fbbf24":"#ef4444";
+    var pColor = p.score>=80?"var(--gm)":p.score>=60?"#5B5B70":p.score>=40?"#C77716":"#C43D4D";
     html += '<div class="health-pillar">'
       + '<div class="health-pillar-hd">'
         + '<div class="health-pillar-name">'+_escH(p.name)+'<span style="font-size:10px;font-weight:500;color:var(--muted);margin-left:6px">'+p.weight+'%</span></div>'
@@ -1168,7 +1168,7 @@ function _renderMarket(report){
   var ov = document.getElementById("mktOverview");
   if(ov && report.market){
     var m=report.market;
-    var matColor = {emerging:"var(--gm)",growing:"#60a5fa",mature:"#fbbf24",declining:"#f87171"}[m.maturity]||"var(--muted)";
+    var matColor = {emerging:"var(--gm)",growing:"#5B5B70",mature:"#C77716",declining:"#C43D4D"}[m.maturity]||"var(--muted)";
     ov.innerHTML = ['Name','Size','Growth','Maturity'].map(function(lbl){
       var key=lbl.toLowerCase(); var val=m[key]||"—";
       return '<div class="intel-mkt-tile"><div class="intel-mkt-tile-lbl">'+lbl+'</div>'
@@ -1431,7 +1431,7 @@ function refreshIdentity(){
     html += '<div class="bsp-card"><div class="bsp-card-lbl">Color System</div>'
           + '<div class="bsp-colors">'
           + colors.map(function(c){
-              var hex = c.hex || "#888";
+              var hex = c.hex || "#72727C";
               return '<div class="bsp-color-row">'
                 + '<div class="bsp-color-swatch" style="background:'+hex+'"></div>'
                 + '<div class="bsp-color-info">'
@@ -1613,7 +1613,7 @@ function _refreshBrainActions(bc, intel){
   if(!bc || !bc.name){
     actions.push({
       title: "Generate your Brand Identity",
-      desc:  "Answer a few questions and ORIVEN builds your complete brand identity in minutes.",
+      desc:  "Answer a few questions and CHAMO builds your complete brand identity in minutes.",
       icon:  '<path d="M8 1l1.5 4H14l-3.8 2.8 1.4 4.3L8 9.8l-3.6 2.3 1.4-4.3L2 5h4.5z"/>',
       fn:    "openBCWizard()"
     });
@@ -1709,7 +1709,7 @@ function _dashComputeIntel(){
   var bc = S.brandCore;
   if(!bc) return {
     pct:0, level:1, score:0,
-    msg:"Set up your Brand Identity to activate ORIVEN Intelligence.",
+    msg:"Set up your Brand Identity to activate CHAMO Intelligence.",
     attrs:[]
   };
 
@@ -1759,7 +1759,7 @@ function _dashComputeIntel(){
   var level = Math.max(1, Math.min(10, Math.ceil(score / 10)));
 
   var msg;
-  if(score === 0)     msg = "Set up your Brand Identity to activate ORIVEN Intelligence.";
+  if(score === 0)     msg = "Set up your Brand Identity to activate CHAMO Intelligence.";
   else if(score < 30) msg = "Your Brand Identity is getting started.";
   else if(score < 60) msg = "Your brand identity is taking shape.";
   else if(score < 85) msg = "Strong Brand Identity. AI outputs are increasingly on-brand.";
@@ -1777,12 +1777,12 @@ function _dashComputeIntel(){
 // ── Brand reader ──────────────────────────────────────────────
 function getBrandContext(){
   var bc=S.brandCore;
-  if(!bc) return {name:"ORIVEN",color:"#0A0A0A",accent:"#B7FF2A",tone:["Strategic"],wordsUse:["clarity","impact"],promise:"",industry:"",audience:""};
+  if(!bc) return {name:"CHAMO",color:"#FCFBFE",accent:"#7041C8",tone:["Strategic"],wordsUse:["clarity","impact"],promise:"",industry:"",audience:""};
   return {
     name:bc.name,
-    color:bc.colors&&bc.colors[0]?bc.colors[0].hex:"#0A0A0A",
-    accent:bc.colors&&bc.colors[1]?bc.colors[1].hex:"#B7FF2A",
-    support:bc.colors&&bc.colors[2]?bc.colors[2].hex:"#BFA07A",
+    color:bc.colors&&bc.colors[0]?bc.colors[0].hex:"#FCFBFE",
+    accent:bc.colors&&bc.colors[1]?bc.colors[1].hex:"#7041C8",
+    support:bc.colors&&bc.colors[2]?bc.colors[2].hex:"#A68762",
     tone:bc.tone||["Strategic"],
     wordsUse:bc.wordsUse||[],
     wordsAvoid:bc.wordsAvoid||[],
@@ -1851,14 +1851,14 @@ function buildGradient(parsed,bctx){
   if(adj.indexOf("bright")>=0||adj.indexOf("warm")>=0)
     return "linear-gradient(135deg,"+bctx.accent+" 0%,"+bctx.support+" 100%)";
   if(adj.indexOf("minimal")>=0||adj.indexOf("clean")>=0)
-    return "linear-gradient(160deg,"+bctx.color+" 0%,#000000 100%)";
+    return "linear-gradient(160deg,"+bctx.color+" 0%,#FCFBFE 100%)";
   if(adj.indexOf("bold")>=0||adj.indexOf("powerful")>=0)
-    return "linear-gradient(120deg,#0a0a0a 0%,"+bctx.color+" 100%)";
+    return "linear-gradient(120deg,#FCFBFE 0%,"+bctx.color+" 100%)";
   if(adj.indexOf("luxury")>=0||adj.indexOf("premium")>=0)
-    return "linear-gradient(145deg,#1a1208 0%,"+bctx.color+" 60%,"+bctx.accent+" 100%)";
+    return "linear-gradient(145deg,#F2F2FA 0%,"+bctx.color+" 60%,"+bctx.accent+" 100%)";
   // Default: use brand color with dark depth
   var dirs=["135deg","150deg","160deg","120deg","175deg"];
-  return "linear-gradient("+pick(dirs)+","+bctx.color+" 0%,#000000 100%)";
+  return "linear-gradient("+pick(dirs)+","+bctx.color+" 0%,#FCFBFE 100%)";
 }
 
 // ── Headline generator ─────────────────────────────────────────
@@ -2148,7 +2148,7 @@ function sendChat(){
 
   function _showError(errText){
     var el=document.getElementById(typingId); if(el) el.remove();
-    var response={type:'text',label:'Oriven',text:errText};
+    var response={type:'text',label:'CHAMO',text:errText};
     appendAIMessage(response, feed);
     feed.scrollTop=feed.scrollHeight;
   }
@@ -2177,7 +2177,7 @@ function sendChat(){
     }
     var text = d.result.trim();
     console.log('[Assistant] Response received, length:', text.length);
-    var response={type:'text',label:'Oriven',text:text};
+    var response={type:'text',label:'CHAMO',text:text};
     S.chatHistory.push({role:"ai",text:prompt,response:response});
     var el=document.getElementById(typingId); if(el) el.remove();
     appendAIMessage(response, feed);
@@ -2513,8 +2513,8 @@ async function generateAILogo(){
         +'</div></div>';
     }
   } catch(e){
-    toast("Could not connect to ORIVEN services. Please try again.","warn");
-    if(resultArea) resultArea.innerHTML='<div class="builder-error">Could not connect to ORIVEN services. Please try again.</div>';
+    toast("Could not connect to CHAMO services. Please try again.","warn");
+    if(resultArea) resultArea.innerHTML='<div class="builder-error">Could not connect to CHAMO services. Please try again.</div>';
   } finally {
     if(btn){btn.disabled=false;btn.textContent="Generate Logo";}
   }
@@ -2562,11 +2562,11 @@ function buildBC(name,ind,tone,aud,desc){
     name:name,ind:ind,tone:tone,aud:aud,desc:desc,
     logos:{},
     colors:[
-      {hex:"#B7FF2A",name:"Neon Green",role:"Primary"},
-      {hex:"#9FE81F",name:"Lime",role:"Accent"},
-      {hex:"#BFA07A",name:"Warm Sand",role:"Support"},
-      {hex:"#F6F3EE",name:"Off-White",role:"Background"},
-      {hex:"#18181A",name:"Charcoal",role:"Text"}
+      {hex:"#7041C8",name:"Neon Green",role:"Primary"},
+      {hex:"#7041C8",name:"Lime",role:"Accent"},
+      {hex:"#A68762",name:"Warm Sand",role:"Support"},
+      {hex:"#171725",name:"Off-White",role:"Background"},
+      {hex:"#F2F2FA",name:"Charcoal",role:"Text"}
     ],
     fonts:[
       {role:"Display / Headings",family:"Instrument Serif",usage:"Hero text, titles, brand voice"},
@@ -2691,7 +2691,7 @@ function _bcwCollectStep(n){
     var inp = document.getElementById(def.inputId);
     var val = inp ? inp.value.trim() : "";
     if(def.required && !val){
-      if(inp){ inp.style.borderColor="rgba(239,68,68,.45)"; inp.focus(); }
+      if(inp){ inp.style.borderColor="rgba(196, 61, 77, .45)"; inp.focus(); }
       toast("Please fill this in before continuing","warn");
       return false;
     }
@@ -2827,12 +2827,12 @@ function runGenBrand(){
 
       // ── Color System (6 colors, each with explanation) ─────────
       colors: [
-        _color("primary",   "#B7FF2A", "Primary",   "Primary",   "Core brand color — used for recognition and brand visibility."),
-        _color("secondary", "#0A0A0A", "Secondary", "Secondary", "Supports the primary in layouts and background surfaces."),
-        _color("accent",    "#BFA07A", "Accent",    "Accent",    "Draws attention to key interactive elements and highlights."),
-        _color("text",      "#18181A", "Text",      "Text",      "Ensures readability across all surfaces and content areas."),
-        _color("support1",  "#F6F3EE", "Support 1", "Support",   "Neutral surface for content areas and secondary backgrounds."),
-        _color("support2",  "#E5DED4", "Support 2", "Support",   "Secondary surfaces, dividers, and subtle backgrounds.")
+        _color("primary",   "#7041C8", "Primary",   "Primary",   "Core brand color — used for recognition and brand visibility."),
+        _color("secondary", "#FCFBFE", "Secondary", "Secondary", "Supports the primary in layouts and background surfaces."),
+        _color("accent",    "#A68762", "Accent",    "Accent",    "Draws attention to key interactive elements and highlights."),
+        _color("text",      "#F2F2FA", "Text",      "Text",      "Ensures readability across all surfaces and content areas."),
+        _color("support1",  "#171725", "Support 1", "Support",   "Neutral surface for content areas and secondary backgrounds."),
+        _color("support2",  "#171725", "Support 2", "Support",   "Secondary surfaces, dividers, and subtle backgrounds.")
       ],
 
       // ── Typography ────────────────────────────────────────────
@@ -2888,7 +2888,7 @@ function runGenBrand(){
     clearInterval(iv);
     if(glov) glov.classList.remove("open");
     console.error("[BrandIdentity] Error:", err);
-    toast("Could not connect to ORIVEN services. Please try again.","warn");
+    toast("Could not connect to CHAMO services. Please try again.","warn");
   });
 }
 function saveBCManual(){
@@ -2896,7 +2896,7 @@ function saveBCManual(){
   if(!name){ toast("Enter a brand name","warn"); return; }
 
   var tagline      = _bcsVal("bcsTagline");
-  var primaryColor = _bcsVal("bcsPrimary")   || "#B7FF2A";
+  var primaryColor = _bcsVal("bcsPrimary")   || "#7041C8";
   var secondary    = _bcsVal("bcsSecondary");
   var accent       = _bcsVal("bcsAccent");
   var textColor    = _bcsVal("bcsText");
@@ -3004,7 +3004,7 @@ function openAddColorModal(){
   document.getElementById("colorModalTtl").textContent="Add Brand Color";
   document.getElementById("colorHex").value="";
   document.getElementById("colorName").value="";
-  document.getElementById("colorPrev").style.background="#B7FF2A";
+  document.getElementById("colorPrev").style.background="#7041C8";
   S._editCI=null; openModal("modal-addcolor");
 }
 // bcpEditColor — BrandCore profile color edit (edit-only, no new colors)

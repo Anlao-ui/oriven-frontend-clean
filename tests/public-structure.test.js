@@ -273,7 +273,7 @@ async function main() {
 
   // ── G. Restored routes: direct load and refresh ──
   console.log('── G. Restored routes ──');
-  for (const [url, h1] of [['/blog', /Blog/], ['/faq', /Questions/], ['/case-studies', /How Oriven replaces/], ['/about', /Built to solve/], ['/pricing', /pricing/i], ['/blog/oriven-ai-is-now-live', /now live/i]]) {
+  for (const [url, h1] of [['/blog', /Blog/], ['/faq', /Questions/], ['/case-studies', /How CHAMO replaces/], ['/about', /Built to solve/], ['/pricing', /pricing/i], ['/blog/oriven-ai-is-now-live', /now live/i]]) {
     ({ ctx, page, errors } = await open(url));
     const first = await page.evaluate(() => document.querySelector('h1').textContent);
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(800);

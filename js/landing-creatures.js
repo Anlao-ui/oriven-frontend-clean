@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI assistant creatures: six digital beings made of particles.
+   CHAMO assistant creatures: six digital beings made of particles.
 
    One engine, six identities. Every creature shares the same particle
    language (a dense core, a silhouette that carries the identity, a sparse
@@ -248,7 +248,7 @@
   var NEUTRAL = [200, 203, 193];
   function Creature(canvas, kind, opts) {
     this.c = canvas; this.ctx = canvas.getContext('2d'); this.kind = kind; this.def = K[kind]; this.o = opts || {};
-    this.color = (this.o.color || [234, 253, 19]).slice();
+    this.color = (this.o.color || [112, 65, 200]).slice();
     this.visible = true; this.drawn = false; this.lite = false; this.frameN = 0;
     this.ptr = { x: 0, y: 0, sx: 0, sy: 0, s: 0, to: 0, seen: false };
     this.asm = 1; this.asmFrom = 0; this.asmAt = 0;

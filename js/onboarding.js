@@ -1,10 +1,10 @@
 /* ════════════════════════════════════════════════════════════════
-   ORIVEN Onboarding — "start from the outcome"
+   CHAMO Onboarding — "start from the outcome"
 
-   New accounts are welcomed by the "Discover OrivenAI" product tour
+   New accounts are welcomed by the "Discover CHAMO" product tour
    (js/tour.js), over the real app:
      welcome → six real pages (Control Center … Autopilot) → "You're ready
-     to create." → "Start using OrivenAI" → plan step → Control Center
+     to create." → "Start using CHAMO" → plan step → Control Center
      "Skip tour" (any time) → saved as skipped, the user stays where they are
    The tour itself saves nothing; it reports back here
    (orvOnboardingTourDone / orvOnboardingTourSkipped).
@@ -152,7 +152,7 @@ window.startOnboarding = startOnboarding;
 
 // The tour is a UI layer; it reports here. Nothing is saved before one of these.
 window._ob3TrackTour = function(kind, source){ if(kind === "shown") _ob3Track("onboarding_shown", { source: source }); };
-// "Start using OrivenAI": same as choosing Explore — the plan step for a Free
+// "Start using CHAMO": same as choosing Explore — the plan step for a Free
 // account (saved once a plan is chosen), straight to done for a paid one.
 window.orvOnboardingTourDone = function(){ window.ob3Choose("explore"); };
 // "Skip tour": saved as skipped; the user stays on the page they're on.
@@ -266,7 +266,7 @@ var OB3_INTRO = {
     page: "page-create", after: ".cr2-hero",
     eyebrow: "Your first ad",
     title: "Turn your idea into a professional advertisement.",
-    text: "Describe what you sell and who it’s for. OrivenAI writes the campaign for the platform you choose: headlines, ad copy, targeting and visual concepts.",
+    text: "Describe what you sell and who it’s for. CHAMO writes the campaign for the platform you choose: headlines, ad copy, targeting and visual concepts.",
     hint: "Create advertisements tailored to your brand.",
     cta: "Start creating", focus: "aicInput"
   },

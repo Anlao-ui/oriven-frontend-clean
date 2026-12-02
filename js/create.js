@@ -282,7 +282,7 @@ var CREATE_TYPES = {
   ads:       { label:"Ads",             outType:"ad_copy",  placeholder:"Describe the ad",                                                                        icon:"<path d='M2 5h12v8H2z'/><path d='M14 7l2-1v6l-2-1'/>" },
   campaign:  { label:"Campaign",        outType:"campaign", placeholder:"Describe the campaign",                                                                  icon:"<path d='M2 13L5 5l4 5 3-4 4 7'/><circle cx='5' cy='5' r='1'/>" },
   ideas:     { label:"Ideas",           outType:"headline", placeholder:"Describe what you need ideas for — e.g. 'Content ideas for a sustainable fashion brand'", icon:"<circle cx='8' cy='7' r='4'/><path d='M8 11v3M6 14h4'/>" },
-  assistant: { label:"Oriven",          outType:"copy",     placeholder:"Ask Oriven anything…",                                                                   icon:"<path d='M8 1L10 6H15L11 9L12.5 14L8 11L3.5 14L5 9L1 6H6Z'/>" }
+  assistant: { label:"CHAMO",          outType:"copy",     placeholder:"Ask CHAMO anything…",                                                                   icon:"<path d='M8 1L10 6H15L11 9L12.5 14L8 11L3.5 14L5 9L1 6H6Z'/>" }
 };
 
 var CWS_CFG_MAP = {
@@ -1689,14 +1689,14 @@ function flowContinue(){
     var inp = document.getElementById("flowTextInp");
     val = inp ? inp.value.trim() : "";
     if(!val && !step.optional){
-      if(inp){ inp.focus(); inp.style.borderColor = "#DC2626"; }
+      if(inp){ inp.focus(); inp.style.borderColor = "#C43D4D"; }
       return;
     }
   } else if(step.type === "textarea"){
     var ta = document.getElementById("flowTextareaInp");
     val = ta ? ta.value.trim() : "";
     if(!val && !step.optional){
-      if(ta){ ta.focus(); ta.style.borderColor = "#DC2626"; }
+      if(ta){ ta.focus(); ta.style.borderColor = "#C43D4D"; }
       return;
     }
   }
@@ -2210,7 +2210,7 @@ async function runBuilder(){
       product:         _b.webPromotion     || "",
       audience:        _b.webAudience      || "",
       tone:            _c.tone             || "",
-      color:           _c.palette          || "#B7FF2A",
+      color:           _c.palette          || "#7041C8",
       goal:            _b.webConversionGoal || "conversion",
       style:           _b.webStyle          || "modern",
       animations:      _b.webAnimations     || "subtle",
@@ -2281,7 +2281,7 @@ async function runBuilder(){
   } catch(e){
     console.error("[Builder/" + type + "] error:", e);
     if(resultBody) resultBody.innerHTML =
-      '<div class="builder-error">Could not connect to ORIVEN services. Please try again.</div>';
+      '<div class="builder-error">Could not connect to CHAMO services. Please try again.</div>';
 
     // Clear spinner on error too
     var stepEl2 = document.getElementById("flowStep");
@@ -2818,11 +2818,11 @@ function _webBrand(){
   var logos  = (_c.logos  || {});
   return {
     name:       _c.name || "",
-    primary:    _b._webPrimary    || (colors[0] && colors[0].hex) || "#B7FF2A",
-    secondary:  _b._webSecondary  || (colors[1] && colors[1].hex) || "#9FE81F",
-    accent:     _b._webAccent     || (colors[2] && colors[2].hex) || "#BFA07A",
-    background: _b._webBackground || (colors[3] && colors[3].hex) || "#F6F3EE",
-    text:       _b._webText       || (colors[4] && colors[4].hex) || "#18181A",
+    primary:    _b._webPrimary    || (colors[0] && colors[0].hex) || "#7041C8",
+    secondary:  _b._webSecondary  || (colors[1] && colors[1].hex) || "#7041C8",
+    accent:     _b._webAccent     || (colors[2] && colors[2].hex) || "#A68762",
+    background: _b._webBackground || (colors[3] && colors[3].hex) || "#171725",
+    text:       _b._webText       || (colors[4] && colors[4].hex) || "#F2F2FA",
     headingFont:_b._webHeadingFont || (fonts[0] && fonts[0].family) || "Georgia, serif",
     bodyFont:   _b._webBodyFont    || (fonts[1] && fonts[1].family) || "system-ui, sans-serif",
     logoUrl:    (logos.primary && logos.primary.url) || (logos.dark && logos.dark.url) || "",
@@ -3021,7 +3021,7 @@ function generateWeb(){
   .catch(function(err){
     console.error("[Web] fetch error:", err);
     if(resultBody) resultBody.innerHTML =
-      '<div class="builder-error">Could not reach ORIVEN services. Please try again.</div>';
+      '<div class="builder-error">Could not reach CHAMO services. Please try again.</div>';
     if(msgEl) msgEl.textContent = "Connection failed. Please try again.";
     _webRegenBtn(stepEl);
   });
@@ -3043,9 +3043,9 @@ function _webEnableEdit(){
     if(!doc.getElementById("oriven-edit-style")){
       var s = doc.createElement("style");
       s.id = "oriven-edit-style";
-      s.textContent = "[contenteditable]{outline:2px dashed #BFA07A!important;outline-offset:2px;"
-        + "cursor:text;background:rgba(191,160,122,.08)!important;border-radius:3px!important;transition:outline .15s}"
-        + "[contenteditable]:focus{outline:2px solid #BFA07A!important;background:rgba(191,160,122,.15)!important}";
+      s.textContent = "[contenteditable]{outline:2px dashed #A68762!important;outline-offset:2px;"
+        + "cursor:text;background:rgba(166, 135, 98, .08)!important;border-radius:3px!important;transition:outline .15s}"
+        + "[contenteditable]:focus{outline:2px solid #A68762!important;background:rgba(166, 135, 98, .15)!important}";
       if(doc.head) doc.head.appendChild(s);
     }
 
@@ -3142,7 +3142,7 @@ function _getWebEnhancementCSS(){
     "    display:flex!important;flex-direction:column;",
     "    position:fixed;top:60px;left:0;right:0;",
     "    padding:20px 24px;z-index:9999;",
-    "    box-shadow:0 8px 32px rgba(0,0,0,.25);",
+    "    box-shadow:0 8px 32px rgba(23, 23, 37, .138);",
     "    animation:orvMenuIn 0.2s ease both",
     "  }",
     "  @keyframes orvMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}",
@@ -3447,7 +3447,7 @@ function _downloadWebZip(){
   });
 
   // ── 3. CSS: prepend offline-safe baseline, always output a file ──
-  var finalCss = "/* Generated by ORIVEN AI */\n"
+  var finalCss = "/* Generated by CHAMO */\n"
     + "*, *::before, *::after { box-sizing: border-box; }\n"
     + "body { margin: 0; padding: 0; font-family: system-ui, sans-serif; }\n\n"
     + rawCss;
@@ -3671,7 +3671,7 @@ function openCreateWorkspace(type, outType){
         feed.innerHTML =
           '<div class="chat-welcome">'
           + '<div class="chat-welcome-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M3.5 20V7a3.5 3.5 0 0 1 3.5-3.5h14A3.5 3.5 0 0 1 24.5 7v9a3.5 3.5 0 0 1-3.5 3.5H9L3.5 24.5V20z"/><path d="M9.5 13h9M9.5 9h6"/></svg></div>'
-          + '<h2>Oriven</h2>'
+          + '<h2>CHAMO</h2>'
           + '<p>' + welcomeMsg + '</p>'
           + '</div>';
       }
@@ -3858,7 +3858,7 @@ async function sendCWS(){
     ad.className = "chat-msg ai";
     ad.innerHTML =
       '<div class="chat-ai-avatar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2L12.5 7.5H18L13.5 11L15 16.5L10 13.5L5 16.5L6.5 11L2 7.5H7.5Z"/></svg></div>'
-      + '<div class="chat-bubble ai-bubble">Could not connect to ORIVEN services. Please try again.</div>';
+      + '<div class="chat-bubble ai-bubble">Could not connect to CHAMO services. Please try again.</div>';
     feed.appendChild(ad);
     feed.scrollTop = feed.scrollHeight;
   });

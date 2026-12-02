@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI app navigation — six sections, fifteen pages.
+   CHAMO app navigation — six sections, fifteen pages.
 
      CONTROL CENTER  Dashboard · Marketing Plan · Progress
      RESEARCH        Research · Insights
@@ -346,7 +346,7 @@
   var GENERIC = /^(|account|oriven|orivenai|oriven ai|my workspace|workspace|—|-)$/i;
   // The plan, from the account's access (auth.js orvAccess): the period plan
   // and until when, a legacy plan's name, or that there's no active plan.
-  // Never the product name (the generic 'paid' plan is called OrivenAI).
+  // Never the product name (the generic 'paid' plan is called CHAMO).
   function planLine(label) {
     var acc = typeof window.orvAccess === 'function' ? window.orvAccess() : null;
     if (acc) {
@@ -419,7 +419,7 @@
   // Campaign Builder"), waiting to be applied to a campaign.
   function pendingAudience() { try { var v = JSON.parse(sessionStorage.getItem('orv_pending_audience') || 'null'); return v && v.text ? v : null; } catch (_) { return null; } }
   // A published campaign's audience lives in the ad platform now; changing
-  // OrivenAI's copy wouldn't change it there, so it isn't offered.
+  // CHAMO's copy wouldn't change it there, so it isn't offered.
   function isPublished(c) { var s = String((c && c.status) || '').toLowerCase(); return !!(c && (c.publishedAt || c.platformCampaignId)) || s === 'published' || s === 'active' || s === 'live'; }
   function applyAudience(campId) {
     var aud = pendingAudience(); if (!aud) return;

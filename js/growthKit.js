@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI — shared helpers for the pages Competitor Analysis (Research),
+   CHAMO — shared helpers for the pages Competitor Analysis (Research),
    Creative Testing (Create), Audience Builder (Launch) and Campaign
    Comparison (Campaigns). Each page is its own .page inside .mc, built on
    the Research components (css/research.css: .rx-wrap, .rx-card, .rx-btn,
@@ -40,9 +40,9 @@
   }
   // Where a finding comes from (Research basis), in the user's words.
   var BASIS = {
-    source_checked: ['Verified', 'Quoted word for word from a page OrivenAI read'],
+    source_checked: ['Verified', 'Quoted word for word from a page CHAMO read'],
     source_cited: ['Public source', 'From a public source; the exact wording couldn’t be checked'],
-    analysis: ['AI analysis', 'OrivenAI’s interpretation — not confirmed by a source'],
+    analysis: ['AI analysis', 'CHAMO’s interpretation — not confirmed by a source'],
     idea: ['AI suggestion', 'An idea to test in your ads, not a fact'],
     user: ['Added by you', 'Information you entered'],
   };
@@ -55,9 +55,9 @@
     var d = (r && r.data) || {};
     if (r && (r.status === 402 || (r.status === 403 && d.code === 'SUBSCRIPTION_REQUIRED'))) {
       if (typeof window.orvOpenActionPaywall === 'function') window.orvOpenActionPaywall(action || 'create', { status: r.status, code: d.code, balance: d.balance });
-      return r.status === 402 ? 'You don’t have enough credits for this. Nothing was charged.' : 'This needs an active OrivenAI plan.';
+      return r.status === 402 ? 'You don’t have enough credits for this. Nothing was charged.' : 'This needs an active CHAMO plan.';
     }
-    if (!r || r.status === 0) return 'We couldn’t reach OrivenAI. Check your connection and try again.';
+    if (!r || r.status === 0) return 'We couldn’t reach CHAMO. Check your connection and try again.';
     return d.error || 'Something went wrong. Please try again.';
   }
   function cost(key, fallback) { try { return (typeof CREDIT_COSTS !== 'undefined' && CREDIT_COSTS[key]) || fallback; } catch (_) { return fallback; } }

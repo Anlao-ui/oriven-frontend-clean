@@ -9,11 +9,11 @@
    the top bar. Phone: a sheet under the menu button, which stays usable.
    ════════════════════════════════════════════════════════════════ */
 #orvAiPanel {
-  --oa-bg: #0E0F0E; --oa-head: #121312; --oa-raise: #171817; --oa-raise-2: #1D1E1C;
-  --oa-line: rgba(255, 255, 255, .07); --oa-line-2: rgba(255, 255, 255, .12);
-  --oa-text: #ECEDE9; --oa-soft: rgba(236, 237, 233, .8); --oa-muted: rgba(236, 237, 233, .58); --oa-faint: rgba(236, 237, 233, .42);
-  --oa-ok: #6FD49A; --oa-wait: #E3C066; --oa-bad: #E8806F;
-  --oa-acc: var(--orv-agent, #B7FF2A); --oa-acc-rgb: var(--orv-agent-rgb, 183, 255, 42);
+  --oa-bg: #FCFBFE; --oa-head: #F2F2FA; --oa-raise: #F2F2FA; --oa-raise-2: #F2F2FA;
+  --oa-line: rgba(23, 23, 37, .07); --oa-line-2: rgba(23, 23, 37, .12);
+  --oa-text: #171725; --oa-soft: rgba(23, 23, 37, .8); --oa-muted: rgba(23, 23, 37, .77); --oa-faint: rgba(23, 23, 37, .69);
+  --oa-ok: #269B62; --oa-wait: #C77716; --oa-bad: #C43D4D;
+  --oa-acc: var(--orv-agent, #7041C8); --oa-acc-rgb: var(--orv-agent-rgb, 112, 65, 200);
   color-scheme: dark;
 }
 html body #orvAiPanel.orv-ai-panel {
@@ -21,7 +21,7 @@ html body #orvAiPanel.orv-ai-panel {
   height: min(780px, calc(100vh - 96px)); max-height: none;
   background: var(--oa-bg); color: var(--oa-text);
   border: 1px solid var(--oa-line-2); border-radius: 20px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 2px 10px rgba(0, 0, 0, .35), 0 0 0 1px rgba(var(--oa-acc-rgb), .05);
+  box-shadow: 0 30px 80px rgba(23, 23, 37, .303), 0 2px 10px rgba(23, 23, 37, .193), 0 0 0 1px rgba(var(--oa-acc-rgb), .05);
 }
 html body #orvAiPanel.orv-ai-panel.orv-agent-on { border-color: rgba(var(--oa-acc-rgb), .16); }
 
@@ -48,8 +48,8 @@ html body #orvAiPanel .orv-ai-panel-head-right { position: static; display: flex
 #orvAiPanel .orv-agent-id-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
 #orvAiPanel .orv-agent-nameline { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 html body #orvAiPanel .orv-ai-panel-name { font-size: 16px; font-weight: 700; letter-spacing: -.015em; color: var(--oa-text); white-space: nowrap; }
-#orvAiPanel .orv-agent-status { font-size: 11.5px; font-weight: 600; color: var(--oa-ok); white-space: nowrap; }
-#orvAiPanel[data-status="thinking"] .orv-agent-status { color: var(--oa-wait); }
+#orvAiPanel .orv-agent-status { font-size: 11.5px; font-weight: 600; color: #1F7F50; white-space: nowrap; }
+#orvAiPanel[data-status="thinking"] .orv-agent-status { color: #A86210; }
 #orvAiPanel[data-status="offline"] .orv-agent-status { color: var(--oa-bad); }
 #orvAiPanel .orv-agent-tagline, #orvAiPanel .orv-agent-role {
   font-size: 12.5px; line-height: 1.35; color: var(--oa-muted); font-weight: 500; letter-spacing: 0;
@@ -59,17 +59,17 @@ html body #orvAiPanel .orv-ai-panel-close {
   width: 32px; height: 32px; border-radius: 9px; color: var(--oa-muted); background: transparent; border: 0; opacity: 1;
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .15s, color .15s;
 }
-html body #orvAiPanel .orv-ai-panel-close:hover { background: rgba(255, 255, 255, .07); color: var(--oa-text); }
+html body #orvAiPanel .orv-ai-panel-close:hover { background: rgba(23, 23, 37, .07); color: var(--oa-text); }
 html body #orvAiPanel .orv-ai-panel-close:focus-visible { outline: 2px solid var(--oa-acc); outline-offset: 1px; }
 html body #orvAiPanel .orv-ai-ctx-wrap { position: relative; margin-right: 4px; }
 html body #orvAiPanel .orv-ai-ctx-badge {
   height: 28px; padding: 0 10px; border-radius: 999px; font-size: 11.5px; color: var(--oa-muted);
   background: transparent; border: 1px solid var(--oa-line-2);
 }
-html body #orvAiPanel .orv-ai-ctx-badge:hover { color: var(--oa-text); border-color: rgba(255, 255, 255, .22); }
+html body #orvAiPanel .orv-ai-ctx-badge:hover { color: var(--oa-text); border-color: rgba(23, 23, 37, .22); }
 html body #orvAiPanel .orv-ai-ctx-badge-active { color: var(--oa-soft); }
 html body #orvAiPanel .orv-ai-ctx-badge-active .orv-ai-ctx-dot { background: var(--oa-ok); }
-html body #orvAiPanel .orv-ai-ctx-popover { right: 0; left: auto; background: var(--oa-raise-2); border: 1px solid var(--oa-line-2); color: var(--oa-soft); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
+html body #orvAiPanel .orv-ai-ctx-popover { right: 0; left: auto; background: var(--oa-raise-2); border: 1px solid var(--oa-line-2); color: var(--oa-soft); box-shadow: 0 16px 40px rgba(23, 23, 37, .275); }
 html body #orvAiPanel .orv-ai-ctx-popover-hd { color: var(--oa-faint); }
 html body #orvAiPanel .orv-ai-ctx-popover-item { color: var(--oa-soft); }
 html body #orvAiPanel .orv-ai-ctx-popover-item::before { background: var(--oa-ok); }
@@ -78,7 +78,7 @@ html body #orvAiPanel .orv-ai-ctx-popover-empty { color: var(--oa-muted); }
 /* ── Conversation ───────────────────────────────────────────────── */
 html body #orvAiPanel .orv-ai-feed {
   padding: 22px 20px 18px; gap: 16px; overscroll-behavior: contain;
-  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .14) transparent;
+  scrollbar-width: thin; scrollbar-color: rgba(23, 23, 37, .14) transparent;
 }
 html body #orvAiPanel .orv-ai-msg { gap: 6px; }
 html body #orvAiPanel .orv-ai-msg-bubble { font-size: 14px; line-height: 1.62; overflow-wrap: anywhere; }
@@ -103,11 +103,11 @@ html body #orvAiPanel .orv-agent-fmt li::marker { color: var(--oa-faint); }
 html body #orvAiPanel .orv-agent-fmt strong { color: var(--oa-text); font-weight: 650; }
 html body #orvAiPanel .orv-agent-fmt h4 { margin: 14px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .01em; color: var(--oa-text); }
 html body #orvAiPanel .orv-agent-fmt h4:first-child { margin-top: 0; }
-html body #orvAiPanel .orv-agent-fmt code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: rgba(255, 255, 255, .07); color: var(--oa-text); }
+html body #orvAiPanel .orv-agent-fmt code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: rgba(23, 23, 37, .07); color: var(--oa-text); }
 html body #orvAiPanel .orv-ai-msg-bubble a { color: var(--oa-text); text-decoration: underline; text-decoration-color: rgba(var(--oa-acc-rgb), .6); text-underline-offset: 2px; }
 html body #orvAiPanel .orv-agent-typing .orv-ai-msg-bubble { display: inline-flex; align-items: center; gap: 8px; color: var(--oa-muted); font-size: 13px; }
 html body #orvAiPanel .orv-ai-thinking-dots span { background: rgba(var(--oa-acc-rgb), .75); }
-html body #orvAiPanel .orv-ai-msg-ai .orv-ai-msg-bubble.orv-agent-error { color: var(--oa-soft); border-left-color: rgba(232, 128, 111, .6); }
+html body #orvAiPanel .orv-ai-msg-ai .orv-ai-msg-bubble.orv-agent-error { color: var(--oa-soft); border-left-color: rgba(196, 61, 77, .6); }
 html body #orvAiPanel .orv-agent-earlier { color: var(--oa-faint); }
 html body #orvAiPanel .orv-ai-used-context { color: var(--oa-faint); padding-left: 16px; }
 html body #orvAiPanel .orv-agent-card { color: var(--oa-soft); }
@@ -159,7 +159,7 @@ html body #orvAiPanel .orv-ai-suggest-btn {
   text-align: left; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.4; color: var(--oa-soft);
   background: transparent; border: 1px solid var(--oa-line); cursor: pointer; transition: border-color .15s, color .15s, background .15s;
 }
-html body #orvAiPanel .orv-ai-suggest-btn:hover { color: var(--oa-text); border-color: var(--oa-line-2); background: rgba(255, 255, 255, .03); }
+html body #orvAiPanel .orv-ai-suggest-btn:hover { color: var(--oa-text); border-color: var(--oa-line-2); background: rgba(23, 23, 37, .03); }
 html body #orvAiPanel .orv-ai-suggest-btn:focus-visible { outline: 2px solid var(--oa-acc); outline-offset: 1px; }
 
 /* ── Composer ───────────────────────────────────────────────────── */
@@ -185,12 +185,12 @@ html body #orvAiPanel .orv-ai-send,
 html body #orvAiPanel.orv-agent-on .orv-ai-send {
   position: relative; width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--oa-text); color: #0E0F0E; border: 0; opacity: 1; cursor: pointer; transition: background .15s, transform .15s;
+  background: var(--oa-text); color: #FCFBFE; border: 0; opacity: 1; cursor: pointer; transition: background .15s, transform .15s;
 }
-html body #orvAiPanel .orv-ai-send:hover:not(:disabled) { background: #fff; transform: translateY(-1px); }
+html body #orvAiPanel .orv-ai-send:hover:not(:disabled) { background: #171725; transform: translateY(-1px); }
 html body #orvAiPanel .orv-ai-send:focus-visible { outline: 2px solid var(--oa-acc); outline-offset: 2px; }
-html body #orvAiPanel .orv-ai-send:disabled { background: rgba(255, 255, 255, .1); color: var(--oa-faint); opacity: 1; cursor: default; transform: none; }
-#orvAiPanel .orv-agent-send-spin { display: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(236, 237, 233, .25); border-top-color: var(--oa-text); animation: orvAgentSpin .8s linear infinite; }
+html body #orvAiPanel .orv-ai-send:disabled { background: rgba(23, 23, 37, .1); color: var(--oa-faint); opacity: 1; cursor: default; transform: none; }
+#orvAiPanel .orv-agent-send-spin { display: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(23, 23, 37, .25); border-top-color: var(--oa-text); animation: orvAgentSpin .8s linear infinite; }
 html body #orvAiPanel .orv-ai-send.is-loading .orv-agent-send-ic { display: none; }
 html body #orvAiPanel .orv-ai-send.is-loading .orv-agent-send-spin { display: block; }
 #orvAiPanel .orv-agent-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 16px; padding: 0 4px; font-size: 11.5px; color: var(--oa-faint); }
@@ -213,7 +213,7 @@ html body #orvAiPanel .orv-ai-send.is-loading .orv-agent-send-spin { display: bl
 @media (max-width: 768px) {
   html body #orvAiPanel.orv-ai-panel {
     top: 68px; left: 0; right: 0; bottom: 0; width: 100%; height: auto; max-height: none;
-    border-radius: 20px 20px 0 0; border: 0; border-top: 1px solid var(--oa-line-2); box-shadow: 0 -18px 50px rgba(0, 0, 0, .5);
+    border-radius: 20px 20px 0 0; border: 0; border-top: 1px solid var(--oa-line-2); box-shadow: 0 -18px 50px rgba(23, 23, 37, .275);
   }
   html body #orvAiPanel .orv-ai-feed { padding: 18px 16px 14px; }
   html body #orvAiPanel .orv-ai-input-wrap { padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }

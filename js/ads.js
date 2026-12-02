@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// ORIVEN ADS DASHBOARD
+// CHAMO ADS DASHBOARD
 // Platform-agnostic advertising performance hub.
 // Currently: Google Ads. Future: Meta, TikTok, LinkedIn.
 //
@@ -73,13 +73,13 @@
 
   // ── Finding icon by type ────────────────────────────────────
   var _findingIcons = {
-    wasted_spend:        { bg:'rgba(239,68,68,.12)',   c:'#ef4444',  p:'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' },
-    low_ctr:             { bg:'rgba(245,158,11,.12)',  c:'#f59e0b',  p:'M3 17l6-6 4 4 8-10' },
-    conversion_issue:    { bg:'rgba(239,68,68,.12)',   c:'#ef4444',  p:'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3' },
-    scaling_opportunity: { bg:'rgba(183,255,42,.12)',  c:'#a8e032',  p:'M23 6l-9.5 9.5-5-5L1 18M17 6h6v6' },
-    keyword_opportunity: { bg:'rgba(96,165,250,.12)',  c:'#60a5fa',  p:'M21 21l-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z' },
-    budget:              { bg:'rgba(167,139,250,.12)', c:'#a78bfa',  p:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' },
-    landing_page:        { bg:'rgba(52,211,153,.12)',  c:'#34d399',  p:'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3' }
+    wasted_spend:        { bg:'rgba(196, 61, 77, .12)',   c:'#C43D4D',  p:'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' },
+    low_ctr:             { bg:'rgba(199, 119, 22, .12)',  c:'#C77716',  p:'M3 17l6-6 4 4 8-10' },
+    conversion_issue:    { bg:'rgba(196, 61, 77, .12)',   c:'#C43D4D',  p:'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3' },
+    scaling_opportunity: { bg:'rgba(112, 65, 200, .12)',  c:'#7041C8',  p:'M23 6l-9.5 9.5-5-5L1 18M17 6h6v6' },
+    keyword_opportunity: { bg:'rgba(91, 91, 112, .12)',  c:'#5B5B70',  p:'M21 21l-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z' },
+    budget:              { bg:'rgba(149, 120, 229, .12)', c:'#9578E5',  p:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' },
+    landing_page:        { bg:'rgba(38, 155, 98, .12)',  c:'#269B62',  p:'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3' }
   };
   function findingIcon(type) {
     var ic = _findingIcons[type] || _findingIcons['budget'];
@@ -308,7 +308,7 @@
     }).join('');
   }
 
-  // ── Oriven Score ─────────────────────────────────────────────
+  // ── CHAMO Score ─────────────────────────────────────────────
   function _renderOrivenScore(ov, camps) {
     if(!ov) return;
 
@@ -341,7 +341,7 @@
     if(arc) {
       arc.style.strokeDasharray  = CIRCUMFERENCE;
       arc.style.strokeDashoffset = CIRCUMFERENCE * (1 - score / 100);
-      arc.style.stroke = score >= 70 ? '#B7FF2A' : score >= 45 ? '#f59e0b' : '#ef4444';
+      arc.style.stroke = score >= 70 ? '#7041C8' : score >= 45 ? '#C77716' : '#C43D4D';
     }
     if(num) num.textContent = score;
 
@@ -354,7 +354,7 @@
         { lbl:'Spend Efficiency',val:Math.round(spendScore) }
       ];
       brk.innerHTML = metrics.map(function(m) {
-        var c = m.val >= 70 ? '#B7FF2A' : m.val >= 45 ? '#f59e0b' : '#ef4444';
+        var c = m.val >= 70 ? '#7041C8' : m.val >= 45 ? '#C77716' : '#C43D4D';
         return '<div style="margin-bottom:9px">'
           + '<div style="display:flex;justify-content:space-between;margin-bottom:3px">'
           + '<span style="font-size:11px;color:var(--muted)">' + m.lbl + '</span>'
@@ -430,7 +430,7 @@
       if(!res.ok) {
         var err = (res.data && res.data.error) || ('HTTP ' + res.status);
         var w = $('ads-detail-ads-wrap');
-        if(w) w.innerHTML = '<p style="color:#ef4444;font-size:13px">' + h(err) + '</p>';
+        if(w) w.innerHTML = '<p style="color:#C43D4D;font-size:13px">' + h(err) + '</p>';
         return;
       }
       var d = res.data;
@@ -445,7 +445,7 @@
       _renderDetailSearchTerms(d.search_terms || []);
     } catch(err) {
       var w = $('ads-detail-ads-wrap');
-      if(w) w.innerHTML = '<p style="color:#ef4444;font-size:13px">' + h(err.message || 'Network error') + '</p>';
+      if(w) w.innerHTML = '<p style="color:#C43D4D;font-size:13px">' + h(err.message || 'Network error') + '</p>';
     }
   }
 
@@ -674,7 +674,7 @@
       }
 
     } else if(isDisplay) {
-      html += '<div style="font-size:13px;color:var(--muted);font-style:italic">Display Ad — visual preview unavailable in Oriven.</div>';
+      html += '<div style="font-size:13px;color:var(--muted);font-style:italic">Display Ad — visual preview unavailable in CHAMO.</div>';
       if(ad.business_name) html += '<div style="margin-top:10px;font-size:13px"><span style="color:var(--muted)">Business:</span> <strong>' + h(ad.business_name) + '</strong></div>';
       if(ad.long_headline) html += '<div style="margin-top:6px;font-size:13px"><span style="color:var(--muted)">Long Headline:</span> ' + h(ad.long_headline) + '</div>';
       if(ad.marketing_images && ad.marketing_images.length > 0) {
@@ -824,7 +824,7 @@
     var wasted = searchTerms.filter(function(s){ return s.spend > 0.1 && s.conversions === 0; });
     el.innerHTML = '<div class="ads-section-hd" style="margin-top:4px">'
       + '<div class="ads-section-title">Search Terms (' + searchTerms.length + ')'
-      + (wasted.length > 0 ? ' <span style="font-size:11px;color:#f59e0b;font-weight:500;margin-left:6px">⚠ ' + wasted.length + ' with spend, 0 conv</span>' : '')
+      + (wasted.length > 0 ? ' <span style="font-size:11px;color:#A86210;font-weight:500;margin-left:6px">⚠ ' + wasted.length + ' with spend, 0 conv</span>' : '')
       + '</div></div>'
       + '<div class="ads-table-wrap"><table class="ads-table"><thead><tr>'
       + '<th>Search Term</th><th>Ad Group</th><th>Status</th>'
@@ -833,9 +833,9 @@
       + '</tr></thead><tbody>'
       + searchTerms.map(function(s) {
           var isWasted = s.spend > 0.1 && s.conversions === 0;
-          return '<tr' + (isWasted ? ' style="background:rgba(245,158,11,.04)"' : '') + '>'
+          return '<tr' + (isWasted ? ' style="background:rgba(199, 119, 22, .04)"' : '') + '>'
             + '<td class="ads-name" style="max-width:240px" title="' + h(s.term) + '">'
-            + (isWasted ? '<span title="Spend with no conversions" style="color:#f59e0b;margin-right:4px">⚠</span>' : '')
+            + (isWasted ? '<span title="Spend with no conversions" style="color:#A86210;margin-right:4px">⚠</span>' : '')
             + h(s.term) + '</td>'
             + '<td style="font-size:12px;color:var(--muted)">' + h(s.ad_group || '—') + '</td>'
             + '<td><span class="badge ' + (s.status === 'ADDED' ? 'bg-green' : s.status === 'EXCLUDED' ? 'bg-warm' : 'bg-grey') + '">'
@@ -877,7 +877,7 @@
         if(arc) {
           arc.style.strokeDasharray  = CIRCUMFERENCE;
           arc.style.strokeDashoffset = CIRCUMFERENCE * (1 - s / 100);
-          arc.style.stroke = s >= 70 ? '#B7FF2A' : s >= 45 ? '#f59e0b' : '#ef4444';
+          arc.style.stroke = s >= 70 ? '#7041C8' : s >= 45 ? '#C77716' : '#C43D4D';
         }
         if(num) num.textContent = s;
       }
@@ -898,13 +898,13 @@
         }
         if(data.weaknesses && data.weaknesses.length) {
           swHtml += '<div style="margin-bottom:8px">'
-            + '<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#ef4444;margin-bottom:4px">Weaknesses</div>'
+            + '<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#C43D4D;margin-bottom:4px">Weaknesses</div>'
             + data.weaknesses.map(function(t){ return '<div style="font-size:12px;color:var(--muted);padding:2px 0">✗ ' + h(t) + '</div>'; }).join('')
             + '</div>';
         }
         if(data.opportunities && data.opportunities.length) {
           swHtml += '<div>'
-            + '<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#60a5fa;margin-bottom:4px">Opportunities</div>'
+            + '<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5B5B70;margin-bottom:4px">Opportunities</div>'
             + data.opportunities.map(function(t){ return '<div style="font-size:12px;color:var(--muted);padding:2px 0">→ ' + h(t) + '</div>'; }).join('')
             + '</div>';
         }
@@ -919,7 +919,7 @@
       if(findings.length) {
         html += '<div class="ads-findings">'
           + findings.map(function(f) {
-              var sevColor = f.severity === 'high' ? '#ef4444' : f.severity === 'medium' ? '#f59e0b' : '#60a5fa';
+              var sevColor = f.severity === 'high' ? '#C43D4D' : f.severity === 'medium' ? '#C77716' : '#5B5B70';
               return '<div class="ads-finding">'
                 + '<div class="ads-finding-hd">'
                 + findingIcon(f.type)
@@ -937,15 +937,15 @@
       var recs = data.recommendations || [];
       if(recs.length) {
         var recTypeIcon = { budget:'💰', keyword:'🔑', negative:'🚫', bid:'📈', copy:'✏️', structure:'🏗' };
-        var recPriColor = { high:'#ef4444', medium:'#f59e0b', low:'#60a5fa' };
+        var recPriColor = { high:'#C43D4D', medium:'#C77716', low:'#5B5B70' };
         html += '<div class="ads-section-hd" style="margin-top:20px"><div class="ads-section-title">Recommendations</div></div>'
           + '<div class="ads-findings">'
           + recs.map(function(r) {
               var ico   = recTypeIcon[r.type] || '→';
-              var color = recPriColor[r.priority] || '#60a5fa';
+              var color = recPriColor[r.priority] || '#5B5B70';
               return '<div class="ads-finding">'
                 + '<div class="ads-finding-hd">'
-                + '<div class="ads-finding-ico" style="background:rgba(96,165,250,.1);font-size:14px;display:flex;align-items:center;justify-content:center">' + ico + '</div>'
+                + '<div class="ads-finding-ico" style="background:rgba(91, 91, 112, .1);font-size:14px;display:flex;align-items:center;justify-content:center">' + ico + '</div>'
                 + '<div>'
                 + '<div class="ads-finding-title">' + h(r.title || r.type) + '</div>'
                 + '<div class="ads-finding-sev" style="color:' + color + '">' + h((r.priority || 'medium').toUpperCase()) + ' · ' + h(r.campaign || '') + '</div>'
@@ -1043,7 +1043,7 @@
             + '<ul class="ads-rec-list">'
             + data.budget_recommendations.map(function(b) {
                 var action = (b.action || '').toLowerCase();
-                var ac = action === 'increase' ? 'var(--gm)' : action === 'decrease' ? '#f59e0b' : '#ef4444';
+                var ac = action === 'increase' ? 'var(--gm)' : action === 'decrease' ? '#C77716' : '#C43D4D';
                 var al = action === 'increase' ? '↑ Increase' : action === 'decrease' ? '↓ Decrease' : '⏸ Pause';
                 return '<li class="ads-rec-item">'
                   + '<span style="font-size:11px;font-weight:700;color:' + ac + '">' + al + '</span>'
@@ -1317,7 +1317,7 @@
       var adsets = (_ms.adsets || []);
       for(var i = 0; i < adsets.length; i++) {
         if(String(adsets[i].adset_id) === String(adsetId) && trs[i]) {
-          trs[i].style.background = 'rgba(183,255,42,.07)';
+          trs[i].style.background = 'rgba(112, 65, 200, .07)';
           trs[i].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }

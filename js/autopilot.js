@@ -23,7 +23,7 @@ function _apOpEsc(s) {
 // ── Reference data — only what the backend genuinely supports
 // (AUTOPILOT_RULE_METRICS/ACTION_TYPES/PLATFORMS in server.js). ───────
 var AP_PLATFORM_DEFS = [
-  { v: 'google', label: 'Google Ads', desc: 'Search & Shopping campaigns', icon: '<svg viewBox="0 0 12 12" fill="none" width="20" height="20"><path d="M10.9 6.1c0-.4 0-.8-.1-1.1H6v2.1h2.8a2.4 2.4 0 0 1-1 1.5v1.2h1.7c1-1 1.4-2.3 1.4-3.7z" fill="#4285F4"/><path d="M6 11c1.4 0 2.6-.5 3.5-1.3l-1.7-1.3a3.2 3.2 0 0 1-1.8.5 3.2 3.2 0 0 1-3-2.1H1.3v1.3A5.3 5.3 0 0 0 6 11z" fill="#34A853"/><path d="M3 6.8a3.1 3.1 0 0 1 0-1.6V3.9H1.3a5.3 5.3 0 0 0 0 4.2L3 6.8z" fill="#FBBC05"/><path d="M6 2.7c.8 0 1.5.3 2 .8L9.6 1.9A5.3 5.3 0 0 0 1.3 3.9L3 5.2a3.2 3.2 0 0 1 3-2.5z" fill="#EA4335"/></svg>' },
+  { v: 'google', label: 'Google Ads', desc: 'Search & Shopping campaigns', icon: '<svg viewBox="0 0 12 12" fill="none" width="20" height="20"><path d="M10.9 6.1c0-.4 0-.8-.1-1.1H6v2.1h2.8a2.4 2.4 0 0 1-1 1.5v1.2h1.7c1-1 1.4-2.3 1.4-3.7z" fill="#4285F4"/><path d="M6 11c1.4 0 2.6-.5 3.5-1.3l-1.7-1.3a3.2 3.2 0 0 1-1.8.5 3.2 3.2 0 0 1-3-2.1H1.3v1.3A5.3 5.3 0 0 0 6 11z" fill="#269B62"/><path d="M3 6.8a3.1 3.1 0 0 1 0-1.6V3.9H1.3a5.3 5.3 0 0 0 0 4.2L3 6.8z" fill="#C77716"/><path d="M6 2.7c.8 0 1.5.3 2 .8L9.6 1.9A5.3 5.3 0 0 0 1.3 3.9L3 5.2a3.2 3.2 0 0 1 3-2.5z" fill="#EA4335"/></svg>' },
   { v: 'meta', label: 'Meta Ads', desc: 'Facebook & Instagram campaigns', icon: '<svg viewBox="0 0 12 12" fill="none" width="20" height="20"><rect width="12" height="12" rx="3" fill="#1877F2"/><path d="M8.1 6a2.1 2.1 0 1 0-4.2 0c0 1 .7 1.8 1.7 2V7H4.7V6h.9V5.3c0-.6.3-.9.9-.9h.5V5.2h-.4c-.2 0-.2.1-.2.3V6h.7L7 7H6.4v1c1-.2 1.7-1 1.7-2z" fill="white"/></svg>' },
   // The server accepts TikTok rules, but its 4-hour monitoring cron only
   // evaluates Google Ads and Meta Ads (_runIntelligenceMonitoring), so a
@@ -263,9 +263,9 @@ function _apUpdateHeroFacts(results) {
 // States shown, and why each is honest:
 //   OFF                 — no enabled rule exists. Nothing is evaluated.
 //   ARMED                — >=1 enabled rule, none set to auto-execute.
-//                          ORIVEN will detect + notify/request approval,
+//                          CHAMO will detect + notify/request approval,
 //                          never act unattended.
-//   ARMED · AUTO-EXECUTE — >=1 enabled rule is fully_automatic. ORIVEN may
+//   ARMED · AUTO-EXECUTE — >=1 enabled rule is fully_automatic. CHAMO may
 //                          execute a real action without asking first.
 // The sub-line always states the real evaluation cadence (the actual
 // node-cron schedule, every 4 hours) instead of implying continuous
@@ -288,17 +288,17 @@ function _apRenderSystemStatus() {
     pillEl.classList.add('ap-sys-off');
     lblEl.textContent = 'OFF';
     var unmonitoredOn = rules.some(function(r) { return r.enabled && !AP_MONITORED_PLATFORMS[r.platform]; });
-    subEl.textContent = window._apNotOnPlan ? 'Automations need an active OrivenAI plan — nothing is being evaluated right now.'
+    subEl.textContent = window._apNotOnPlan ? 'Automations need an active CHAMO plan — nothing is being evaluated right now.'
       : unmonitoredOn ?'Your active rules are on a platform Autopilot doesn’t monitor yet (only Google Ads and Meta Ads) — nothing is being evaluated.'
-      : (rules.length ? 'All automations are disabled — ORIVEN is not evaluating anything.' : 'No automations exist yet — nothing is being evaluated.');
+      : (rules.length ? 'All automations are disabled — CHAMO is not evaluating anything.' : 'No automations exist yet — nothing is being evaluated.');
   } else if (hasAuto) {
     pillEl.classList.add('ap-sys-auto');
     lblEl.textContent = 'ARMED · AUTO-EXECUTE';
-    subEl.textContent = 'ORIVEN checks your active rules every 4 hours and may execute an action automatically when one matches.';
+    subEl.textContent = 'CHAMO checks your active rules every 4 hours and may execute an action automatically when one matches.';
   } else {
     pillEl.classList.add('ap-sys-armed');
     lblEl.textContent = 'ARMED';
-    subEl.textContent = 'ORIVEN checks your active rules every 4 hours. It will notify you or request approval — it will not act without you.';
+    subEl.textContent = 'CHAMO checks your active rules every 4 hours. It will notify you or request approval — it will not act without you.';
   }
 
   var pendEl = document.getElementById('apHeroPendingFact');
@@ -401,7 +401,7 @@ function apWizShowStepError(containerId, msg) {
   if (!errEl) {
     errEl = document.createElement('div');
     errEl.className = 'ap-wiz-inline-err';
-    errEl.style.cssText = 'width:100%;font-size:12px;color:#ef4444;margin-top:6px';
+    errEl.style.cssText = 'width:100%;font-size:12px;color:#C43D4D;margin-top:6px';
     container.appendChild(errEl);
   }
   errEl.textContent = msg;
@@ -657,13 +657,13 @@ window.apBTest = function() {
   var resEl = document.getElementById('apBTestResult');
   if (resEl) { resEl.style.display = ''; resEl.innerHTML = _apT('apTestingAgainstData', 'Testing against your real campaign data…'); }
   apiFetch('/api/autopilot/rules/' + AP.editingRuleId + '/test', { method: 'POST' }).then(function(res) {
-    if (!res.ok || !res.data) { if (resEl) resEl.innerHTML = '<span style="color:#ef4444">' + _apOpEsc((res.data && res.data.error) || _apT('apErrTestFailed', 'Could not test this rule right now.')) + '</span>'; return; }
+    if (!res.ok || !res.data) { if (resEl) resEl.innerHTML = '<span style="color:#C43D4D">' + _apOpEsc((res.data && res.data.error) || _apT('apErrTestFailed', 'Could not test this rule right now.')) + '</span>'; return; }
     var d = res.data;
     if (!resEl) return;
     resEl.innerHTML = d.wouldTrigger
       ? '<span style="color:var(--green-text)">' + _apT('apWouldTriggerNow', 'Would trigger right now') + '</span> — ' + d.matchingCampaigns.map(function(c) { return _apOpEsc(c.name) + ' (' + c.actual + ')'; }).join(', ') + '.'
       : _apT('apCheckedCampaignsPrefix', 'Checked') + ' ' + d.checkedCampaigns + ' ' + (d.checkedCampaigns === 1 ? _apT('apCampaignSingular','campaign') : _apT('apCampaignPlural','campaigns')) + ' — ' + _apT('apNoneMatchCondition', 'none currently meet this condition.');
-  }).catch(function() { if (resEl) resEl.innerHTML = '<span style="color:#ef4444">' + _apT('apErrTestFailed', 'Could not test this rule right now.') + '</span>'; });
+  }).catch(function() { if (resEl) resEl.innerHTML = '<span style="color:#C43D4D">' + _apT('apErrTestFailed', 'Could not test this rule right now.') + '</span>'; });
 };
 
 window.apBSave = function() {
@@ -771,7 +771,7 @@ function apActiveLoad() {
     // The plan doesn't include Autopilot (requireAutopilotAccess → 403): that
     // is a real answer, not a failure — no automation runs on this plan. The
     // page is normally behind its plan card then; this is what the Discover
-    // OrivenAI tour shows while it previews the page.
+    // CHAMO tour shows while it previews the page.
     var noPlan = !res.ok && res.status === 403 && res.data && res.data.code === 'AUTOPILOT_NOT_AVAILABLE';
     window._apNotOnPlan = noPlan;
     if (!res.ok && !noPlan) { throw new Error((res.data && res.data.error) || 'Request failed'); }
@@ -849,7 +849,7 @@ function _apRuleSentence(rule) {
   var opPhrase = rule.trigger_metric === 'status' ? _apT('apReviewIs','is') : _apOperatorLabel(rule.trigger_operator);
   var actionLabel = _apActionLabel(rule.action_type).toLowerCase();
   var actionPhrase = (rule.action_type === 'increase_budget' || rule.action_type === 'decrease_budget') ? actionLabel + ' ' + _apT('apByLabel','by') + ' ' + (ap.percent || 15) + '%' : actionLabel;
-  return _apT('apRuleSentenceWhen','When') + ' ' + metricLabel + ' (' + campaignPhrase + ') ' + opPhrase + ' ' + rule.trigger_value + _apT('apRuleSentenceOrivenWill',', Oriven will') + ' ' + actionPhrase + '.';
+  return _apT('apRuleSentenceWhen','When') + ' ' + metricLabel + ' (' + campaignPhrase + ') ' + opPhrase + ' ' + rule.trigger_value + _apT('apRuleSentenceOrivenWill',', CHAMO will') + ' ' + actionPhrase + '.';
 }
 
 // Mode badge -- the spec's ALERT ONLY / APPROVAL REQUIRED / AUTO EXECUTE
@@ -1258,7 +1258,7 @@ function _apSimulationBlock(r) {
   }
   return '<div class="ap-sim-block ap-sim-block-none">' +
     '<div class="ap-sim-label">SIMULATION — NOT EXECUTED</div>' +
-    '<div class="ap-sim-note">ORIVEN can predict the requested state change, but no automatic action is attached to this recommendation yet — approving it marks it reviewed; you\'ll need to make this change yourself.</div>' +
+    '<div class="ap-sim-note">CHAMO can predict the requested state change, but no automatic action is attached to this recommendation yet — approving it marks it reviewed; you\'ll need to make this change yourself.</div>' +
   '</div>';
 }
 // Product Experience Revamp — a pending recommendation reads as one

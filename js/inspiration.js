@@ -16,14 +16,14 @@ var INSP_DATA = {
   campaign: {
     label:  "Trending Campaigns",
     emoji:  "🔥",
-    color:  "#A78BFA",
+    color:  "#9578E5",
     type:   "campaign",
     ideas: [
       {
         label:  "Premium Product Launch",
         desc:   "Cinematic reveal campaign for a new product. Tease → reveal → educate → convert.",
-        bg:     "linear-gradient(140deg,#12053A,#0A0A0A)",
-        accent: "#A78BFA",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#9578E5",
         lbl:    "LAUNCH", hl: "Something arrives.",
         prefill: {
           campPromotion: { val:"Premium new product launch",                                          label:"Premium new product launch" },
@@ -38,8 +38,8 @@ var INSP_DATA = {
       {
         label:  "Brand Awareness Series",
         desc:   "Storytelling-first campaign. Build recognition before selling. Five touchpoints, one consistent voice.",
-        bg:     "linear-gradient(140deg,#200A0A,#0A0A0A)",
-        accent: "#F87171",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#C43D4D",
         lbl:    "STORY", hl: "Feel first. Then decide.",
         prefill: {
           campPromotion: { val:"Brand story and founding vision",                                     label:"Brand story and founding vision" },
@@ -54,8 +54,8 @@ var INSP_DATA = {
       {
         label:  "High-Converting Lead Gen",
         desc:   "Value-first lead capture. Offer something undeniable. Reduce friction to zero at every step.",
-        bg:     "linear-gradient(140deg,#070A1C,#121426)",
-        accent: "#818CF8",
+        bg:     "linear-gradient(140deg,#FCFBFE,#F2F2FA)",
+        accent: "#7A84EF",
         lbl:    "LEADS", hl: "One clear action.",
         prefill: {
           campPromotion: { val:"Free resource, guide, or tool that solves a real problem",           label:"Free resource / lead magnet" },
@@ -70,8 +70,8 @@ var INSP_DATA = {
       {
         label:  "Social Proof Sprint",
         desc:   "Let customers lead. Real results, real voices. A campaign built entirely on credibility.",
-        bg:     "linear-gradient(140deg,#081A12,#0A0A0A)",
-        accent: "#34D399",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "PROOF", hl: "They said it. Not us.",
         prefill: {
           campPromotion: { val:"Customer results and real-world success stories",                    label:"Customer results and proof" },
@@ -86,8 +86,8 @@ var INSP_DATA = {
       {
         label:  "Viral Hook Sequence",
         desc:   "Community-first growth. Every ad is a hook, not a pitch. Designed to spread before it sells.",
-        bg:     "linear-gradient(140deg,#160833,#0A0A0A)",
-        accent: "#C084FC",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#A86CE2",
         lbl:    "VIRAL", hl: "Built to spread.",
         prefill: {
           campPromotion: { val:"Brand community and organic growth content",                        label:"Community and growth content" },
@@ -102,8 +102,8 @@ var INSP_DATA = {
       {
         label:  "Seasonal Drop Campaign",
         desc:   "Urgency anchored to a moment. Build anticipation, drop hard, close with a final push.",
-        bg:     "linear-gradient(140deg,#0A1828,#06091A)",
-        accent: "#60A5FA",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#5B5B70",
         lbl:    "SEASONAL", hl: "The moment is now.",
         prefill: {
           campPromotion: { val:"Limited seasonal product or offer",                                  label:"Limited seasonal offer" },
@@ -118,8 +118,8 @@ var INSP_DATA = {
       {
         label:  "Founder Story Campaign",
         desc:   "The person behind the brand becomes the campaign. Raw ambition, personal risk, and the reason it all started.",
-        bg:     "linear-gradient(140deg,#180A06,#0A0A0A)",
-        accent: "#F97316",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#E56100",
         lbl:    "FOUNDER", hl: "Why I started this.",
         prefill: {
           campPromotion: { val:"Founder story — the personal journey behind the brand",              label:"Founder story campaign" },
@@ -134,8 +134,8 @@ var INSP_DATA = {
       {
         label:  "Referral Growth Campaign",
         desc:   "Turn your best customers into your strongest growth engine. Every ad is an invitation with social proof attached.",
-        bg:     "linear-gradient(140deg,#081408,#0A0A0A)",
-        accent: "#4ADE80",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "REFER", hl: "Tell someone you know.",
         prefill: {
           campPromotion: { val:"Referral program — reward customers for inviting people they trust",  label:"Referral program" },
@@ -150,8 +150,8 @@ var INSP_DATA = {
       {
         label:  "Community Growth Campaign",
         desc:   "Build a movement, not just a customer list. Turn passive buyers into an active brand community.",
-        bg:     "linear-gradient(140deg,#0A0A1C,#0A0A14)",
-        accent: "#818CF8",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#7A84EF",
         lbl:    "COMMUNITY", hl: "You belong here.",
         prefill: {
           campPromotion: { val:"Brand community — the tribe behind the brand",                      label:"Brand community campaign" },
@@ -166,8 +166,8 @@ var INSP_DATA = {
       {
         label:  "Limited-Time Offer Campaign",
         desc:   "Real urgency with real rewards. A campaign built to convert today, not eventually.",
-        bg:     "linear-gradient(140deg,#1A0A08,#100806)",
-        accent: "#FB923C",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C77716",
         lbl:    "LIMITED", hl: "This won't last.",
         prefill: {
           campPromotion: { val:"Time-limited promotional offer — discount or bonus for a fixed window",  label:"Time-limited offer" },
@@ -182,8 +182,8 @@ var INSP_DATA = {
       {
         label:  "Challenger Brand Campaign",
         desc:   "Reframe the category. The underdog who breaks the rules the incumbent wrote.",
-        bg:     "linear-gradient(140deg,#14040C,#0A0808)",
-        accent: "#E11D48",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C43D4D",
         lbl:    "CHALLENGER", hl: "They won't like this.",
         prefill: {
           campPromotion: { val:"Brand positioning — why we do things differently and better",       label:"Challenger positioning" },
@@ -198,8 +198,8 @@ var INSP_DATA = {
       {
         label:  "Retargeting Comeback Campaign",
         desc:   "Re-engage the warm audience that didn't convert first time. Close the gap between interest and decision.",
-        bg:     "linear-gradient(140deg,#040C14,#06101A)",
-        accent: "#38BDF8",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#0098D1",
         lbl:    "RETARGET", hl: "You were close.",
         prefill: {
           campPromotion: { val:"Retargeting offer — a final push for warm visitors who left without buying",  label:"Retargeting campaign" },
@@ -217,14 +217,14 @@ var INSP_DATA = {
   visual: {
     label:  "Trending Visual Styles",
     emoji:  "🎨",
-    color:  "#3B82F6",
+    color:  "#5B5B70",
     type:   "image",
     ideas: [
       {
         label:  "Dark Luxury Product",
         desc:   "Hero product on near-black surface. Dramatic side lighting. Premium and cinematic.",
-        bg:     "linear-gradient(140deg,#100C04,#0A0A0A)",
-        accent: "#C9AA71",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#A4864E",
         lbl:    "LUXURY", hl: "Silence speaks.",
         prefill: {
           imgVisualType: { val:"product",    label:"Product Visual" },
@@ -239,8 +239,8 @@ var INSP_DATA = {
       {
         label:  "Cinematic Sports Energy",
         desc:   "Dynamic athlete in motion. High energy captured in a single decisive frame.",
-        bg:     "linear-gradient(140deg,#1A0404,#0A0A0A)",
-        accent: "#EF4444",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C43D4D",
         lbl:    "SPORT", hl: "Pure velocity.",
         prefill: {
           imgVisualType: { val:"social",     label:"Social Media Post" },
@@ -255,8 +255,8 @@ var INSP_DATA = {
       {
         label:  "Minimal Editorial",
         desc:   "Generous white space, one strong focal point, deliberate typography. Nothing is accidental.",
-        bg:     "linear-gradient(140deg,#141414,#1A1A1A)",
-        accent: "#D1D5DB",
+        bg:     "linear-gradient(140deg,#F2F2FA,#F2F2FA)",
+        accent: "#171725",
         lbl:    "MINIMAL", hl: "Less. But better.",
         prefill: {
           imgVisualType: { val:"poster",     label:"Poster" },
@@ -271,8 +271,8 @@ var INSP_DATA = {
       {
         label:  "Futuristic Tech Interface",
         desc:   "Dark surfaces, glowing data accents, technical precision. Intelligence made visible.",
-        bg:     "linear-gradient(140deg,#040E20,#08101E)",
-        accent: "#22D3EE",
+        bg:     "linear-gradient(140deg,#FCFBFE,#F2F2FA)",
+        accent: "#009CB6",
         lbl:    "FUTURE", hl: "Intelligence, visible.",
         prefill: {
           imgVisualType: { val:"website",    label:"Website Graphic" },
@@ -287,8 +287,8 @@ var INSP_DATA = {
       {
         label:  "Organic Premium",
         desc:   "Earthy tones, natural light, authentic textures. Honest and non-corporate by design.",
-        bg:     "linear-gradient(140deg,#081408,#0A1208)",
-        accent: "#86EFAC",
+        bg:     "linear-gradient(140deg,#F2F2FA,#F2F2FA)",
+        accent: "#269B62",
         lbl:    "ORGANIC", hl: "Rooted in nature.",
         prefill: {
           imgVisualType: { val:"product",    label:"Product Visual" },
@@ -303,8 +303,8 @@ var INSP_DATA = {
       {
         label:  "Bold Geometric Abstraction",
         desc:   "Strong shapes, mathematical precision. Maximum visual impact without any photography.",
-        bg:     "linear-gradient(140deg,#08081C,#0F0F14)",
-        accent: "#B7FF2A",
+        bg:     "linear-gradient(140deg,#FCFBFE,#F2F2FA)",
+        accent: "#7041C8",
         lbl:    "ABSTRACT", hl: "Shape your world.",
         prefill: {
           imgVisualType: { val:"poster",     label:"Poster" },
@@ -319,8 +319,8 @@ var INSP_DATA = {
       {
         label:  "Feature Spotlight",
         desc:   "One product feature. Maximum visual clarity. The benefit is unmissable.",
-        bg:     "linear-gradient(140deg,#06101C,#080E18)",
-        accent: "#60A5FA",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#5B5B70",
         lbl:    "FEATURE", hl: "You'll want to see this.",
         prefill: {
           imgVisualType: { val:"social",     label:"Social Media Post" },
@@ -335,8 +335,8 @@ var INSP_DATA = {
       {
         label:  "Before & After Visual",
         desc:   "The most powerful proof format in visual advertising. Show the transformation clearly.",
-        bg:     "linear-gradient(140deg,#0C1208,#0A0A0A)",
-        accent: "#86EFAC",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "BEFORE/AFTER", hl: "The difference is clear.",
         prefill: {
           imgVisualType: { val:"social",     label:"Social Media Post" },
@@ -351,8 +351,8 @@ var INSP_DATA = {
       {
         label:  "Social Announcement Graphic",
         desc:   "Bold announcement energy. Big news deserves a big visual moment.",
-        bg:     "linear-gradient(140deg,#0C0820,#0A0618)",
-        accent: "#C084FC",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#A86CE2",
         lbl:    "ANNOUNCE", hl: "Something just changed.",
         prefill: {
           imgVisualType: { val:"social",     label:"Social Media Post" },
@@ -367,8 +367,8 @@ var INSP_DATA = {
       {
         label:  "Lifestyle Flat Lay",
         desc:   "Product styled in a curated real-world context. Aspirational but achievable.",
-        bg:     "linear-gradient(140deg,#100A06,#0A0A0A)",
-        accent: "#FBBF24",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C77716",
         lbl:    "FLATLAY", hl: "A life well-styled.",
         prefill: {
           imgVisualType: { val:"product",    label:"Product Visual" },
@@ -383,8 +383,8 @@ var INSP_DATA = {
       {
         label:  "Brand Colour Showcase",
         desc:   "Pure brand palette expression. A graphic that makes your colour system feel intentional and premium.",
-        bg:     "linear-gradient(140deg,#0A0A0A,#141414)",
-        accent: "#F0F0F0",
+        bg:     "linear-gradient(140deg,#FCFBFE,#F2F2FA)",
+        accent: "#171725",
         lbl:    "PALETTE", hl: "This is how we look.",
         prefill: {
           imgVisualType: { val:"poster",     label:"Poster" },
@@ -399,8 +399,8 @@ var INSP_DATA = {
       {
         label:  "Text-Led Graphic",
         desc:   "The copy is the visual. Bold typography with nothing competing for attention.",
-        bg:     "linear-gradient(140deg,#080808,#141414)",
-        accent: "#D1D5DB",
+        bg:     "linear-gradient(140deg,#FCFBFE,#F2F2FA)",
+        accent: "#171725",
         lbl:    "TYPE", hl: "Words that hit.",
         prefill: {
           imgVisualType: { val:"social",     label:"Social Media Post" },
@@ -418,14 +418,14 @@ var INSP_DATA = {
   ugc: {
     label:  "Trending UGC Concepts",
     emoji:  "📱",
-    color:  "#F59E0B",
+    color:  "#A86210",
     type:   "ugc",
     ideas: [
       {
         label:  "Founder Story",
         desc:   "Raw and personal. Why you built this, what you risked, what you believe. Direct to camera.",
-        bg:     "linear-gradient(140deg,#1A1408,#0A0A0A)",
-        accent: "#FBBF24",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#C77716",
         lbl:    "FOUNDER", hl: "This is why I built this.",
         prefill: {
           ucScriptMode:  { val:"ai",       label:"Write with AI" },
@@ -437,8 +437,8 @@ var INSP_DATA = {
       {
         label:  "Quick Win Demo",
         desc:   "Show one specific result in under 30 seconds. Hook with the outcome, explain the product.",
-        bg:     "linear-gradient(140deg,#081A08,#0A0A0A)",
-        accent: "#34D399",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "DEMO", hl: "See the result first.",
         prefill: {
           ucScriptMode:  { val:"ai",      label:"Write with AI" },
@@ -450,8 +450,8 @@ var INSP_DATA = {
       {
         label:  "Day in the Life",
         desc:   "Lifestyle integration. Show the product living naturally in a real, relatable routine.",
-        bg:     "linear-gradient(140deg,#0A1828,#06091A)",
-        accent: "#60A5FA",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#5B5B70",
         lbl:    "LIFESTYLE", hl: "This is how I live.",
         prefill: {
           ucScriptMode:  { val:"ai",        label:"Write with AI" },
@@ -463,8 +463,8 @@ var INSP_DATA = {
       {
         label:  "Customer Transformation",
         desc:   "Real before/after. Specific numbers, honest timeline, relatable starting point.",
-        bg:     "linear-gradient(140deg,#1C0A1C,#0A0A0A)",
-        accent: "#E879F9",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#C355D4",
         lbl:    "RESULTS", hl: "Look what changed.",
         prefill: {
           ucScriptMode:  { val:"ai",         label:"Write with AI" },
@@ -476,8 +476,8 @@ var INSP_DATA = {
       {
         label:  "Unboxing Reveal",
         desc:   "First impression experience. Pure excitement and discovery. Let the product speak first.",
-        bg:     "linear-gradient(140deg,#120E04,#0A0A0A)",
-        accent: "#C9AA71",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#A4864E",
         lbl:    "UNBOXING", hl: "First impressions.",
         prefill: {
           ucScriptMode:  { val:"ai",       label:"Write with AI" },
@@ -489,8 +489,8 @@ var INSP_DATA = {
       {
         label:  "Expert Insight Hook",
         desc:   "Authority through value. Teach something surprising first. The product is the logical next step.",
-        bg:     "linear-gradient(140deg,#041818,#0A0A0A)",
-        accent: "#22D3EE",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#009CB6",
         lbl:    "EXPERT", hl: "We know this field.",
         prefill: {
           ucScriptMode:  { val:"ai",          label:"Write with AI" },
@@ -502,8 +502,8 @@ var INSP_DATA = {
       {
         label:  "Customer Testimonial",
         desc:   "Real customers, real results. The most trusted voice in any room is the person who already bought.",
-        bg:     "linear-gradient(140deg,#0A1408,#080E06)",
-        accent: "#4ADE80",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "TESTIMONIAL", hl: "I wasn't sure. Now I am.",
         prefill: {
           ucScriptMode:  { val:"ai",          label:"Write with AI" },
@@ -515,8 +515,8 @@ var INSP_DATA = {
       {
         label:  "Problem & Solution",
         desc:   "Name the pain exactly. Then show the fix. The most direct path from problem to product.",
-        bg:     "linear-gradient(140deg,#100406,#0A0808)",
-        accent: "#F87171",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C43D4D",
         lbl:    "PROBLEM/SOLVE", hl: "You've felt this too.",
         prefill: {
           ucScriptMode:  { val:"ai",          label:"Write with AI" },
@@ -528,8 +528,8 @@ var INSP_DATA = {
       {
         label:  "Behind the Scenes",
         desc:   "Transparency builds trust. Show what most brands hide. The process, the people, the real story.",
-        bg:     "linear-gradient(140deg,#0A0A0A,#181818)",
-        accent: "#9CA3AF",
+        bg:     "linear-gradient(140deg,#FCFBFE,#F2F2FA)",
+        accent: "#555560",
         lbl:    "BTS", hl: "This is how it's made.",
         prefill: {
           ucScriptMode:  { val:"ai",          label:"Write with AI" },
@@ -541,8 +541,8 @@ var INSP_DATA = {
       {
         label:  "Quick Review",
         desc:   "Thirty seconds. One honest opinion. The fast-format review that converts at the moment of discovery.",
-        bg:     "linear-gradient(140deg,#04100A,#040E08)",
-        accent: "#34D399",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "REVIEW", hl: "Honest. 30 seconds.",
         prefill: {
           ucScriptMode:  { val:"ai",          label:"Write with AI" },
@@ -554,8 +554,8 @@ var INSP_DATA = {
       {
         label:  "Real Talk Hook",
         desc:   "Say the thing nobody else will say about your category. Truth as the pattern interrupt.",
-        bg:     "linear-gradient(140deg,#140C04,#100A04)",
-        accent: "#F59E0B",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C77716",
         lbl:    "REAL TALK", hl: "Nobody talks about this.",
         prefill: {
           ucScriptMode:  { val:"ai",          label:"Write with AI" },
@@ -567,8 +567,8 @@ var INSP_DATA = {
       {
         label:  "Community Question",
         desc:   "Ask instead of sell. Engagement starts with curiosity, not a pitch.",
-        bg:     "linear-gradient(140deg,#080C18,#060A14)",
-        accent: "#818CF8",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#7A84EF",
         lbl:    "QUESTION", hl: "Genuine question:",
         prefill: {
           ucScriptMode:  { val:"ai",          label:"Write with AI" },
@@ -583,14 +583,14 @@ var INSP_DATA = {
   web: {
     label:  "Trending Website Concepts",
     emoji:  "🌐",
-    color:  "#22D3EE",
+    color:  "#009CB6",
     type:   "web",
     ideas: [
       {
         label:  "Premium SaaS Landing",
         desc:   "Dark minimal design. Clear value proposition. One conversion CTA. Nothing distracts.",
-        bg:     "linear-gradient(140deg,#081A08,#0A0A0A)",
-        accent: "#B7FF2A",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#7041C8",
         lbl:    "SAAS", hl: "Build what matters.",
         prefill: {
           webType:     { val:"saas",       label:"SaaS Website" },
@@ -605,8 +605,8 @@ var INSP_DATA = {
       {
         label:  "Luxury E-Commerce",
         desc:   "Product-first editorial grid. Shopping elevated into a premium experience.",
-        bg:     "linear-gradient(140deg,#120E06,#0A0A0A)",
-        accent: "#C9AA71",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#A4864E",
         lbl:    "E-COM", hl: "Want it. Own it.",
         prefill: {
           webType:     { val:"ecommerce",  label:"E-commerce Store" },
@@ -621,8 +621,8 @@ var INSP_DATA = {
       {
         label:  "Bold Agency Portfolio",
         desc:   "Case-study centered. Results front and center. Work speaks before the team does.",
-        bg:     "linear-gradient(140deg,#100C1A,#0A0A14)",
-        accent: "#A78BFA",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#9578E5",
         lbl:    "AGENCY", hl: "The work speaks.",
         prefill: {
           webType:     { val:"agency",     label:"Agency Website" },
@@ -637,8 +637,8 @@ var INSP_DATA = {
       {
         label:  "AI Startup Launch Page",
         desc:   "Maximum anticipation. Futuristic aesthetic. Waitlist as the conversion goal.",
-        bg:     "linear-gradient(140deg,#060E20,#040A18)",
-        accent: "#3B82F6",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#5B5B70",
         lbl:    "LAUNCH", hl: "The future ships soon.",
         prefill: {
           webType:     { val:"landing",    label:"Landing Page" },
@@ -653,8 +653,8 @@ var INSP_DATA = {
       {
         label:  "Personal Brand Hub",
         desc:   "Authority through authenticity. One person. One clear voice. A platform for ideas and work.",
-        bg:     "linear-gradient(140deg,#141414,#1A1A1A)",
-        accent: "#D1D5DB",
+        bg:     "linear-gradient(140deg,#F2F2FA,#F2F2FA)",
+        accent: "#171725",
         lbl:    "PERSONAL", hl: "One voice. Many ideas.",
         prefill: {
           webType:     { val:"portfolio",  label:"Portfolio" },
@@ -669,8 +669,8 @@ var INSP_DATA = {
       {
         label:  "Clean B2B Service Site",
         desc:   "Enterprise trust signals. Process clarity. Results that make the decision easy.",
-        bg:     "linear-gradient(140deg,#060A12,#080C18)",
-        accent: "#818CF8",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#7A84EF",
         lbl:    "B2B", hl: "Results, clearly stated.",
         prefill: {
           webType:     { val:"business",   label:"Business Website" },
@@ -685,8 +685,8 @@ var INSP_DATA = {
       {
         label:  "Startup Landing Page",
         desc:   "Everything a startup needs to communicate traction, vision, and why now — in one tight page.",
-        bg:     "linear-gradient(140deg,#06101E,#040C16)",
-        accent: "#60A5FA",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#5B5B70",
         lbl:    "STARTUP", hl: "We're solving this.",
         prefill: {
           webType:     { val:"landing",    label:"Landing Page" },
@@ -701,8 +701,8 @@ var INSP_DATA = {
       {
         label:  "Waitlist Page",
         desc:   "Maximum intrigue, minimum information. Create desire before the product even ships.",
-        bg:     "linear-gradient(140deg,#0A041A,#080318)",
-        accent: "#A78BFA",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#9578E5",
         lbl:    "WAITLIST", hl: "Not available yet.",
         prefill: {
           webType:     { val:"landing",    label:"Landing Page" },
@@ -717,8 +717,8 @@ var INSP_DATA = {
       {
         label:  "Event Website",
         desc:   "The event experience starts here. Build anticipation before anyone arrives.",
-        bg:     "linear-gradient(140deg,#100A00,#0A0A0A)",
-        accent: "#FCD34D",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C77716",
         lbl:    "EVENT", hl: "You need to be there.",
         prefill: {
           webType:     { val:"landing",    label:"Landing Page" },
@@ -733,8 +733,8 @@ var INSP_DATA = {
       {
         label:  "Coaching & Consulting Site",
         desc:   "Authority and process. Show the transformation, not just the service.",
-        bg:     "linear-gradient(140deg,#0C0C08,#0A0A0A)",
-        accent: "#D4A574",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#AE8151",
         lbl:    "COACHING", hl: "Results, not theory.",
         prefill: {
           webType:     { val:"business",   label:"Business Website" },
@@ -749,8 +749,8 @@ var INSP_DATA = {
       {
         label:  "Restaurant & Hospitality",
         desc:   "Atmosphere first. The feeling of being there begins at the first scroll.",
-        bg:     "linear-gradient(140deg,#140A00,#100800)",
-        accent: "#F59E0B",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C77716",
         lbl:    "HOSPITALITY", hl: "Feel it before you arrive.",
         prefill: {
           webType:     { val:"business",   label:"Business Website" },
@@ -765,8 +765,8 @@ var INSP_DATA = {
       {
         label:  "Non-Profit & Impact",
         desc:   "Mission-led design. Show the change you're making before asking for support.",
-        bg:     "linear-gradient(140deg,#040E0A,#040A06)",
-        accent: "#34D399",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "IMPACT", hl: "The change is real.",
         prefill: {
           webType:     { val:"business",   label:"Business Website" },
@@ -784,14 +784,14 @@ var INSP_DATA = {
   text: {
     label:  "Trending Copy & Hooks",
     emoji:  "✍️",
-    color:  "#B7FF2A",
+    color:  "#7041C8",
     type:   "text",
     ideas: [
       {
         label:  "Product Launch Post",
         desc:   "Announcement energy. Build excitement in the opening line. The product earns the spotlight.",
-        bg:     "linear-gradient(140deg,#160833,#0A0A0A)",
-        accent: "#C084FC",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#A86CE2",
         lbl:    "LAUNCH", hl: "It's finally here.",
         prefill: {
           txtType:      { val:"caption",   label:"Social Caption" },
@@ -804,8 +804,8 @@ var INSP_DATA = {
       {
         label:  "High-Converting Hook",
         desc:   "Pattern interrupt. Stop the scroll in the first word. Make them read the second sentence.",
-        bg:     "linear-gradient(140deg,#1C0A1C,#0A0A0A)",
-        accent: "#E879F9",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#C355D4",
         lbl:    "HOOK", hl: "They stopped. Now what?",
         prefill: {
           txtType:      { val:"hook",       label:"Hook" },
@@ -818,8 +818,8 @@ var INSP_DATA = {
       {
         label:  "Authority Statement",
         desc:   "Confident positioning that earns trust without asking for it. Leadership through language.",
-        bg:     "linear-gradient(140deg,#120E04,#0A0A0A)",
-        accent: "#C9AA71",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#A4864E",
         lbl:    "AUTHORITY", hl: "In a class of one.",
         prefill: {
           txtType:      { val:"body_copy",  label:"Body Copy" },
@@ -832,8 +832,8 @@ var INSP_DATA = {
       {
         label:  "Emotional Brand Story",
         desc:   "Move people before you sell to them. Narrative first, product second. Connection before conversion.",
-        bg:     "linear-gradient(140deg,#200A0A,#0A0A0A)",
-        accent: "#F87171",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#C43D4D",
         lbl:    "STORY", hl: "Feel it first.",
         prefill: {
           txtType:      { val:"body_copy",  label:"Body Copy" },
@@ -846,8 +846,8 @@ var INSP_DATA = {
       {
         label:  "Conversion-First Ad Copy",
         desc:   "Every word drives one action. No fluff, no decoration. Remove friction. Close.",
-        bg:     "linear-gradient(140deg,#081606,#0A0A0A)",
-        accent: "#B7FF2A",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#7041C8",
         lbl:    "CONVERT", hl: "One action. Now.",
         prefill: {
           txtType:      { val:"ad_copy",    label:"Ad Copy" },
@@ -860,8 +860,8 @@ var INSP_DATA = {
       {
         label:  "Aspirational Brand Tagline",
         desc:   "The brand promise in one line. True, memorable, resonant for years — not just for launch.",
-        bg:     "linear-gradient(140deg,#06101C,#080C18)",
-        accent: "#60A5FA",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#5B5B70",
         lbl:    "TAGLINE", hl: "One line. Everything.",
         prefill: {
           txtType:      { val:"headline",   label:"Headline" },
@@ -874,8 +874,8 @@ var INSP_DATA = {
       {
         label:  "Launch Post",
         desc:   "The social post that announces something real. Excitement without cringe. Momentum without oversell.",
-        bg:     "linear-gradient(140deg,#0A1208,#080E06)",
-        accent: "#B7FF2A",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#7041C8",
         lbl:    "LAUNCH POST", hl: "This is the moment.",
         prefill: {
           txtType:      { val:"caption",    label:"Social Caption" },
@@ -888,8 +888,8 @@ var INSP_DATA = {
       {
         label:  "Founder Story Post",
         desc:   "The personal narrative that makes people root for you — before they ever buy anything.",
-        bg:     "linear-gradient(140deg,#180A06,#100804)",
-        accent: "#F97316",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#E56100",
         lbl:    "FOUNDER STORY", hl: "Why I started.",
         prefill: {
           txtType:      { val:"body_copy",  label:"Body Copy" },
@@ -902,8 +902,8 @@ var INSP_DATA = {
       {
         label:  "Sales Announcement",
         desc:   "The news-style post that makes a sale feel like an event, not a discount.",
-        bg:     "linear-gradient(140deg,#1A0408,#100408)",
-        accent: "#F43F5E",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#C43D4D",
         lbl:    "SALE", hl: "Now is the time.",
         prefill: {
           txtType:      { val:"caption",    label:"Social Caption" },
@@ -916,8 +916,8 @@ var INSP_DATA = {
       {
         label:  "Product Description",
         desc:   "Benefits-led, sensory, and specific. Copy that makes the product feel real before purchase.",
-        bg:     "linear-gradient(140deg,#08080C,#0A0A0E)",
-        accent: "#818CF8",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#7A84EF",
         lbl:    "PRODUCT", hl: "Here's what it does.",
         prefill: {
           txtType:      { val:"body_copy",  label:"Body Copy" },
@@ -930,8 +930,8 @@ var INSP_DATA = {
       {
         label:  "Email Introduction",
         desc:   "The first email that sets the relationship — warm, clear, and impossible to ignore.",
-        bg:     "linear-gradient(140deg,#040C18,#040A14)",
-        accent: "#38BDF8",
+        bg:     "linear-gradient(140deg,#FCFBFE,#FCFBFE)",
+        accent: "#0098D1",
         lbl:    "EMAIL INTRO", hl: "Hello from us.",
         prefill: {
           txtType:      { val:"body_copy",  label:"Body Copy" },
@@ -944,8 +944,8 @@ var INSP_DATA = {
       {
         label:  "Community Engagement Post",
         desc:   "A post that invites your audience into a conversation — not a broadcast.",
-        bg:     "linear-gradient(140deg,#0A1208,#080E08)",
-        accent: "#4ADE80",
+        bg:     "linear-gradient(140deg,#F2F2FA,#FCFBFE)",
+        accent: "#269B62",
         lbl:    "COMMUNITY", hl: "Tell me what you think.",
         prefill: {
           txtType:      { val:"caption",    label:"Social Caption" },

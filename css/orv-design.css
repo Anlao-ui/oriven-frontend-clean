@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   OrivenAI design system — charcoal workspace, green used with intent
+   CHAMO design system — charcoal workspace, green used with intent
    (2026-11-26, second pass). Loaded last. The app is dark-only.
 
    Surfaces are neutral; green is the brand accent, not a surface.
@@ -10,7 +10,7 @@
      --orv-card-soft   a block inside a card
      --orv-line(-2)    hairline borders
    Accents (small areas only):
-     --orv-green       the OrivenAI green: primary buttons, selection, brand marks
+     --orv-green       the CHAMO green: primary buttons, selection, brand marks
      --orv-green-ui    a calmer green for positive values, lines and status dots
      --orv-amber       warnings and Needs Attention
      --orv-red         real errors and failures
@@ -25,20 +25,20 @@
    ════════════════════════════════════════════════════════════════════════ */
 
 :root, body.dark-mode {
-  --orv-canvas: #0A0B0C;
-  --orv-sidebar: #0E0F11;
-  --orv-card: #141619;
-  --orv-card-2: #1A1C20;
-  --orv-card-soft: rgba(255, 255, 255, .035);
-  --orv-line: rgba(255, 255, 255, .075);
-  --orv-line-2: rgba(255, 255, 255, .12);
-  --orv-ink: #EDEEEA; --orv-ink-2: rgba(237, 238, 234, .78); --orv-ink-3: rgba(237, 238, 234, .56);
-  --orv-green: #B7FF2A; --orv-green-ink: #10140C; --orv-green-hover: #C6FF55;
-  --orv-green-ui: #8FD14F; --orv-green-ui-rgb: 143, 209, 79;
-  --orv-amber: #E9B949; --orv-amber-rgb: 233, 185, 73;
-  --orv-red: #F06A5E;
-  --orv-shadow-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 28px -16px rgba(0, 0, 0, .85);
-  --orv-shadow-2: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px -18px rgba(0, 0, 0, .9);
+  --orv-canvas: #FCFBFE;
+  --orv-sidebar: #FCFBFE;
+  --orv-card: #F2F2FA;
+  --orv-card-2: #F2F2FA;
+  --orv-card-soft: rgba(23, 23, 37, .035);
+  --orv-line: rgba(23, 23, 37, .075);
+  --orv-line-2: rgba(23, 23, 37, .12);
+  --orv-ink: #171725; --orv-ink-2: rgba(23, 23, 37, .78); --orv-ink-3: rgba(23, 23, 37, .76);
+  --orv-green: #7041C8; --orv-green-ink: #F2F2FA; --orv-green-hover: #7041C8;
+  --orv-green-ui: #7041C8; --orv-green-ui-rgb: 112, 65, 200;
+  --orv-amber: #C77716; --orv-amber-rgb: 199, 119, 22;
+  --orv-red: #C43D4D;
+  --orv-shadow-1: 0 1px 0 rgba(23, 23, 37, .03) inset, 0 10px 28px -16px rgba(252, 251, 254, .85);
+  --orv-shadow-2: 0 1px 0 rgba(23, 23, 37, .04) inset, 0 18px 40px -18px rgba(252, 251, 254, .9);
   --orv-r-card: 18px; --orv-r-inner: 12px;
   --orv-fs-page: clamp(23px, 1.75vw, 28px);
   --orv-fs-card: 16px;
@@ -48,17 +48,17 @@
 /* Light text tokens used on every surface (cards used to switch to dark ink on light-green fills). */
 .orv-ink-light, .og-tone-deep, .og-tone-rich, .og-tone-fresh, .og-tone-warn, .orv-card--primary, .orv-card--accent, .orv-card--warn {
   color: var(--orv-ink);
-  --charcoal: #EDEEEA; --c2: rgba(237, 238, 234, .84); --muted: rgba(237, 238, 234, .58);
-  --onv-strong: #EDEEEA; --onv-text: rgba(237, 238, 234, .8); --onv-muted: rgba(237, 238, 234, .56);
-  --ccx-ink: #EDEEEA; --ccx-sub: rgba(237, 238, 234, .76); --ccx-muted: rgba(237, 238, 234, .56);
-  --a-text: #EDEEEA; --a-text-2: rgba(237, 238, 234, .76); --a-text-3: rgba(237, 238, 234, .58);
+  --charcoal: #171725; --c2: rgba(23, 23, 37, .84); --muted: rgba(23, 23, 37, .77);
+  --onv-strong: #171725; --onv-text: rgba(23, 23, 37, .8); --onv-muted: rgba(23, 23, 37, .76);
+  --ccx-ink: #171725; --ccx-sub: rgba(23, 23, 37, .76); --ccx-muted: rgba(23, 23, 37, .76);
+  --a-text: #171725; --a-text-2: rgba(23, 23, 37, .76); --a-text-3: rgba(23, 23, 37, .77);
 }
 
 /* ── 1. Canvas and sidebar: neutral near-black ───────────────────────────── */
 html body:not(.guest-mode) .mc { background: var(--orv-canvas) !important; }
 html body:not(.guest-mode) .mc > .page { background: transparent !important; }
 html body .orv-sb.onv-mounted { background: var(--orv-sidebar) !important; border-right: 1px solid var(--orv-line) !important; }
-body.dark-mode .onv-ic { background: #131417; }
+body.dark-mode .onv-ic { background: #F2F2FA; }
 
 /* ── 2. Cards ───────────────────────────────────────────────────────────────
    The page tokens from app-cards.css §8 point at the neutral surfaces, so
@@ -78,7 +78,7 @@ body.dark-mode .onv-ic { background: #131417; }
 #bizPanelOverview .ccx-hd, #page-marketing-plan .mpl-head, #page-progress .prg-head, .rx-wrap > .rx-head,
 #page-create .cr2-hero, #page-my-content .mcl-head, #page-launch .lq-hdr, #orvHubTabsCampaigns .camp-shell-hdr,
 .onv-cb > .onv-cb__head, .atm-wrap > .atm-head, .rx-head.gx-head, #bizPanelOverview .dsh-head, .adp-head, #prfOvTitle {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .03) 0%, rgba(255, 255, 255, 0) 100%), var(--orv-card) !important;
+  background: linear-gradient(180deg, rgba(23, 23, 37, .03) 0%, rgba(23, 23, 37, 0) 100%), var(--orv-card) !important;
   border-color: var(--orv-line) !important;
 }
 /* The card that matters most on a page: the same surface, a green edge. */
@@ -95,15 +95,15 @@ body.dark-mode .onv-ic { background: #131417; }
   background: linear-gradient(rgba(var(--orv-green-ui-rgb), .07), rgba(var(--orv-green-ui-rgb), .07)), var(--orv-card) !important;
   border-color: rgba(var(--orv-green-ui-rgb), .38) !important;
 }
-.orv-card--accent b, .og-tone-fresh > b, .og-tone-fresh .prg-stat__n { color: #B9E58E; }
+.orv-card--accent b, .og-tone-fresh > b, .og-tone-fresh .prg-stat__n { color: #7041C8; }
 .orv-card--warn, .og-tone-warn {
   background: linear-gradient(rgba(var(--orv-amber-rgb), .07), rgba(var(--orv-amber-rgb), .07)), var(--orv-card) !important;
   border-color: rgba(var(--orv-amber-rgb), .42) !important;
 }
-.orv-card--warn > b, .og-tone-warn > b { color: #F2CC6B; }
+.orv-card--warn > b, .og-tone-warn > b { color: #A86210; }
 .orv-card--secondary { background: var(--orv-card-2) !important; border-color: var(--orv-line) !important; }
-/* Blocks inside cards: a quiet neutral raise, not black, not green. */
-.dsh-kpi, .dsh-platlist li, .dsh-rec, .dsh-autonums div { background: rgba(255, 255, 255, .03) !important; border-color: var(--orv-line) !important; }
+/* Blocks inside cards: a quiet neutral raise, not #FCFBFE, not green. */
+.dsh-kpi, .dsh-platlist li, .dsh-rec, .dsh-autonums div { background: rgba(23, 23, 37, .03) !important; border-color: var(--orv-line) !important; }
 .page .rx-card, .page .gx-sec, .page .ova-card, .page .atm-card, .page .cmx-card, .page .ins-sec, .page .prg-card, .page .mpl-card,
 .page .asim-sc, .page .pcm-sec, .page .cf-card, .page .nda-card, #bizPanelOverview .dsh-card { background-image: none; }
 
@@ -120,23 +120,23 @@ body.dark-mode .onv-ic { background: #131417; }
 /* ── 2b. Dashboard details (app-cards.css §12) on the neutral system ───── */
 .dsh-kpi.is-on { background: rgba(var(--orv-green-ui-rgb), .08) !important; border-color: rgba(var(--orv-green-ui-rgb), .5) !important; }
 .dsh-kpi.is-on span, .dsh-kpi.is-on small { color: var(--muted); }
-.dsh-kpi.is-on b { color: #EDEEEA; }
-.dsh-kpi.is-on small.is-good { color: #9FE06A; }
-.dsh-kpi.is-on small.is-bad { color: #FF9B8A; }
-.dsh-bar { background: rgba(255, 255, 255, .06) !important; }
+.dsh-kpi.is-on b { color: #171725; }
+.dsh-kpi.is-on small.is-good { color: #1F7F50; }
+.dsh-kpi.is-on small.is-bad { color: #C43D4D; }
+.dsh-bar { background: rgba(23, 23, 37, .06) !important; }
 .dsh-bar em { background: var(--orv-green-ui) !important; }
-.dsh-tag.is-ai { background: rgba(var(--orv-green-ui-rgb), .14) !important; color: #B9E58E !important; }
-.dsh-tag.is-calc { background: rgba(255, 255, 255, .06) !important; color: var(--muted) !important; }
-.dsh-count { background: rgba(255, 255, 255, .06); }
-.dsh-attn.og-tone-warn .dsh-btn { background: rgba(255, 255, 255, .04) !important; border-color: rgba(var(--orv-amber-rgb), .45) !important; color: #EDEEEA; }
-.dsh-attn.og-tone-warn .dsh-count { background: var(--orv-amber) !important; color: #1E1704 !important; }
+.dsh-tag.is-ai { background: rgba(var(--orv-green-ui-rgb), .14) !important; color: #7041C8 !important; }
+.dsh-tag.is-calc { background: rgba(23, 23, 37, .06) !important; color: var(--muted) !important; }
+.dsh-count { background: rgba(23, 23, 37, .06); }
+.dsh-attn.og-tone-warn .dsh-btn { background: rgba(23, 23, 37, .04) !important; border-color: rgba(var(--orv-amber-rgb), .45) !important; color: #171725; }
+.dsh-attn.og-tone-warn .dsh-count { background: var(--orv-amber) !important; color: #F2F2FA !important; }
 .dsh-att li i { background: var(--orv-amber) !important; }
 .dsh-att li.is-problem i { background: var(--orv-red) !important; }
-.dsh-btn { background: rgba(255, 255, 255, .04); border-color: var(--orv-line-2); }
+.dsh-btn { background: rgba(23, 23, 37, .04); border-color: var(--orv-line-2); }
 .dsh-btn:hover { border-color: rgba(var(--orv-green-ui-rgb), .5); }
 /* Needs Attention: amber only as an edge and in the counts. */
-.nda-head { background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0)), var(--orv-card) !important; border-color: var(--orv-line) !important; box-shadow: inset 3px 0 0 var(--orv-amber), var(--orv-shadow-1) !important; }
-.nda-card.is-problem .nda-badge, .nda-card.is-warning .nda-badge { background: var(--orv-amber) !important; color: #1E1704 !important; }
+.nda-head { background: linear-gradient(180deg, rgba(23, 23, 37, .03), rgba(23, 23, 37, 0)), var(--orv-card) !important; border-color: var(--orv-line) !important; box-shadow: inset 3px 0 0 var(--orv-amber), var(--orv-shadow-1) !important; }
+.nda-card.is-problem .nda-badge, .nda-card.is-warning .nda-badge { background: var(--orv-amber) !important; color: #F2F2FA !important; }
 .nda-card { border-top-width: 2px; }
 
 /* ── 3. Type scale ──────────────────────────────────────────────────────── */
@@ -156,9 +156,9 @@ html body .orv-sb #orvNavSettingsBtn.onv-item { width: 100% !important; height: 
 html body .orv-sb #orvNavSettingsBtn.onv-item svg { width: 18px !important; height: 18px !important; }
 /* The assistant: its own colour (the persona's), on a neutral row. Static — no animation. */
 .onv-item.onv-mom {
-  --onv-mom-rgb: 160, 164, 170;
+  --onv-mom-rgb: 119, 119, 137;
   margin: 6px 0 4px; min-height: 48px !important; padding: 6px 10px !important; gap: 10px; border-radius: 12px;
-  background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(var(--onv-mom-rgb), .26);
+  background: rgba(23, 23, 37, .03); box-shadow: inset 0 0 0 1px rgba(var(--onv-mom-rgb), .26);
 }
 .onv-item.onv-mom:hover { background: rgba(var(--onv-mom-rgb), .07); box-shadow: inset 0 0 0 1px rgba(var(--onv-mom-rgb), .42); }
 .onv-item.onv-mom.is-on { background: rgba(var(--onv-mom-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--onv-mom-rgb), .6); font-weight: 500; }
@@ -180,10 +180,10 @@ html body .orv-sb #orvNavSettingsBtn.onv-item svg { width: 18px !important; heig
 .onv-acct {
   all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%;
   min-height: 46px; padding: 6px 10px; border-radius: 12px; margin-top: 4px;
-  background: rgba(255, 255, 255, .025); box-shadow: inset 0 0 0 1px var(--orv-line);
+  background: rgba(23, 23, 37, .025); box-shadow: inset 0 0 0 1px var(--orv-line);
   transition: background .15s var(--orv-ease), box-shadow .15s var(--orv-ease);
 }
-.onv-acct:hover { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--orv-line-2); }
+.onv-acct:hover { background: rgba(23, 23, 37, .045); box-shadow: inset 0 0 0 1px var(--orv-line-2); }
 .onv-acct:focus-visible, .onv-item.onv-mom:focus-visible { outline: 2px solid var(--onv-acc); outline-offset: 2px; }
 .onv-acct .onv-acct__t { flex: 1; }
 .onv-acct__chev { flex: none; width: 14px; height: 14px; color: var(--onv-muted); }
@@ -225,7 +225,7 @@ html body .orv-sb #orvNavSettingsBtn.onv-item svg { width: 18px !important; heig
 }
 .onv-tip {
   position: fixed; z-index: 9400; max-width: 280px; padding: 10px 12px; border-radius: 10px; pointer-events: auto;
-  background: #1C1E22; border: 1px solid var(--orv-line-2); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, .9);
+  background: #F2F2FA; border: 1px solid var(--orv-line-2); box-shadow: 0 14px 34px -12px rgba(252, 251, 254, .9);
   color: var(--orv-ink-2); font-size: 12.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 3px;
   opacity: 0; transform: translateX(-4px); transition: opacity .14s var(--orv-ease), transform .14s var(--orv-ease);
 }
@@ -236,20 +236,20 @@ html body .orv-sb #orvNavSettingsBtn.onv-item svg { width: 18px !important; heig
 
 /* ── 5. Settings: General settings and Advertising settings, one workspace ─ */
 body.dark-mode .smd-modal { background: var(--orv-card) !important; border-color: var(--orv-line-2) !important; }
-body.dark-mode .smd-nav { background: rgba(0, 0, 0, .18); }
+body.dark-mode .smd-nav { background: rgba(23, 23, 37, .099); }
 body.dark-mode .smd-hd, body.dark-mode .smd-nav { border-color: var(--orv-line) !important; }
-body.dark-mode .smd-ni.active { background: rgba(255, 255, 255, .06) !important; color: var(--orv-ink) !important; box-shadow: inset 2px 0 0 var(--orv-green); }
+body.dark-mode .smd-ni.active { background: rgba(23, 23, 37, .06) !important; color: var(--orv-ink) !important; box-shadow: inset 2px 0 0 var(--orv-green); }
 .smd-nav { width: 212px !important; padding: 14px 10px !important; gap: 18px !important; }
 .smd-grp { display: flex; flex-direction: column; gap: 2px; }
 .smd-grp-h { font-size: 11px; line-height: 1.3; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--charcoal); padding: 0 10px; }
 .smd-grp-d { margin: 2px 0 6px; padding: 0 10px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .smd-grp--ads { padding-top: 14px; border-top: 1px solid var(--orv-line); }
 .smd-ai { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 10px; border-radius: 7px; font-size: 13px; color: var(--muted); }
-.smd-ai:hover { background: rgba(255, 255, 255, .05); color: var(--charcoal); }
-.smd-ai.active { background: rgba(255, 255, 255, .06); color: var(--orv-ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--orv-green); }
+.smd-ai:hover { background: rgba(23, 23, 37, .05); color: var(--charcoal); }
+.smd-ai.active { background: rgba(23, 23, 37, .06); color: var(--orv-ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--orv-green); }
 .smd-ai:focus-visible, .smd-grp-link:focus-visible { outline: 2px solid var(--orv-green-ui); outline-offset: 1px; }
 .smd-ai__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--p); }
-.smd-grp-link { all: unset; box-sizing: border-box; cursor: pointer; margin-top: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: #C9F27A; }
+.smd-grp-link { all: unset; box-sizing: border-box; cursor: pointer; margin-top: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: #7041C8; }
 .smd-grp-link:hover { text-decoration: underline; }
 /* A platform's settings inside the content area (js/adSettings.js openIn). */
 #smdp-ads { min-width: 0; }
@@ -277,19 +277,19 @@ body.dark-mode .smd-ni.active { background: rgba(255, 255, 255, .06) !important;
    Persona colours (mirroring the server's agents.js; the server's value,
    set inline by js/orivenAgent.js, always wins). Used only on assistant
    elements: the sidebar item, the chat's mark, accents and send button. */
-[data-agent="scout"]    { --orv-persona: #7CF0CC; --orv-persona-rgb: 124, 240, 204; }
-[data-agent="vector"]   { --orv-persona: #A8C0FF; --orv-persona-rgb: 168, 192, 255; }
-[data-agent="nova"]     { --orv-persona: #FF6FA8; --orv-persona-rgb: 255, 111, 168; }
-[data-agent="momentum"] { --orv-persona: #FF8A3D; --orv-persona-rgb: 255, 138, 61; }
-[data-agent="metric"]   { --orv-persona: #2FB0E8; --orv-persona-rgb: 47, 176, 232; }
+[data-agent="scout"]    { --orv-persona: #019878; --orv-persona-rgb: 1, 152, 120; }
+[data-agent="vector"]   { --orv-persona: #6F84BF; --orv-persona-rgb: 111, 132, 191; }
+[data-agent="nova"]     { --orv-persona: #DF528D; --orv-persona-rgb: 223, 82, 141; }
+[data-agent="momentum"] { --orv-persona: #D86602; --orv-persona-rgb: 216, 102, 2; }
+[data-agent="metric"]   { --orv-persona: #009BD1; --orv-persona-rgb: 0, 155, 209; }
 [data-agent="flux"]     { --orv-persona: #8F5CFF; --orv-persona-rgb: 143, 92, 255; }
 .onv-item.onv-mom[data-agent] { --onv-mom-rgb: var(--orv-persona-rgb); }
 #orvAiPanel[data-agent] { --oa-acc: var(--orv-agent, var(--orv-persona)); --oa-acc-rgb: var(--orv-agent-rgb, var(--orv-persona-rgb)); }
 
 #orvAiDock, .orv-ai-dock { display: none !important; }
 html body #orvAiPanel {
-  --oa-bg: #0B0C0E; --oa-head: #111215; --oa-raise: #16181B; --oa-raise-2: #1C1E22;
-  --oa-line: rgba(255, 255, 255, .07); --oa-line-2: rgba(255, 255, 255, .12);
+  --oa-bg: #FCFBFE; --oa-head: #F2F2FA; --oa-raise: #F2F2FA; --oa-raise-2: #F2F2FA;
+  --oa-line: rgba(23, 23, 37, .07); --oa-line-2: rgba(23, 23, 37, .12);
 }
 html body.orv-ai-ws #orvAiPanel { --ws-col: 860px; --ws-pad: max(28px, calc((100% - var(--ws-col)) / 2)); }
 html body.orv-ai-ws #orvAiPanel.orv-ai-panel {
@@ -300,9 +300,9 @@ html body.orv-ai-ws #orvAiPanel.orv-ai-panel {
 html body.orv-ai-ws #orvAiPanel .orv-ai-panel-head { padding: 16px var(--ws-pad); background: var(--oa-head); box-shadow: inset 0 -2px 0 rgba(var(--oa-acc-rgb), .55); border-bottom: 0; }
 html body.orv-ai-ws #orvAiPanel .orv-ai-feed { padding: 34px var(--ws-pad) 26px; gap: 20px; }
 html body.orv-ai-ws #orvAiPanel .orv-ai-input-wrap { padding: 14px var(--ws-pad) 20px; background: var(--oa-bg); }
-html body.orv-ai-ws #orvAiPanel .orv-agent-composer { padding: 8px 8px 8px 16px; border-radius: 18px; box-shadow: 0 14px 34px -20px rgba(0, 0, 0, .9); }
+html body.orv-ai-ws #orvAiPanel .orv-agent-composer { padding: 8px 8px 8px 16px; border-radius: 18px; box-shadow: 0 14px 34px -20px rgba(252, 251, 254, .9); }
 html body.orv-ai-ws #orvAiPanel .orv-ai-input { font-size: 15px; }
-html body #orvAiPanel.orv-agent-on .orv-ai-send:not(:disabled) { background: var(--oa-acc); color: #0B0C0E; }
+html body #orvAiPanel.orv-agent-on .orv-ai-send:not(:disabled) { background: var(--oa-acc); color: #FCFBFE; }
 html body #orvAiPanel.orv-agent-on .orv-ai-send:hover:not(:disabled) { background: var(--oa-acc); filter: brightness(1.08); }
 html body.orv-ai-ws #orvAiPanel .orv-ai-panel-name { font-size: 18px; }
 html body.orv-ai-ws #orvAiPanel .orv-agent-avatar, html body.orv-ai-ws #orvAiPanel .orv-agent-head-glyph { width: 46px; height: 46px; }
@@ -350,13 +350,13 @@ body.orv-ai-ws .mc { overflow: hidden; }
 #page-performance .prf-chart-card-primary, #page-performance .ova-card.prf-dash-side {
   background-color: var(--orv-card) !important; border-color: var(--orv-line) !important; box-shadow: var(--orv-shadow-1);
 }
-/* Metric groups keep their own muted tint (analytics.css --g-bg), pre-mixed over the card (#141619). */
+/* Metric groups keep their own muted tint (analytics.css --g-bg), pre-mixed over the card (#F2F2FA). */
 #page-performance #prfExplorerGrid .prf-mgroup { background-color: var(--orv-card); box-shadow: var(--orv-shadow-1); border-radius: 16px; }
-#page-performance #prfExplorerGrid .prf-mgroup[data-group="reach"] { background-color: #1A1F26; }
-#page-performance #prfExplorerGrid .prf-mgroup[data-group="cost"] { background-color: #1C1F23; }
-#page-performance #prfExplorerGrid .prf-mgroup[data-group="engagement"] { background-color: #1E1E26; }
-#page-performance #prfExplorerGrid .prf-mgroup[data-group="conversions"] { background-color: #1A2121; }
-#page-performance #prfExplorerGrid .prf-mgroup[data-group="revenue"] { background-color: #212120; }
+#page-performance #prfExplorerGrid .prf-mgroup[data-group="reach"] { background-color: #EEF1F7; }
+#page-performance #prfExplorerGrid .prf-mgroup[data-group="cost"] { background-color: #F1F1F4; }
+#page-performance #prfExplorerGrid .prf-mgroup[data-group="engagement"] { background-color: #F2EEFA; }
+#page-performance #prfExplorerGrid .prf-mgroup[data-group="conversions"] { background-color: #EAF5EF; }
+#page-performance #prfExplorerGrid .prf-mgroup[data-group="revenue"] { background-color: #F6F2EA; }
 /* Ad Platforms: a title card like every page, with the way to tracking settings beside it. */
 .adp-head {
   box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
@@ -398,7 +398,7 @@ body.orv-ai-ws .mc { overflow: hidden; }
 .pfm-grp { border: 1px solid var(--orv-line); border-radius: 14px; background: var(--orv-card-2); }
 .pfm-grp > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; font-size: 13px; font-weight: 650; color: var(--charcoal); }
 .pfm-grp > summary::-webkit-details-marker { display: none; }
-.pfm-grp > summary small { font: 600 11px/1 var(--onv-mono, ui-monospace, monospace); color: var(--muted); padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .05); }
+.pfm-grp > summary small { font: 600 11px/1 var(--onv-mono, ui-monospace, monospace); color: var(--muted); padding: 3px 7px; border-radius: 99px; background: rgba(23, 23, 37, .05); }
 .pfm-grp > summary:focus-visible { outline: 2px solid var(--orv-green-ui); outline-offset: 2px; border-radius: 14px; }
 .pfm-list { margin: 0; padding: 0 14px 12px; display: grid; gap: 8px; }
 .pfm-m { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; padding: 9px 0; border-top: 1px solid var(--orv-line); }
@@ -458,15 +458,15 @@ html body { --orv-page-x: 24px; --orv-page-top: 24px; --orv-page-bottom: 24px; }
 .crm-opt__t { font-size: 18px; font-weight: 700; color: var(--charcoal); letter-spacing: -.01em; }
 .crm-opt__d { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .crm-opt ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--c2, var(--charcoal)); }
-.crm-opt__go { margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 650; color: #C9F27A; }
+.crm-opt__go { margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 650; color: #7041C8; }
 .crm-note { margin: 0; font-size: 13px; color: var(--muted); }
 .crm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .crm-steps button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--muted); border: 1px solid var(--orv-line); background: var(--orv-card); }
 .crm-steps button[disabled] { cursor: default; opacity: .55; }
-.crm-steps b { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: 12px; background: rgba(255, 255, 255, .06); color: var(--charcoal); }
+.crm-steps b { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: 12px; background: rgba(23, 23, 37, .06); color: var(--charcoal); }
 .crm-steps .is-on button { color: var(--charcoal); border-color: rgba(var(--orv-green-ui-rgb), .5); }
 .crm-steps .is-on b { background: var(--orv-green); color: var(--orv-green-ink); }
-.crm-steps .is-done b { background: rgba(var(--orv-green-ui-rgb), .2); color: #B9E58E; }
+.crm-steps .is-done b { background: rgba(var(--orv-green-ui-rgb), .2); color: #1F7F50; }
 .crm-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: var(--orv-r-card); border: 1px solid var(--orv-line); background: var(--orv-card); box-shadow: var(--orv-shadow-1); }
 .crm-card h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.015em; color: var(--charcoal); }
 .crm-sub { margin: -8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 72ch; }
@@ -476,18 +476,18 @@ html body { --orv-page-x: 24px; --orv-page-top: 24px; --orv-page-bottom: 24px; }
 .crm-plat span { font-size: 13px; color: var(--c2, var(--charcoal)); }
 .crm-plat small { font-size: 12px; color: var(--muted); }
 .crm-plat em { font-style: normal; font-size: 12px; color: var(--muted); margin-top: 4px; }
-.crm-plat em.is-ok { color: #9FE06A; }
+.crm-plat em.is-ok { color: #1F7F50; }
 .crm-plat.is-on { border-color: var(--orv-green); box-shadow: inset 0 0 0 1px var(--orv-green); }
 .crm-f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .crm-l { font-size: 13px; font-weight: 600; color: var(--charcoal); }
 .crm-l i, .crm-fs legend i { font-style: normal; font-weight: 500; font-size: 11.5px; color: var(--muted); }
-.crm-in { box-sizing: border-box; width: 100%; max-width: 640px; min-height: 40px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--orv-line-2); background: rgba(0, 0, 0, .25); color: var(--charcoal); font: inherit; font-size: 14px; }
+.crm-in { box-sizing: border-box; width: 100%; max-width: 640px; min-height: 40px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--orv-line-2); background: rgba(23, 23, 37, .138); color: var(--charcoal); font: inherit; font-size: 14px; }
 textarea.crm-in { resize: vertical; line-height: 1.5; }
 .crm-in--num { max-width: 180px; }
 .crm-in:focus { outline: none; border-color: rgba(var(--orv-green-ui-rgb), .7); box-shadow: 0 0 0 3px rgba(var(--orv-green-ui-rgb), .15); }
 .crm-help { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); max-width: 72ch; }
 .crm-count { margin-left: 6px; font-variant-numeric: tabular-nums; }
-.crm-count.is-warn { color: #F2CC6B; }
+.crm-count.is-warn { color: #A86210; }
 .crm-count.is-bad { color: var(--orv-red); }
 .crm-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .crm-fs { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }

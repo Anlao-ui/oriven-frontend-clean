@@ -12,7 +12,7 @@
    picked for Create on this device.
 
    Evidence labels come from the server's check (services/researchReport.js):
-   source_checked = a quoted passage was found in a page OrivenAI read;
+   source_checked = a quoted passage was found in a page CHAMO read;
    source_cited = a source was cited but the claim wasn't checked;
    analysis = reasoning; idea = an idea to test.
    ════════════════════════════════════════════════════════════════ */
@@ -39,10 +39,10 @@
       },
       youGet: 'You get: {list}',
       stepDir: 'Choose a direction', stepAsk: 'Ask your question', stepCtx: 'Add context', startersLbl: 'Start from',
-      howTitle: 'How OrivenAI marks what it found', howIntro: 'Every finding carries one of these labels, so you can tell what a source says from what OrivenAI concluded.',
+      howTitle: 'How CHAMO marks what it found', howIntro: 'Every finding carries one of these labels, so you can tell what a source says from what CHAMO concluded.',
       recentTitle: 'Recent research', recentEmpty: 'Your completed research is saved to your account and collected in Insights.', allInsights: 'All research in Insights',
       ePreview: 'Local preview: this account has no confirmed paid access in the database this server uses — Stripe products and access periods aren’t set up yet. Nothing was sent to the AI and no credits were used.',
-      nextNote: 'Recommendations from OrivenAI, based on the findings above — not facts.', sec2: { productOverview: 'Category overview', buyers: 'What buyers say', players: 'Who offers it', adObserved: 'What advertisers do', advertisers: 'Advertisers', trendList: 'Trends', impl: 'What it means for you', nextActions: 'Recommended next actions' },
+      nextNote: 'Recommendations from CHAMO, based on the findings above — not facts.', sec2: { productOverview: 'Category overview', buyers: 'What buyers say', players: 'Who offers it', adObserved: 'What advertisers do', advertisers: 'Advertisers', trendList: 'Trends', impl: 'What it means for you', nextActions: 'Recommended next actions' },
       ctxLabel: 'Business context', ctxUsed: 'Research uses your business profile:', ctxNone: 'No business profile yet — research works without one, but is more specific with it.', ctxSetup: 'Set up your business', ctxEdit: 'Edit',
       ctxWebsite: 'Read my website ({site}) as a source', ctxCountry: 'Market: {c}', ctxNoCountry: 'No country set — findings stay market-neutral',
       sitesLabel: 'Extra websites to read (optional)', sitesAdd: '+ Add a website', sitesPh: 'https://example.com/page', sitesAddBtn: 'Add', sitesRemove: 'Remove {u}', sitesMax: 'Up to {n} websites.', sitesBad: 'Enter a full web address, like https://example.com.',
@@ -75,14 +75,14 @@
       sig: { need: 'Needs', painPoint: 'Pain points', motivation: 'Motivations', objection: 'Objections', consideration: 'Buying considerations' },
       vs: 'vs', notFound: 'Not found in sources',
       ev: { source_checked: 'Source-checked', source_cited: 'Cited, not checked', analysis: 'Analysis', idea: 'Idea to test' },
-      evTip: { source_checked: 'The quoted passage was found in a page OrivenAI read for this research.', source_cited: 'A source was cited, but the claim was not checked against the page text.', analysis: 'Reasoning based on the available information — no source.', idea: 'A suggestion to test — not a measured result.' },
+      evTip: { source_checked: 'The quoted passage was found in a page CHAMO read for this research.', source_cited: 'A source was cited, but the claim was not checked against the page text.', analysis: 'Reasoning based on the available information — no source.', idea: 'A suggestion to test — not a measured result.' },
       showQuote: 'Show source passage', supportedBy: 'Supported by',
       addCreate: 'Add to Create', added: 'Added', addFull: 'Up to {n} insights',
       tray: 'Selected insights {n}/{max}', trayUse: 'Use {n} insights in Create', trayUse1: 'Use 1 insight in Create', trayClear: 'Clear', trayRemove: 'Remove {t}', trayHint: 'They’ll appear in Create as research context. You can remove them there too.',
       tCreate: '{n} research insight(s) added to Create — review before building.',
-      srcIntro: 'OrivenAI ran {s} searches, found {r} results and read {f} pages. Only passages from pages it read can be source-checked.',
+      srcIntro: 'CHAMO ran {s} searches, found {r} results and read {f} pages. Only passages from pages it read can be source-checked.',
       srcRead: 'Read', srcNotRead: 'Not read', srcResult: 'Search result', srcOwn: 'Your website', srcAttached: 'Added by you', srcUsedIn: 'Used in: {list}', srcNone: 'No web sources could be retrieved for this research — everything in it is analysis.',
-      limits: 'Limitations', assumptions: 'Assumptions', refTools: 'See live ads yourself', refNote: 'Official ad libraries — OrivenAI doesn’t query these; open them to check current ads.', urlErr: 'Couldn’t read {u}: {r}', siteErr: 'Your website couldn’t be read: {r}',
+      limits: 'Limitations', assumptions: 'Assumptions', refTools: 'See live ads yourself', refNote: 'Official ad libraries — CHAMO doesn’t query these; open them to check current ads.', urlErr: 'Couldn’t read {u}: {r}', siteErr: 'Your website couldn’t be read: {r}',
       noPerf: 'No competitor ad-performance data is available — nothing here says an ad is profitable or performs well.',
       confidence: { low: 'Low confidence', moderate: 'Moderate confidence' },
       rel: { now: 'just now', min: '{n} min ago', h: '{n} h ago', d: '{n} d ago' },
@@ -129,14 +129,14 @@
       sig: { need: 'Behoeften', painPoint: 'Pijnpunten', motivation: 'Motivaties', objection: 'Bezwaren', consideration: 'Aankoopoverwegingen' },
       vs: 'vs', notFound: 'Niet gevonden in bronnen',
       ev: { source_checked: 'Bron gecontroleerd', source_cited: 'Geciteerd, niet gecontroleerd', analysis: 'Analyse', idea: 'Idee om te testen' },
-      evTip: { source_checked: 'De geciteerde passage is gevonden op een pagina die OrivenAI voor dit onderzoek las.', source_cited: 'Er is een bron genoemd, maar de bewering is niet gecontroleerd tegen de paginatekst.', analysis: 'Redenering op basis van de beschikbare informatie — geen bron.', idea: 'Een suggestie om te testen — geen gemeten resultaat.' },
+      evTip: { source_checked: 'De geciteerde passage is gevonden op een pagina die CHAMO voor dit onderzoek las.', source_cited: 'Er is een bron genoemd, maar de bewering is niet gecontroleerd tegen de paginatekst.', analysis: 'Redenering op basis van de beschikbare informatie — geen bron.', idea: 'Een suggestie om te testen — geen gemeten resultaat.' },
       showQuote: 'Bronpassage tonen', supportedBy: 'Onderbouwd door',
       addCreate: 'Toevoegen aan Create', added: 'Toegevoegd', addFull: 'Maximaal {n} inzichten',
       tray: 'Geselecteerde inzichten {n}/{max}', trayUse: '{n} inzichten gebruiken in Create', trayUse1: '1 inzicht gebruiken in Create', trayClear: 'Wissen', trayRemove: '{t} verwijderen', trayHint: 'Ze verschijnen in Create als onderzoekscontext. Je kunt ze daar ook verwijderen.',
       tCreate: '{n} onderzoeksinzicht(en) toegevoegd aan Create — controleer ze voor je bouwt.',
-      srcIntro: 'OrivenAI deed {s} zoekopdrachten, vond {r} resultaten en las {f} pagina’s. Alleen passages van gelezen pagina’s kunnen gecontroleerd worden.',
+      srcIntro: 'CHAMO deed {s} zoekopdrachten, vond {r} resultaten en las {f} pagina’s. Alleen passages van gelezen pagina’s kunnen gecontroleerd worden.',
       srcRead: 'Gelezen', srcNotRead: 'Niet gelezen', srcResult: 'Zoekresultaat', srcOwn: 'Je website', srcAttached: 'Door jou toegevoegd', srcUsedIn: 'Gebruikt in: {list}', srcNone: 'Er konden geen webbronnen worden opgehaald — alles in dit rapport is analyse.',
-      limits: 'Beperkingen', assumptions: 'Aannames', refTools: 'Bekijk live advertenties zelf', refNote: 'Officiële advertentiebibliotheken — OrivenAI raadpleegt ze niet; open ze om actuele advertenties te bekijken.', urlErr: '{u} kon niet worden gelezen: {r}', siteErr: 'Je website kon niet worden gelezen: {r}',
+      limits: 'Beperkingen', assumptions: 'Aannames', refTools: 'Bekijk live advertenties zelf', refNote: 'Officiële advertentiebibliotheken — CHAMO raadpleegt ze niet; open ze om actuele advertenties te bekijken.', urlErr: '{u} kon niet worden gelezen: {r}', siteErr: 'Je website kon niet worden gelezen: {r}',
       noPerf: 'Er zijn geen prestatiegegevens van advertenties van concurrenten — niets hier zegt dat een advertentie winstgevend is of goed presteert.',
       confidence: { low: 'Lage zekerheid', moderate: 'Gemiddelde zekerheid' },
       rel: { now: 'zojuist', min: '{n} min geleden', h: '{n} u geleden', d: '{n} d geleden' },
@@ -183,14 +183,14 @@
       sig: { need: 'Bedürfnisse', painPoint: 'Probleme', motivation: 'Motive', objection: 'Einwände', consideration: 'Kaufkriterien' },
       vs: 'vs.', notFound: 'In den Quellen nicht gefunden',
       ev: { source_checked: 'Quelle geprüft', source_cited: 'Zitiert, nicht geprüft', analysis: 'Analyse', idea: 'Idee zum Testen' },
-      evTip: { source_checked: 'Die zitierte Passage wurde auf einer Seite gefunden, die OrivenAI für diese Recherche gelesen hat.', source_cited: 'Eine Quelle wurde genannt, die Aussage aber nicht am Seitentext geprüft.', analysis: 'Schlussfolgerung aus den verfügbaren Informationen — ohne Quelle.', idea: 'Ein Vorschlag zum Testen — kein gemessenes Ergebnis.' },
+      evTip: { source_checked: 'Die zitierte Passage wurde auf einer Seite gefunden, die CHAMO für diese Recherche gelesen hat.', source_cited: 'Eine Quelle wurde genannt, die Aussage aber nicht am Seitentext geprüft.', analysis: 'Schlussfolgerung aus den verfügbaren Informationen — ohne Quelle.', idea: 'Ein Vorschlag zum Testen — kein gemessenes Ergebnis.' },
       showQuote: 'Quellpassage anzeigen', supportedBy: 'Belegt durch',
       addCreate: 'Zu Create hinzufügen', added: 'Hinzugefügt', addFull: 'Bis zu {n} Insights',
       tray: 'Ausgewählte Insights {n}/{max}', trayUse: '{n} Insights in Create nutzen', trayUse1: '1 Insight in Create nutzen', trayClear: 'Leeren', trayRemove: '{t} entfernen', trayHint: 'Sie erscheinen in Create als Recherche-Kontext. Dort kannst du sie auch entfernen.',
       tCreate: '{n} Recherche-Insight(s) zu Create hinzugefügt — prüfe sie vor dem Erstellen.',
-      srcIntro: 'OrivenAI hat {s} Suchen durchgeführt, {r} Ergebnisse gefunden und {f} Seiten gelesen. Nur Passagen gelesener Seiten können geprüft werden.',
+      srcIntro: 'CHAMO hat {s} Suchen durchgeführt, {r} Ergebnisse gefunden und {f} Seiten gelesen. Nur Passagen gelesener Seiten können geprüft werden.',
       srcRead: 'Gelesen', srcNotRead: 'Nicht gelesen', srcResult: 'Suchergebnis', srcOwn: 'Deine Website', srcAttached: 'Von dir hinzugefügt', srcUsedIn: 'Verwendet in: {list}', srcNone: 'Für diese Recherche konnten keine Webquellen abgerufen werden — alles darin ist Analyse.',
-      limits: 'Grenzen', assumptions: 'Annahmen', refTools: 'Live-Anzeigen selbst ansehen', refNote: 'Offizielle Werbebibliotheken — OrivenAI fragt sie nicht ab; öffne sie, um aktuelle Anzeigen zu sehen.', urlErr: '{u} konnte nicht gelesen werden: {r}', siteErr: 'Deine Website konnte nicht gelesen werden: {r}',
+      limits: 'Grenzen', assumptions: 'Annahmen', refTools: 'Live-Anzeigen selbst ansehen', refNote: 'Offizielle Werbebibliotheken — CHAMO fragt sie nicht ab; öffne sie, um aktuelle Anzeigen zu sehen.', urlErr: '{u} konnte nicht gelesen werden: {r}', siteErr: 'Deine Website konnte nicht gelesen werden: {r}',
       noPerf: 'Es gibt keine Leistungsdaten zu Anzeigen von Wettbewerbern — nichts hier besagt, dass eine Anzeige profitabel ist oder gut funktioniert.',
       confidence: { low: 'Geringe Sicherheit', moderate: 'Mittlere Sicherheit' },
       rel: { now: 'gerade eben', min: 'vor {n} Min.', h: 'vor {n} Std.', d: 'vor {n} T.' },
@@ -237,14 +237,14 @@
       sig: { need: 'Besoins', painPoint: 'Points de douleur', motivation: 'Motivations', objection: 'Objections', consideration: 'Critères d’achat' },
       vs: 'vs', notFound: 'Non trouvé dans les sources',
       ev: { source_checked: 'Source vérifiée', source_cited: 'Citée, non vérifiée', analysis: 'Analyse', idea: 'Idée à tester' },
-      evTip: { source_checked: 'Le passage cité a été trouvé sur une page que OrivenAI a lue pour cette recherche.', source_cited: 'Une source a été citée, mais l’affirmation n’a pas été vérifiée dans le texte de la page.', analysis: 'Raisonnement fondé sur les informations disponibles — sans source.', idea: 'Une suggestion à tester — pas un résultat mesuré.' },
+      evTip: { source_checked: 'Le passage cité a été trouvé sur une page que CHAMO a lue pour cette recherche.', source_cited: 'Une source a été citée, mais l’affirmation n’a pas été vérifiée dans le texte de la page.', analysis: 'Raisonnement fondé sur les informations disponibles — sans source.', idea: 'Une suggestion à tester — pas un résultat mesuré.' },
       showQuote: 'Afficher le passage source', supportedBy: 'Étayé par',
       addCreate: 'Ajouter à Create', added: 'Ajouté', addFull: 'Jusqu’à {n} insights',
       tray: 'Insights sélectionnés {n}/{max}', trayUse: 'Utiliser {n} insights dans Create', trayUse1: 'Utiliser 1 insight dans Create', trayClear: 'Effacer', trayRemove: 'Retirer {t}', trayHint: 'Ils apparaîtront dans Create comme contexte de recherche. Vous pourrez aussi les retirer là-bas.',
       tCreate: '{n} insight(s) de recherche ajouté(s) à Create — vérifiez avant de générer.',
-      srcIntro: 'OrivenAI a effectué {s} recherches, trouvé {r} résultats et lu {f} pages. Seuls les passages des pages lues peuvent être vérifiés.',
+      srcIntro: 'CHAMO a effectué {s} recherches, trouvé {r} résultats et lu {f} pages. Seuls les passages des pages lues peuvent être vérifiés.',
       srcRead: 'Lue', srcNotRead: 'Non lue', srcResult: 'Résultat de recherche', srcOwn: 'Votre site', srcAttached: 'Ajoutée par vous', srcUsedIn: 'Utilisée dans : {list}', srcNone: 'Aucune source web n’a pu être récupérée — tout ce rapport est de l’analyse.',
-      limits: 'Limites', assumptions: 'Hypothèses', refTools: 'Voir les publicités en direct', refNote: 'Bibliothèques publicitaires officielles — OrivenAI ne les interroge pas ; ouvrez-les pour voir les publicités actuelles.', urlErr: 'Impossible de lire {u} : {r}', siteErr: 'Votre site n’a pas pu être lu : {r}',
+      limits: 'Limites', assumptions: 'Hypothèses', refTools: 'Voir les publicités en direct', refNote: 'Bibliothèques publicitaires officielles — CHAMO ne les interroge pas ; ouvrez-les pour voir les publicités actuelles.', urlErr: 'Impossible de lire {u} : {r}', siteErr: 'Votre site n’a pas pu être lu : {r}',
       noPerf: 'Aucune donnée de performance des publicités concurrentes n’est disponible — rien ici ne dit qu’une publicité est rentable ou performante.',
       confidence: { low: 'Confiance faible', moderate: 'Confiance modérée' },
       rel: { now: 'à l’instant', min: 'il y a {n} min', h: 'il y a {n} h', d: 'il y a {n} j' },
@@ -291,14 +291,14 @@
       sig: { need: 'Necesidades', painPoint: 'Problemas', motivation: 'Motivaciones', objection: 'Objeciones', consideration: 'Criterios de compra' },
       vs: 'vs', notFound: 'No encontrado en las fuentes',
       ev: { source_checked: 'Fuente comprobada', source_cited: 'Citada, no comprobada', analysis: 'Análisis', idea: 'Idea para probar' },
-      evTip: { source_checked: 'El pasaje citado se encontró en una página que OrivenAI leyó para esta investigación.', source_cited: 'Se citó una fuente, pero la afirmación no se comprobó con el texto de la página.', analysis: 'Razonamiento basado en la información disponible — sin fuente.', idea: 'Una sugerencia para probar — no un resultado medido.' },
+      evTip: { source_checked: 'El pasaje citado se encontró en una página que CHAMO leyó para esta investigación.', source_cited: 'Se citó una fuente, pero la afirmación no se comprobó con el texto de la página.', analysis: 'Razonamiento basado en la información disponible — sin fuente.', idea: 'Una sugerencia para probar — no un resultado medido.' },
       showQuote: 'Mostrar el pasaje de la fuente', supportedBy: 'Respaldado por',
       addCreate: 'Añadir a Create', added: 'Añadido', addFull: 'Hasta {n} insights',
       tray: 'Insights seleccionados {n}/{max}', trayUse: 'Usar {n} insights en Create', trayUse1: 'Usar 1 insight en Create', trayClear: 'Borrar', trayRemove: 'Quitar {t}', trayHint: 'Aparecerán en Create como contexto de investigación. También puedes quitarlos allí.',
       tCreate: '{n} insight(s) de investigación añadido(s) a Create — revísalos antes de crear.',
-      srcIntro: 'OrivenAI hizo {s} búsquedas, encontró {r} resultados y leyó {f} páginas. Solo los pasajes de páginas leídas pueden comprobarse.',
+      srcIntro: 'CHAMO hizo {s} búsquedas, encontró {r} resultados y leyó {f} páginas. Solo los pasajes de páginas leídas pueden comprobarse.',
       srcRead: 'Leída', srcNotRead: 'No leída', srcResult: 'Resultado de búsqueda', srcOwn: 'Tu web', srcAttached: 'Añadida por ti', srcUsedIn: 'Usada en: {list}', srcNone: 'No se pudieron obtener fuentes web — todo este informe es análisis.',
-      limits: 'Limitaciones', assumptions: 'Supuestos', refTools: 'Ver anuncios en vivo tú mismo', refNote: 'Bibliotecas de anuncios oficiales — OrivenAI no las consulta; ábrelas para ver los anuncios actuales.', urlErr: 'No se pudo leer {u}: {r}', siteErr: 'No se pudo leer tu web: {r}',
+      limits: 'Limitaciones', assumptions: 'Supuestos', refTools: 'Ver anuncios en vivo tú mismo', refNote: 'Bibliotecas de anuncios oficiales — CHAMO no las consulta; ábrelas para ver los anuncios actuales.', urlErr: 'No se pudo leer {u}: {r}', siteErr: 'No se pudo leer tu web: {r}',
       noPerf: 'No hay datos de rendimiento de los anuncios de la competencia — nada aquí dice que un anuncio sea rentable o funcione bien.',
       confidence: { low: 'Confianza baja', moderate: 'Confianza moderada' },
       rel: { now: 'ahora mismo', min: 'hace {n} min', h: 'hace {n} h', d: 'hace {n} d' },
@@ -345,14 +345,14 @@
       sig: { need: 'Necessidades', painPoint: 'Dores', motivation: 'Motivações', objection: 'Objeções', consideration: 'Critérios de compra' },
       vs: 'vs', notFound: 'Não encontrado nas fontes',
       ev: { source_checked: 'Fonte conferida', source_cited: 'Citada, não conferida', analysis: 'Análise', idea: 'Ideia para testar' },
-      evTip: { source_checked: 'O trecho citado foi encontrado em uma página que a OrivenAI leu para esta pesquisa.', source_cited: 'Uma fonte foi citada, mas a afirmação não foi conferida no texto da página.', analysis: 'Raciocínio com base nas informações disponíveis — sem fonte.', idea: 'Uma sugestão para testar — não um resultado medido.' },
+      evTip: { source_checked: 'O trecho citado foi encontrado em uma página que a CHAMO leu para esta pesquisa.', source_cited: 'Uma fonte foi citada, mas a afirmação não foi conferida no texto da página.', analysis: 'Raciocínio com base nas informações disponíveis — sem fonte.', idea: 'Uma sugestão para testar — não um resultado medido.' },
       showQuote: 'Mostrar trecho da fonte', supportedBy: 'Apoiado por',
       addCreate: 'Adicionar ao Create', added: 'Adicionado', addFull: 'Até {n} insights',
       tray: 'Insights selecionados {n}/{max}', trayUse: 'Usar {n} insights no Create', trayUse1: 'Usar 1 insight no Create', trayClear: 'Limpar', trayRemove: 'Remover {t}', trayHint: 'Eles aparecem no Create como contexto de pesquisa. Você também pode removê-los lá.',
       tCreate: '{n} insight(s) de pesquisa adicionado(s) ao Create — revise antes de criar.',
-      srcIntro: 'A OrivenAI fez {s} buscas, encontrou {r} resultados e leu {f} páginas. Só trechos de páginas lidas podem ser conferidos.',
+      srcIntro: 'A CHAMO fez {s} buscas, encontrou {r} resultados e leu {f} páginas. Só trechos de páginas lidas podem ser conferidos.',
       srcRead: 'Lida', srcNotRead: 'Não lida', srcResult: 'Resultado de busca', srcOwn: 'Seu site', srcAttached: 'Adicionada por você', srcUsedIn: 'Usada em: {list}', srcNone: 'Não foi possível obter fontes da web — tudo neste relatório é análise.',
-      limits: 'Limitações', assumptions: 'Suposições', refTools: 'Veja anúncios ao vivo', refNote: 'Bibliotecas oficiais de anúncios — a OrivenAI não as consulta; abra-as para ver os anúncios atuais.', urlErr: 'Não foi possível ler {u}: {r}', siteErr: 'Não foi possível ler seu site: {r}',
+      limits: 'Limitações', assumptions: 'Suposições', refTools: 'Veja anúncios ao vivo', refNote: 'Bibliotecas oficiais de anúncios — a CHAMO não as consulta; abra-as para ver os anúncios atuais.', urlErr: 'Não foi possível ler {u}: {r}', siteErr: 'Não foi possível ler seu site: {r}',
       noPerf: 'Não há dados de desempenho dos anúncios da concorrência — nada aqui diz que um anúncio é lucrativo ou tem bom desempenho.',
       confidence: { low: 'Confiança baixa', moderate: 'Confiança moderada' },
       rel: { now: 'agora mesmo', min: 'há {n} min', h: 'há {n} h', d: 'há {n} d' },
@@ -792,7 +792,7 @@
       out.push(['risks', T('sec.risks'), riskList(r.risks)]);
       out.push(['nextSteps', T('sec.nextSteps'), r.nextSteps && r.nextSteps.length ? '<ul class="rx-bul">' + r.nextSteps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '']);
     }
-    // Version 2: OrivenAI's recommended next actions (analysis, not facts).
+    // Version 2: CHAMO's recommended next actions (analysis, not facts).
     if (r.reportVersion === 2 && r.nextSteps && r.nextSteps.length) {
       out.push(['nextActions', T('sec2.nextActions'), listItems(r.nextSteps, function (x) { return '<p><b>' + esc(x.action) + '</b></p>' + (x.why ? '<p class="rx-muted">' + esc(x.why) + '</p>' : ''); }, 'Next action', function (x) { return x.action; }), T('nextNote')]);
     }
@@ -901,7 +901,7 @@
     S.report = adaptLegacy(rep); S.reportErr = null; S.view = 'report'; S.renaming = null;
     S.picks = lsGet('picks_' + rep.reportId, {}) || {};
     lsSet('last', rep.reportId);
-    window._researchLastResult = rep; // Oriven Chat context + Control Center lineage (read-only)
+    window._researchLastResult = rep; // CHAMO Chat context + Control Center lineage (read-only)
     if (typeof window._orvSaveResearchSession === 'function') window._orvSaveResearchSession(rep);
     render(); window.scrollTo(0, 0);
     var h = document.querySelector('#rsRoot .rx-title'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (_) {} }

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   ORIVEN Workspace — product layer styles (orivenWorkspace.js).
+   CHAMO Workspace — product layer styles (orivenWorkspace.js).
 
    Principle: quiet when nothing is happening, responsive when the user
    acts. The app reads as black / off-white / lime; secondary colours
@@ -21,36 +21,36 @@
 /* Tokens live on body so var(--charcoal)/var(--muted)/... resolve against
    body.dark-mode's overrides of those app tokens. */
 body {
-  --ow-lime: #4F7A00;          /* lime that reads as text on light */
-  --ow-lime-fill: #B6FF3B;     /* Electric Lime */
+  --ow-lime: #998FB7;          /* lime that reads as text on light */
+  --ow-lime-fill: #7041C8;     /* Electric Lime */
   --ow-amber: #9A5F00;
-  --ow-coral: #C4382C;
-  --ow-blue: #2A62C0;
-  --ow-muted-tone: #8C8C8C;
-  --ow-raise: rgba(0, 0, 0, .025);
-  --ow-raise-2: rgba(0, 0, 0, .05);
-  --ow-line: var(--border, #E0DAD1);
-  --ow-ink: var(--charcoal, #18181A);
-  --ow-sub: var(--muted, #6B6B6B);
-  --ow-card: var(--surface, #FDFCFA);
+  --ow-coral: #C43D4D;
+  --ow-blue: #5B5B70;
+  --ow-muted-tone: #6E6E78;
+  --ow-raise: rgba(23, 23, 37, .014);
+  --ow-raise-2: rgba(23, 23, 37, .028);
+  --ow-line: var(--border, #171725);
+  --ow-ink: var(--charcoal, #F2F2FA);
+  --ow-sub: var(--muted, #95959E);
+  --ow-card: var(--surface, #171725);
   --ow-ease: cubic-bezier(.16, 1, .3, 1);
   --ow-press: 90ms;
   --ow-fast: 160ms;
   --ow-med: 280ms;
 }
 body.dark-mode {
-  --ow-lime: #B6FF3B;
-  --ow-amber: #F5B84A;
-  --ow-coral: #FF6B5E;
-  --ow-blue: #7CB7FF;
-  --ow-muted-tone: #5E5F5A;
-  --ow-raise: rgba(255, 255, 255, .025);
-  --ow-raise-2: rgba(255, 255, 255, .05);
-  --ow-line: rgba(255, 255, 255, .08);
-  --ow-card: #0d0e0c;
+  --ow-lime: #7041C8;
+  --ow-amber: #C77716;
+  --ow-coral: #C43D4D;
+  --ow-blue: #5B5B70;
+  --ow-muted-tone: #A9A9B2;
+  --ow-raise: rgba(23, 23, 37, .025);
+  --ow-raise-2: rgba(23, 23, 37, .05);
+  --ow-line: rgba(23, 23, 37, .08);
+  --ow-card: #FCFBFE;
 }
 
-.ow-t-live, .ow-t-ready, .ow-t-active { --tone: var(--ow-lime); }
+.ow-t-live, .ow-t-ready, .ow-t-active { --tone: #269B62; }
 .ow-t-attention { --tone: var(--ow-amber); }
 .ow-t-risk { --tone: var(--ow-coral); }
 .ow-t-info { --tone: var(--ow-blue); }
@@ -127,7 +127,7 @@ body.dark-mode {
 @keyframes owPageIn { from { opacity: 0; transform: scale(.994); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .page.active { animation: none; } }
 
-/* ══ HOME — the OrivenAI dashboard ═════════════════════════════════ */
+/* ══ HOME — the CHAMO dashboard ═════════════════════════════════ */
 /* Proportioned to the canvas: a wider working width and height-aware
    vertical rhythm, so the dashboard holds the viewport with presence
    instead of floating small in it — without forcing a scroll. */
@@ -200,7 +200,7 @@ body.dark-mode {
 .ow-row:hover .ow-row-act { color: var(--ow-ink); }
 .ow-row:hover .ow-row-act span { transform: translateX(2px); }
 .ow-row-state { font-size: 12px; color: var(--ow-sub); white-space: nowrap; flex-shrink: 0; }
-.ow-row-state.ow-t-live, .ow-row-state.ow-t-ready { color: var(--ow-lime); }
+.ow-row-state.ow-t-live, .ow-row-state.ow-t-ready { color: #1F7F50; }
 .ow-row-state.ow-t-attention { color: var(--ow-amber); }
 .ow-row-state.ow-t-risk { color: var(--ow-coral); }
 .ow-row-go { color: var(--ow-sub); flex-shrink: 0; transition: transform var(--ow-fast) var(--ow-ease), color var(--ow-fast); }
@@ -254,12 +254,12 @@ body.dark-mode {
 .ow-cpick-pop {
   position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; width: 340px; max-width: calc(100vw - 32px);
   border-radius: 14px; border: 1px solid var(--ow-line); background: var(--ow-card);
-  box-shadow: 0 18px 48px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.25);
+  box-shadow: 0 18px 48px rgba(23, 23, 37, .248), 0 2px 8px rgba(23, 23, 37, .138);
   opacity: 0; transform: translateY(-4px) scale(.985); transform-origin: top left;
   transition: opacity var(--ow-fast) ease, transform var(--ow-fast) var(--ow-ease);
   overflow: hidden;
 }
-body:not(.dark-mode) .ow-cpick-pop { box-shadow: 0 18px 48px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.06); }
+body:not(.dark-mode) .ow-cpick-pop { box-shadow: 0 18px 48px rgba(23, 23, 37, .077), 0 2px 8px rgba(23, 23, 37, .033); }
 .ow-cpick-pop.is-open { opacity: 1; transform: none; }
 .ow-cpick-search { padding: 10px 10px 6px; }
 .ow-cpick-search input {
@@ -342,9 +342,9 @@ body:not(.dark-mode) .ow-cpick-pop { box-shadow: 0 18px 48px rgba(0,0,0,.14), 0 
 
 /* Sticky Build row: opaque, so nothing is ever read through it. */
 body.dark-mode .cr2-gen-row {
-  background-color: var(--bg, #070707);
-  background-image: linear-gradient(rgba(255,255,255,.02), rgba(255,255,255,.02));
-  border-top: 1px solid rgba(255,255,255,.07);
+  background-color: var(--bg, #FCFBFE);
+  background-image: linear-gradient(rgba(23, 23, 37, .02), rgba(23, 23, 37, .02));
+  border-top: 1px solid rgba(23, 23, 37, .07);
 }
 .cr2-gen-row { z-index: 3; border-top: 1px solid var(--ow-line); }
 .cr2-advanced-group:not([style*="none"]) { animation: owEnter .3s var(--ow-ease) both; }
@@ -397,7 +397,7 @@ body.dark-mode #page-create.active::before {
 
 /* ══ BUSINESS — the six cards, more tactile (composition unchanged) ═ */
 .bic-card { transition: transform var(--ow-med) var(--ow-ease), box-shadow var(--ow-med) var(--ow-ease), border-color var(--ow-fast), background-color var(--ow-fast); }
-.bic-card:hover { transform: translateY(-3px) scale(1.006); box-shadow: 0 14px 32px rgba(0,0,0,.32); background-color: rgba(255,255,255,.028); }
+.bic-card:hover { transform: translateY(-3px) scale(1.006); box-shadow: 0 14px 32px rgba(23, 23, 37, .176); background-color: rgba(23, 23, 37, .028); }
 .bic-card:active { transform: translateY(-1px) scale(.995); transition-duration: var(--ow-press); }
 .bic-card-icon { transition: transform var(--ow-med) var(--ow-ease), filter var(--ow-med); }
 .bic-card:hover .bic-card-icon { transform: translateY(-1px) scale(1.08); filter: drop-shadow(0 0 6px currentColor); }
@@ -554,8 +554,8 @@ body.dark-mode #page-create.active::before {
    that bar instead of being positioned against the page (which put it
    mid-header on Campaigns). Controls sit below dialogs/sheets (z 1000+). */
 @media (max-width: 1024px) {
-  body { --ow-bar-bg: rgb(246, 243, 238); }
-  body.dark-mode { --ow-bar-bg: rgb(7, 7, 7); }
+  body { --ow-bar-bg: #171725; }
+  body.dark-mode { --ow-bar-bg: #FCFBFE; }
   body::before {
     content: ''; position: fixed; left: 0; right: 0; top: 0; height: 68px; z-index: 900;
     background: var(--ow-bar-bg); border-bottom: 1px solid var(--ow-line);

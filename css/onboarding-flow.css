@@ -7,11 +7,11 @@
 html.onx-lock, html.onx-lock body { overflow: hidden; }
 
 .onx {
-  --ink: #0B0C0A; --ink-2: #0F110E; --surface: #141612; --raised: #1C1F1A;
-  --line: #262A23; --line-strong: #3A3F35; --line-input: #6A7064;
-  --text: #ECEEE6; --text-2: #A6AA9F; --text-3: #7A7F73;
-  --volt: #EAFD13; --on-volt: #0B0C0A; --volt-soft: rgba(234, 253, 19, .08); --volt-line: rgba(234, 253, 19, .55);
-  --warn: #FFB38A;
+  --ink: #FCFBFE; --ink-2: #F2F2FA; --surface: #F2F2FA; --raised: #F2F2FA;
+  --line: #E6E5ED; --line-strong: #D8D8DE; --line-input: #91919A;
+  --text: #171725; --text-2: #4F4F5A; --text-3: #7E7E88;
+  --volt: #7041C8; --on-volt: #FCFBFE; --volt-soft: rgba(112, 65, 200, .08); --volt-line: rgba(112, 65, 200, .55);
+  --warn: #C77716;
   --font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --serif: 'Instrument Serif', Georgia, serif;
@@ -32,7 +32,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 
 /* ── Dot field: fixed behind the content, only on its screens ─────── */
 .onx-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none;
-  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 42%, #000 20%, transparent 78%); mask-image: radial-gradient(ellipse 75% 80% at 50% 42%, #000 20%, transparent 78%); }
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 42%, #FCFBFE 20%, transparent 78%); mask-image: radial-gradient(ellipse 75% 80% at 50% 42%, #FCFBFE 20%, transparent 78%); }
 .onx.has-field .onx-field { display: block; }
 .onx-field__c { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1s ease; }
 .onx-field__c.is-on { opacity: 1; }
@@ -40,7 +40,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 
 /* ── Top bar ─────────────────────────────────────────────────────── */
 .onx-top { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
-  padding: 14px var(--gut); background: linear-gradient(var(--ink) 70%, rgba(11, 12, 10, 0)); }
+  padding: 14px var(--gut); background: linear-gradient(var(--ink) 70%, rgba(23, 23, 37, 0)); }
 .onx-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
 .onx-brand img { width: 28px; height: 28px; }
 .onx-progress { display: flex; align-items: center; gap: 4px; }
@@ -50,7 +50,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 .onx-progress b { margin-left: 12px; font: 500 12px/1 var(--mono); color: var(--text-2); letter-spacing: .04em; white-space: nowrap; }
 .onx-progress b span { color: var(--text-3); }
 .onx-save { justify-self: end; font: 400 12px/1 var(--mono); color: var(--text-3); min-height: 12px; }
-.onx-save[data-state="error"] { color: var(--warn); }
+.onx-save[data-state="error"] { color: #A86210; }
 
 /* ── Main column ─────────────────────────────────────────────────── */
 .onx-main { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(24px, 5vh, 56px) var(--gut) 72px; outline: none;
@@ -77,7 +77,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
   min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; white-space: nowrap;
   transition: background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease); }
 .onx-btn svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
-.onx-btn--primary { background: var(--volt); color: var(--on-volt); font-weight: 600; box-shadow: 0 10px 32px -16px rgba(234, 253, 19, .6); }
+.onx-btn--primary { background: var(--volt); color: var(--on-volt); font-weight: 600; box-shadow: 0 10px 32px -16px rgba(112, 65, 200, .6); }
 .onx-btn--primary:hover:not(:disabled) svg { transform: translateX(3px); }
 .onx-btn--primary:hover:not(:disabled) { transform: translateY(-1px); }
 .onx-btn--lg { min-height: 52px; padding: 0 26px; font-size: 16px; }
@@ -107,11 +107,11 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
   color: var(--text); font: 400 16px/1.4 var(--font); transition: border-color .15s var(--ease), background .15s var(--ease); }
 .onx-input::placeholder { color: var(--text-3); }
 .onx-input:hover { border-color: var(--text-3); }
-.onx-input:focus { outline: none; border-color: var(--volt); background: var(--ink-2); box-shadow: 0 0 0 3px rgba(234, 253, 19, .12); }
+.onx-input:focus { outline: none; border-color: var(--volt); background: var(--ink-2); box-shadow: 0 0 0 3px rgba(112, 65, 200, .12); }
 .onx-input--area { resize: vertical; min-height: 84px; }
 .onx-input[aria-invalid="true"], .onx-choices[aria-invalid="true"] { border-color: var(--warn); }
 .onx-choices[aria-invalid="true"] { border-radius: var(--r-s); outline: 1px dashed var(--warn); outline-offset: 6px; }
-.onx-err { margin: 6px 0 0; font-size: 14px; color: var(--warn); min-height: 0; }
+.onx-err { margin: 6px 0 0; font-size: 14px; color: #A86210; min-height: 0; }
 .onx-err:empty { display: none; }
 .onx-other { margin-top: 10px; }
 .onx-other[hidden] { display: none; }
@@ -121,7 +121,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 .onx-group__t { margin: 0 0 18px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
 .onx-site__m { margin: 10px 0 0; font-size: 14px; color: var(--text-2); display: flex; gap: 8px; align-items: flex-start; justify-content: center; text-align: left; }
 .onx-site__m.is-ok { color: var(--text); }
-.onx-site__m.is-ok::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--volt); }
+.onx-site__m.is-ok::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #269B62; }
 
 /* Choices: chips (default), segmented row, cards, a grid and a ladder. */
 .onx-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -194,7 +194,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 .onx-asst__grid { display: grid; grid-template-columns: minmax(240px, 300px) 1fr; gap: 28px; margin-top: 32px; align-items: start; }
 .onx-asst__list { display: flex; flex-direction: column; gap: 6px; }
 .onx-agent { appearance: none; display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left;
-  padding: 12px 14px; min-height: 60px; border-radius: var(--r-m); border: 1px solid var(--line); background: rgba(20, 22, 18, .82); color: var(--text); cursor: pointer;
+  padding: 12px 14px; min-height: 60px; border-radius: var(--r-m); border: 1px solid var(--line); background: rgba(242, 242, 250, .82); color: var(--text); cursor: pointer;
   transition: border-color .18s var(--ease), background .18s var(--ease); }
 .onx-agent .onx-glyph { grid-row: 1 / 3; width: 32px; height: 32px; fill: var(--ac); }
 .onx-agent__n { font-weight: 600; font-size: 16px; }
@@ -202,7 +202,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 .onx-agent:hover { border-color: var(--line-strong); }
 .onx-agent[aria-checked="true"] { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 9%, var(--surface)); }
 .onx-asst__card { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 28px; padding: 28px; border-radius: var(--r-l); border: 1px solid var(--line);
-  background: rgba(15, 17, 14, .9); align-items: center; min-height: 340px; }
+  background: rgba(242, 242, 250, .9); align-items: center; min-height: 340px; }
 .onx-asst__stage { position: relative; aspect-ratio: 1; width: 100%; }
 .onx-creature { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
 .onx-creature.is-on { opacity: 1; }
@@ -233,7 +233,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 /* ── Analysis ────────────────────────────────────────────────────── */
 .onx-analyze { max-width: 640px; min-height: calc(100vh - 170px); display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .onx-inputs { list-style: none; margin: 28px 0; padding: 0; border-top: 1px solid var(--line); }
-.onx-inputs li { text-align: left; display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); background: rgba(11, 12, 10, .72); }
+.onx-inputs li { text-align: left; display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); background: rgba(252, 251, 254, .72); }
 .onx-inputs b { font: 500 12px/1.6 var(--mono); color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; }
 .onx-inputs span { color: var(--text); }
 .onx-status { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--text); font-weight: 500; }
@@ -253,12 +253,12 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 .onx-pay { max-width: 1180px; }
 .onx-pay__head { max-width: 720px; margin: 0 auto; text-align: center; }
 /* A payment still being processed after the silent check (js/onboardingFlow.js checkAccess): plain text, no banner. */
-.onx-pay__note { max-width: 640px; margin: 16px auto 0; text-align: center; font-size: 14px; line-height: 1.5; color: var(--text-2, rgba(255,255,255,.7)); }
+.onx-pay__note { max-width: 640px; margin: 16px auto 0; text-align: center; font-size: 14px; line-height: 1.5; color: var(--text-2, rgba(23, 23, 37, .7)); }
 .onx-pay__note[hidden] { display: none; }
 .onx-plans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 12px; row-gap: 0; margin-top: 32px; }
 .onx-plan { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; align-items: start; margin-bottom: 12px;
   padding: 16px 18px 18px; border-radius: var(--r-l); border: 1px solid var(--line); background: var(--surface); text-align: left; }
-.onx-plan.is-featured { border-color: var(--volt-line); background: linear-gradient(180deg, rgba(234, 253, 19, .06), var(--surface) 60%); }
+.onx-plan.is-featured { border-color: var(--volt-line); background: linear-gradient(180deg, rgba(112, 65, 200, .06), var(--surface) 60%); }
 .onx-plan__badge { justify-self: start; min-height: 20px; margin: 0 0 12px; padding: 3px 8px; border-radius: 4px; font: 600 11px/14px var(--mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 .onx-plan.has-badge .onx-plan__badge { background: var(--volt); color: var(--on-volt); }
 .onx-plan:not(.has-badge) .onx-plan__badge { visibility: hidden; }
@@ -323,13 +323,13 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 }
 
 /* The plan chosen on the public pricing page (js/plans.js orvRememberPlanChoice). */
-.onx-plan.is-chosen { box-shadow: 0 0 0 2px #EAFD13; }
+.onx-plan.is-chosen { box-shadow: 0 0 0 2px #7041C8; }
 
 /* Signed in, the server is deciding where this account goes (js/auth.js
    _orvEntryState): the sign-in screen shows a spinner instead of its form —
    never the app, never the form of a session that already exists. */
 html.orv-routing #authOverlay > :not(:first-child) { visibility: hidden; }
-html.orv-routing #authOverlay::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .18); border-top-color: #EAFD13; animation: orv-routing-spin .8s linear infinite; }
+html.orv-routing #authOverlay::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid rgba(23, 23, 37, .18); border-top-color: #7041C8; animation: orv-routing-spin .8s linear infinite; }
 @keyframes orv-routing-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { html.orv-routing #authOverlay::after { animation-duration: 2.4s; } }
 
@@ -342,7 +342,7 @@ html.orv-routing #authOverlay::after { content: ''; position: absolute; left: 50
 .onx-pv__steps li { position: relative; padding-left: 28px; color: var(--text-3); font-size: 15px; }
 .onx-pv__steps li::before { content: ''; position: absolute; left: 0; top: 3px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
 .onx-pv__steps li.is-done { color: var(--text-2); }
-.onx-pv__steps li.is-done::before { background: var(--volt); border-color: var(--volt); }
+.onx-pv__steps li.is-done::before { background: #269B62; border-color: #269B62; }
 .onx-pv__steps li.is-active { color: var(--text); }
 .onx-pv__steps li.is-active::before { border-color: var(--volt); border-right-color: transparent; animation: onxPvSpin 1s linear infinite; }
 @keyframes onxPvSpin { to { transform: rotate(360deg); } }

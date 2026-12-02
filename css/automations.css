@@ -3,9 +3,9 @@
    Theme tokens only (--surface, --border, --charcoal, --muted, --green),
    so light and dark both work from the same rules.
    ════════════════════════════════════════════════════════════════ */
-.atm-wrap { --au-ok: #1f8a4c; --au-warn: #a86400; --au-bad: #c0392b; --au-soft: color-mix(in srgb, var(--charcoal) 5%, transparent);
+.atm-wrap { --au-ok: #269B62; --au-warn: #C77716; --au-bad: #C43D4D; --au-soft: color-mix(in srgb, var(--charcoal) 5%, transparent);
   max-width: min(var(--orv-page-maxw, 1440px), 1400px); margin: 0 auto; padding: var(--orv-page-top, 28px) 24px 64px; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 18px; color: var(--charcoal); }
-body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-warn: #f0b04a; --au-bad: #ff7b6b; }
+body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #269B62; --au-warn: #C77716; --au-bad: #C43D4D; }
 
 .atm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .atm-head-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 640px; }
@@ -21,11 +21,11 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 
 .atm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: background .14s, border-color .14s, opacity .14s; white-space: nowrap; }
 .atm-btn:disabled { opacity: .55; cursor: default; }
-.atm-btn-primary { background: var(--green); color: #0a0a0a; }
+.atm-btn-primary { background: var(--green); color: #FCFBFE; }
 .atm-btn-primary:hover:not(:disabled) { background: var(--gm, var(--green)); }
 .atm-btn-ghost { background: var(--surface); color: var(--charcoal); border-color: var(--border); }
 .atm-btn-ghost:hover:not(:disabled) { border-color: var(--b2, var(--border)); background: var(--au-soft); }
-.atm-btn-ghost[aria-pressed="true"] { border-color: var(--au-warn); color: var(--au-warn); }
+.atm-btn-ghost[aria-pressed="true"] { border-color: var(--au-warn); color: #A86210; }
 .atm-icon-btn { width: 36px; padding: 0; }
 .atm-link { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--charcoal); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; cursor: pointer; }
 .atm-link:hover { text-decoration-color: currentColor; }
@@ -39,7 +39,7 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 .atm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .atm-h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.005em; color: var(--charcoal); }
 .atm-muted { color: var(--muted); }
-.atm-warn { color: var(--au-warn); }
+.atm-warn { color: #A86210; }
 .atm-note { margin: 0; font-size: 13px; color: var(--muted); }
 .atm-hint { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 .atm-loading { align-items: center; justify-content: center; min-height: 160px; }
@@ -58,8 +58,8 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 .atm-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .atm-tile-v { font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .atm-tile-l { font-size: 12px; color: var(--muted); line-height: 1.3; }
-.atm-tile.is-live .atm-tile-v { color: var(--au-ok); }
-.atm-tile.is-warn .atm-tile-v { color: var(--au-warn); }
+.atm-tile.is-live .atm-tile-v { color: #1F7F50; }
+.atm-tile.is-warn .atm-tile-v { color: #A86210; }
 .atm-tile.is-bad .atm-tile-v { color: var(--au-bad); }
 
 /* Overview: main column (what happened / needs you) + operational rail. */
@@ -83,8 +83,8 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 .atm-appr-act { display: flex; gap: 8px; flex-shrink: 0; }
 
 .atm-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; background: var(--au-soft); color: var(--charcoal); }
-.atm-badge.is-live { background: color-mix(in srgb, var(--au-ok) 14%, transparent); color: var(--au-ok); }
-.atm-badge.is-warn { background: color-mix(in srgb, var(--au-warn) 14%, transparent); color: var(--au-warn); }
+.atm-badge.is-live { background: color-mix(in srgb, var(--au-ok) 14%, transparent); color: #1F7F50; }
+.atm-badge.is-warn { background: color-mix(in srgb, var(--au-warn) 14%, transparent); color: #A86210; }
 .atm-badge.is-bad { background: color-mix(in srgb, var(--au-bad) 14%, transparent); color: var(--au-bad); }
 .atm-badge.is-muted { color: var(--muted); }
 .atm-badge.is-outline { background: transparent; border: 1px solid var(--border); }
@@ -103,7 +103,7 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 .atm-switch { position: relative; display: inline-flex; flex-shrink: 0; cursor: pointer; }
 .atm-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .atm-switch span { width: 36px; height: 20px; border-radius: 999px; background: var(--border); position: relative; transition: background .16s; }
-.atm-switch span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .16s; }
+.atm-switch span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(23, 23, 37, .138); transition: transform .16s; }
 .atm-switch input:checked + span { background: var(--au-ok); }
 .atm-switch input:checked + span::after { transform: translateX(16px); }
 .atm-switch input:disabled + span { opacity: .5; }
@@ -126,7 +126,7 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 .atm-chip.is-on { background: var(--charcoal); color: var(--surface); border-color: var(--charcoal); }
 
 /* ── Modal (builder, settings, history) ─────────────────────────── */
-.atm-overlay .atm-modal-panel { max-width: 560px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 24px 72px rgba(0,0,0,.18); color: var(--charcoal); }
+.atm-overlay .atm-modal-panel { max-width: 560px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 24px 72px rgba(23, 23, 37, .099); color: var(--charcoal); }
 .atm-overlay .atm-modal-panel.is-wide { max-width: 720px; }
 .atm-overlay .intel-mon-topbar { border-bottom-color: var(--border); }
 .atm-overlay .intel-mon-topbar-title { color: var(--charcoal); font-size: 15px; }
@@ -134,7 +134,7 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 .atm-overlay .intel-mon-close-btn:hover { background: var(--au-soft); color: var(--charcoal); }
 .atm-modal-body { padding: 18px 22px 22px; overflow-y: auto; max-height: calc(100vh - 120px); display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
 .atm-modal-body .atm-acts { margin-top: 4px; }
-.atm-overlay { --au-soft: color-mix(in srgb, var(--charcoal) 5%, transparent); --au-ok: #1f8a4c; --au-warn: #a86400; --au-bad: #c0392b; }
+.atm-overlay { --au-soft: color-mix(in srgb, var(--charcoal) 5%, transparent); --au-ok: #269B62; --au-warn: #C77716; --au-bad: #C43D4D; }
 
 .atm-builder { display: flex; flex-direction: column; gap: 18px; }
 .atm-sec { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -266,5 +266,5 @@ body.dark-mode .atm-wrap, body.dark-mode .atm-overlay { --au-ok: #5fd68f; --au-w
 /* Toned tiles keep their own text colours (the tone sets them). */
 .atm-tile[class*="og-tone"] .atm-tile-v { color: var(--charcoal) !important; }
 .atm-tile[class*="og-tone"] .atm-tile-l { color: var(--muted) !important; }
-.og-tone-deep .atm-facts dt { color: rgba(234, 246, 226, .6); }
-.og-tone-deep .atm-facts dd, .og-tone-deep .atm-facts dd * { color: #EEF8E8; }
+.og-tone-deep .atm-facts dt { color: rgba(23, 23, 37, .78); }
+.og-tone-deep .atm-facts dd, .og-tone-deep .atm-facts dd * { color: #171725; }

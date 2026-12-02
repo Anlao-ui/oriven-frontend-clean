@@ -1,6 +1,6 @@
 // Blog post — originally published 13 July 2026 (short modal post).
 // Rewritten at the SAME URL (/blog/why-we-built-oriven): the problem
-// OrivenAI addresses and the principles behind it. Intent: branded /
+// CHAMO addresses and the principles behind it. Intent: branded /
 // story. Links to the practical guides instead of repeating them.
 const F = require('../facts');
 module.exports = {
@@ -9,20 +9,20 @@ module.exports = {
   datePublished: '2026-07-13',
   dateModified: '2026-11-08',
   readMinutes: 8,
-  title: 'Why We Built OrivenAI: No More Tool Sprawl | OrivenAI Blog',
-  ogTitle: 'Why we built OrivenAI',
-  description: 'Why we built OrivenAI: small teams juggle separate tools to research, create, launch and watch ads. The problem we saw and the principles we follow.',
-  crumb: 'Why we built OrivenAI',
+  title: 'Why We Built CHAMO: No More Tool Sprawl | CHAMO Blog',
+  ogTitle: 'Why we built CHAMO',
+  description: 'Why we built CHAMO: small teams juggle separate tools to research, create, launch and watch ads. The problem we saw and the principles we follow.',
+  crumb: 'Why we built CHAMO',
   teaser: 'The problem we saw, and the principles behind the product.',
   breadcrumbs: [{ name: 'Blog', path: '/blog' }],
   eyebrow: 'Blog · Company',
-  h1: 'Why we built OrivenAI',
-  about: 'The story behind OrivenAI',
+  h1: 'Why we built CHAMO',
+  about: 'The story behind CHAMO',
   body: `
 <p class="sp-note">Updated in November 2026.</p>
 
 <p>Running ads as a small team means doing a specialist’s job in between everything else. You research the market in one place, write copy in another, design creative in a third, set up campaigns in each ad platform’s own manager, and check results in yet another set of dashboards. Every switch costs time, and every tool knows only a slice of your business.</p>
-<p>We built OrivenAI because we kept seeing the same problems in that setup, and believed they could be solved in one workspace.</p>
+<p>We built CHAMO because we kept seeing the same problems in that setup, and believed they could be solved in one workspace.</p>
 
 <h2>The problems we kept seeing</h2>
 <h3>Every tool starts from zero</h3>
@@ -47,7 +47,7 @@ module.exports = {
 </table></div>
 <p>Platforms change these rules, so check the current numbers in our <a href="/learn/ad-character-limits/">ad character limits guide</a> before relying on them. That’s four setups, four sets of creative and four dashboards for one idea, before anyone has looked at whether it worked. A specialist can do that. Someone who also runs the business usually picks one platform and leaves the rest, or copies one version everywhere and gets weaker ads. That was the gap we wanted to close.</p>
 
-<h2>The principles behind OrivenAI</h2>
+<h2>The principles behind CHAMO</h2>
 <ul>
   <li><strong>One business profile, used everywhere.</strong> You describe your business once in Control Center, and Research, Create and every other step build on it.</li>
   <li><strong>Respect each platform’s structure.</strong> Create builds campaigns the way each ad platform expects, instead of forcing one format on all of them.</li>
@@ -68,7 +68,7 @@ module.exports = {
 </ul>
 
 <h2>Who it’s for</h2>
-<p>OrivenAI is for small businesses, founders and marketers who run their own ads and want one workspace for the whole process: research, creative, launch, results and routine decisions. It isn’t trying to replace your analytics tool or every specialist tool an agency might use; it’s trying to make the core loop of advertising faster and calmer for small teams.</p>
+<p>CHAMO is for small businesses, founders and marketers who run their own ads and want one workspace for the whole process: research, creative, launch, results and routine decisions. It isn’t trying to replace your analytics tool or every specialist tool an agency might use; it’s trying to make the core loop of advertising faster and calmer for small teams.</p>
 <p>It’s probably not the right fit if you have a dedicated media buyer who needs every advanced setting, if you need reporting that merges all your platforms into one attribution model, or if you want software that runs your ads with nobody checking them.</p>
 
 <h2>How to judge whether we’re keeping to this</h2>
@@ -82,7 +82,7 @@ module.exports = {
 <p>If any of these doesn’t hold, we want to know.</p>
 
 <h2>Where we are now</h2>
-<p>OrivenAI supports Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads today. You can read what each part does in <a href="/blog/what-you-can-do-with-oriven">What you can do with OrivenAI</a>, or learn more about the category in <a href="/learn/what-is-an-ai-advertising-platform/">What is an AI advertising platform?</a> If you have feedback, we’d like to hear it at <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</p>`,
+<p>CHAMO supports Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads today. You can read what each part does in <a href="/blog/what-you-can-do-with-oriven">What you can do with CHAMO</a>, or learn more about the category in <a href="/learn/what-is-an-ai-advertising-platform/">What is an AI advertising platform?</a> If you have feedback, we’d like to hear it at <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</p>`,
   faq: [],
   related: ['/blog/what-you-can-do-with-oriven', '/blog/oriven-ai-is-now-live', '/learn/how-to-manage-multiple-ad-platforms/'],
   relatedTitle: 'Read next',

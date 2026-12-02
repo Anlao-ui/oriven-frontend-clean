@@ -89,19 +89,19 @@ function _pwActionCopy(ctx){
     return {
       title: "You’re ready to research your market.",
       sub: noAccess
-        ? "Research is part of every OrivenAI plan. Each investigation uses " + C.research + " credits. Your question is saved."
+        ? "Research is part of every CHAMO plan. Each investigation uses " + C.research + " credits. Your question is saved."
         : "Each investigation uses " + C.research + " credits" + have + ". Your question is saved."
     };
   }
   if(ctx.action === "image"){
     return { title: "You’re ready to create your ad.",
       sub: noAccess
-        ? "Ad images are part of every OrivenAI plan; each uses " + C.imageAd + " credits. Your campaign and brief are saved."
+        ? "Ad images are part of every CHAMO plan; each uses " + C.imageAd + " credits. Your campaign and brief are saved."
         : "Rendering an ad image uses " + C.imageAd + " credits" + have + ". Your campaign and brief are saved." };
   }
   if(noAccess){
     return { title: "You’re ready to create your ad.",
-      sub: "Creating ads is part of every OrivenAI plan. Choose how long you want access; nothing renews automatically. Your brief is saved." };
+      sub: "Creating ads is part of every CHAMO plan. Choose how long you want access; nothing renews automatically. Your brief is saved." };
   }
   return { title: "You’re ready to create your ad.",
     sub: "Building a campaign uses " + C.campaign + " credits" + have + ". Your brief is saved." };
@@ -165,9 +165,9 @@ window.openActionPaywall = openActionPaywall;
 //   first ad; it is kept so an old saved stage still opens the plans.)
 // ════════════════════════════════════════════════════════════════
 var _PW_ONBOARDING_COPY = {
-  create:   { eyebrow: "Your first ad",   title: "Choose how long you want OrivenAI.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
-  explore:  { eyebrow: "Your workspace",  title: "Choose how long you want OrivenAI.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
-  first_ad: { eyebrow: "Your first ad",   title: "Choose how long you want OrivenAI.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." }
+  create:   { eyebrow: "Your first ad",   title: "Choose how long you want CHAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
+  explore:  { eyebrow: "Your workspace",  title: "Choose how long you want CHAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
+  first_ad: { eyebrow: "Your first ad",   title: "Choose how long you want CHAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." }
 };
 
 function openOnboardingPlans(goal){
@@ -387,8 +387,8 @@ function _spBuildProgress(){
   if(listEl){
     listEl.innerHTML = items.map(function(item){
       var ico = item.done
-        ? '<svg viewBox="0 0 16 16" fill="none" stroke="#B7FF2A" stroke-width="2.2"><polyline points="2,8.5 6,12.5 14,4"/></svg>'
-        : '<svg viewBox="0 0 16 16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"><rect x="4.5" y="7" width="7" height="6.5" rx="1.2"/><path d="M6 7V5.5a2 2 0 0 1 4 0V7" stroke-linecap="round"/></svg>';
+        ? '<svg viewBox="0 0 16 16" fill="none" stroke="#7041C8" stroke-width="2.2"><polyline points="2,8.5 6,12.5 14,4"/></svg>'
+        : '<svg viewBox="0 0 16 16" fill="none" stroke="rgba(23, 23, 37, .28)" stroke-width="1.5"><rect x="4.5" y="7" width="7" height="6.5" rx="1.2"/><path d="M6 7V5.5a2 2 0 0 1 4 0V7" stroke-linecap="round"/></svg>';
       return '<div class="sp-progress-item ' + (item.done ? 'sp-done' : 'sp-locked') + '">'
         + '<span class="sp-item-icon">' + ico + '</span>'
         + '<span class="sp-item-label">' + item.label + '</span>'

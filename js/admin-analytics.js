@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI owner analytics (/admin/). Signed-in session from Supabase
+   CHAMO owner analytics (/admin/). Signed-in session from Supabase
    (js/supabase.js); the server decides who is an admin and returns only
    aggregates. Nothing here is a security boundary — it only renders.
 
@@ -82,7 +82,7 @@
   function render() {
     var d = state.data, w = d.website || {}, reg = d.registrations, act = d.activation, sub = d.subscriptions, fun = d.funnel, tr = d.tracking || {}, sys = d.system || {};
     var siteOk = w.status === 'ok';
-    var top = '<div class="ad-top"><div><a class="ad-brand" href="/"><img src="/assets/orivenlogo-256.webp" alt=""><span>OrivenAI</span><small>Owner analytics</small></a>' +
+    var top = '<div class="ad-top"><div><a class="ad-brand" href="/"><img src="/assets/chamo/chamo-mascot.svg" alt=""><span>CHAMO</span><small>Owner analytics</small></a>' +
       '<p class="ad-sub">' + esc(day(d.range.from)) + ' – ' + esc(day(d.range.to)) + ' · generated ' + esc(new Date(d.generatedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '</p></div>' +
       '<div class="ad-filters"><div class="ad-seg" role="group" aria-label="Date range">' + ['7', '30', '90'].map(function (n) { return '<button type="button" data-days="' + n + '" aria-pressed="' + (!state.from && state.days === n) + '">Last ' + n + ' days</button>'; }).join('') + '</div>' +
       '<form class="ad-custom' + (state.from ? ' is-active' : '') + '" id="adCustom"><label>From <input type="date" name="from" value="' + esc(state.from || d.range.from.slice(0, 10)) + '" required></label><label>To <input type="date" name="to" value="' + esc(state.to || d.range.to.slice(0, 10)) + '" required></label><button type="submit" aria-pressed="' + !!state.from + '">Apply</button></form>' +
@@ -96,7 +96,7 @@
         card('Visits from Google search', fmt(((w.channels || []).find(function (c) { return c.channel === 'google_organic'; }) || { entries: 0 }).entries), 'Entries from google.*') +
         card('Visits from LinkedIn', fmt(((w.channels || []).filter(function (c) { return /^linkedin/.test(c.channel); }).reduce(function (n, c) { return n + c.entries; }, 0))), 'Organic and ads') +
         '</div><div class="ad-grid-2" style="margin-top:12px">' +
-        '<div class="ad-card"><h3>Visitors per day</h3>' + chart(w.daily, 'visitors', 'Visitors', '#B7FF2A') + '</div>' +
+        '<div class="ad-card"><h3>Visitors per day</h3>' + chart(w.daily, 'visitors', 'Visitors', '#7041C8') + '</div>' +
         '<div class="ad-card"><h3>Traffic sources (entries)</h3>' + bars(w.channels, function (r) { return chName(r.channel); }, 'entries') + '</div>' +
         '<div class="ad-card"><h3>Top landing pages</h3>' + table(w.landingPages, [{ key: 'path', label: 'Page' }, { key: 'entries', label: 'Entries', n: 1 }]) + '</div>' +
         '<div class="ad-card"><h3>Referring sites</h3>' + table(w.referrers, [{ key: 'host', label: 'Site' }, { key: 'entries', label: 'Entries', n: 1 }]) + '</div>' +
@@ -109,7 +109,7 @@
       card('Signup starts (site)', siteOk ? fmt(w.signupStarts) : '<span class="ad-missing">—</span>', siteOk ? 'Signup form submissions on the website' : 'Not tracked yet') +
       '</div><div class="ad-grid-2" style="margin-top:12px"><div class="ad-card"><h3>Signups by marketing source</h3>' +
       bars(Object.keys(reg.byChannel).map(function (k) { return { k: k, n: reg.byChannel[k] }; }).sort(function (a, b) { return b.n - a.n; }), function (r) { return chName(r.k); }, 'n') +
-      '</div><div class="ad-card"><h3>Signups per day</h3>' + chart(reg.daily, 'signups', 'Signups', '#7DB8FF') + '</div></div></div>';
+      '</div><div class="ad-card"><h3>Signups per day</h3>' + chart(reg.daily, 'signups', 'Signups', '#5B5B70') + '</div></div></div>';
 
     var fa = act.freeFirstAd || {};
     var acti = '<div class="ad-section"><h2>Product activation ' + coverage(tr.eventsSince) + '</h2><div class="ad-grid">' +
@@ -136,7 +136,7 @@
 
     var steps = fun.steps, first = steps[0].value || 0;
     var funnel = '<div class="ad-section"><h2>Conversion funnel <span class="ad-pill">Cohort: signups in this range</span></h2><div class="ad-card"><div class="ad-funnel">' +
-      (fun.visitors != null ? '<div class="ad-fstep"><div class="lbl">Visitors<small>Website, same range (separate population)</small></div><div class="ad-fbar"><div style="width:100%;background:#2a2a2a"></div></div><div class="ad-fval"><b>' + fmt(fun.visitors) + '</b><small>' + (fun.visitorsToSignups != null ? pct(fun.visitorsToSignups) + ' signed up (ratio, estimate)' : '') + '</small></div></div>' : '') +
+      (fun.visitors != null ? '<div class="ad-fstep"><div class="lbl">Visitors<small>Website, same range (separate population)</small></div><div class="ad-fbar"><div style="width:100%;background:#E6E5ED"></div></div><div class="ad-fval"><b>' + fmt(fun.visitors) + '</b><small>' + (fun.visitorsToSignups != null ? pct(fun.visitorsToSignups) + ' signed up (ratio, estimate)' : '') + '</small></div></div>' : '') +
       steps.map(function (st, i) {
         var base = i === 0 ? null : (st.base != null ? st.base : steps[i - 1].value);
         var r = i === 0 ? null : (base ? Math.round(st.value / base * 1000) / 10 : null);
@@ -174,8 +174,8 @@
   // request never fails silently: the error is shown and the selection goes
   // back to the range of the numbers still on screen.
   var seq = 0, inflight = null, shown = null;
-  var SIGN_IN = ['Sign in first', 'Owner analytics is only available to the OrivenAI owner. Sign in with the owner account, then come back to this page.', { href: '/login', label: 'Sign in' }];
-  var NOT_ADMIN = ['Not authorized', 'This page is only for the OrivenAI owner.', { href: '/app', label: 'Back to OrivenAI' }];
+  var SIGN_IN = ['Sign in first', 'Owner analytics is only available to the CHAMO owner. Sign in with the owner account, then come back to this page.', { href: '/login', label: 'Sign in' }];
+  var NOT_ADMIN = ['Not authorized', 'This page is only for the CHAMO owner.', { href: '/app', label: 'Back to CHAMO' }];
   async function load() {
     var my = ++seq;
     if (inflight) { try { inflight.abort(); } catch (_) {} }

@@ -11,15 +11,15 @@ module.exports = {
   path: '/solutions/plan-to-content',
   kind: 'commercial',
   lastmod: '2026-10-29',
-  title: 'Turn Your Advertising Plan Into Ads | OrivenAI Solutions',
+  title: 'Turn Your Advertising Plan Into Ads | CHAMO Solutions',
   ogTitle: 'From marketing plan to content',
-  description: 'Build an advertising plan (what to advertise, when, where and with what budget), then turn each item into a brief that prefills ad creation in OrivenAI.',
+  description: 'Build an advertising plan (what to advertise, when, where and with what budget), then turn each item into a brief that prefills ad creation in CHAMO.',
   breadcrumbs: [{ name: 'Solutions', path: '/solutions' }],
   crumb: 'Plan to content',
   teaser: 'A plan becomes a brief that prefills Create.',
   eyebrow: 'Solution 03 · Plan to content',
   h1: 'Make the ads you planned, not the ads you had time for',
-  lede: 'Plans written in a spreadsheet drift away from the ads that actually get made. In OrivenAI the Marketing Plan sits in Control Center, and each plan becomes a brief that prefills Create, so content starts from what you decided.',
+  lede: 'Plans written in a spreadsheet drift away from the ads that actually get made. In CHAMO the Marketing Plan sits in Control Center, and each plan becomes a brief that prefills Create, so content starts from what you decided.',
   secondary: { href: '/business', label: 'Explore Control Center' },
   heroNote: 'Control Center and Create are included in every plan.',
   body: `
@@ -29,7 +29,7 @@ module.exports = {
 </div></section>
 
 <section class="sp-section" aria-labelledby="how-h"><div class="sp-wrap">
-  <h2 id="how-h">How OrivenAI connects plan and content</h2>
+  <h2 id="how-h">How CHAMO connects plan and content</h2>
   ${path(['Marketing Plan', 'Brief', 'Create', 'Launch'])}
   <div class="sp-grid">
     <div class="sp-card"><span class="sp-tag">Plan</span><h3>What, when, where and how much</h3><p>In the Marketing Plan you set what to advertise next, when, on which platforms, with what budget and for which goal and audience.</p></div>
@@ -65,7 +65,7 @@ module.exports = {
   faq: [
     ['Does a plan create ads automatically?', '<p>No. A plan becomes a brief that prefills Create. You review the steps and choose to create the ad; credits are only used when something is generated.</p>'],
     ['Where is the Marketing Plan?', '<p>In Control Center, next to the Dashboard. It’s included in every plan.</p>'],
-    ['Can I track progress against the plan?', '<p>Yes. Progress lists every task of your Marketing Plan and which are done; tasks OrivenAI can check tick off only when the result exists. Dated plans on the Planning tab also have a status from planned to completed, and campaign results are in Campaigns.</p>'],
+    ['Can I track progress against the plan?', '<p>Yes. Progress lists every task of your Marketing Plan and which are done; tasks CHAMO can check tick off only when the result exists. Dated plans on the Planning tab also have a status from planned to completed, and campaign results are in Campaigns.</p>'],
   ],
   related: ['/solutions/research-before-creation', '/solutions/advertising-campaigns', '/solutions/connected-workflow', '/solutions/structured-automation', '/business', '/create'],
   relatedTitle: 'Other solutions and sections',

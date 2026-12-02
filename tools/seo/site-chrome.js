@@ -23,7 +23,8 @@ function footer() {
   <div class="site-foot__in">
     <div class="site-foot__top">
       <div class="site-foot__brand">
-        <a href="/" aria-label="OrivenAI home"><img src="/assets/orivenlogo-256.webp" width="48" height="48" alt="OrivenAI" loading="lazy"></a>
+        <a href="/" aria-label="CHAMO home"><img src="/assets/chamo/chamo-logo.svg" width="144" height="48" alt="CHAMO" loading="lazy"></a>
+        <p class="site-foot__tag">Adapt. Analyze. Perform.</p>
         <p>The connected AI marketing workspace: research, plan, create, launch and improve, in one place.</p>
       </div>
 ${COLS.map(([h, links]) => `      <nav class="site-foot__col" aria-label="${h}"><h2>${h}</h2>${links.map(([href, label, extra]) => `<a href="${href}"${extra || ''}>${label}</a>`).join('')}</nav>`).join('\n')}

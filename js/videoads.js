@@ -417,7 +417,7 @@ function _vaShowGenerating(mode) {
   if (!statusWrap) return;
 
   var msgs = {
-    ai:     ['Generating your video ad…', 'Oriven AI is writing your script and rendering your video. This usually takes 2–5 minutes.'],
+    ai:     ['Generating your video ad…', 'CHAMO is writing your script and rendering your video. This usually takes 2–5 minutes.'],
     script: ['Rendering your video…',     'Your video is being generated. This usually takes 2–5 minutes.'],
     image:  ['Animating your image…',     'Your image is being brought to life. This usually takes 2–5 minutes.'],
   };
@@ -467,7 +467,7 @@ function _vaShowError(msg) {
 function _vaInputError(fieldId, msg) {
   var field = document.getElementById(fieldId);
   if (field) {
-    field.style.borderColor = '#f87171';
+    field.style.borderColor = '#C43D4D';
     field.focus();
     field.addEventListener('input', function fix() {
       field.style.borderColor = '';
@@ -480,7 +480,7 @@ function _vaInputError(fieldId, msg) {
   if (field) {
     var err = document.createElement('p');
     err.id = 'vaInlineErr';
-    err.style.cssText = 'font-size:12px;color:#f87171;margin:4px 0 0;';
+    err.style.cssText = 'font-size:12px;color:#C43D4D;margin:4px 0 0;';
     err.textContent = msg;
     field.parentNode.insertBefore(err, field.nextSibling);
     setTimeout(function() { if (err.parentNode) err.remove(); }, 4000);

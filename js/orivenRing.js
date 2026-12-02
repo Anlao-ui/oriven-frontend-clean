@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI O — the six-part workflow mark, for the authenticated app.
+   CHAMO O — the six-part workflow mark, for the authenticated app.
 
    Same geometry as the landing page's O (index.html: hero, "Six parts.
    One workflow." and closing marks — tests/tour.test.js checks the paths
@@ -11,8 +11,8 @@
      step n     piece n lime, the others dark — exactly one lit at a time
      complete   every piece lime (the landing's closing O)
 
-   Colours, offsets and turn are the landing's own values (#B6FF3B,
-   #343a2e, #d9dfcf; 70 units out, 8deg, 55% opacity). Motion is CSS
+   Colours, offsets and turn are the landing's own values (#7041C8,
+   #DCDCE2, #171725; 70 units out, 8deg, 55% opacity). Motion is CSS
    transitions on each piece (css/tour.css), so nothing runs between
    state changes. No dependencies.
    ════════════════════════════════════════════════════════════════ */
@@ -27,7 +27,7 @@
     "M476.00 232.00C481.94 231.18 488.86 231.38 494.00 232.00C499.14 232.62 505.79 234.79 509.00 236.00C512.21 237.21 515.29 238.89 518.00 241.00C520.71 243.11 524.48 246.59 527.00 250.00C529.52 253.41 533.08 258.98 535.00 264.00C536.92 269.02 539.50 280.02 540.00 284.00C540.50 287.98 540.27 292.19 539.00 296.00C537.73 299.81 534.15 307.37 531.00 311.00C527.85 314.63 523.61 317.65 519.00 319.00C514.39 320.35 485.26 324.22 473.00 328.00C460.74 331.78 449.01 337.42 438.00 344.00C426.99 350.58 415.24 359.57 406.00 368.00C396.76 376.43 386.14 391.45 381.00 396.00C375.86 400.55 365.50 404.85 363.00 406.00C360.50 407.15 357.74 407.80 355.00 408.00C352.26 408.20 339.75 408.42 335.00 408.00C330.25 407.58 325.54 406.46 321.00 405.00C316.46 403.54 311.27 401.75 307.00 399.00C302.73 396.25 292.06 387.16 290.00 385.00C287.94 382.84 286.55 378.92 286.00 377.00C285.45 375.08 285.63 372.97 286.00 371.00C286.37 369.03 287.54 364.16 289.00 361.00C290.46 357.84 294.61 350.09 298.00 345.00C301.39 339.91 311.33 326.99 313.00 325.00C314.67 323.01 318.57 320.51 319.00 320.00C319.43 319.49 318.54 318.48 319.00 318.00C319.46 317.52 340.85 295.99 349.00 289.00C357.15 282.01 365.92 275.73 375.00 270.00C384.08 264.27 395.28 257.89 406.00 253.00C416.72 248.11 432.23 242.23 443.00 239.00C453.77 235.77 470.06 232.82 476.00 232.00Z"
   ];
   var VIEWBOX = '244 197 534 585';
-  var COLOR = { idle: '#d9dfcf', active: '#B6FF3B', past: '#343a2e' };
+  var COLOR = { idle: '#171725', active: '#7041C8', past: '#DCDCE2' };
   // Landing intro: each piece 70 units out along its own direction, turned 8deg.
   var VECTORS = [[.55, -.85], [1, .1], [.4, .9], [-.5, .85], [-1, 0], [-.55, -.85]];
   var SPREAD = 70, TURN = 8, PUSH = 12; // PUSH: the lit piece eases outward, like the landing's hover

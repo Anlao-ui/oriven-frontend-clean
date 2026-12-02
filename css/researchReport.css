@@ -21,7 +21,7 @@
 .rsc-report-limit::before { content: 'ⓘ'; color: var(--ow-sub); font-size: 12px; line-height: 1.6; }
 
 .rsc-basis { font-size: 10.5px; font-weight: 650; letter-spacing: .02em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--ow-line); color: var(--ow-sub); white-space: nowrap; line-height: 1.6; flex-shrink: 0; }
-.rsc-basis-verified { color: var(--ow-lime); border-color: color-mix(in srgb, var(--ow-lime) 45%, transparent); }
+.rsc-basis-verified { color: #1F7F50; border-color: color-mix(in srgb, #269B62 45%, transparent); }
 .rsc-basis-inference { border-style: dashed; }
 .rsc-basis-recommendation { color: var(--ow-blue); border-color: color-mix(in srgb, var(--ow-blue) 40%, transparent); }
 .rsc-finding-row .rsc-basis { margin-top: 2px; }

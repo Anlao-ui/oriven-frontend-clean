@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI landing page behaviour (markup: #view-landing in index.html,
+   CHAMO landing page behaviour (markup: #view-landing in index.html,
    styles: css/landing.css).
 
    • Dot field: <canvas class="ik-field"> in the hero, the problem band and
@@ -24,7 +24,7 @@
   var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: true };
   var scroller = document.getElementById('view-landing') || window;
-  var VOLT = [234, 253, 19];
+  var VOLT = [112, 65, 200];
   function $(sel, ctx) { return (ctx || root).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || root).querySelectorAll(sel)); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -200,7 +200,7 @@
         var cta = document.createElement('div'); cta.className = 'ik-profile__cta';
         cta.innerHTML = '<a class="ik-btn ik-btn--primary" href="/signup">Get started</a>';
         var note = document.createElement('p'); note.className = 'ik-profile__note';
-        note.textContent = 'You choose one assistant during setup; it stays with you everywhere in OrivenAI. The backstory and conversation are illustrative.';
+        note.textContent = 'You choose one assistant during setup; it stays with you everywhere in CHAMO. The backstory and conversation are illustrative.';
         body.appendChild(cta); body.appendChild(note);
         profile.querySelector('.ow-drawer__panel').setAttribute('data-agent', p.getAttribute('data-agent'));
         profile.querySelector('.ow-drawer__panel').style.setProperty('--ac', getComputedStyle(p).getPropertyValue('--ac'));
@@ -243,7 +243,7 @@
     onScroll(syncSteps); window.addEventListener('resize', syncSteps); syncSteps();
   }
 
-  // ── Inside OrivenAI: product films ───────────────────────────────
+  // ── Inside CHAMO: product films ───────────────────────────────
   var inside = $('[data-ik-inside]');
   if (inside) {
     var shotTabs = $$('[role="tab"]', $('.ik-tabs', inside)), shots = $$('.ik-shot', inside), caps = $$('.ik-shot__cap', inside);

@@ -27,7 +27,7 @@
   var CHART_METRICS = ['spend', 'impressions', 'clicks', 'ctr', 'conversions', 'cpc', 'cpa', 'roas'];
   var MAX_CAMPAIGNS = 3;
   // A metric is compared only for platforms that report it (js/metrics.js ORIVEN_METRICS[id].platforms):
-  // e.g. Snapchat Ads doesn't send conversions to OrivenAI, so it shows "Not reported", never a 0.
+  // e.g. Snapchat Ads doesn't send conversions to CHAMO, so it shows "Not reported", never a 0.
   function reports(p, k) { var id = k === 'returnPerEuro' ? 'roas' : k, m = (window.ORIVEN_METRICS || {})[id]; return !m || !m.platforms || m.platforms.indexOf(p) !== -1; }
   function convCols(cols) { return cols.filter(function (c) { return reports(c.platform, 'conversions'); }); }
   var S = fresh();
@@ -170,7 +170,7 @@
     var live = S.mode === 'platforms' ? convCols(all) : all, left = all.filter(function (c) { return live.indexOf(c) === -1; });
     var spend = live.reduce(function (s, c) { return s + c.tot.spend; }, 0), conv = live.reduce(function (s, c) { return s + (reports(c.platform, 'conversions') ? c.tot.conversions : 0); }, 0);
     var lines = [];
-    if (left.length) lines.push(left.map(function (c) { return c.name; }).join(' and ') + (left.length > 1 ? ' don’t' : ' doesn’t') + ' report conversions to OrivenAI, so ' + (left.length > 1 ? 'they’re' : 'it’s') + ' left out of the conversion comparison.');
+    if (left.length) lines.push(left.map(function (c) { return c.name; }).join(' and ') + (left.length > 1 ? ' don’t' : ' doesn’t') + ' report conversions to CHAMO, so ' + (left.length > 1 ? 'they’re' : 'it’s') + ' left out of the conversion comparison.');
     if (!live.length) lines.push('None of these platforms report conversions, so spend can’t be weighed against results.');
     else if (live.length < 2 && all.length < 2) lines.push('Only ' + live[0].name + ' has figures in this period, so there is nothing to compare it with yet.');
     else if (spend > 0 && conv > 0) {
@@ -195,7 +195,7 @@
       var by = {}; c.cur.forEach(function (r) { by[r.date] = r; });
       return { name: S.mode === 'campaigns' ? c.name : A.SHORT[c.platform], color: c.color, values: labels.map(function (dt) { var r = by[dt]; return r && (S.chartMetric !== 'roas' || c.valueReported) ? A.value(r, S.chartMetric) : null; }) };
     });
-    if (S.mode === 'campaigns') { var seen = {}; lines.forEach(function (l, i) { var k = l.color; if (seen[k]) l.color = ['#3DD6D0', '#F2D94E', '#FF7A7A'][i % 3]; seen[l.color] = 1; }); }
+    if (S.mode === 'campaigns') { var seen = {}; lines.forEach(function (l, i) { var k = l.color; if (seen[k]) l.color = ['#009F9A', '#7041C8', '#C43D4D'][i % 3]; seen[l.color] = 1; }); }
     return '<article class="ova-card pcm-chart"><div class="ova-card__hd"><h3 class="ova-h3">Over time</h3><select class="ova-select" data-pcm-metric aria-label="Metric">' + CHART_METRICS.map(function (k) { return '<option value="' + k + '"' + (k === S.chartMetric ? ' selected' : '') + '>' + esc(A.meta(k).label) + '</option>'; }).join('') + '</select></div>' +
       '<div class="ova-card__body">' + A.lineChart(lines, labels, { kind: m.kind, currency: currency(), label: m.label + ' per ' + (S.mode === 'campaigns' ? 'campaign' : 'platform'), empty: 'No ' + m.label.toLowerCase() + ' reported in this period.' }) + '</div></article>';
   }

@@ -1,0 +1,30 @@
+/* CHAMO design tokens — the single source for the brand palette.
+   Purple is the primary brand colour, green the secondary brand colour.
+   Fills/marks use the brand values exactly; text that must meet WCAG AA
+   (4.5:1 on #FCFBFE / #F2F2FA) uses the *-text variant of the same hue. */
+:root {
+  /* Brand */
+  --chamo-purple: #7041C8;        /* primary: CTAs, links, focus, active nav */
+  --chamo-purple-soft: #E9E1F7;   /* selected rows, chips, subtle fills */
+  --chamo-green: #269B62;         /* secondary: secondary accents, positive, selected icons */
+  --chamo-green-soft: #E7F4EC;    /* positive / selected backgrounds */
+  --chamo-green-text: #1F7F50;    /* green as text: 4.8:1 on #FCFBFE */
+  --chamo-gradient: linear-gradient(135deg, #7041C8 0%, #7041C8 55%, #269B62 140%);
+  /* Surfaces */
+  --chamo-bg: #FCFBFE;
+  --chamo-bg-2: #F2F2FA;
+  --chamo-border: #E6E5ED;
+  /* Text */
+  --chamo-text: #171725;          /* 17.2:1 */
+  --chamo-text-2: #6B6B7D;        /* 5.1:1 — AA step of the spec's #777789 (4.3:1) */
+  --chamo-text-muted: #777789;    /* spec secondary: large text, icons, placeholders only */
+  /* Status (icon + label, never colour alone) */
+  --chamo-success: #269B62;  --chamo-success-text: #1F7F50;  --chamo-success-soft: #E7F4EC;
+  --chamo-warning: #C77716;  --chamo-warning-text: #A86210;  --chamo-warning-soft: #F9EBCB;
+  --chamo-error:   #C43D4D;  --chamo-error-text:   #C43D4D;  --chamo-error-soft:   #FBE7E9;
+  --chamo-info:    #5B5B70;  --chamo-info-soft:    #EFEFF4; /* neutral, no blue */
+  /* Type (unchanged families, already self-hosted/preloaded) */
+  --chamo-font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --chamo-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --chamo-font-display: 'Instrument Serif', Georgia, serif;
+}

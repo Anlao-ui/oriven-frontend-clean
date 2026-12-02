@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI site analytics (marketing site + /learn pages) — first-party,
+   CHAMO site analytics (marketing site + /learn pages) — first-party,
    cookieless. Requires js/consent.js (statistics category).
 
    • Page views: one beacon per page (and per SPA route change) to the
@@ -8,7 +8,7 @@
    • First touch: the source of the visit (UTM tags, referrer host, landing
      page, whether it was a Google/LinkedIn/Meta ad click) is kept for this
      tab in sessionStorage and sent with the signup, so the account remembers
-     how the person found OrivenAI. Captured once per tab; never overwritten.
+     how the person found CHAMO. Captured once per tab; never overwritten.
    • Nothing runs when statistics are switched off (Cookie settings, Do Not
      Track or Global Privacy Control): signups then carry {optOut:true}.
    ════════════════════════════════════════════════════════════════ */

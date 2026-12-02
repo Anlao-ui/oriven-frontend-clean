@@ -138,7 +138,7 @@ const D = {
         where: 'Overview → Dashboard.' },
       { id: 'plan', name: 'AI Plans &amp; Tasks', status: 'live', mock: 'plan',
         lead: 'A marketing plan built around your business, and the tasks that come from it.',
-        can: ['Written from your answers and business details, for the period you bought', 'An action plan in phases, from research to measuring and improving, with the next task highlighted', 'Each task opens the place where it is done; the Tasks tab shows what OrivenAI runs, what is done and what is up to you', 'Write a new plan when your business changes'],
+        can: ['Written from your answers and business details, for the period you bought', 'An action plan in phases, from research to measuring and improving, with the next task highlighted', 'Each task opens the place where it is done; the Tasks tab shows what CHAMO runs, what is done and what is up to you', 'Write a new plan when your business changes'],
         where: 'Overview → AI Plans &amp; Tasks (Plans and Tasks tabs).' },
       { id: 'attention', name: 'Needs Attention', status: 'live', mock: 'attention',
         lead: 'Problems and warnings across your ad accounts, tracking, campaigns and automations, most urgent first.',
@@ -153,7 +153,7 @@ const D = {
     intro: 'Campaigns is where your campaigns are checked and launched to your connected ad platforms, and where you can try a budget before you commit to it.',
     pages: [
       { id: 'adstudio', name: 'Campaign Studio', status: 'live', mock: 'adstudio',
-        lead: 'Every campaign you made in OrivenAI, per platform, with its readiness and the way to launch it.',
+        lead: 'Every campaign you made in CHAMO, per platform, with its readiness and the way to launch it.',
         can: ['Each campaign marked published, ready to launch, ready with warnings, blocked or failed', 'A pre-flight check for what the platform needs (account, budget, targeting, tracking and creative), with what blocks a campaign', 'Launch to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API; campaigns are created paused', 'Open a campaign in Campaign Builder to adjust its structure, targeting, budget and ads first'],
         where: 'Campaigns → Campaign Studio. Launching needs a connected ad account.' },
       { id: 'simulator', name: 'Ad Simulator', status: 'live', mock: 'simulator',
@@ -170,7 +170,7 @@ const D = {
     pages: [
       { id: 'create', name: 'Create Ads', status: 'live', mock: 'create',
         lead: 'Make an ad with AI, or build it yourself.',
-        can: ['Create with AI: answer a few questions; OrivenAI writes the copy and can make images (' + C.imageAd + ' credits an image ad) or video (' + C.videoAd + ' credits)', 'Create manually: choose the platform first, then build ad sets or ad groups with as many ads as the platform allows', 'Options a platform doesn’t support are shown disabled, with the reason', 'Checked against the platform’s rules before you save; you can switch between AI and manual without losing your work'],
+        can: ['Create with AI: answer a few questions; CHAMO writes the copy and can make images (' + C.imageAd + ' credits an image ad) or video (' + C.videoAd + ' credits)', 'Create manually: choose the platform first, then build ad sets or ad groups with as many ads as the platform allows', 'Options a platform doesn’t support are shown disabled, with the reason', 'Checked against the platform’s rules before you save; you can switch between AI and manual without losing your work'],
         where: 'Creative Studio → Create Ads. Finished ads go to Campaign Studio, ready to check and launch.' },
       { id: 'content', name: 'My Creatives', status: 'live', mock: 'content',
         lead: 'Everything you’ve made in Creative Studio, in one library.',
@@ -278,7 +278,7 @@ function block(key, d) {
   <!-- pages:end -->`;
 }
 
-// ── Solutions: five reasons to use OrivenAI ──
+// ── Solutions: five reasons to use CHAMO ──
 const SOLUTIONS = [
   { id: 'workflow', page: '/solutions/connected-workflow', n: '01', title: 'One connected marketing workflow',
     text: 'Six connected sections instead of separate tools, all working from the same business profile, campaigns and results. Use them in the order that suits you; nothing runs the whole chain for you.',
@@ -302,9 +302,9 @@ function solutionsBlock() {
   <section class="pp pp--solutions" data-pp aria-labelledby="sol-h">
     <div class="pp__in">
       <header class="pp__head">
-        <p class="pp__eyebrow">Five reasons to use OrivenAI</p>
+        <p class="pp__eyebrow">Five reasons to use CHAMO</p>
         <h2 class="pp__h" id="sol-h">Start with what slows you down.</h2>
-        <p class="pp__intro">Each one maps to sections that exist in OrivenAI today. No customer stories or numbers here: just what the product does.</p>
+        <p class="pp__intro">Each one maps to sections that exist in CHAMO today. No customer stories or numbers here: just what the product does.</p>
       </header>
       <div class="sol">${SOLUTIONS.map((s) => `
         <article class="sol__card" id="${s.id}" data-pp-page tabindex="-1" aria-labelledby="sol-${s.id}-h">

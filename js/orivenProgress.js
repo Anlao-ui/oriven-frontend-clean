@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI — generation progress (window.OrivenProgress)
+   CHAMO — generation progress (window.OrivenProgress)
 
    One progress pattern for Create (image and video campaigns), the video
    creative cards and Research:

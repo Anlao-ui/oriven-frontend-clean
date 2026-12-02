@@ -93,7 +93,7 @@ async function checkUsageLimit(creditCost){
 
   var msg;
   if(status.hasAccess === false){
-    msg = "Creating needs an OrivenAI plan. Every plan includes the full product; nothing renews automatically.";
+    msg = "Creating needs a CHAMO plan. Every plan includes the full product; nothing renews automatically.";
   } else if(remaining === 0){
     msg = "You've used all your credits. Another plan adds its credits right away.";
   } else {

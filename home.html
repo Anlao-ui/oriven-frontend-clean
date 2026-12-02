@@ -3,7 +3,7 @@
 <head>
   <!-- Consent first: Google Consent Mode v2 defaults to "denied" and the
        Google Ads tag (AW-18538836764) only loads after the visitor accepts
-       advertising (js/consent.js). js/site-analytics.js: OrivenAI's own
+       advertising (js/consent.js). js/site-analytics.js: CHAMO's own
        cookieless page statistics + first-touch signup source. -->
   <script src="/js/consent.js"></script>
   <script src="/js/site-analytics.js" defer></script>
@@ -46,7 +46,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- SEO pass — title/description rewritten to genuinely reflect what
        the homepage says about itself (hero: "Advertising gets
-       complicated. ORIVEN puts it in ORDER." / sub: "Create, launch and
+       complicated. CHAMO puts it in ORDER." / sub: "Create, launch and
        improve ads across every platform, from one workspace.") and to
        include real, relevant search terms ("AI advertising platform")
        without inventing capability. This is the STATIC, always-present
@@ -57,30 +57,30 @@
        further down this file) since this is a single static HTML
        document serving every URL (see vercel.json / _redirects). -->
   <meta name="description" content="AI advertising software for small businesses: research your market, create ads with AI and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns in one workspace.">
-  <title>AI Advertising Platform for Small Businesses | OrivenAI</title>
+  <title>AI Advertising Platform for Small Businesses | CHAMO</title>
   <link rel="canonical" href="https://orivenai.com/" id="ovCanonical">
   <meta name="robots" content="index, follow" id="ovRobotsMeta">
 
   <!-- Open Graph / Twitter — homepage baseline, updated per-route by
        applyPageSeo() in the browser and by the seo-meta edge function
        (netlify/edge-functions/seo-meta.js) in the HTML crawlers receive.
-       assets/og/orivenai-og.png is the 1200x630 social card. -->
+       assets/og/chamo-og.png is the 1200x630 social card. -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OrivenAI">
-  <meta property="og:title" content="AI Advertising Platform for Small Businesses | OrivenAI" id="ovOgTitle">
+  <meta property="og:site_name" content="CHAMO">
+  <meta property="og:title" content="AI Advertising Platform for Small Businesses | CHAMO" id="ovOgTitle">
   <meta property="og:description" content="AI advertising software for small businesses: research your market, create ads with AI and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns in one workspace." id="ovOgDesc">
   <meta property="og:url" content="https://orivenai.com/" id="ovOgUrl">
-  <meta property="og:image" content="https://orivenai.com/assets/og/orivenai-og.png">
+  <meta property="og:image" content="https://orivenai.com/assets/og/chamo-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="OrivenAI, the AI advertising platform">
+  <meta property="og:image:alt" content="CHAMO, the AI advertising platform">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Advertising Platform for Small Businesses | OrivenAI" id="ovTwTitle">
+  <meta name="twitter:title" content="AI Advertising Platform for Small Businesses | CHAMO" id="ovTwTitle">
   <meta name="twitter:description" content="AI advertising software for small businesses: research your market, create ads with AI and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns in one workspace." id="ovTwDesc">
-  <meta name="twitter:image" content="https://orivenai.com/assets/og/orivenai-og.png">
+  <meta name="twitter:image" content="https://orivenai.com/assets/og/chamo-og.png">
 
   <!-- Structured data — only real, currently-true facts (no ratings,
-       reviews, prices, user counts, or social profiles invented; ORIVEN
+       reviews, prices, user counts, or social profiles invented; CHAMO
        has no public social profiles linked anywhere on this site today,
        so `sameAs` is correctly omitted rather than fabricated). -->
   <script type="application/ld+json">
@@ -88,20 +88,20 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://orivenai.com/#organization",
-    "name": "OrivenAI",
-    "alternateName": ["Oriven", "ORIVEN", "Oriven AI"],
+    "name": "CHAMO",
+    "alternateName": ["OrivenAI", "Oriven", "Oriven AI"],
     "url": "https://orivenai.com/",
-    "logo": "https://orivenai.com/assets/orivenlogo-192.png",
+    "logo": "https://orivenai.com/assets/chamo/chamo-icon-192.png",
     "email": "contact@orivenai.com",
-    "description": "OrivenAI (orivenai.com) is an AI advertising platform for researching, creating, launching and automating ad campaigns."
+    "description": "CHAMO (orivenai.com) is an AI advertising platform for researching, creating, launching and automating ad campaigns."
   }
   </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "OrivenAI",
-    "alternateName": "Oriven",
+    "name": "CHAMO",
+    "alternateName": "OrivenAI",
     "url": "https://orivenai.com/",
     "publisher": { "@id": "https://orivenai.com/#organization" }
   }
@@ -110,7 +110,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "OrivenAI",
+    "name": "CHAMO",
     "applicationCategory": "BusinessApplication",
     "applicationSubCategory": "Advertising software",
     "operatingSystem": "Web browser",
@@ -119,11 +119,11 @@
     "offers": {
       "@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "17.00", "highPrice": "245.00", "offerCount": 5,
       "offers": [
-        { "@type": "Offer", "name": "OrivenAI Flex", "price": "17.00", "priceCurrency": "EUR", "description": "14 days of access, 1,050 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
-        { "@type": "Offer", "name": "OrivenAI Monthly", "price": "29.00", "priceCurrency": "EUR", "description": "1 month of access, 1,750 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
-        { "@type": "Offer", "name": "OrivenAI Quarterly", "price": "78.00", "priceCurrency": "EUR", "description": "3 months of access, 4,800 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
-        { "@type": "Offer", "name": "OrivenAI Semi-Annual", "price": "143.00", "priceCurrency": "EUR", "description": "6 months of access, 8,850 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
-        { "@type": "Offer", "name": "OrivenAI Annual", "price": "245.00", "priceCurrency": "EUR", "description": "12 months of access, 15,000 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" }
+        { "@type": "Offer", "name": "CHAMO Flex", "price": "17.00", "priceCurrency": "EUR", "description": "14 days of access, 1,050 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
+        { "@type": "Offer", "name": "CHAMO Monthly", "price": "29.00", "priceCurrency": "EUR", "description": "1 month of access, 1,750 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
+        { "@type": "Offer", "name": "CHAMO Quarterly", "price": "78.00", "priceCurrency": "EUR", "description": "3 months of access, 4,800 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
+        { "@type": "Offer", "name": "CHAMO Semi-Annual", "price": "143.00", "priceCurrency": "EUR", "description": "6 months of access, 8,850 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" },
+        { "@type": "Offer", "name": "CHAMO Annual", "price": "245.00", "priceCurrency": "EUR", "description": "12 months of access, 15,000 credits, one payment (excl. VAT)", "url": "https://orivenai.com/pricing" }
       ]
     },
     "publisher": { "@id": "https://orivenai.com/#organization" }
@@ -153,6 +153,7 @@
        real font files — same "drop the real asset in later" convention
        used everywhere else on this page for videos/images. -->
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/chamo-tokens.css">
   <link rel="stylesheet" href="/css/styles.css">
   <!-- css/site-chrome.css: the shared public navbar look, footer, closing CTA and "Inside <section>" (never loaded by the app). -->
   <link rel="stylesheet" href="/css/site-chrome.css">
@@ -240,10 +241,10 @@
       overflow-y: auto !important;
       overflow-x: hidden !important;
       scrollbar-width: thin;
-      scrollbar-color: rgba(183,255,42,.25) rgba(255,255,255,.04);
+      scrollbar-color: rgba(112, 65, 200, .25) rgba(23, 23, 37, .04);
     }
     #view-landing::-webkit-scrollbar { width: 5px; }
-    #view-landing::-webkit-scrollbar-thumb { background: rgba(183,255,42,.22); border-radius: 3px; }
+    #view-landing::-webkit-scrollbar-thumb { background: rgba(112, 65, 200, .22); border-radius: 3px; }
 
     /* Auth views: own scroll containers matching landing page pattern.
        Deliberately NOT given the nav-height offset above — #lpNav is
@@ -335,9 +336,9 @@
   </style>
 <style id="ov-landing-experience-styles">
 /* Public landing only. Intentionally separate from the authenticated app stylesheet. */
-#view-landing { --green:#B6FF3B; --ov-lime:#B6FF3B; }
+#view-landing { --green:#7041C8; --ov-lime:#7041C8; }
 #view-landing #lp-stage { overflow:clip !important; }
-#view-landing :is(a,button,textarea):focus-visible { outline:2px solid #B6FF3B; outline-offset:5px; }
+#view-landing :is(a,button,textarea):focus-visible { outline:2px solid #7041C8; outline-offset:5px; }
 #view-landing .ov-brand-ring { display:block; width:100%; height:100%; overflow:visible; fill:currentColor; }
 #view-landing .ov-ring-piece { transform-box:fill-box; transform-origin:center; }
 #view-landing :is(.ov-system-heading h2,.ov-system-step h3,.ov-system-resolve p,.ov-intermission-inner h2,.ov-closing h2) { font-family:var(--font-display) !important; }
@@ -345,7 +346,7 @@
 #view-landing .lp-hero-inner { gap:22px; width:min(100%,1360px) !important; padding:0 !important; }
 #view-landing .ov-hero-mark { width:112px; height:124px; color:var(--ov-lime); margin:0 auto 2px; flex-shrink:0; }
 #view-landing .lp-hero-h1 { font-size:clamp(38px,5.45vw,82px) !important; line-height:1.08 !important; letter-spacing:-.055em !important; width:100% !important; margin:0 !important; }
-#view-landing .lp-hero-sub { font-size:17px; line-height:1.6; margin:0 !important; color:#aaa; }
+#view-landing .lp-hero-sub { font-size:17px; line-height:1.6; margin:0 !important; color:#4D4D58; }
 #view-landing .lp-hero-input-wrap { max-width:690px !important; margin:2px auto 0 !important; }
 #view-landing .lp-hero-input { min-height:66px !important; height:66px !important; }
 #view-landing .lp-hero-platforms { margin:0 !important; }
@@ -356,28 +357,28 @@
 #view-landing .ov-wall-in-view .ov-wall-track { animation-play-state:running; }
 #view-landing .ov-wall-in-view:hover .ov-wall-track,
 #view-landing .ov-wall-in-view:focus-within .ov-wall-track { animation-play-state:paused; }
-#view-landing #ov-system { position:relative; padding:90px 32px; border-block:1px solid #ffffff12; }
+#view-landing #ov-system { position:relative; padding:90px 32px; border-block:1px solid rgba(23, 23, 37, .039); }
 #view-landing .ov-system-stage { position:relative; max-width:1440px; margin:auto; }
 #view-landing .ov-system-heading { text-align:center; }
-#view-landing .ov-system-heading h2 { font:800 clamp(34px,4.5vw,64px)/1.12 var(--font-display); letter-spacing:-.055em; margin:18px 0; color:#f4f4f1; }
-#view-landing .ov-system-heading p { font:15px/1.6 var(--font-body); color:#a7a7a5; }
-#view-landing .ov-system-visual { width:280px; height:310px; margin:48px auto; position:relative; color:#d9dfcf; }
+#view-landing .ov-system-heading h2 { font:800 clamp(34px,4.5vw,64px)/1.12 var(--font-display); letter-spacing:-.055em; margin:18px 0; color:#171725; }
+#view-landing .ov-system-heading p { font:15px/1.6 var(--font-body); color:#50505C; }
+#view-landing .ov-system-visual { width:280px; height:310px; margin:48px auto; position:relative; color:#171725; }
 #view-landing .ov-system-camera { width:100%; height:100%; }
-#view-landing .ov-system-guides { position:absolute; inset:-16%; border:1px solid #ffffff0a; border-radius:50%; }
-#view-landing .ov-system-guides:before,#view-landing .ov-system-guides:after { content:''; position:absolute; background:#ffffff0b; }
+#view-landing .ov-system-guides { position:absolute; inset:-16%; border:1px solid rgba(23, 23, 37, .021); border-radius:50%; }
+#view-landing .ov-system-guides:before,#view-landing .ov-system-guides:after { content:''; position:absolute; background:rgba(23, 23, 37, .024); }
 #view-landing .ov-system-guides:before { height:1px; width:140%; top:50%; left:-20%; }
 #view-landing .ov-system-guides:after { width:1px; height:140%; left:50%; top:-20%; }
 #view-landing .ov-system-center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font:600 10px var(--font-body); letter-spacing:.25em; white-space:nowrap; color:var(--ov-lime); }
 #view-landing .ov-system-steps { list-style:none; padding:0; margin:50px auto 0; max-width:900px; }
-#view-landing .ov-system-step { position:relative; padding:28px 0; border-top:1px solid #ffffff1b; }
+#view-landing .ov-system-step { position:relative; padding:28px 0; border-top:1px solid rgba(23, 23, 37, .058); }
 #view-landing .ov-system-number { display:flex; align-items:center; gap:12px; font:500 11px var(--font-body); text-transform:uppercase; letter-spacing:.13em; color:var(--ov-lime); }
-#view-landing .ov-system-number i { width:28px; height:1px; background:#ffffff38; }
-#view-landing .ov-system-step h3 { margin:14px 0; font:800 clamp(28px,3.4vw,48px)/1.2 var(--font-display); letter-spacing:-.055em; color:#f6f6f3; }
-#view-landing .ov-system-step p { margin:0; max-width:430px; color:#b2b2ad; font:17px/1.65 var(--font-body); }
+#view-landing .ov-system-number i { width:28px; height:1px; background:rgba(23, 23, 37, .121); }
+#view-landing .ov-system-step h3 { margin:14px 0; font:800 clamp(28px,3.4vw,48px)/1.2 var(--font-display); letter-spacing:-.055em; color:#171725; }
+#view-landing .ov-system-step p { margin:0; max-width:430px; color:#464652; font:17px/1.65 var(--font-body); }
 #view-landing .ov-system-resolve { text-align:center; margin:60px auto 0; }
-#view-landing .ov-system-resolve p { font:700 clamp(22px,3.1vw,42px)/1.3 var(--font-display); letter-spacing:-.04em; color:#f1f1ed; margin:14px 0; }
+#view-landing .ov-system-resolve p { font:700 clamp(22px,3.1vw,42px)/1.3 var(--font-display); letter-spacing:-.04em; color:#171725; margin:14px 0; }
 #view-landing .ov-system-nav { display:none; }
-#view-landing .ov-system-skip { display:block; width:fit-content; margin:40px auto 0; color:#a9aaa4; font:12px var(--font-body); text-decoration:none; padding:12px; }
+#view-landing .ov-system-skip { display:block; width:fit-content; margin:40px auto 0; color:#4E4E59; font:12px var(--font-body); text-decoration:none; padding:12px; }
 #view-landing .ov-system-skip span { margin-left:16px; color:var(--ov-lime); }
 @media(min-width:901px) and (min-height:620px) {
  #view-landing #ov-system.ov-system-enhanced { padding:0; height:520vh; }
@@ -400,36 +401,36 @@
  #view-landing .ov-system-enhanced .ov-system-resolve { position:absolute; top:auto; bottom:122px; width:100%; margin:0; opacity:0; }
  #view-landing .ov-system-enhanced .ov-system-resolve p { font-size:clamp(22px,2.4vw,34px); }
  #view-landing .ov-system-enhanced .ov-system-nav { position:absolute; bottom:54px; left:50%; transform:translateX(-50%); display:flex; gap:22px; }
- #view-landing .ov-system-nav button { background:none; border:0; border-top:1px solid #ffffff27; padding:12px 0; min-height:44px; color:#94958e; font:11px var(--font-body); cursor:pointer; transition:color .2s,border-color .2s; }
+ #view-landing .ov-system-nav button { background:none; border:0; border-top:1px solid rgba(23, 23, 37, .084); padding:12px 0; min-height:44px; color:#656570; font:11px var(--font-body); cursor:pointer; transition:color .2s,border-color .2s; }
  #view-landing .ov-system-nav button span { margin-right:7px; font-size:10px; opacity:.7; }
  #view-landing .ov-system-nav button[aria-current="step"] { border-color:var(--ov-lime); color:var(--ov-lime); }
  #view-landing .ov-system-enhanced .ov-system-skip { position:absolute; right:24px; bottom:8px; margin:0; }
 }
 #view-landing #ov-pillars { padding-block:110px; }
-#view-landing .ov-workspace { border-color:#ffffff1c; box-shadow:0 35px 90px #0005; }
+#view-landing .ov-workspace { border-color:rgba(23, 23, 37, .061); box-shadow:0 35px 90px rgba(23, 23, 37, .101); }
 #view-landing #ov-intermission { padding:110px 32px; }
 #view-landing .ov-intermission-inner { max-width:1040px; margin:auto; }
-#view-landing .ov-intermission-inner h2 { font:800 clamp(38px,6.6vw,88px)/1.12 var(--font-display); letter-spacing:-.06em; margin:30px 0 40px; color:#eeeee9; }
+#view-landing .ov-intermission-inner h2 { font:800 clamp(38px,6.6vw,88px)/1.12 var(--font-display); letter-spacing:-.06em; margin:30px 0 40px; color:#171725; }
 #view-landing .ov-intermission-inner h2 span { display:block; }
 #view-landing .ov-intermission-inner em,#view-landing .ov-closing em { color:var(--ov-lime); font-style:normal; }
-#view-landing .ov-workflow-signal { height:1px; background:#ffffff20; position:relative; overflow:hidden; }
+#view-landing .ov-workflow-signal { height:1px; background:rgba(23, 23, 37, .069); position:relative; overflow:hidden; }
 #view-landing .ov-workflow-signal i { display:block; height:1px; width:100%; background:var(--ov-lime); transform-origin:left; }
 #view-landing .ov-workflow-signal b { position:absolute; width:5px; height:5px; right:0; background:var(--ov-lime); }
-#view-landing .ov-intermission-inner p { display:flex; flex-wrap:wrap; gap:12px; color:#a4a49c; font:11px/2 var(--font-body); letter-spacing:.08em; text-transform:uppercase; margin-top:20px; }
+#view-landing .ov-intermission-inner p { display:flex; flex-wrap:wrap; gap:12px; color:#54545F; font:11px/2 var(--font-body); letter-spacing:.08em; text-transform:uppercase; margin-top:20px; }
 #view-landing .ov-intermission-inner p span { color:var(--ov-lime); }
 #view-landing #ov-wall2 { overflow:hidden; padding:80px 0 100px; }
 #view-landing .ov-wall2-head { width:min(100% - 64px,1160px); margin:0 auto 48px; text-align:left; }
 #view-landing .ov-wall2-head h2 { font-size:clamp(38px,5.4vw,76px) !important; margin:18px 0; letter-spacing:-.06em !important; line-height:1.12 !important; }
-#view-landing .ov-wall2-head p { color:#999b93; font:12px/1.6 var(--font-body); text-align:center; }
+#view-landing .ov-wall2-head p { color:#5E5F69; font:12px/1.6 var(--font-body); text-align:center; }
 #view-landing .ov-creative-viewport { display:grid; gap:22px; }
 #view-landing .ov-creative-row { display:flex; gap:22px; width:max-content; padding:0 24px; }
 #view-landing .ov-creative-row:nth-child(2) { margin-left:-130px; }
-#view-landing .ov-creative-card { width:clamp(210px,22vw,318px); height:clamp(275px,28vw,402px); margin:0; position:relative; overflow:hidden; border:1px solid #ffffff1c; background:#111310; border-radius:4px; transition:transform .3s,border-color .3s; }
-#view-landing .ov-creative-card:hover { transform:translateY(-4px); border-color:#ffffff55; }
+#view-landing .ov-creative-card { width:clamp(210px,22vw,318px); height:clamp(275px,28vw,402px); margin:0; position:relative; overflow:hidden; border:1px solid rgba(23, 23, 37, .061); background:#F2F2FA; border-radius:4px; transition:transform .3s,border-color .3s; }
+#view-landing .ov-creative-card:hover { transform:translateY(-4px); border-color:rgba(23, 23, 37, .183); }
 #view-landing .ov-creative-card img,#view-landing .ov-creative-card video { display:block; width:100%; height:calc(100% - 36px); object-fit:cover; }
-#view-landing .ov-creative-card figcaption { position:absolute; bottom:0; left:0; right:0; height:36px; display:flex; justify-content:space-between; align-items:center; padding:0 12px; font:9px var(--font-body); text-transform:uppercase; letter-spacing:.06em; color:#b5b7ac; background:#10110f; }
+#view-landing .ov-creative-card figcaption { position:absolute; bottom:0; left:0; right:0; height:36px; display:flex; justify-content:space-between; align-items:center; padding:0 12px; font:9px var(--font-body); text-transform:uppercase; letter-spacing:.06em; color:#43434F; background:#F2F2FA; }
 #view-landing .ov-creative-card figcaption span:last-child { opacity:.6; }
-#view-landing .ov-creative-play { position:absolute; bottom:50px; left:12px; right:12px; display:flex; justify-content:space-between; padding:13px; border:1px solid #ffffff40; border-radius:3px; background:#090b08d9; color:#fff; cursor:pointer; font:11px var(--font-body); min-height:44px; }
+#view-landing .ov-creative-play { position:absolute; bottom:50px; left:12px; right:12px; display:flex; justify-content:space-between; padding:13px; border:1px solid rgba(23, 23, 37, .138); border-radius:3px; background:#FCFBFE; color:#171725; cursor:pointer; font:11px var(--font-body); min-height:44px; }
 #view-landing .ov-creative-play[aria-pressed="true"] { border-color:var(--ov-lime); color:var(--ov-lime); }
 #view-landing #ov-proof { padding-block:76px; }
 #view-landing #ov-proof h2 { font-size:clamp(25px,3vw,40px); }
@@ -449,7 +450,7 @@
  #view-landing .lp-hero-h1 { font-size:clamp(34px,6.5vw,57px) !important; }
  #view-landing #ov-system { padding:70px 24px; }
  #view-landing .ov-system-visual { width:220px; height:244px; }
- #view-landing .ov-system-step { padding:24px 0 24px 32px; border-top:0; border-left:1px solid #b6ff3b38; }
+ #view-landing .ov-system-step { padding:24px 0 24px 32px; border-top:0; border-left:1px solid rgba(112, 65, 200, .22); }
  #view-landing .ov-system-step:before { content:''; width:5px; height:5px; border-radius:50%; background:var(--ov-lime); position:absolute; left:-3px; top:28px; }
  #view-landing .ov-system-steps { max-width:560px; }
  #view-landing .ov-creative-viewport { gap:16px; }
@@ -495,7 +496,7 @@
 
 /* Pointer-reactive rings: pieces are driven by style.transform from one
    shared rAF loop; stroke is the restrained "edge response" on hover. */
-#view-landing .ov-ring-live .ov-ring-piece { stroke:#C9FF63; stroke-width:9; stroke-linejoin:round; stroke-opacity:0; paint-order:stroke; will-change:transform; }
+#view-landing .ov-ring-live .ov-ring-piece { stroke:#7041C8; stroke-width:9; stroke-linejoin:round; stroke-opacity:0; paint-order:stroke; will-change:transform; }
 #view-landing .ov-ring-live svg { will-change:transform; }
 
 /* ── HERO: copy left, large O right (desktop) ── */
@@ -522,17 +523,17 @@
 #view-landing .ov-workspace { display:flex !important; flex-direction:column; align-items:center; width:min(100%,1040px); max-width:none; min-height:0; margin:0 auto; background:none !important; border-radius:0; box-shadow:none !important; border:0; overflow:visible; }
 #view-landing .ov-ws-panel { order:1; width:100%; padding:0 !important; display:block; min-height:0; }
 #view-landing .ov-ws-content { animation:none; }
-#view-landing .ov-ws-media { margin:0; border-radius:18px; border:1px solid #ffffff21; background:#080808; box-shadow:0 40px 110px #000000b3, 0 0 0 1px #00000080; }
+#view-landing .ov-ws-media { margin:0; border-radius:18px; border:1px solid rgba(23, 23, 37, .071); background:#FCFBFE; box-shadow:0 40px 110px rgba(23, 23, 37, .702), 0 0 0 1px rgba(23, 23, 37, .152); }
 #view-landing .ov-ws-content-active .ov-ws-media { animation:ovFilmIn .5s cubic-bezier(.16,1,.3,1); }
 @keyframes ovFilmIn { from { opacity:0; transform:scale(.975); } to { opacity:1; transform:none; } }
 #view-landing .ov-ws-panel-eyebrow, #view-landing .ov-ws-panel-title, #view-landing .ov-ws-panel-desc { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0; padding:0; }
 #view-landing .ov-ws-rail { order:2; display:flex; flex-direction:row !important; flex-wrap:nowrap !important; justify-content:center; gap:4px; padding:18px 0 0 !important; border:0 !important; max-width:100%; }
-#view-landing .ov-ws-tab { position:relative; width:auto; flex:0 0 auto; flex-direction:column; gap:7px; padding:10px 14px 12px; border:0; border-radius:10px; background:none !important; box-shadow:none !important; color:#8a8c84; }
+#view-landing .ov-ws-tab { position:relative; width:auto; flex:0 0 auto; flex-direction:column; gap:7px; padding:10px 14px 12px; border:0; border-radius:10px; background:none !important; box-shadow:none !important; color:#6F6F79; }
 #view-landing .ov-ws-tab span { font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
-#view-landing .ov-ws-tab-ico { width:20px; height:20px; color:#8a8c84; transition:color .25s, transform .25s; }
+#view-landing .ov-ws-tab-ico { width:20px; height:20px; color:#6F6F79; transition:color .25s, transform .25s; }
 #view-landing .ov-ws-tab::after { content:''; position:absolute; left:50%; bottom:2px; width:18px; height:2px; margin-left:-9px; background:var(--ov-lime); transform:scaleX(0); transition:transform .3s cubic-bezier(.16,1,.3,1); }
-#view-landing .ov-ws-tab:hover, #view-landing .ov-ws-tab:hover .ov-ws-tab-ico { color:#e9eae3; }
-#view-landing .ov-ws-tab-active, #view-landing .ov-ws-tab-active .ov-ws-tab-ico { color:#fff; }
+#view-landing .ov-ws-tab:hover, #view-landing .ov-ws-tab:hover .ov-ws-tab-ico { color:#171725; }
+#view-landing .ov-ws-tab-active, #view-landing .ov-ws-tab-active .ov-ws-tab-ico { color:#171725; }
 #view-landing .ov-ws-tab-active .ov-ws-tab-ico { color:var(--ov-lime); transform:scale(1.12); }
 #view-landing .ov-ws-tab-active::after { transform:scaleX(1); }
 #view-landing .ov-ws-tab:focus-visible { outline:2px solid var(--ov-lime); outline-offset:2px; }
@@ -543,8 +544,8 @@
   #view-landing .ov-ws-tab-ico { display:block !important; width:18px; height:18px; }
   #view-landing .ov-ws-tab span { font-size:10px; }
   #view-landing .ov-ws-media { border-radius:12px; width:100% !important; }
-  #view-landing .ov-ws-rail::before { background:linear-gradient(to right,#07070A,transparent) !important; }
-  #view-landing .ov-ws-rail::after { background:linear-gradient(to left,#07070A,transparent) !important; }
+  #view-landing .ov-ws-rail::before { background:linear-gradient(to right,#FCFBFE,transparent) !important; }
+  #view-landing .ov-ws-rail::after { background:linear-gradient(to left,#FCFBFE,transparent) !important; }
 }
 @media (min-width:1024px) and (min-height:640px) {
   #view-landing #ov-pillars.ov-films-enhanced { height:250vh; padding:0 24px; }
@@ -560,40 +561,40 @@
 #view-landing .ov-intermission-inner h2 { margin:24px 0 32px; }
 #view-landing .ov-ccc-copy h2 span { transition:color .35s ease; }
 #view-landing .ov-ccc-steps { list-style:none; padding:0; margin:26px 0 0; display:grid; gap:14px; max-width:520px; }
-#view-landing .ov-ccc-steps li { font:14px/1.6 var(--font-body); color:#9d9f97; padding-left:16px; border-left:1px solid #ffffff1f; transition:color .35s, border-color .35s; }
-#view-landing .ov-ccc-steps b { display:block; font:600 11px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:#e8e9e2; margin-bottom:2px; }
-#view-landing .ov-ccc-steps li.is-on { color:#d6d8cf; border-color:var(--ov-lime); }
+#view-landing .ov-ccc-steps li { font:14px/1.6 var(--font-body); color:#5A5A65; padding-left:16px; border-left:1px solid rgba(23, 23, 37, .067); transition:color .35s, border-color .35s; }
+#view-landing .ov-ccc-steps b { display:block; font:600 11px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:#171725; margin-bottom:2px; }
+#view-landing .ov-ccc-steps li.is-on { color:#171725; border-color:var(--ov-lime); }
 #view-landing .ov-ccc-steps li.is-on b { color:var(--ov-lime); }
 #view-landing .ov-ccc-stage { position:relative; width:min(560px,100%); aspect-ratio:560/440; margin:0 auto; font-family:var(--font-body); container-type:inline-size; }
 #view-landing .ov-ccc-stage > * { position:absolute; }
 #view-landing .ov-ccc-lines { inset:0; width:100%; height:100%; overflow:visible; }
-#view-landing .ov-ccc-line { fill:none; stroke:#ffffff45; stroke-width:1; vector-effect:non-scaling-stroke; }
+#view-landing .ov-ccc-line { fill:none; stroke:rgba(23, 23, 37, .149); stroke-width:1; vector-effect:non-scaling-stroke; }
 #view-landing .ov-ccc-pulse { fill:var(--ov-lime); opacity:0; }
-#view-landing .ov-ccc-brief { left:calc(40/560*100%); top:calc(66/440*100%); width:calc(380/560*100%); height:calc(230/440*100%); border:1px dashed #ffffff26; border-radius:10px; display:flex; justify-content:space-between; padding:10px 14px; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:#8b8d85; opacity:0; }
+#view-landing .ov-ccc-brief { left:calc(40/560*100%); top:calc(66/440*100%); width:calc(380/560*100%); height:calc(230/440*100%); border:1px dashed rgba(23, 23, 37, .082); border-radius:10px; display:flex; justify-content:space-between; padding:10px 14px; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:#6E6E78; opacity:0; }
 #view-landing .ov-ccc-brief span:first-child { color:var(--ov-lime); }
-#view-landing .ov-ccc-chip { left:calc(var(--x)/560*100%); top:calc(var(--y)/440*100%); width:calc(160/560*100%); height:calc(44/440*100%); display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0 12px; border:1px solid #ffffff24; border-radius:7px; background:#0d0f0cf0; color:#eeefe8; font-size:clamp(10px,2.3cqi,13px); font-weight:600; opacity:0; }
-#view-landing .ov-ccc-chip i { font-style:normal; font-size:clamp(7px,1.5cqi,9px); letter-spacing:.12em; text-transform:uppercase; color:#8f9189; }
+#view-landing .ov-ccc-chip { left:calc(var(--x)/560*100%); top:calc(var(--y)/440*100%); width:calc(160/560*100%); height:calc(44/440*100%); display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0 12px; border:1px solid rgba(23, 23, 37, .078); border-radius:7px; background:#FCFBFE; color:#171725; font-size:clamp(10px,2.3cqi,13px); font-weight:600; opacity:0; }
+#view-landing .ov-ccc-chip i { font-style:normal; font-size:clamp(7px,1.5cqi,9px); letter-spacing:.12em; text-transform:uppercase; color:#6A6A74; }
 #view-landing .ov-ccc-chip[data-src="research"] i { color:var(--ov-lime); }
 /* "Control Center" is a longer source tag than the old "Business": on narrow
    screens it sits under the item name instead of wrapping inside the chip. */
 @media (max-width:820px) { #view-landing .ov-ccc-chip[data-src="business"] { flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; } #view-landing .ov-ccc-chip[data-src="business"] i { letter-spacing:.08em; white-space:nowrap; } }
-#view-landing .ov-ccc-card, #view-landing .ov-ccc-panel { left:calc(90/560*100%); top:calc(70/440*100%); width:calc(300/560*100%); border:1px solid #ffffff2b; border-radius:12px; background:#0c0e0b; padding:14px; box-shadow:0 30px 70px #0008; font-size:clamp(9px,1.9cqi,11px); color:#cfd1c8; }
+#view-landing .ov-ccc-card, #view-landing .ov-ccc-panel { left:calc(90/560*100%); top:calc(70/440*100%); width:calc(300/560*100%); border:1px solid rgba(23, 23, 37, .093); border-radius:12px; background:#FCFBFE; padding:14px; box-shadow:0 30px 70px rgba(23, 23, 37, .161); font-size:clamp(9px,1.9cqi,11px); color:#2F2F3B; }
 #view-landing .ov-ccc-card { opacity:0; }
 #view-landing .ov-ccc-panel { left:calc(30/560*100%); top:calc(100/440*100%); }
-#view-landing .ov-ccc-card-top { display:flex; justify-content:space-between; font-size:clamp(8px,1.6cqi,9.5px); letter-spacing:.14em; text-transform:uppercase; color:#8f9189; margin-bottom:12px; }
+#view-landing .ov-ccc-card-top { display:flex; justify-content:space-between; font-size:clamp(8px,1.6cqi,9.5px); letter-spacing:.14em; text-transform:uppercase; color:#6A6A74; margin-bottom:12px; }
 #view-landing .ov-ccc-card-top span:first-child { color:var(--ov-lime); }
 #view-landing .ov-ccc-card-body { display:grid; grid-template-columns:38% 1fr; gap:12px; }
 #view-landing .ov-ccc-card-body img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px; display:block; }
-#view-landing .ov-ccc-slots { display:flex; flex-direction:column; gap:6px; font-size:clamp(7px,1.4cqi,8.5px); letter-spacing:.12em; text-transform:uppercase; color:#8f9189; }
-#view-landing .ov-ccc-slots i { height:6px; border-radius:3px; background:#ffffff26; }
+#view-landing .ov-ccc-slots { display:flex; flex-direction:column; gap:6px; font-size:clamp(7px,1.4cqi,8.5px); letter-spacing:.12em; text-transform:uppercase; color:#6A6A74; }
+#view-landing .ov-ccc-slots i { height:6px; border-radius:3px; background:rgba(23, 23, 37, .082); }
 #view-landing .ov-ccc-slots i.s { width:65%; }
-#view-landing .ov-ccc-card-plats { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:12px; padding-top:10px; border-top:1px solid #ffffff14; }
+#view-landing .ov-ccc-card-plats { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(23, 23, 37, .043); }
 #view-landing .ov-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--c); margin-right:5px; vertical-align:middle; }
 #view-landing .ov-ccc-grid { display:grid; grid-template-columns:1.5fr repeat(4,1fr); gap:9px 6px; }
-#view-landing .ov-ccc-grid span:nth-child(-n+5) { font-size:clamp(7px,1.4cqi,8.5px); letter-spacing:.1em; text-transform:uppercase; color:#8f9189; }
-#view-landing .ov-ccc-grid span { white-space:nowrap; color:#8f9189; }
-#view-landing .ov-ccc-grid span:nth-child(5n+1) { color:#e3e4dd; }
-#view-landing .ov-ccc-node { left:calc(440/560*100%); top:calc((var(--y) - 17)/440*100%); height:calc(34/440*100%); display:flex; align-items:center; padding:0 12px; border:1px solid #ffffff26; border-radius:999px; background:#0c0e0b; color:#e8e9e2; font-size:clamp(9px,1.9cqi,11px); font-weight:600; white-space:nowrap; }
+#view-landing .ov-ccc-grid span:nth-child(-n+5) { font-size:clamp(7px,1.4cqi,8.5px); letter-spacing:.1em; text-transform:uppercase; color:#6A6A74; }
+#view-landing .ov-ccc-grid span { white-space:nowrap; color:#6A6A74; }
+#view-landing .ov-ccc-grid span:nth-child(5n+1) { color:#171725; }
+#view-landing .ov-ccc-node { left:calc(440/560*100%); top:calc((var(--y) - 17)/440*100%); height:calc(34/440*100%); display:flex; align-items:center; padding:0 12px; border:1px solid rgba(23, 23, 37, .082); border-radius:999px; background:#FCFBFE; color:#171725; font-size:clamp(9px,1.9cqi,11px); font-weight:600; white-space:nowrap; }
 @media (min-width:1024px) {
   #view-landing .ov-intermission-inner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(40px,5vw,90px); }
   #view-landing .ov-intermission-inner h2 { font-size:clamp(36px,4.1vw,64px) !important; }
@@ -601,8 +602,8 @@
 @media (min-width:1024px) and (min-height:640px) {
   #view-landing #ov-intermission.ov-ccc-enhanced { height:300vh; padding:0 32px; }
   #view-landing .ov-ccc-enhanced .ov-intermission-inner { position:sticky; top:0; height:calc(100vh - 64px); }
-  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span { color:#ffffff38; }
-  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span.is-on { color:#eeeee9; }
+  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span { color:rgba(23, 23, 37, .121); }
+  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span.is-on { color:#171725; }
   #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span.is-on em { color:var(--ov-lime); }
   #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span:not(.is-on) em { color:inherit; }
 }
@@ -618,26 +619,26 @@
 #view-landing #ov-proof.ov-ctrl { padding:110px 32px; }
 #view-landing .ov-ctrl-stage { max-width:1240px; margin:0 auto; display:grid; gap:48px; align-items:center; }
 #view-landing .ov-ctrl-copy .ov-section-h { font-size:clamp(34px,4.2vw,62px) !important; margin:18px 0 16px; text-align:left !important; }
-#view-landing .ov-ctrl-lead { font:17px/1.6 var(--font-body); color:#b8b9b1; margin:0 0 30px; max-width:460px; }
+#view-landing .ov-ctrl-lead { font:17px/1.6 var(--font-body); color:#41414D; margin:0 0 30px; max-width:460px; }
 #view-landing .ov-ctrl-list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:0 28px; max-width:620px; }
-#view-landing .ov-ctrl-list li { padding:13px 0; border-top:1px solid #ffffff17; font:13px/1.5 var(--font-body); color:#8f9189; transition:color .3s, border-color .3s; }
-#view-landing .ov-ctrl-list b { display:block; font:600 11px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:#e3e4dd; margin-bottom:3px; transition:color .3s; }
-#view-landing .ov-ctrl-list li.is-on { color:#cfd1c8; border-color:var(--ov-lime); }
+#view-landing .ov-ctrl-list li { padding:13px 0; border-top:1px solid rgba(23, 23, 37, .05); font:13px/1.5 var(--font-body); color:#6A6A74; transition:color .3s, border-color .3s; }
+#view-landing .ov-ctrl-list b { display:block; font:600 11px var(--font-body); letter-spacing:.14em; text-transform:uppercase; color:#171725; margin-bottom:3px; transition:color .3s; }
+#view-landing .ov-ctrl-list li.is-on { color:#2F2F3B; border-color:var(--ov-lime); }
 #view-landing .ov-ctrl-list li.is-on b { color:var(--ov-lime); }
-#view-landing .ov-ctrl-end { margin:30px 0 0; font:800 clamp(20px,2.1vw,30px)/1.25 var(--font-display); letter-spacing:-.04em; color:#f1f1ed; }
+#view-landing .ov-ctrl-end { margin:30px 0 0; font:800 clamp(20px,2.1vw,30px)/1.25 var(--font-display); letter-spacing:-.04em; color:#171725; }
 #view-landing .ov-ctrl-end em { font-style:normal; color:var(--ov-lime); }
 #view-landing .ov-ctrl-visual { position:relative; width:min(560px,100%); aspect-ratio:1; margin:0 auto; container-type:inline-size; }
 #view-landing .ov-ctrl-svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-#view-landing .ov-ctrl-link { stroke:#b6ff3b8c; stroke-width:.35; stroke-dasharray:1; stroke-dashoffset:0; }
-#view-landing .ov-ctrl-orbit { fill:none; stroke:#b6ff3b66; stroke-width:.3; stroke-dasharray:.012 .01; }
-#view-landing .ov-ctrl-orbit-label { position:absolute; left:50%; top:1%; transform:translate(-50%,-50%); padding:4px 10px; background:#07070a; font:600 clamp(8px,1.8cqi,10px) var(--font-body); letter-spacing:.16em; text-transform:uppercase; color:var(--ov-lime); white-space:nowrap; }
-#view-landing .ov-ctrl-core { position:absolute; left:50%; top:50%; width:30%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; border:1px solid var(--ov-lime); background:radial-gradient(circle,#18200f,#0a0c08 70%); display:grid; place-items:center; text-align:center; box-shadow:0 0 0 10px #b6ff3b0d; }
-#view-landing .ov-ctrl-core span { grid-area:1/1; font:800 clamp(12px,3.2cqi,19px)/1.15 var(--font-display); letter-spacing:-.03em; color:#f1f1ed; padding:0 10%; }
+#view-landing .ov-ctrl-link { stroke:rgba(112, 65, 200, .549); stroke-width:.35; stroke-dasharray:1; stroke-dashoffset:0; }
+#view-landing .ov-ctrl-orbit { fill:none; stroke:rgba(112, 65, 200, .4); stroke-width:.3; stroke-dasharray:.012 .01; }
+#view-landing .ov-ctrl-orbit-label { position:absolute; left:50%; top:1%; transform:translate(-50%,-50%); padding:4px 10px; background:#FCFBFE; font:600 clamp(8px,1.8cqi,10px) var(--font-body); letter-spacing:.16em; text-transform:uppercase; color:var(--ov-lime); white-space:nowrap; }
+#view-landing .ov-ctrl-core { position:absolute; left:50%; top:50%; width:30%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; border:1px solid var(--ov-lime); background:radial-gradient(circle,#F2F2FA,#FCFBFE 70%); display:grid; place-items:center; text-align:center; box-shadow:0 0 0 10px rgba(112, 65, 200, .051); }
+#view-landing .ov-ctrl-core span { grid-area:1/1; font:800 clamp(12px,3.2cqi,19px)/1.15 var(--font-display); letter-spacing:-.03em; color:#171725; padding:0 10%; }
 #view-landing .ov-ctrl-core .ov-ctrl-core-a { opacity:0; }
-#view-landing .ov-ctrl-node { position:absolute; left:calc(var(--x)*1%); top:calc(var(--y)*1%); transform:translate(-50%,-50%); padding:8px 13px; border:1px solid #ffffff2e; border-radius:999px; background:#0c0e0b; font:600 clamp(10px,2.2cqi,13px) var(--font-body); color:#eeefe8; white-space:nowrap; }
-#view-landing .ov-ctrl-node span { margin-right:7px; font-size:.8em; color:#8f9189; }
+#view-landing .ov-ctrl-node { position:absolute; left:calc(var(--x)*1%); top:calc(var(--y)*1%); transform:translate(-50%,-50%); padding:8px 13px; border:1px solid rgba(23, 23, 37, .099); border-radius:999px; background:#FCFBFE; font:600 clamp(10px,2.2cqi,13px) var(--font-body); color:#171725; white-space:nowrap; }
+#view-landing .ov-ctrl-node span { margin-right:7px; font-size:.8em; color:#6A6A74; }
 #view-landing .ov-ctrl-node { transition:border-color .3s, color .3s; }
-#view-landing .ov-ctrl-node.is-on { border-color:#b6ff3b66; }
+#view-landing .ov-ctrl-node.is-on { border-color:rgba(112, 65, 200, .4); }
 #view-landing .ov-ctrl-node.is-on span { color:var(--ov-lime); }
 @media (min-width:1024px) {
   #view-landing .ov-ctrl-stage { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(40px,5vw,90px); }
@@ -669,7 +670,7 @@
    height — desktop, laptop, tablet and phone. */
 #view-landing .ov-closing-o { container-type:inline-size; }
 #view-landing .ov-closing-core .ov-section-eyebrow { font-size:clamp(8px,2.3cqi,11px); letter-spacing:.12em; white-space:nowrap; }
-#view-landing .ov-closing-core h2 { font:800 clamp(13px,5.2cqi,31px)/1.16 var(--font-display) !important; letter-spacing:-.045em; margin:2.2cqi 0 4cqi !important; color:#f4f4f1; text-wrap:balance; }
+#view-landing .ov-closing-core h2 { font:800 clamp(13px,5.2cqi,31px)/1.16 var(--font-display) !important; letter-spacing:-.045em; margin:2.2cqi 0 4cqi !important; color:#171725; text-wrap:balance; }
 #view-landing .ov-closing-core .ov-btn-primary { white-space:nowrap; font-size:clamp(11px,2.9cqi,16px); padding:.95em 1.55em; }
 #view-landing .ov-closing-core .ov-btn-primary span { margin-left:1.1em; }
 @media (max-width:640px) {
@@ -700,7 +701,7 @@
   #view-landing .ov-system-enhanced .ov-system-resolve { position:absolute; left:20px; right:20px; top:auto; bottom:96px; width:auto; margin:0; opacity:0; }
   #view-landing .ov-system-enhanced .ov-system-resolve p { font-size:clamp(20px,5.6vw,30px); }
   #view-landing .ov-system-enhanced .ov-system-nav { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; gap:12px; }
-  #view-landing .ov-system-enhanced .ov-system-nav button { font-size:0; min-width:34px; min-height:44px; padding:10px 0; background:none; border:0; border-top:1px solid #ffffff27; color:#94958e; cursor:pointer; transition:color .2s,border-color .2s; }
+  #view-landing .ov-system-enhanced .ov-system-nav button { font-size:0; min-width:34px; min-height:44px; padding:10px 0; background:none; border:0; border-top:1px solid rgba(23, 23, 37, .084); color:#656570; cursor:pointer; transition:color .2s,border-color .2s; }
   #view-landing .ov-system-enhanced .ov-system-nav button span { font-size:11px; margin:0; opacity:1; }
   #view-landing .ov-system-enhanced .ov-system-nav button[aria-current="step"] { border-color:var(--ov-lime); color:var(--ov-lime); }
   #view-landing .ov-system-enhanced .ov-system-skip { position:absolute; right:12px; bottom:0; margin:0; }
@@ -714,8 +715,8 @@
   #view-landing #ov-intermission.ov-ccc-enhanced { height:300vh; padding:0 20px; }
   #view-landing .ov-ccc-enhanced .ov-intermission-inner { position:sticky; top:0; height:calc(100svh - 64px); align-content:center; gap:18px; }
   #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 { margin:10px 0 12px; }
-  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span { color:#ffffff38; }
-  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span.is-on { color:#eeeee9; }
+  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span { color:rgba(23, 23, 37, .121); }
+  #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span.is-on { color:#171725; }
   #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span.is-on em { color:var(--ov-lime); }
   #view-landing .ov-ccc-enhanced .ov-ccc-copy h2 span:not(.is-on) em { color:inherit; }
   #view-landing .ov-ccc-enhanced .ov-ccc-steps { margin-top:10px; }
@@ -737,14 +738,14 @@
   #view-landing .ov-ctrl-enhanced .ov-ctrl-stage { display:flex; flex-direction:column; justify-content:center; }
 }
 </style>
-<style>.orv-optin{display:flex;gap:9px;align-items:flex-start;margin:4px 0 14px;font-size:12.5px;line-height:1.45;cursor:pointer}.orv-optin input{margin-top:2px;accent-color:#B7FF2A;flex:0 0 auto}.orv-optin-dark{color:rgba(240,240,240,.7)}</style>
+<style>.orv-optin{display:flex;gap:9px;align-items:flex-start;margin:4px 0 14px;font-size:12.5px;line-height:1.45;cursor:pointer}.orv-optin input{margin-top:2px;accent-color:#7041C8;flex:0 0 auto}.orv-optin-dark{color:rgba(23, 23, 37, .7)}</style>
 </head>
 <body class="public-page">
 
 <nav class="lp-nav" id="lpNav">
   <div class="lp-nav-inner">
-    <a href="/" class="lp-logo" aria-label="OrivenAI home">
-      <svg class="lp-logo-ring" viewBox="244 197 534 585" aria-hidden="true" focusable="false"><use href="/assets/oriven-ring.svg#ik-p0" class="lp-logo-seg" style="--i:0;--ox:10.6px;--oy:-14.6px"/><use href="/assets/oriven-ring.svg#ik-p1" class="lp-logo-seg" style="--i:1;--ox:17.7px;--oy:3.1px"/><use href="/assets/oriven-ring.svg#ik-p2" class="lp-logo-seg" style="--i:2;--ox:7.3px;--oy:16.4px"/><use href="/assets/oriven-ring.svg#ik-p3" class="lp-logo-seg" style="--i:3;--ox:-8.5px;--oy:15.9px"/><use href="/assets/oriven-ring.svg#ik-p4" class="lp-logo-seg" style="--i:4;--ox:-17.7px;--oy:3.1px"/><use href="/assets/oriven-ring.svg#ik-p5" class="lp-logo-seg" style="--i:5;--ox:-9.5px;--oy:-15.3px"/></svg>
+    <a href="/" class="lp-logo" aria-label="CHAMO home">
+      <img class="lp-logo-mark" src="/assets/chamo/chamo-logo.svg" width="108" height="36" alt="CHAMO">
     </a>
     <div class="lp-nav-links">
 
@@ -762,7 +763,7 @@
 
             <a href="/product/google-ads" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#269B62" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#C77716" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
               </span>
               <span class="lp-dd-item-inner">
                 <span class="lp-dd-item-name">Google Ads</span>
@@ -781,8 +782,8 @@
             </a>
 
             <a href="/product/tiktok-ads" class="lp-dd-item" role="menuitem">
-              <span class="lp-dd-icon" style="background:#000;border-color:#1a1a1a">
-                <svg width="14" height="16" viewBox="0 0 28 32"><g fill="#69C9D0" transform="translate(1.5,1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="#EE1D52" transform="translate(-1.5,-1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="white"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g></svg>
+              <span class="lp-dd-icon" style="background:#FCFBFE;border-color:#F2F2FA">
+                <svg width="14" height="16" viewBox="0 0 28 32"><g fill="#3599A0" transform="translate(1.5,1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="#EE1D52" transform="translate(-1.5,-1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="white"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g></svg>
               </span>
               <span class="lp-dd-item-inner">
                 <span class="lp-dd-item-name">TikTok Ads</span>
@@ -792,7 +793,7 @@
 
             <a href="/product/pinterest-ads" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E60023"/><path fill="#fff" d="M12.1 5.2c-3.8 0-6.3 2.7-6.3 5.7 0 1.75.94 3.06 2.4 3.6.18.06.32 0 .38-.2l.26-1c.06-.2.04-.28-.1-.46-.33-.42-.6-1.15-.6-2 0-1.92 1.44-3.88 3.92-3.88 2.14 0 3.64 1.36 3.64 3.42 0 2.56-1.1 4.56-2.72 4.56-.88 0-1.56-.72-1.34-1.64.26-1.1.76-2.3.76-3.1 0-.72-.38-1.3-1.2-1.3-.94 0-1.7 1-1.7 2.3 0 .86.28 1.42.28 1.42l-1.16 4.88c-.34 1.44-.06 3.2-.02 3.38.02.1.16.12.22.06.1-.12 1.26-1.58 1.66-3l.6-2.56c.32.62 1.26 1.16 2.24 1.16 2.96 0 5.1-2.72 5.1-6.1 0-3.24-2.64-5.24-5.72-5.24z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E60023"/><path fill="#171725" d="M12.1 5.2c-3.8 0-6.3 2.7-6.3 5.7 0 1.75.94 3.06 2.4 3.6.18.06.32 0 .38-.2l.26-1c.06-.2.04-.28-.1-.46-.33-.42-.6-1.15-.6-2 0-1.92 1.44-3.88 3.92-3.88 2.14 0 3.64 1.36 3.64 3.42 0 2.56-1.1 4.56-2.72 4.56-.88 0-1.56-.72-1.34-1.64.26-1.1.76-2.3.76-3.1 0-.72-.38-1.3-1.2-1.3-.94 0-1.7 1-1.7 2.3 0 .86.28 1.42.28 1.42l-1.16 4.88c-.34 1.44-.06 3.2-.02 3.38.02.1.16.12.22.06.1-.12 1.26-1.58 1.66-3l.6-2.56c.32.62 1.26 1.16 2.24 1.16 2.96 0 5.1-2.72 5.1-6.1 0-3.24-2.64-5.24-5.72-5.24z"/></svg>
               </span>
               <span class="lp-dd-item-inner">
                 <span class="lp-dd-item-name">Pinterest Ads</span>
@@ -802,7 +803,7 @@
 
             <a href="/product/snapchat-ads" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 20 20"><rect width="20" height="20" rx="5" fill="#FFFC00"/><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>
+                <svg width="15" height="15" viewBox="0 0 20 20"><rect width="20" height="20" rx="5" fill="#FFFC00"/><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#171725" stroke="#F2F2FA" stroke-width=".9" stroke-linejoin="round"/></svg>
               </span>
               <span class="lp-dd-item-inner">
                 <span class="lp-dd-item-name">Snapchat Ads</span>
@@ -821,7 +822,7 @@
                  links to the public page that covers it. -->
             <a href="/business" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(183,255,42,.8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.25" y="2.25" width="5" height="6" rx="1.2"/><rect x="8.75" y="2.25" width="5" height="3.5" rx="1.2"/><rect x="8.75" y="7.25" width="5" height="6.5" rx="1.2"/><rect x="2.25" y="9.75" width="5" height="4" rx="1.2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(112, 65, 200, .8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.25" y="2.25" width="5" height="6" rx="1.2"/><rect x="8.75" y="2.25" width="5" height="3.5" rx="1.2"/><rect x="8.75" y="7.25" width="5" height="6.5" rx="1.2"/><rect x="2.25" y="9.75" width="5" height="4" rx="1.2"/></svg>
               </span>
               <span>
                 <span class="lp-dd-item-name">Overview</span>
@@ -831,7 +832,7 @@
 
             <a href="/launch" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="rgba(183,255,42,.8)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="rgba(112, 65, 200, .8)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
               <span>
                 <span class="lp-dd-item-name">Campaigns</span>
@@ -841,7 +842,7 @@
 
             <a href="/create" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(183,255,42,.8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 2.25l1.15 3.35 3.35 1.15-3.35 1.15-1.15 3.35-1.15-3.35-3.35-1.15 3.35-1.15z"/><path d="M12.25 9.75v3.5M10.5 11.5H14"/><path d="M12 2.5v1.5M11.25 3.25h1.5"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(112, 65, 200, .8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 2.25l1.15 3.35 3.35 1.15-3.35 1.15-1.15 3.35-1.15-3.35-3.35-1.15 3.35-1.15z"/><path d="M12.25 9.75v3.5M10.5 11.5H14"/><path d="M12 2.5v1.5M11.25 3.25h1.5"/></svg>
               </span>
               <span>
                 <span class="lp-dd-item-name">Creative Studio</span>
@@ -851,7 +852,7 @@
 
             <a href="/campaigns" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(183,255,42,.8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5h11"/><path d="M4.5 11V8"/><path d="M8 11V4.5"/><path d="M11.5 11V6.5"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(112, 65, 200, .8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5h11"/><path d="M4.5 11V8"/><path d="M8 11V4.5"/><path d="M11.5 11V6.5"/></svg>
               </span>
               <span>
                 <span class="lp-dd-item-name">Analytics</span>
@@ -861,7 +862,7 @@
 
             <a href="/research" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="rgba(183,255,42,.8)" stroke-width="1.3"/><path d="M10.3 10.3L14 14" stroke="rgba(183,255,42,.8)" stroke-width="1.3" stroke-linecap="round"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="rgba(112, 65, 200, .8)" stroke-width="1.3"/><path d="M10.3 10.3L14 14" stroke="rgba(112, 65, 200, .8)" stroke-width="1.3" stroke-linecap="round"/></svg>
               </span>
               <span>
                 <span class="lp-dd-item-name">Research</span>
@@ -871,7 +872,7 @@
 
             <a href="/autopilot" class="lp-dd-item" role="menuitem">
               <span class="lp-dd-icon">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(183,255,42,.8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2" width="4" height="4" rx="1.1"/><rect x="1.75" y="10" width="4" height="4" rx="1.1"/><rect x="10.25" y="6" width="4" height="4" rx="1.1"/><path d="M5.75 4h1.5a1.5 1.5 0 0 1 1.5 1.5V8h1.5"/><path d="M5.75 12h1.5a1.5 1.5 0 0 0 1.5-1.5V8"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="rgba(112, 65, 200, .8)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2" width="4" height="4" rx="1.1"/><rect x="1.75" y="10" width="4" height="4" rx="1.1"/><rect x="10.25" y="6" width="4" height="4" rx="1.1"/><path d="M5.75 4h1.5a1.5 1.5 0 0 1 1.5 1.5V8h1.5"/><path d="M5.75 12h1.5a1.5 1.5 0 0 0 1.5-1.5V8"/></svg>
               </span>
               <span>
                 <span class="lp-dd-item-name">Autopilot</span>
@@ -906,7 +907,7 @@
               <span><span class="lp-dd-item-name">Blog</span><span class="lp-dd-item-desc">Advertising, product and growth insights.</span></span>
             </a>
             <a href="/faq" class="lp-dd-item" role="menuitem">
-              <span><span class="lp-dd-item-name">FAQ</span><span class="lp-dd-item-desc">Answers to common questions about OrivenAI.</span></span>
+              <span><span class="lp-dd-item-name">FAQ</span><span class="lp-dd-item-desc">Answers to common questions about CHAMO.</span></span>
             </a>
           </div>
         </div>
@@ -999,7 +1000,7 @@
      VIEW: LANDING PAGE
      ═══════════════════════════════════════════════════════════ -->
 <div id="view-landing">
-<!-- OrivenAI landing page: Ink & Signal. Styles: css/landing.css. Behaviour (dot field,
+<!-- CHAMO landing page: Ink & Signal. Styles: css/landing.css. Behaviour (dot field,
      assistant creatures in js/landing-creatures.js, assistant selector, workflow loop, product films, reveals): js/landing.js. All copy
      lives in this markup so search engines and no-JavaScript visitors get every word.
      Product model: one connected marketing workflow; the visitor picks ONE assistant
@@ -1014,16 +1015,16 @@
   <canvas class="ik-field" data-field="hero" aria-hidden="true"></canvas>
   <!-- From advertising chaos (top left) to clarity (bottom right), split corner to corner.
        Left: generic fragments of separate ad tools (illustrative shapes, no figures or claims).
-       Right: the real OrivenAI Dashboard (sample workspace). Decorative for assistive tech; the
+       Right: the real CHAMO Dashboard (sample workspace). Decorative for assistive tech; the
        caption below says what it shows. -->
   <div class="ik-split" aria-hidden="true">
     <div class="ik-split__chaos">
       <div class="ik-frag ik-frag--table" style="--x:4%;--y:9%;--r:-4deg;--d:0">
-        <p class="ik-frag__t"><i style="--c:#5B8DEF"></i>Ads manager</p>
+        <p class="ik-frag__t"><i style="--c:#5B5B70"></i>Ads manager</p>
         <div class="ik-frag__rows"><span><b></b><em>Learning limited</em></span><span><b style="--w:62%"></b><em class="is-warn">Paused</em></span><span><b style="--w:44%"></b><em>Active</em></span></div>
       </div>
       <div class="ik-frag ik-frag--chart" style="--x:31%;--y:6%;--r:3deg;--d:1">
-        <p class="ik-frag__t"><i style="--c:#F2B33D"></i>Search ads · conversions</p>
+        <p class="ik-frag__t"><i style="--c:#C77716"></i>Search ads · conversions</p>
         <svg viewBox="0 0 160 48" preserveAspectRatio="none"><polyline points="0,12 20,16 40,10 60,24 80,20 100,32 120,28 140,38 160,36"/></svg>
       </div>
       <div class="ik-frag ik-frag--tabs" style="--x:47%;--y:15%;--r:-2deg;--d:2">
@@ -1037,7 +1038,7 @@
         <div class="ik-frag__grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="ik-frag ik-frag--donut" style="--x:41%;--y:26%;--r:-6deg;--d:5">
-        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" pathLength="100" style="--c:#5B8DEF;--a:38"/><circle cx="18" cy="18" r="14" pathLength="100" style="--c:#E86A6A;--a:22;--o:38"/><circle cx="18" cy="18" r="14" pathLength="100" style="--c:#4BC6B9;--a:18;--o:60"/></svg>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" pathLength="100" style="--c:#5B5B70;--a:38"/><circle cx="18" cy="18" r="14" pathLength="100" style="--c:#C43D4D;--a:22;--o:38"/><circle cx="18" cy="18" r="14" pathLength="100" style="--c:#0EA094;--a:18;--o:60"/></svg>
         <p class="ik-frag__t">Spend by channel?</p>
       </div>
       <div class="ik-frag ik-frag--note" style="--x:3%;--y:80%;--r:-5deg;--d:6">Which campaign is actually working?</div>
@@ -1061,7 +1062,7 @@
       <p class="ik-hero__fine"><span data-orv-intro-text data-orv-intro-off="Plans from €17 for 14 days, paid once.">Start with 2 weeks for €1, paid once.</span> Nothing renews automatically. 14-day money-back guarantee on regular plans.</p>
     </div>
   </div>
-  <p class="ik-visually-hidden">Illustration: fragments of separate advertising tools on one side, the real OrivenAI Dashboard with a sample workspace on the other.</p>
+  <p class="ik-visually-hidden">Illustration: fragments of separate advertising tools on one side, the real CHAMO Dashboard with a sample workspace on the other.</p>
 </section>
 <section class="ik-sec ik-trust ik-trust--strip" id="trust" aria-labelledby="ik-trust-title">
   <div class="ik-wrap ik-trust__in" data-reveal="stagger">
@@ -1091,7 +1092,7 @@
     <h2 class="ik-problem__lines" id="ik-problem-title"><span class="ik-problem__line" data-reveal="left">Your research lives in one tab.</span> <span class="ik-problem__line" data-reveal="right" style="--d:2">Your plan sits in a separate document.</span> <span class="ik-problem__line" data-reveal="left" style="--d:4">Your ads are made in another tool.</span> <span class="ik-problem__line" data-reveal="right" style="--d:6">Your results show up somewhere else.</span></h2>
     <p class="ik-problem__punch" data-reveal="punch" style="--d:9">Nothing talks to anything.</p>
     <div class="ik-band" aria-hidden="true"><canvas class="ik-field" data-field="problem"></canvas></div>
-    <p class="ik-lead ik-problem__answer" data-reveal="fade" style="--d:3">OrivenAI connects it all: research, planning, content, campaigns and results in one workspace, so every step builds on the one before.</p>
+    <p class="ik-lead ik-problem__answer" data-reveal="fade" style="--d:3">CHAMO connects it all: research, planning, content, campaigns and results in one workspace, so every step builds on the one before.</p>
   </div>
 </section>
 <section class="ik-sec ik-how" id="how" aria-labelledby="ik-how-title">
@@ -1187,23 +1188,23 @@
   <path class="ik-net__line" d="M200 200 Q 211 160 200 72"/><path class="ik-net__pulse" data-int="google" d="M200 200 Q 211 160 200 72" pathLength="100"/><path class="ik-net__line" d="M200 200 Q 241 198 322 160"/><path class="ik-net__pulse" data-int="meta" d="M200 200 Q 241 198 322 160" pathLength="100"/><path class="ik-net__line" d="M200 200 Q 215 238 275 304"/><path class="ik-net__pulse" data-int="tiktok" d="M200 200 Q 215 238 275 304" pathLength="100"/><path class="ik-net__line" d="M200 200 Q 168 226 125 304"/><path class="ik-net__pulse" data-int="pinterest" d="M200 200 Q 168 226 125 304" pathLength="100"/><path class="ik-net__line" d="M200 200 Q 166 178 78 160"/><path class="ik-net__pulse" data-int="snapchat" d="M200 200 Q 166 178 78 160" pathLength="100"/>
   <circle cx="200" cy="200" r="54" class="ik-net__hub"/>
   <g transform="translate(200 200) scale(.13) translate(-511 -489.5)"><path d="M546.00 217.00C547.88 216.80 556.13 217.67 561.00 219.00C565.87 220.33 572.85 224.10 579.00 226.00C585.15 227.90 635.85 242.10 642.00 244.00C648.15 245.90 654.21 248.19 660.00 251.00C665.79 253.81 672.85 257.89 677.00 261.00C681.15 264.11 685.25 267.60 688.00 272.00C690.75 276.40 701.42 296.31 707.00 309.00C712.58 321.69 741.61 393.24 743.00 397.00C744.39 400.76 745.76 405.87 744.00 409.00C742.24 412.13 737.55 412.46 734.00 413.00C730.45 413.54 702.13 415.39 691.00 417.00C679.87 418.61 661.29 423.39 658.00 424.00C654.71 424.61 650.10 425.13 648.00 425.00C645.90 424.87 643.70 424.24 642.00 423.00C640.30 421.76 638.19 419.31 637.00 417.00C635.81 414.69 610.34 361.66 610.00 361.00C609.66 360.34 608.34 360.66 608.00 360.00C607.66 359.34 598.34 338.66 598.00 338.00C597.66 337.34 596.34 337.66 596.00 337.00C595.66 336.34 547.59 241.22 546.00 238.00C544.41 234.78 542.53 230.27 542.00 228.00C541.47 225.73 541.36 222.77 542.00 221.00C542.64 219.23 544.12 217.20 546.00 217.00Z" class="ik-net__ring"/><path d="M735.00 426.00C739.05 425.79 744.64 426.89 747.00 428.00C749.36 429.11 750.94 432.18 752.00 434.00C753.06 435.82 753.66 437.92 754.00 440.00C754.34 442.08 757.67 460.59 758.00 471.00C758.33 481.41 757.67 524.22 757.00 535.00C756.33 545.78 754.55 556.51 752.00 567.00C749.45 577.49 742.07 599.41 740.00 605.00C737.93 610.59 734.16 617.62 732.00 621.00C729.84 624.38 727.26 628.29 724.00 630.00C720.74 631.71 716.56 631.94 713.00 631.00C709.44 630.06 695.18 623.19 686.00 620.00C676.82 616.81 647.38 608.26 644.00 607.00C640.62 605.74 636.14 602.26 635.00 601.00C633.86 599.74 633.42 597.60 634.00 596.00C634.58 594.40 644.11 576.07 647.00 568.00C649.89 559.93 651.90 548.94 653.00 543.00C654.10 537.06 655.00 531.04 655.00 525.00C655.00 518.96 653.00 462.11 653.00 460.00C653.00 457.89 653.70 455.66 655.00 454.00C656.30 452.34 660.64 448.19 664.00 446.00C667.36 443.81 673.08 440.75 678.00 439.00C682.92 437.25 700.45 431.95 709.00 430.00C717.55 428.05 730.95 426.21 735.00 426.00Z" class="ik-net__ring"/><path d="M616.00 616.00C618.63 615.45 624.04 615.41 628.00 616.00C631.96 616.59 638.04 618.52 643.00 620.00C647.96 621.48 674.11 629.69 675.00 630.00C675.89 630.31 676.11 631.70 677.00 632.00C677.89 632.30 679.74 631.56 681.00 632.00C682.26 632.44 712.08 644.07 714.00 645.00C715.92 645.93 717.46 648.78 718.00 650.00C718.54 651.22 718.57 652.79 718.00 654.00C717.43 655.21 713.35 663.17 710.00 667.00C706.65 670.83 683.49 693.55 683.00 694.00C682.51 694.45 681.53 693.60 681.00 694.00C680.47 694.40 664.05 708.50 662.00 710.00C659.95 711.50 657.15 711.64 655.00 713.00C652.85 714.36 647.33 719.50 643.00 722.00C638.67 724.50 621.34 734.05 610.00 739.00C598.66 743.95 580.49 750.35 572.00 753.00C563.51 755.65 553.93 757.57 546.00 759.00C538.07 760.43 527.65 761.59 522.00 762.00C516.35 762.41 506.79 762.16 505.00 762.00C503.21 761.84 501.49 761.00 500.00 760.00C498.51 759.00 497.02 757.59 496.00 756.00C494.98 754.41 492.50 749.41 491.00 746.00C489.50 742.59 474.80 707.95 474.00 706.00C473.20 704.05 472.12 702.10 472.00 700.00C471.88 697.90 471.72 691.56 473.00 689.00C474.28 686.44 477.26 684.86 480.00 684.00C482.74 683.14 497.86 680.86 505.00 679.00C512.14 677.14 519.15 674.74 526.00 672.00C532.85 669.26 545.65 663.98 555.00 659.00C564.35 654.02 583.91 641.79 588.00 639.00C592.09 636.21 598.47 629.41 599.00 629.00C599.53 628.59 600.50 629.45 601.00 629.00C601.50 628.55 606.97 621.76 609.00 620.00C611.03 618.24 613.37 616.55 616.00 616.00Z" class="ik-net__ring"/><path d="M387.00 612.00C389.20 611.22 392.39 611.56 394.00 612.00C395.61 612.44 397.04 613.64 398.00 615.00C398.96 616.36 409.62 633.51 411.00 636.00C412.38 638.49 413.64 643.35 414.00 644.00C414.36 644.65 415.65 644.34 416.00 645.00C416.35 645.66 467.17 742.41 468.00 744.00C468.83 745.59 469.70 747.23 470.00 749.00C470.30 750.77 470.20 755.08 470.00 756.00C469.80 756.92 468.92 757.80 468.00 758.00C467.08 758.20 459.07 759.15 456.00 759.00C452.93 758.85 449.95 757.84 447.00 757.00C444.05 756.16 434.18 753.44 428.00 751.00C421.82 748.56 399.67 738.33 399.00 738.00C398.33 737.67 398.65 736.37 398.00 736.00C397.35 735.63 384.35 729.90 378.00 726.00C371.65 722.10 361.49 715.33 354.00 709.00C346.51 702.67 334.28 689.57 333.00 688.00C331.72 686.43 331.58 683.98 332.00 682.00C332.42 680.02 334.19 676.37 336.00 674.00C337.81 671.63 344.40 665.67 348.00 661.00C351.60 656.33 378.21 619.24 380.00 617.00C381.79 614.76 384.80 612.78 387.00 612.00Z" class="ik-net__ring"/><path d="M275.00 411.00C276.85 410.63 286.58 410.54 291.00 411.00C295.42 411.46 299.73 412.75 304.00 414.00C308.27 415.25 318.49 418.40 325.00 421.00C331.51 423.60 339.41 427.42 344.00 430.00C348.59 432.58 353.02 435.68 357.00 439.00C360.98 442.32 365.16 445.66 368.00 450.00C370.84 454.34 374.78 462.81 376.00 468.00C377.22 473.19 376.23 481.26 376.00 484.00C375.77 486.74 375.27 489.56 374.00 492.00C372.73 494.44 367.27 503.78 363.00 509.00C358.73 514.22 349.47 521.82 347.00 525.00C344.53 528.18 342.85 532.09 342.00 536.00C341.15 539.91 341.77 545.90 342.00 548.00C342.23 550.10 342.92 552.19 344.00 554.00C345.08 555.81 348.70 560.85 351.00 563.00C353.30 565.15 356.59 565.97 359.00 568.00C361.41 570.03 368.15 576.66 370.00 579.00C371.85 581.34 373.40 584.75 374.00 587.00C374.60 589.25 374.57 591.74 374.00 594.00C373.43 596.26 371.86 600.30 370.00 603.00C368.14 605.70 358.80 615.94 354.00 623.00C349.20 630.06 336.70 652.13 334.00 656.00C331.30 659.87 326.83 664.81 324.00 666.00C321.17 667.19 317.65 665.56 315.00 664.00C312.35 662.44 309.19 659.07 307.00 656.00C304.81 652.93 294.95 638.41 290.00 629.00C285.05 619.59 279.78 608.01 276.00 597.00C272.22 585.99 267.26 564.90 266.00 559.00C264.74 553.10 264.00 547.04 264.00 541.00C264.00 534.96 265.28 506.86 266.00 501.00C266.72 495.14 268.93 489.53 271.00 484.00C273.07 478.47 279.84 466.93 281.00 461.00C282.16 455.07 280.54 448.84 279.00 443.00C277.46 437.16 271.73 425.56 271.00 423.00C270.27 420.44 270.40 416.79 271.00 415.00C271.60 413.21 273.15 411.37 275.00 411.00Z" class="ik-net__ring"/><path d="M476.00 232.00C481.94 231.18 488.86 231.38 494.00 232.00C499.14 232.62 505.79 234.79 509.00 236.00C512.21 237.21 515.29 238.89 518.00 241.00C520.71 243.11 524.48 246.59 527.00 250.00C529.52 253.41 533.08 258.98 535.00 264.00C536.92 269.02 539.50 280.02 540.00 284.00C540.50 287.98 540.27 292.19 539.00 296.00C537.73 299.81 534.15 307.37 531.00 311.00C527.85 314.63 523.61 317.65 519.00 319.00C514.39 320.35 485.26 324.22 473.00 328.00C460.74 331.78 449.01 337.42 438.00 344.00C426.99 350.58 415.24 359.57 406.00 368.00C396.76 376.43 386.14 391.45 381.00 396.00C375.86 400.55 365.50 404.85 363.00 406.00C360.50 407.15 357.74 407.80 355.00 408.00C352.26 408.20 339.75 408.42 335.00 408.00C330.25 407.58 325.54 406.46 321.00 405.00C316.46 403.54 311.27 401.75 307.00 399.00C302.73 396.25 292.06 387.16 290.00 385.00C287.94 382.84 286.55 378.92 286.00 377.00C285.45 375.08 285.63 372.97 286.00 371.00C286.37 369.03 287.54 364.16 289.00 361.00C290.46 357.84 294.61 350.09 298.00 345.00C301.39 339.91 311.33 326.99 313.00 325.00C314.67 323.01 318.57 320.51 319.00 320.00C319.43 319.49 318.54 318.48 319.00 318.00C319.46 317.52 340.85 295.99 349.00 289.00C357.15 282.01 365.92 275.73 375.00 270.00C384.08 264.27 395.28 257.89 406.00 253.00C416.72 248.11 432.23 242.23 443.00 239.00C453.77 235.77 470.06 232.82 476.00 232.00Z" class="ik-net__ring"/></g>
-  <g class="ik-net__node" data-int="google"><circle cx="200" cy="72" r="34"/><svg x="185" y="57" width="30" height="30" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></g><g class="ik-net__node" data-int="meta"><circle cx="322" cy="160" r="34"/><svg x="307" y="145" width="30" height="30" viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="#1877F2"/><path d="M8.1 6a2.1 2.1 0 1 0-4.2 0c0 1 .7 1.8 1.7 2V7H4.7V6h.9V5.3c0-.6.3-.9.9-.9h.5V5.2h-.4c-.2 0-.2.1-.2.3V6h.7L7 7H6.4v1c1-.2 1.7-1 1.7-2z" fill="white"/></svg></g><g class="ik-net__node" data-int="tiktok"><circle cx="275" cy="304" r="34"/><svg x="260" y="289" width="30" height="30" viewBox="0 0 28 32"><g fill="#69C9D0" transform="translate(1.5,1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="#EE1D52" transform="translate(-1.5,-1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="white"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g></svg></g><g class="ik-net__node" data-int="pinterest"><circle cx="125" cy="304" r="34"/><svg x="110" y="289" width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E60023"/><path fill="#fff" d="M12.1 5.2c-3.8 0-6.3 2.7-6.3 5.7 0 1.75.94 3.06 2.4 3.6.18.06.32 0 .38-.2l.26-1c.06-.2.04-.28-.1-.46-.33-.42-.6-1.15-.6-2 0-1.92 1.44-3.88 3.92-3.88 2.14 0 3.64 1.36 3.64 3.42 0 2.56-1.1 4.56-2.72 4.56-.88 0-1.56-.72-1.34-1.64.26-1.1.76-2.3.76-3.1 0-.72-.38-1.3-1.2-1.3-.94 0-1.7 1-1.7 2.3 0 .86.28 1.42.28 1.42l-1.16 4.88c-.34 1.44-.06 3.2-.02 3.38.02.1.16.12.22.06.1-.12 1.26-1.58 1.66-3l.6-2.56c.32.62 1.26 1.16 2.24 1.16 2.96 0 5.1-2.72 5.1-6.1 0-3.24-2.64-5.24-5.72-5.24z"/></svg></g><g class="ik-net__node" data-int="snapchat"><circle cx="78" cy="160" r="34"/><svg x="63" y="145" width="30" height="30" viewBox="0 0 20 20"><rect width="20" height="20" rx="5" fill="#FFFC00"/><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg></g>
+  <g class="ik-net__node" data-int="google"><circle cx="200" cy="72" r="34"/><svg x="185" y="57" width="30" height="30" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#269B62" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#C77716" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></g><g class="ik-net__node" data-int="meta"><circle cx="322" cy="160" r="34"/><svg x="307" y="145" width="30" height="30" viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="#1877F2"/><path d="M8.1 6a2.1 2.1 0 1 0-4.2 0c0 1 .7 1.8 1.7 2V7H4.7V6h.9V5.3c0-.6.3-.9.9-.9h.5V5.2h-.4c-.2 0-.2.1-.2.3V6h.7L7 7H6.4v1c1-.2 1.7-1 1.7-2z" fill="white"/></svg></g><g class="ik-net__node" data-int="tiktok"><circle cx="275" cy="304" r="34"/><svg x="260" y="289" width="30" height="30" viewBox="0 0 28 32"><g fill="#69C9D0" transform="translate(1.5,1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="#EE1D52" transform="translate(-1.5,-1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="white"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g></svg></g><g class="ik-net__node" data-int="pinterest"><circle cx="125" cy="304" r="34"/><svg x="110" y="289" width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E60023"/><path fill="#171725" d="M12.1 5.2c-3.8 0-6.3 2.7-6.3 5.7 0 1.75.94 3.06 2.4 3.6.18.06.32 0 .38-.2l.26-1c.06-.2.04-.28-.1-.46-.33-.42-.6-1.15-.6-2 0-1.92 1.44-3.88 3.92-3.88 2.14 0 3.64 1.36 3.64 3.42 0 2.56-1.1 4.56-2.72 4.56-.88 0-1.56-.72-1.34-1.64.26-1.1.76-2.3.76-3.1 0-.72-.38-1.3-1.2-1.3-.94 0-1.7 1-1.7 2.3 0 .86.28 1.42.28 1.42l-1.16 4.88c-.34 1.44-.06 3.2-.02 3.38.02.1.16.12.22.06.1-.12 1.26-1.58 1.66-3l.6-2.56c.32.62 1.26 1.16 2.24 1.16 2.96 0 5.1-2.72 5.1-6.1 0-3.24-2.64-5.24-5.72-5.24z"/></svg></g><g class="ik-net__node" data-int="snapchat"><circle cx="78" cy="160" r="34"/><svg x="63" y="145" width="30" height="30" viewBox="0 0 20 20"><rect width="20" height="20" rx="5" fill="#FFFC00"/><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#171725" stroke="#F2F2FA" stroke-width=".9" stroke-linejoin="round"/></svg></g>
 </svg><figcaption class="ik-mono">One workspace · connected over OAuth</figcaption></figure>
       <ul class="ik-ints">
-        <li class="ik-int" data-int="google" data-reveal="right" style="--d:1"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Connect, publish campaigns (created paused) and follow performance.</span><a class="ik-int__more" href="/product/google-ads">Details <span class="ik-visually-hidden">about Google Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
+        <li class="ik-int" data-int="google" data-reveal="right" style="--d:1"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#269B62" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#C77716" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Connect, publish campaigns (created paused) and follow performance.</span><a class="ik-int__more" href="/product/google-ads">Details <span class="ik-visually-hidden">about Google Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li class="ik-int" data-int="meta" data-reveal="right" style="--d:2"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="#1877F2"/><path d="M8.1 6a2.1 2.1 0 1 0-4.2 0c0 1 .7 1.8 1.7 2V7H4.7V6h.9V5.3c0-.6.3-.9.9-.9h.5V5.2h-.4c-.2 0-.2.1-.2.3V6h.7L7 7H6.4v1c1-.2 1.7-1 1.7-2z" fill="white"/></svg>Meta Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Facebook and Instagram: connect, publish paused, follow performance.</span><a class="ik-int__more" href="/product/meta-ads">Details <span class="ik-visually-hidden">about Meta Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li class="ik-int" data-int="tiktok" data-reveal="right" style="--d:3"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 28 32"><g fill="#69C9D0" transform="translate(1.5,1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="#EE1D52" transform="translate(-1.5,-1.2)"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g><g fill="white"><ellipse cx="8" cy="24" rx="6.5" ry="5.5" transform="rotate(-10 8 24)"/><rect x="12" y="2" width="3" height="23"/><path d="M15,2 C16,2 23,4 25,11 C25,16 21,19 15,17 L15,14.5 C20,15.5 20,11.5 15,6 Z"/></g></svg>TikTok Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Connect, publish campaigns created paused, follow performance.</span><a class="ik-int__more" href="/product/tiktok-ads">Details <span class="ik-visually-hidden">about TikTok Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
-        <li class="ik-int" data-int="pinterest" data-reveal="right" style="--d:4"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E60023"/><path fill="#fff" d="M12.1 5.2c-3.8 0-6.3 2.7-6.3 5.7 0 1.75.94 3.06 2.4 3.6.18.06.32 0 .38-.2l.26-1c.06-.2.04-.28-.1-.46-.33-.42-.6-1.15-.6-2 0-1.92 1.44-3.88 3.92-3.88 2.14 0 3.64 1.36 3.64 3.42 0 2.56-1.1 4.56-2.72 4.56-.88 0-1.56-.72-1.34-1.64.26-1.1.76-2.3.76-3.1 0-.72-.38-1.3-1.2-1.3-.94 0-1.7 1-1.7 2.3 0 .86.28 1.42.28 1.42l-1.16 4.88c-.34 1.44-.06 3.2-.02 3.38.02.1.16.12.22.06.1-.12 1.26-1.58 1.66-3l.6-2.56c.32.62 1.26 1.16 2.24 1.16 2.96 0 5.1-2.72 5.1-6.1 0-3.24-2.64-5.24-5.72-5.24z"/></svg>Pinterest Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Connect, publish campaigns created paused, follow performance.</span><a class="ik-int__more" href="/product/pinterest-ads">Details <span class="ik-visually-hidden">about Pinterest Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
-        <li class="ik-int" data-int="snapchat" data-reveal="right" style="--d:5"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><rect width="20" height="20" rx="5" fill="#FFFC00"/><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>Snapchat Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Full-screen image and video ads: connect, publish paused, follow performance.</span><a class="ik-int__more" href="/product/snapchat-ads">Details <span class="ik-visually-hidden">about Snapchat Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
+        <li class="ik-int" data-int="pinterest" data-reveal="right" style="--d:4"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E60023"/><path fill="#171725" d="M12.1 5.2c-3.8 0-6.3 2.7-6.3 5.7 0 1.75.94 3.06 2.4 3.6.18.06.32 0 .38-.2l.26-1c.06-.2.04-.28-.1-.46-.33-.42-.6-1.15-.6-2 0-1.92 1.44-3.88 3.92-3.88 2.14 0 3.64 1.36 3.64 3.42 0 2.56-1.1 4.56-2.72 4.56-.88 0-1.56-.72-1.34-1.64.26-1.1.76-2.3.76-3.1 0-.72-.38-1.3-1.2-1.3-.94 0-1.7 1-1.7 2.3 0 .86.28 1.42.28 1.42l-1.16 4.88c-.34 1.44-.06 3.2-.02 3.38.02.1.16.12.22.06.1-.12 1.26-1.58 1.66-3l.6-2.56c.32.62 1.26 1.16 2.24 1.16 2.96 0 5.1-2.72 5.1-6.1 0-3.24-2.64-5.24-5.72-5.24z"/></svg>Pinterest Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Connect, publish campaigns created paused, follow performance.</span><a class="ik-int__more" href="/product/pinterest-ads">Details <span class="ik-visually-hidden">about Pinterest Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
+        <li class="ik-int" data-int="snapchat" data-reveal="right" style="--d:5"><span class="ik-int__name"><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><rect width="20" height="20" rx="5" fill="#FFFC00"/><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#171725" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>Snapchat Ads</span><span class="ik-status ik-status--live">Live</span><span class="ik-int__caps">Full-screen image and video ads: connect, publish paused, follow performance.</span><a class="ik-int__more" href="/product/snapchat-ads">Details <span class="ik-visually-hidden">about Snapchat Ads</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
       </ul>
     </div>
-    <p class="ik-note ik-ints__note">Some platform-side steps, like a platform’s own account verification, still happen on that platform. OrivenAI shows you what’s needed rather than claiming to do it for you.</p>
+    <p class="ik-note ik-ints__note">Some platform-side steps, like a platform’s own account verification, still happen on that platform. CHAMO shows you what’s needed rather than claiming to do it for you.</p>
   </div>
 </section>
 <section class="ik-sec ik-inside" id="inside" aria-labelledby="ik-inside-title">
   <div class="ik-wrap ik-wrap--wide">
     <div class="ik-head ik-head--center" data-reveal="stagger">
-      <p class="ik-eyebrow">Inside OrivenAI</p>
+      <p class="ik-eyebrow">Inside CHAMO</p>
       <h2 class="ik-h2" id="ik-inside-title">The real product, not a mock-up.</h2>
       <p class="ik-lead">Six sections, recorded in the real app with a sample business. Pick one to see it.</p>
     </div>
@@ -1213,32 +1214,32 @@
         <div class="ik-frame__bar"><span class="ik-frame__path">orivenai.com/app · <b data-ik-shot-name>Overview</b></span><span class="ik-frame__right"><span class="ik-mono">Sample workspace</span><button type="button" class="ik-film-toggle" data-ik-film-toggle aria-pressed="false" aria-label="Pause the recording"><svg class="ik-film-ic ik-film-ic--pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg><svg class="ik-film-ic ik-film-ic--play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3v10l8-5z"/></svg><span data-ik-film-label>Pause</span></button></span></div>
         <div class="ik-shot is-active" id="shot-overview" role="tabpanel" aria-labelledby="ik-shot-tab-overview">
           <div class="ik-shot__media">
-            <video class="ik-film" muted loop playsinline preload="metadata" poster="/assets/films/product/overview.jpg" width="1920" height="1080" aria-label="Screen recording of Overview in the OrivenAI app (sample workspace): Dashboard, AI Plans &amp; Tasks, Needs Attention"><source src="/assets/films/product/overview.mp4" type="video/mp4"></video>
+            <video class="ik-film" muted loop playsinline preload="metadata" poster="/assets/films/product/overview.jpg" width="1920" height="1080" aria-label="Screen recording of Overview in the CHAMO app (sample workspace): Dashboard, AI Plans &amp; Tasks, Needs Attention"><source src="/assets/films/product/overview.mp4" type="video/mp4"></video>
           </div>
         </div>
         <div class="ik-shot" id="shot-campaigns" role="tabpanel" aria-labelledby="ik-shot-tab-campaigns">
           <div class="ik-shot__media">
-            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/campaigns.jpg" width="1920" height="1080" aria-label="Screen recording of Campaigns in the OrivenAI app (sample workspace): Campaign Studio, Ad Simulator"><source src="/assets/films/product/campaigns.mp4" type="video/mp4"></video>
+            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/campaigns.jpg" width="1920" height="1080" aria-label="Screen recording of Campaigns in the CHAMO app (sample workspace): Campaign Studio, Ad Simulator"><source src="/assets/films/product/campaigns.mp4" type="video/mp4"></video>
           </div>
         </div>
         <div class="ik-shot" id="shot-creative-studio" role="tabpanel" aria-labelledby="ik-shot-tab-creative-studio">
           <div class="ik-shot__media">
-            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/creative-studio.jpg" width="1920" height="1080" aria-label="Screen recording of Creative Studio in the OrivenAI app (sample workspace): Create Ads, My Creatives, Creative Testing"><source src="/assets/films/product/creative-studio.mp4" type="video/mp4"></video>
+            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/creative-studio.jpg" width="1920" height="1080" aria-label="Screen recording of Creative Studio in the CHAMO app (sample workspace): Create Ads, My Creatives, Creative Testing"><source src="/assets/films/product/creative-studio.mp4" type="video/mp4"></video>
           </div>
         </div>
         <div class="ik-shot" id="shot-analytics" role="tabpanel" aria-labelledby="ik-shot-tab-analytics">
           <div class="ik-shot__media">
-            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/analytics.jpg" width="1920" height="1080" aria-label="Screen recording of Analytics in the OrivenAI app (sample workspace): Performance Overview, Cross-platform Comparison, Ads vs Ads"><source src="/assets/films/product/analytics.mp4" type="video/mp4"></video>
+            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/analytics.jpg" width="1920" height="1080" aria-label="Screen recording of Analytics in the CHAMO app (sample workspace): Performance Overview, Cross-platform Comparison, Ads vs Ads"><source src="/assets/films/product/analytics.mp4" type="video/mp4"></video>
           </div>
         </div>
         <div class="ik-shot" id="shot-research" role="tabpanel" aria-labelledby="ik-shot-tab-research">
           <div class="ik-shot__media">
-            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/research.jpg" width="1920" height="1080" aria-label="Screen recording of Research in the OrivenAI app (sample workspace): Audience Research, Competitive Research, Saved Research"><source src="/assets/films/product/research.mp4" type="video/mp4"></video>
+            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/research.jpg" width="1920" height="1080" aria-label="Screen recording of Research in the CHAMO app (sample workspace): Audience Research, Competitive Research, Saved Research"><source src="/assets/films/product/research.mp4" type="video/mp4"></video>
           </div>
         </div>
         <div class="ik-shot" id="shot-autopilot" role="tabpanel" aria-labelledby="ik-shot-tab-autopilot">
           <div class="ik-shot__media">
-            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/autopilot.jpg" width="1920" height="1080" aria-label="Screen recording of Autopilot in the OrivenAI app (sample workspace): Automation Overview, My Automations, Automation History"><source src="/assets/films/product/autopilot.mp4" type="video/mp4"></video>
+            <video class="ik-film" muted loop playsinline preload="none" poster="/assets/films/product/autopilot.jpg" width="1920" height="1080" aria-label="Screen recording of Autopilot in the CHAMO app (sample workspace): Automation Overview, My Automations, Automation History"><source src="/assets/films/product/autopilot.mp4" type="video/mp4"></video>
           </div>
         </div>
       </div>
@@ -1261,7 +1262,7 @@
       <li>
         <p class="ik-ai3__n"><span>01</span>Understand</p>
         <p class="ik-ai3__t">It starts from your business profile and, if you want, your website.</p>
-        <figure class="ik-ai3__fig"><img src="/assets/home/ai-understand.webp" width="744" height="272" loading="lazy" decoding="async" alt="Research in OrivenAI using the business profile: business name, category, market and the option to read the website as a source (sample workspace)"></figure>
+        <figure class="ik-ai3__fig"><img src="/assets/home/ai-understand.webp" width="744" height="272" loading="lazy" decoding="async" alt="Research in CHAMO using the business profile: business name, category, market and the option to read the website as a source (sample workspace)"></figure>
       </li>
       <li>
         <p class="ik-ai3__n"><span>02</span>Analyze</p>
@@ -1271,7 +1272,7 @@
       <li>
         <p class="ik-ai3__n"><span>03</span>Recommend</p>
         <p class="ik-ai3__t">Your plan turns it into next steps. You decide what happens.</p>
-        <figure class="ik-ai3__fig"><img src="/assets/home/ai-recommend.webp" width="1080" height="344" loading="lazy" decoding="async" alt="The action plan in OrivenAI: progress per phase and the next task, Create an autumn candle ad image, with an Open Create button (sample workspace)"></figure>
+        <figure class="ik-ai3__fig"><img src="/assets/home/ai-recommend.webp" width="1080" height="344" loading="lazy" decoding="async" alt="The action plan in CHAMO: progress per phase and the next task, Create an autumn candle ad image, with an Open Create button (sample workspace)"></figure>
       </li>
     </ol>
     <p class="ik-note ik-ai3__note">Screens from the real app with a sample workspace. Nothing is published until you choose to.</p>
@@ -1283,11 +1284,11 @@
       <p class="ik-eyebrow">Your AI assistants</p>
       <h2 class="ik-h2" id="ik-agents-title">Meet your AI assistants.</h2>
       <div class="ik-head__aside">
-        <p class="ik-lead">Every assistant can guide you through all of OrivenAI, from research to results. What differs is where each one is strongest and how it talks to you.</p>
+        <p class="ik-lead">Every assistant can guide you through all of CHAMO, from research to results. What differs is where each one is strongest and how it talks to you.</p>
         <p class="ik-note">Choose one during setup and switch later in Settings. Backstories and example conversations are illustrative.</p>
       </div>
     </div>
-    <div class="ik-sel" data-ik-sel role="region" aria-roledescription="carousel" aria-label="The six OrivenAI assistants">
+    <div class="ik-sel" data-ik-sel role="region" aria-roledescription="carousel" aria-label="The six CHAMO assistants">
       <div class="ik-stage">
         <div class="ik-figs" aria-hidden="true">
           <figure class="ik-fig" data-agent="scout" data-i="0"><div class="ik-creature"><canvas class="ik-creature__c" data-creature="scout" aria-hidden="true"></canvas><svg class="ik-creature__g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ik-g-scout"/></svg></div><figcaption class="ik-fig__label">Scout</figcaption></figure>
@@ -1319,7 +1320,7 @@
           </dl>
           <p class="ik-agent__label">Strongest at</p>
           <ul class="ik-agent__skills"><li>Market, competitor, audience and opportunity research</li><li>Separating what is established from ideas to test</li><li>Turning findings into a clear next step</li></ul>
-          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of OrivenAI</span></div>
+          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of CHAMO</span></div>
           <button type="button" class="ik-btn ik-btn--ghost ik-agent__more" data-ik-profile>View full profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
         <div class="ik-chat" role="group" aria-label="Illustrative example conversation with Scout">
@@ -1337,7 +1338,7 @@
           </dl>
           <p class="ik-agent__label">Strongest at</p>
           <ul class="ik-agent__skills"><li>Turning goals into clear priorities</li><li>Choosing channels and budgets you can defend</li><li>Keeping your brand and audience behind every decision</li></ul>
-          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/research">Research</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/launch">Campaigns</a><span class="ik-chip ik-chip--muted">and the rest of OrivenAI</span></div>
+          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/research">Research</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/launch">Campaigns</a><span class="ik-chip ik-chip--muted">and the rest of CHAMO</span></div>
           <button type="button" class="ik-btn ik-btn--ghost ik-agent__more" data-ik-profile>View full profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
         <div class="ik-chat" role="group" aria-label="Illustrative example conversation with Vector">
@@ -1355,7 +1356,7 @@
           </dl>
           <p class="ik-agent__label">Strongest at</p>
           <ul class="ik-agent__skills"><li>Ad concepts, headlines and copy in your brand voice</li><li>Image and video ads from a short brief</li><li>Variations for each platform’s formats</li></ul>
-          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/research">Research</a><a class="ik-chip" href="/launch">Campaigns</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of OrivenAI</span></div>
+          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/research">Research</a><a class="ik-chip" href="/launch">Campaigns</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of CHAMO</span></div>
           <button type="button" class="ik-btn ik-btn--ghost ik-agent__more" data-ik-profile>View full profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
         <div class="ik-chat" role="group" aria-label="Illustrative example conversation with Nova">
@@ -1373,7 +1374,7 @@
           </dl>
           <p class="ik-agent__label">Strongest at</p>
           <ul class="ik-agent__skills"><li>Turning plans into the next concrete step</li><li>Checking launch readiness and clearing blockers</li><li>Keeping campaigns moving week to week</li></ul>
-          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of OrivenAI</span></div>
+          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of CHAMO</span></div>
           <button type="button" class="ik-btn ik-btn--ghost ik-agent__more" data-ik-profile>View full profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
         <div class="ik-chat" role="group" aria-label="Illustrative example conversation with Momentum">
@@ -1391,7 +1392,7 @@
           </dl>
           <p class="ik-agent__label">Strongest at</p>
           <ul class="ik-agent__skills"><li>Reading spend, clicks, CTR, CPA and ROAS</li><li>Comparing campaigns and platforms side by side</li><li>Spotting what needs your attention</li></ul>
-          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/autopilot">Autopilot</a><span class="ik-chip ik-chip--muted">and the rest of OrivenAI</span></div>
+          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/create">Creative Studio</a><a class="ik-chip" href="/autopilot">Autopilot</a><span class="ik-chip ik-chip--muted">and the rest of CHAMO</span></div>
           <button type="button" class="ik-btn ik-btn--ghost ik-agent__more" data-ik-profile>View full profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
         <div class="ik-chat" role="group" aria-label="Illustrative example conversation with Metric">
@@ -1409,7 +1410,7 @@
           </dl>
           <p class="ik-agent__label">Strongest at</p>
           <ul class="ik-agent__skills"><li>Schedules and rules for published campaigns</li><li>Rules that notify you, ask first or act within your limits</li><li>Spotting repetitive work worth automating</li></ul>
-          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/launch">Campaigns</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of OrivenAI</span></div>
+          <div class="ik-with"><span class="ik-with__label">Also helps you with</span><a class="ik-chip" href="/business">Overview</a><a class="ik-chip" href="/launch">Campaigns</a><a class="ik-chip" href="/campaigns">Analytics</a><span class="ik-chip ik-chip--muted">and the rest of CHAMO</span></div>
           <button type="button" class="ik-btn ik-btn--ghost ik-agent__more" data-ik-profile>View full profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
         <div class="ik-chat" role="group" aria-label="Illustrative example conversation with Flux">
@@ -1419,7 +1420,7 @@
       </article>
       </div>
       <div class="ik-sel__cta">
-        <p class="ik-note">One assistant stays with you everywhere in OrivenAI. You don’t need to choose now to get started.</p>
+        <p class="ik-note">One assistant stays with you everywhere in CHAMO. You don’t need to choose now to get started.</p>
         <div class="ik-actions">
           <a class="ik-btn ik-btn--primary" href="/signup" data-ik-start>Start with <span data-ik-name>Scout</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <a class="ik-btn ik-btn--ghost" href="#how">See the workflow <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
@@ -1431,12 +1432,12 @@
 <section class="ik-sec ik-why" id="why" aria-labelledby="ik-why-title">
   <div class="ik-wrap">
     <div class="ik-head ik-head--center" data-reveal="stagger">
-      <p class="ik-eyebrow">Why OrivenAI</p>
+      <p class="ik-eyebrow">Why CHAMO</p>
       <h2 class="ik-h2" id="ik-why-title">Less switching. More overview.</h2>
     </div>
     <div class="ik-vs" data-reveal="stagger">
       <div class="ik-vs__side ik-vs__side--without">
-        <h3>Without OrivenAI</h3>
+        <h3>Without CHAMO</h3>
         <ul>
           <li><span class="ik-vs__mark" aria-hidden="true"></span>A separate tool for every step</li>
           <li><span class="ik-vs__mark" aria-hidden="true"></span>Research, plan and ads that don’t connect</li>
@@ -1445,7 +1446,7 @@
       </div>
       <div class="ik-vs__mid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="ik-vs__side ik-vs__side--with">
-        <h3>With OrivenAI</h3>
+        <h3>With CHAMO</h3>
         <ul>
           <li><span class="ik-vs__mark" aria-hidden="true"></span>One workspace, six connected sections</li>
           <li><span class="ik-vs__mark" aria-hidden="true"></span>Every step builds on your business profile</li>
@@ -1474,19 +1475,19 @@
       <p class="ik-lead">More on the <a class="ik-link" href="/faq">FAQ page</a>, or write to <a class="ik-link" href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</p>
     </div>
     <div class="ik-qa" data-reveal="stagger">
-      <details><summary>What is OrivenAI?<i aria-hidden="true"></i></summary><div><p>OrivenAI is one connected workspace for your advertising, in six sections: Overview for your dashboard, AI plans and tasks, and what needs your attention; Campaigns to check and launch campaigns and try budgets first; Creative Studio to make and test ads; Analytics to follow results across your platforms; Research for audience and competitive research; and Autopilot for schedules and rules that act within your limits.</p></div></details>
-      <details><summary>Who is OrivenAI for?<i aria-hidden="true"></i></summary><div><p>For people who run paid advertising themselves: small businesses and online stores, freelance performance marketers and small marketing teams. You don’t need marketing experience; each section guides you through its part. One account is one workspace.</p></div></details>
-      <details><summary>How does the marketing plan work?<i aria-hidden="true"></i></summary><div><p>During setup you answer questions about your business, audience, offer, goals, budget and time. OrivenAI then writes a short first version of your plan for free, so you can see what it makes of your business, with what it assumed and what is still missing listed separately. After you choose a plan, it writes your full marketing plan for that period: priorities, the ad platforms that fit your budget and time, and weekly tasks that open the tool each one is done in. It works only from your answers (and your website, if you add it) and never invents competitors or figures.</p></div></details>
-      <details><summary>What is an OrivenAI assistant?<i aria-hidden="true"></i></summary><div><p>An assistant is the AI personality you work with in OrivenAI. There are six, each with its own specialisation, tone and character. Whichever one you choose can help you across the whole platform, not just in its specialist area. Choosing your assistant is being introduced in stages.</p></div></details>
+      <details><summary>What is CHAMO?<i aria-hidden="true"></i></summary><div><p>CHAMO is one connected workspace for your advertising, in six sections: Overview for your dashboard, AI plans and tasks, and what needs your attention; Campaigns to check and launch campaigns and try budgets first; Creative Studio to make and test ads; Analytics to follow results across your platforms; Research for audience and competitive research; and Autopilot for schedules and rules that act within your limits.</p></div></details>
+      <details><summary>Who is CHAMO for?<i aria-hidden="true"></i></summary><div><p>For people who run paid advertising themselves: small businesses and online stores, freelance performance marketers and small marketing teams. You don’t need marketing experience; each section guides you through its part. One account is one workspace.</p></div></details>
+      <details><summary>How does the marketing plan work?<i aria-hidden="true"></i></summary><div><p>During setup you answer questions about your business, audience, offer, goals, budget and time. CHAMO then writes a short first version of your plan for free, so you can see what it makes of your business, with what it assumed and what is still missing listed separately. After you choose a plan, it writes your full marketing plan for that period: priorities, the ad platforms that fit your budget and time, and weekly tasks that open the tool each one is done in. It works only from your answers (and your website, if you add it) and never invents competitors or figures.</p></div></details>
+      <details><summary>What is a CHAMO assistant?<i aria-hidden="true"></i></summary><div><p>An assistant is the AI personality you work with in CHAMO. There are six, each with its own specialisation, tone and character. Whichever one you choose can help you across the whole platform, not just in its specialist area. Choosing your assistant is being introduced in stages.</p></div></details>
       <details><summary>Do I use all six assistants at once?<i aria-hidden="true"></i></summary><div><p>No. You choose one assistant, and it stays with you as you move between research, planning, creating, launching and following results. The other five are simply different styles you could pick instead.</p></div></details>
-      <details><summary>Can I switch assistants?<i aria-hidden="true"></i></summary><div><p>Yes. You choose one assistant during setup, and OrivenAI recommends one based on your answers. You can switch any time in Settings → Your assistant; your work and conversations stay in your account. <a href="/#agents">Meet all six</a> to see which style fits you best.</p></div></details>
+      <details><summary>Can I switch assistants?<i aria-hidden="true"></i></summary><div><p>Yes. You choose one assistant during setup, and CHAMO recommends one based on your answers. You can switch any time in Settings → Your assistant; your work and conversations stay in your account. <a href="/#agents">Meet all six</a> to see which style fits you best.</p></div></details>
       <details><summary>Do I need marketing experience?<i aria-hidden="true"></i></summary><div><p>No. You start from your business profile, and each section guides you through its part: researching your market, making ads, launching campaigns and following the results. Experienced advertisers keep full manual control over every campaign.</p></div></details>
-      <details><summary>Which advertising platforms are supported?<i aria-hidden="true"></i></summary><div><p>Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads. Every integration uses OAuth: you never share your passwords with OrivenAI, and we never store your credentials.</p></div></details>
-      <details><summary>Can OrivenAI launch campaigns automatically?<i aria-hidden="true"></i></summary><div><p>Only the way you set it up. Campaigns you publish from Campaign Studio are created paused, so you decide when they start. Autopilot acts only on schedules and rules you explicitly switch on, and each rule either notifies you, asks for your approval or acts within the limits you set.</p></div></details>
-      <details><summary>Is there a free plan?<i aria-hidden="true"></i></summary><div><p>No. OrivenAI is paid-only, so there is no free plan and no free credits. You can look around the whole product first in the <a href="/demo">live demo</a>, with sample data and without an account. New customers can try OrivenAI for 2 weeks for €1: their first Flex purchase, paid once; nothing renews automatically. <a href="/pricing">See the plans</a>.</p></div></details>
-      <details><summary>What if OrivenAI isn’t right for me?<i aria-hidden="true"></i></summary><div><p>14-day money-back guarantee on regular plans. That means Monthly, Quarterly, Semi-Annual and Annual: if OrivenAI isn’t right for you, email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a> within 14 days of your first purchase of that plan and you get the full amount back, provided no more than 20% of the plan’s credits have been used. The €1 Flex trial isn’t eligible for a refund. Nothing renews automatically, so there is nothing to cancel either. The details are in the <a href="/refund-policy">Refund Policy</a>.</p></div></details>
-      <details><summary>What are credits?<i aria-hidden="true"></i></summary><div><p>Credits are the usage balance that comes with your plan. A complete image ad uses 120 credits (draft plus image), a video ad 245, a Research report 90 and an Oriven Chat message 30. They’re spent from one pool across every usage-based feature, and unused credits expire when your access ends.</p></div></details>
-      <details><summary>How does OrivenAI handle my business data?<i aria-hidden="true"></i></summary><div><p>Your business profile, research and campaigns are stored in your account and used to fit your ads and recommendations to your business. Ad platforms connect over OAuth, so OrivenAI never sees your passwords. Advertising cookies load only with your consent. Read the <a href="/privacy">Privacy Policy</a> for details.</p></div></details>
+      <details><summary>Which advertising platforms are supported?<i aria-hidden="true"></i></summary><div><p>Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads. Every integration uses OAuth: you never share your passwords with CHAMO, and we never store your credentials.</p></div></details>
+      <details><summary>Can CHAMO launch campaigns automatically?<i aria-hidden="true"></i></summary><div><p>Only the way you set it up. Campaigns you publish from Campaign Studio are created paused, so you decide when they start. Autopilot acts only on schedules and rules you explicitly switch on, and each rule either notifies you, asks for your approval or acts within the limits you set.</p></div></details>
+      <details><summary>Is there a free plan?<i aria-hidden="true"></i></summary><div><p>No. CHAMO is paid-only, so there is no free plan and no free credits. You can look around the whole product first in the <a href="/demo">live demo</a>, with sample data and without an account. New customers can try CHAMO for 2 weeks for €1: their first Flex purchase, paid once; nothing renews automatically. <a href="/pricing">See the plans</a>.</p></div></details>
+      <details><summary>What if CHAMO isn’t right for me?<i aria-hidden="true"></i></summary><div><p>14-day money-back guarantee on regular plans. That means Monthly, Quarterly, Semi-Annual and Annual: if CHAMO isn’t right for you, email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a> within 14 days of your first purchase of that plan and you get the full amount back, provided no more than 20% of the plan’s credits have been used. The €1 Flex trial isn’t eligible for a refund. Nothing renews automatically, so there is nothing to cancel either. The details are in the <a href="/refund-policy">Refund Policy</a>.</p></div></details>
+      <details><summary>What are credits?<i aria-hidden="true"></i></summary><div><p>Credits are the usage balance that comes with your plan. A complete image ad uses 120 credits (draft plus image), a video ad 245, a Research report 90 and a CHAMO Chat message 30. They’re spent from one pool across every usage-based feature, and unused credits expire when your access ends.</p></div></details>
+      <details><summary>How does CHAMO handle my business data?<i aria-hidden="true"></i></summary><div><p>Your business profile, research and campaigns are stored in your account and used to fit your ads and recommendations to your business. Ad platforms connect over OAuth, so CHAMO never sees your passwords. Advertising cookies load only with your consent. Read the <a href="/privacy">Privacy Policy</a> for details.</p></div></details>
     </div>
   </div>
 </section>
@@ -1511,7 +1512,8 @@
   <div class="site-foot__in">
     <div class="site-foot__top">
       <div class="site-foot__brand">
-        <a href="/" aria-label="OrivenAI home"><img src="/assets/orivenlogo-256.webp" width="48" height="48" alt="OrivenAI" loading="lazy"></a>
+        <a href="/" aria-label="CHAMO home"><img src="/assets/chamo/chamo-logo.svg" width="144" height="48" alt="CHAMO" loading="lazy"></a>
+        <p class="site-foot__tag">Adapt. Analyze. Perform.</p>
         <p>The connected AI marketing workspace: research, plan, create, launch and improve, in one place.</p>
       </div>
       <nav class="site-foot__col" aria-label="Product"><h2>Product</h2><a href="/product">All six sections</a><a href="/business">Overview</a><a href="/launch">Campaigns</a><a href="/create">Creative Studio</a><a href="/campaigns">Analytics</a><a href="/research">Research</a><a href="/autopilot">Autopilot</a></nav>
@@ -1584,8 +1586,8 @@
      analyst working overnight" + a "Daily Brief" morning-report feature
      with a fabricated demo (specific spend/ROAS/CTR numbers presented as
      illustrative product output) that has no corresponding current
-     ORIVEN product. Rewritten as a genuine platform-connections overview
-     -- what it actually is: the hub explaining how Oriven connects to
+     CHAMO product. Rewritten as a genuine platform-connections overview
+     -- what it actually is: the hub explaining how CHAMO connects to
      the four supported advertising platforms and routes into the real
      six-product workflow, not a repeat of the landing page and not a
      seventh analytics product that doesn't exist. -->
@@ -1626,7 +1628,7 @@
      identical page family, Pinterest-specific content) -- not a
      find-replace clone of another platform's copy. Content grounded in
      services/platformCapabilities.js (backend capability registry):
-     Pinterest is notably the one platform where ORIVEN can create a
+     Pinterest is notably the one platform where CHAMO can create a
      user's FIRST ad account directly via API (Meta/Google both require
      that first step on-platform) -- called out explicitly below since
      it's a genuine, current differentiator, not invented.
@@ -1829,35 +1831,35 @@
   // whatever was hardcoded in <head>. Descriptions are drawn from each
   // page's own real, existing hero sub-copy — nothing invented.
   var PAGE_SEO = {
-    landing: { title: 'AI Advertising Platform for Small Businesses | OrivenAI', desc: 'AI advertising software for small businesses: research your market, create ads with AI and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns in one workspace.', path: '/' },
-    login: { title: 'Log In to Your Ad Workspace | OrivenAI', desc: 'Log in to your OrivenAI account to manage your advertising campaigns.', path: '/login', noindex: true },
-    signup: { title: 'Create Your Account | OrivenAI', desc: 'Create your OrivenAI account to start creating, launching and managing advertising campaigns.', path: '/signup', noindex: true },
-    terms: { title: 'Terms of Service: Accounts, Plans and Credits | OrivenAI', desc: 'The terms that apply when you use OrivenAI, including accounts, plans and credits, connected ad accounts and acceptable use.', path: '/terms' },
-    privacy: { title: 'Privacy Policy: How We Protect Your Data | OrivenAI', desc: 'How OrivenAI collects, uses, stores and protects your data and your connected ad account data, and the rights you have over it.', path: '/privacy' },
-    'refund-policy': { title: 'Refund Policy: Plans, Credits and Refunds | OrivenAI', desc: 'When payments for OrivenAI plans and credits can be refunded, and how to request a refund.', path: '/refund-policy' },
-    'cookie-policy': { title: 'Cookie Policy: Cookies and Consent Choices | OrivenAI', desc: 'Which cookies and similar technologies OrivenAI uses on this website, why, and how to change your consent choices.', path: '/cookie-policy' },
-    security: { title: 'Security: How We Protect Your Ad Accounts | OrivenAI', desc: 'How OrivenAI protects your account and connected Google, Meta, TikTok, Pinterest and Snapchat ad accounts: OAuth, encryption and access.', path: '/security' },
-    contact: { title: 'Contact Us: Product, Account and Billing Help | OrivenAI', desc: 'Contact the OrivenAI team with questions about the product, your account, billing or partnerships. We reply by email.', path: '/contact' },
-    about: { title: 'About OrivenAI: Why We Built One Ad Workspace', desc: 'Ad work is scattered across platforms and tools. Why we built OrivenAI as one workspace for research, planning, creating, launching and following ads.', path: '/about' },
-    blog: { title: 'OrivenAI Blog: Product Updates and Company News | OrivenAI', desc: 'News from OrivenAI: what we launched, why we built it, and how the product works today.', path: '/blog' },
-    product: { title: 'Google, Meta, TikTok, Pinterest & Snapchat Ads | OrivenAI', desc: 'OrivenAI connects to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads through each platform’s official API: research, create, launch, track and automate ads.', path: '/product' },
-    solutions: { title: 'Advertising Solutions for Small Teams | OrivenAI', desc: 'Five ways OrivenAI simplifies advertising for small teams: one connected workflow, research first, plan to ads, campaign management and rule-based automation.', path: '/solutions' },
-    'case-studies': { title: 'Case Studies | OrivenAI', desc: 'Illustrative examples of how Oriven changes a real advertising workflow.', path: '/case-studies' },
-    pricing: { title: 'Pricing: AI Ad Software From €17, No Auto-Renewal | OrivenAI', desc: 'OrivenAI plans from €17 for 14 days to €245 for a year: the same product in every plan, paid once, no automatic renewal. Compare credits and costs per ad.', path: '/pricing' },
-    faq: { title: 'FAQ: Credits, Plans and Connecting Ad Accounts | OrivenAI', desc: 'Answers about OrivenAI: the six sections, choosing an assistant, credits and plans, connecting Google, Meta, TikTok, Pinterest and Snapchat accounts, Research and Automations.', path: '/faq' },
-    'product-google-ads': { title: 'AI Google Ads Campaign Builder | OrivenAI', desc: 'Build Google Ads Search, Performance Max and Demand Gen campaigns from a brief: keywords, responsive search ads and assets, created paused through Google’s API.', path: '/product/google-ads' },
-    'product-meta-ads': { title: 'AI Facebook & Instagram Ads Creator | OrivenAI', desc: 'Create Facebook and Instagram campaigns from a brief: ad sets with countries, ages and placements, image ads, and your Meta Pixel, created paused through Meta’s API.', path: '/product/meta-ads' },
-    'product-tiktok-ads': { title: 'TikTok Ads Tool: Create Video Ads with AI | OrivenAI', desc: 'Prepare TikTok video ads with AI: hook, ad text, vertical video, countries and budget, created on TikTok paused for traffic and awareness campaigns.', path: '/product/tiktok-ads' },
-    'product-pinterest-ads': { title: 'Pinterest Ads Tool: Create Pin Campaigns with AI | OrivenAI', desc: 'Create Pinterest ad campaigns from a brief: Pins with titles and descriptions, country targeting and Pinterest tag tracking, created paused through Pinterest’s API.', path: '/product/pinterest-ads' },
-    'product-snapchat-ads': { title: 'Snapchat Ads Tool: Create Snap Ads with AI | OrivenAI', desc: 'Create Snapchat ad campaigns from a brief: full-screen image and video Snap Ads with a swipe-up to your site, created paused through the Snapchat Marketing API.', path: '/product/snapchat-ads' },
-    'product-create': { title: 'AI Ad Generator: Copy, Images and Video | OrivenAI', desc: 'An AI ad generator that turns a short brief into ad copy, image or video creative and a campaign structure for Google, Meta, TikTok, Pinterest or Snapchat.', path: '/create' },
-    'product-launch': { title: 'Launch Ad Campaigns With Pre-Launch Checks | OrivenAI', desc: 'Check every campaign before it reaches the ad platform: targeting, budget, tracking and creative. Then create it paused through each platform’s official API.', path: '/launch' },
-    'product-campaigns': { title: 'Unified Ads Dashboard for Every Ad Platform | OrivenAI', desc: 'One ads dashboard for Google, Meta, TikTok, Pinterest and Snapchat performance, by campaign and date range, with pause and resume in place.', path: '/campaigns' },
-    'product-research': { title: 'AI Competitor & Market Research for Ads | OrivenAI', desc: 'Research your market, competitors and customers before you spend on ads. Targeted web searches and your website, with findings checked against their sources.', path: '/research' },
-    'product-autopilot': { title: 'Ad Scheduling and Automated Campaign Rules | OrivenAI', desc: 'Schedule campaigns and let rules you write pause, resume or adjust budgets within limits you set. Approval mode and a full activity log of every change.', path: '/autopilot' },
-    'product-business': { title: 'Marketing Dashboard, AI Ad Plan and Alerts | OrivenAI', desc: 'Where you start in OrivenAI: your marketing dashboard, an AI plan with tasks built around your business, and one list of what needs your attention.', path: '/business' },
-    demo: { title: 'Live Demo: Explore the AI Ad Workspace | OrivenAI', desc: 'Explore OrivenAI with sample data: dashboard, five ad platforms, campaigns, AI ad creation, research, automations and the assistant. Read-only, no account needed.', path: '/demo' },
-    '404': { title: 'Page Not Found | OrivenAI', desc: 'The page you are looking for does not exist or has been moved.', path: null, noindex: true }
+    landing: { title: 'AI Advertising Platform for Small Businesses | CHAMO', desc: 'AI advertising software for small businesses: research your market, create ads with AI and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns in one workspace.', path: '/' },
+    login: { title: 'Log In to Your Ad Workspace | CHAMO', desc: 'Log in to your CHAMO account to manage your advertising campaigns.', path: '/login', noindex: true },
+    signup: { title: 'Create Your Account | CHAMO', desc: 'Create your CHAMO account to start creating, launching and managing advertising campaigns.', path: '/signup', noindex: true },
+    terms: { title: 'Terms of Service: Accounts, Plans and Credits | CHAMO', desc: 'The terms that apply when you use CHAMO, including accounts, plans and credits, connected ad accounts and acceptable use.', path: '/terms' },
+    privacy: { title: 'Privacy Policy: How We Protect Your Data | CHAMO', desc: 'How CHAMO collects, uses, stores and protects your data and your connected ad account data, and the rights you have over it.', path: '/privacy' },
+    'refund-policy': { title: 'Refund Policy: Plans, Credits and Refunds | CHAMO', desc: 'When payments for CHAMO plans and credits can be refunded, and how to request a refund.', path: '/refund-policy' },
+    'cookie-policy': { title: 'Cookie Policy: Cookies and Consent Choices | CHAMO', desc: 'Which cookies and similar technologies CHAMO uses on this website, why, and how to change your consent choices.', path: '/cookie-policy' },
+    security: { title: 'Security: How We Protect Your Ad Accounts | CHAMO', desc: 'How CHAMO protects your account and connected Google, Meta, TikTok, Pinterest and Snapchat ad accounts: OAuth, encryption and access.', path: '/security' },
+    contact: { title: 'Contact Us: Product, Account and Billing Help | CHAMO', desc: 'Contact the CHAMO team with questions about the product, your account, billing or partnerships. We reply by email.', path: '/contact' },
+    about: { title: 'About CHAMO: Why We Built One Ad Workspace', desc: 'Ad work is scattered across platforms and tools. Why we built CHAMO as one workspace for research, planning, creating, launching and following ads.', path: '/about' },
+    blog: { title: 'CHAMO Blog: Product Updates and Company News | CHAMO', desc: 'News from CHAMO: what we launched, why we built it, and how the product works today.', path: '/blog' },
+    product: { title: 'Google, Meta, TikTok, Pinterest & Snapchat Ads | CHAMO', desc: 'CHAMO connects to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads through each platform’s official API: research, create, launch, track and automate ads.', path: '/product' },
+    solutions: { title: 'Advertising Solutions for Small Teams | CHAMO', desc: 'Five ways CHAMO simplifies advertising for small teams: one connected workflow, research first, plan to ads, campaign management and rule-based automation.', path: '/solutions' },
+    'case-studies': { title: 'Case Studies | CHAMO', desc: 'Illustrative examples of how CHAMO changes a real advertising workflow.', path: '/case-studies' },
+    pricing: { title: 'Pricing: AI Ad Software From €17, No Auto-Renewal | CHAMO', desc: 'CHAMO plans from €17 for 14 days to €245 for a year: the same product in every plan, paid once, no automatic renewal. Compare credits and costs per ad.', path: '/pricing' },
+    faq: { title: 'FAQ: Credits, Plans and Connecting Ad Accounts | CHAMO', desc: 'Answers about CHAMO: the six sections, choosing an assistant, credits and plans, connecting Google, Meta, TikTok, Pinterest and Snapchat accounts, Research and Automations.', path: '/faq' },
+    'product-google-ads': { title: 'AI Google Ads Campaign Builder | CHAMO', desc: 'Build Google Ads Search, Performance Max and Demand Gen campaigns from a brief: keywords, responsive search ads and assets, created paused through Google’s API.', path: '/product/google-ads' },
+    'product-meta-ads': { title: 'AI Facebook & Instagram Ads Creator | CHAMO', desc: 'Create Facebook and Instagram campaigns from a brief: ad sets with countries, ages and placements, image ads, and your Meta Pixel, created paused through Meta’s API.', path: '/product/meta-ads' },
+    'product-tiktok-ads': { title: 'TikTok Ads Tool: Create Video Ads with AI | CHAMO', desc: 'Prepare TikTok video ads with AI: hook, ad text, vertical video, countries and budget, created on TikTok paused for traffic and awareness campaigns.', path: '/product/tiktok-ads' },
+    'product-pinterest-ads': { title: 'Pinterest Ads Tool: Create Pin Campaigns with AI | CHAMO', desc: 'Create Pinterest ad campaigns from a brief: Pins with titles and descriptions, country targeting and Pinterest tag tracking, created paused through Pinterest’s API.', path: '/product/pinterest-ads' },
+    'product-snapchat-ads': { title: 'Snapchat Ads Tool: Create Snap Ads with AI | CHAMO', desc: 'Create Snapchat ad campaigns from a brief: full-screen image and video Snap Ads with a swipe-up to your site, created paused through the Snapchat Marketing API.', path: '/product/snapchat-ads' },
+    'product-create': { title: 'AI Ad Generator: Copy, Images and Video | CHAMO', desc: 'An AI ad generator that turns a short brief into ad copy, image or video creative and a campaign structure for Google, Meta, TikTok, Pinterest or Snapchat.', path: '/create' },
+    'product-launch': { title: 'Launch Ad Campaigns With Pre-Launch Checks | CHAMO', desc: 'Check every campaign before it reaches the ad platform: targeting, budget, tracking and creative. Then create it paused through each platform’s official API.', path: '/launch' },
+    'product-campaigns': { title: 'Unified Ads Dashboard for Every Ad Platform | CHAMO', desc: 'One ads dashboard for Google, Meta, TikTok, Pinterest and Snapchat performance, by campaign and date range, with pause and resume in place.', path: '/campaigns' },
+    'product-research': { title: 'AI Competitor & Market Research for Ads | CHAMO', desc: 'Research your market, competitors and customers before you spend on ads. Targeted web searches and your website, with findings checked against their sources.', path: '/research' },
+    'product-autopilot': { title: 'Ad Scheduling and Automated Campaign Rules | CHAMO', desc: 'Schedule campaigns and let rules you write pause, resume or adjust budgets within limits you set. Approval mode and a full activity log of every change.', path: '/autopilot' },
+    'product-business': { title: 'Marketing Dashboard, AI Ad Plan and Alerts | CHAMO', desc: 'Where you start in CHAMO: your marketing dashboard, an AI plan with tasks built around your business, and one list of what needs your attention.', path: '/business' },
+    demo: { title: 'Live Demo: Explore the AI Ad Workspace | CHAMO', desc: 'Explore CHAMO with sample data: dashboard, five ad platforms, campaigns, AI ad creation, research, automations and the assistant. Read-only, no account needed.', path: '/demo' },
+    '404': { title: 'Page Not Found | CHAMO', desc: 'The page you are looking for does not exist or has been moved.', path: null, noindex: true }
   };
   window.PAGE_SEO = PAGE_SEO;
 
@@ -2650,8 +2652,8 @@ function lpAnimProcess(){
 // not window, is the actual scrolling element in this SPA. Respects
 // prefers-reduced-motion: skips the whole animation and shows the
 // statement at full brightness immediately. Final Visual Polish pass —
-// "Oriven" and the four workflow verbs (Research/Create/Launch/Improve)
-// now interpolate toward ORIVEN green instead of white as they reveal;
+// "CHAMO" and the four workflow verbs (Research/Create/Launch/Improve)
+// now interpolate toward CHAMO green instead of white as they reveal;
 // every other word still interpolates toward white exactly as before. ──
 (function(){
   var p = document.getElementById('ovStatementLead');
@@ -2659,7 +2661,7 @@ function lpAnimProcess(){
   if(!p || !scroller) return;
 
   var ACCENT_WORDS = ['oriven', 'research', 'create', 'launch', 'improve'];
-  var GREEN = [182, 255, 59]; // Electric Lime #B6FF3B
+  var GREEN = [182, 255, 59]; // Electric Lime #7041C8
   var WHITE = [255, 255, 255];
   function isAccent(word){
     return ACCENT_WORDS.indexOf(word.replace(/[.,!?]+$/, '').toLowerCase()) !== -1;
@@ -2752,7 +2754,7 @@ function lpAnimProcess(){
   function draw(){
     ctx.clearRect(0,0,W,H);
     var g = ctx.createRadialGradient(W*.5,H*.55,0,W*.5,H*.55,W*.55);
-    g.addColorStop(0,'rgba(183,255,42,.05)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    g.addColorStop(0,'rgba(112, 65, 200, .05)'); g.addColorStop(1,'rgba(23, 23, 37, 0)');
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
     pts.forEach(function(p){
       p.x+=p.vx; p.y+=p.vy; p.life++;
@@ -2763,7 +2765,7 @@ function lpAnimProcess(){
       }
       var fade=1-p.life/p.max;
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle='rgba(183,255,42,'+(p.a*fade).toFixed(3)+')'; ctx.fill();
+      ctx.fillStyle='rgba(112,65,200,'+(p.a*fade).toFixed(3)+')'; ctx.fill();
     });
     raf = requestAnimationFrame(draw);
   }
@@ -2940,11 +2942,11 @@ var OV_LAND=[[[107,77],[114.1,75.8],[109.4,74.2],[127,73.6],[131.3,70.8],[139.9,
     ctx.clearRect(0, 0, W, H);
     pulse += 0.018;
 
-    // No ambient glow — the sphere sits directly on the page's own black
+    // No ambient glow — the sphere sits directly on the page's own #FCFBFE
     // background, lifted only by its own thin outline.
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI*2);
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.strokeStyle = 'rgba(23, 23, 37, .16)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -2962,9 +2964,9 @@ var OV_LAND=[[[107,77],[114.1,75.8],[109.4,74.2],[127,73.6],[131.3,70.8],[139.9,
       for(var ln=-180;ln<=180;ln+=4){
         var rp = rotP(ll3d(lat,ln));
         if(rp[2] >= 0){ run.push(proj(rp)); }
-        else if(run.length){ polyline(run,'rgba(183,255,42,0.09)',0.75); run=[]; }
+        else if(run.length){ polyline(run,'rgba(112, 65, 200, .09)',0.75); run=[]; }
       }
-      if(run.length) polyline(run,'rgba(183,255,42,0.09)',0.75);
+      if(run.length) polyline(run,'rgba(112, 65, 200, .09)',0.75);
     }
 
     // Longitude lines
@@ -2975,9 +2977,9 @@ var OV_LAND=[[[107,77],[114.1,75.8],[109.4,74.2],[127,73.6],[131.3,70.8],[139.9,
       for(var lt=-85;lt<=85;lt+=4){
         var rp = rotP(ll3d(lt,lon));
         if(rp[2] >= 0){ run.push(proj(rp)); }
-        else if(run.length){ polyline(run,'rgba(183,255,42,0.05)',0.7); run=[]; }
+        else if(run.length){ polyline(run,'rgba(112, 65, 200, .05)',0.7); run=[]; }
       }
-      if(run.length) polyline(run,'rgba(183,255,42,0.05)',0.7);
+      if(run.length) polyline(run,'rgba(112, 65, 200, .05)',0.7);
     }
 
     // Dot grid
@@ -2989,7 +2991,7 @@ var OV_LAND=[[[107,77],[114.1,75.8],[109.4,74.2],[127,73.6],[131.3,70.8],[139.9,
         var al = rp[2]*0.25 + 0.05;
         ctx.beginPath();
         ctx.arc(sp[0],sp[1],1.3,0,Math.PI*2);
-        ctx.fillStyle = 'rgba(183,255,42,'+al+')';
+        ctx.fillStyle = 'rgba(112,65,200,'+al+')';
         ctx.fill();
       }
     }
@@ -3005,9 +3007,9 @@ var OV_LAND=[[[107,77],[114.1,75.8],[109.4,74.2],[127,73.6],[131.3,70.8],[139.9,
       for(var pi=0; pi<ring.length; pi++){
         var rp2 = rotP(ll3d(ring[pi][1], ring[pi][0]));
         if(rp2[2] >= 0){ grun.push(proj(rp2)); }
-        else if(grun.length){ polyline(grun,'rgba(255,255,255,0.5)',1.1); grun=[]; }
+        else if(grun.length){ polyline(grun,'rgba(23, 23, 37, .5)',1.1); grun=[]; }
       }
-      if(grun.length) polyline(grun,'rgba(255,255,255,0.5)',1.1);
+      if(grun.length) polyline(grun,'rgba(23, 23, 37, .5)',1.1);
     }
 
     ctx.restore();
@@ -3031,25 +3033,25 @@ var OV_LAND=[[[107,77],[114.1,75.8],[109.4,74.2],[127,73.6],[131.3,70.8],[139.9,
       var pr = 7 + Math.sin(pulse)*2.2;
       ctx.beginPath();
       ctx.arc(vx,vy,pr,0,Math.PI*2);
-      ctx.strokeStyle = 'rgba(183,255,42,'+(al*0.2)+')';
+      ctx.strokeStyle = 'rgba(112,65,200,'+(al*0.2)+')';
       ctx.lineWidth   = 1;
       ctx.stroke();
 
       // Dot
       ctx.beginPath();
       ctx.arc(vx,vy,2.8,0,Math.PI*2);
-      ctx.fillStyle = 'rgba(183,255,42,'+(al*0.95)+')';
+      ctx.fillStyle = 'rgba(112,65,200,'+(al*0.95)+')';
       ctx.fill();
       // White core
       ctx.beginPath();
       ctx.arc(vx,vy,1.1,0,Math.PI*2);
-      ctx.fillStyle = 'rgba(255,255,255,'+(al*0.6)+')';
+      ctx.fillStyle = 'rgba(23,23,37,'+(al*0.6)+')';
       ctx.fill();
 
       // Label
       if(d > 0.32){
         ctx.font = '500 10px Geist,sans-serif';
-        ctx.fillStyle = 'rgba(255,255,255,'+(al*0.5)+')';
+        ctx.fillStyle = 'rgba(23,23,37,'+(al*0.5)+')';
         ctx.fillText(v.name, vx+10, vy+4);
       }
     }
@@ -3218,7 +3220,7 @@ function _wallCheckAsset(media){
 // description is written to match that specific image's actual subject
 // (confirmed by viewing each file directly) — never the same copy
 // repeated across cards, and never a real/trademarked brand name in the
-// domain (these are ORIVEN marketing visualizations, not real Google
+// domain (these are CHAMO marketing visualizations, not real Google
 // results or real advertisers). Row 1 is GA1-GA5, row 2 is GA6-GA10.
 var OV_GOOGLE_ADS = {
   1:  { query: 'luxury watches near me',        domain: 'timepiececo.com',     headline: 'Timeless watches, crafted to last',        desc: 'Precision craftsmanship. Free shipping and lifetime warranty.' },
@@ -3241,7 +3243,7 @@ var OV_GOOGLE_ALT = {
 function _googleTileHtml(n){
   var ad = OV_GOOGLE_ADS[n];
   return '<div class="ov-wall-card ov-wall-card-google ov-adx-gcard">' +
-    '<div class="ov-adx-gc-search"><svg class="ov-adx-gc-g" width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>' +
+    '<div class="ov-adx-gc-search"><svg class="ov-adx-gc-g" width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#269B62" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#C77716" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>' +
       '<span class="ov-adx-gc-query">' + ad.query + '</span>' +
       '<svg class="ov-adx-gc-ico" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>' +
     '</div>' +
@@ -3563,7 +3565,7 @@ ovRenderAdWall('google');
 
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     // Freeze on the finished-ad payoff frame — no motion, but still the
-    // single clearest frame of "what Oriven does" for anyone who can't
+    // single clearest frame of "what CHAMO does" for anyone who can't
     // watch the cycle animate.
     panels.forEach(function(p, i){ p.classList.toggle('ov-bm-panel-active', i === 2); });
     dots.forEach(function(d, i){ d.classList.toggle('ov-bm-dot-active', i === 2); });
@@ -3679,7 +3681,7 @@ async function auForgotPassword(e){
       return;
     }
     var errEl = document.getElementById('auErrorLogin');
-    if(errEl){ errEl.textContent = 'If an OrivenAI account exists for this email, a reset link is on its way. Check your inbox and spam folder.'; errEl.style.display = 'block'; errEl.style.color = '#B7FF2A'; }
+    if(errEl){ errEl.textContent = 'If a CHAMO account exists for this email, a reset link is on its way. Check your inbox and spam folder.'; errEl.style.display = 'block'; errEl.style.color = '#7041C8'; }
   } catch(_){
     _auSetError('auErrorLogin', 'We couldn’t send the reset email right now. Please try again in a few minutes.');
   } finally {
@@ -3894,7 +3896,7 @@ async function auSignup(){
   var _rings  = [];
 
   var MAX_LINK = 175;
-  var G = 'rgba(183,255,42,';
+  var G = 'rgba(112,65,200,';
 
   function lerp(a,b,t){ return a+(b-a)*t; }
 
@@ -3985,7 +3987,7 @@ async function auSignup(){
       ctx.beginPath();
       ctx.arc(px,py,1.9,0,6.283);
       ctx.fillStyle=G+(D.lo*7*fade)+')';
-      ctx.shadowColor='#B7FF2A';
+      ctx.shadowColor='#7041C8';
       ctx.shadowBlur=7;
       ctx.fill();
       ctx.shadowBlur=0;
@@ -4200,7 +4202,7 @@ async function auSignup(){
 
 })();
 
-// ── "Oriven is built for the way you advertise" workspace — capability
+// ── "CHAMO is built for the way you advertise" workspace — capability
 // tab -> large video stage. Final Landing Page Storytelling pass:
 // (1) tabs are real <button> elements now — clicking does NOT navigate
 // (spec, explicit reversal of the earlier <a href> design: "They are
@@ -4483,7 +4485,7 @@ async function auSignup(){
 })();
 
 // ── "From scattered to in ORDER" section (Final Create Enhancement +
-// Landing-Page Storytelling pass, replaces the old "How Oriven Works"
+// Landing-Page Storytelling pass, replaces the old "How CHAMO Works"
 // 2x2 grid formerly documented here) — no JS needed: it reuses the
 // #ov-fragments ring's existing CSS/animation verbatim and the page's
 // existing generic data-observe/.ov-vis IntersectionObserver for its
@@ -4604,27 +4606,27 @@ async function auSignup(){
 (function() {
   var OV_ARTICLES = {
     1: {
-      title: 'Oriven AI Is Now Live',
+      title: 'CHAMO Is Now Live',
       paragraphs: [
-        'After months of planning, designing and development, Oriven is officially live.',
+        'After months of planning, designing and development, CHAMO is officially live.',
         'Our mission is simple: help businesses connect advertising data, generate insights and make better marketing decisions from a single platform.',
         'This launch is only the beginning, and we are excited to continue improving the platform. If you are ready to get started, see <a href="/pricing" style="color:inherit;text-decoration:underline">Pricing</a> or check the <a href="/faq" style="color:inherit;text-decoration:underline">FAQ</a> for common questions.'
       ]
     },
     2: {
-      title: 'What You Can Do With Oriven',
+      title: 'What You Can Do With CHAMO',
       paragraphs: [
-        'Oriven connects advertising platforms such as Google Ads, Meta Ads and TikTok Ads into a unified experience.',
-        'Inside Oriven, that means <a href="/research" style="color:inherit;text-decoration:underline">researching</a> what is working before you spend, <a href="/create" style="color:inherit;text-decoration:underline">creating</a> platform-ready ad creative, and <a href="/launch" style="color:inherit;text-decoration:underline">launching</a> a complete campaign from one prompt. Live work stays organized in <a href="/campaigns" style="color:inherit;text-decoration:underline">Campaigns</a>, routine campaign actions run through <a href="/autopilot" style="color:inherit;text-decoration:underline">Automations</a>, and all of it is grounded in the same business profile in <a href="/business" style="color:inherit;text-decoration:underline">Control Center</a>.',
+        'CHAMO connects advertising platforms such as Google Ads, Meta Ads and TikTok Ads into a unified experience.',
+        'Inside CHAMO, that means <a href="/research" style="color:inherit;text-decoration:underline">researching</a> what is working before you spend, <a href="/create" style="color:inherit;text-decoration:underline">creating</a> platform-ready ad creative, and <a href="/launch" style="color:inherit;text-decoration:underline">launching</a> a complete campaign from one prompt. Live work stays organized in <a href="/campaigns" style="color:inherit;text-decoration:underline">Campaigns</a>, routine campaign actions run through <a href="/autopilot" style="color:inherit;text-decoration:underline">Automations</a>, and all of it is grounded in the same business profile in <a href="/business" style="color:inherit;text-decoration:underline">Control Center</a>.',
         'The goal is to reduce complexity and make marketing data easier to understand.'
       ]
     },
     3: {
-      title: 'Why We Built Oriven',
+      title: 'Why We Built CHAMO',
       paragraphs: [
         'Marketing data is often spread across multiple platforms and dashboards.',
         'Switching between tools wastes time and makes decision-making harder.',
-        'Oriven was created to solve that challenge: one business profile in <a href="/business" style="color:inherit;text-decoration:underline">Control Center</a> that every feature builds on, and <a href="/research" style="color:inherit;text-decoration:underline">Research</a> that brings outside advertising context into the same workspace, not another disconnected dashboard.'
+        'CHAMO was created to solve that challenge: one business profile in <a href="/business" style="color:inherit;text-decoration:underline">Control Center</a> that every feature builds on, and <a href="/research" style="color:inherit;text-decoration:underline">Research</a> that brings outside advertising context into the same workspace, not another disconnected dashboard.'
       ]
     }
   };
@@ -5064,7 +5066,7 @@ window.addEventListener('pageshow', function(e){
        var heading=system.querySelector('.ov-system-heading');
        var center=system.querySelector('.ov-system-center');
        var resolve=system.querySelector('.ov-system-resolve');
-       gsap.set(pieces,{fill:'#d9dfcf'});
+       gsap.set(pieces,{fill:'#171725'});
        pieces.forEach(function(p,i){gsap.set(p,{x:vectors[i][0]*70,y:vectors[i][1]*70,rotation:(i%2?1:-1)*8,opacity:.55,transformOrigin:'50% 50%'});});
        function render(p){
          var n=Math.floor((p-.25)/.092);
@@ -5075,7 +5077,7 @@ window.addEventListener('pageshow', function(e){
            var opacity=local>=0&&local<=1?Math.min(1,local/.15,(1-local)/.13):0;
            gsap.set(step,{opacity:Math.max(0,opacity),y:(1-Math.max(0,opacity))*14});
            buttons[i].setAttribute('aria-current',i===current?'step':'false');
-           gsap.set(pieces[i],{fill:current<0?'#d9dfcf':i===current?'#B6FF3B':'#343a2e'});
+           gsap.set(pieces[i],{fill:current<0?'#171725':i===current?'#7041C8':'#DCDCE2'});
          });
        }
        // Closing frame: on short windows the ring (zoomed back out, centred)

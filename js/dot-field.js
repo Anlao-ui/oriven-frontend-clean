@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI dot field: the one engine behind every animated dot grid on
+   CHAMO dot field: the one engine behind every animated dot grid on
    the public site (the landing page's hero, problem band and final CTA,
    the assistant creatures, and the headers of the other public pages).
 
@@ -21,7 +21,7 @@
   if (window.IkDotField) return;
   var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: true };
-  var VOLT = [234, 253, 19], NEUTRAL = [236, 238, 230];
+  var VOLT = [112, 65, 200], NEUTRAL = [119, 119, 137];
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smoothstep(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
   var fields = [];
@@ -135,17 +135,17 @@
   // behind each closing call to action (.site-cta): calmer waves, faded
   // toward the edges, always under the content and never in the way of a click.
   var MOUNTS = [
-    { sel: '.ov-sp-hero, .sp-hero', cls: 'ik-field--header', mask: 'radial-gradient(ellipse 75% 85% at 50% 35%, #000 25%, transparent 78%)', fy: 0.42 },
+    { sel: '.ov-sp-hero, .sp-hero', cls: 'ik-field--header', mask: 'radial-gradient(ellipse 75% 85% at 50% 35%, #FCFBFE 25%, transparent 78%)', fy: 0.42 },
     // Pricing: one field behind the whole fold (heading and the five cards),
     // faded at every edge so no rectangle shows; it ends just under the cards.
-    { sel: '.ov-pricing-fold', cls: 'ik-field--header', mask: 'linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 72px), transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%)', composite: true, fy: 0.16, fr: 0.5 },
-    { sel: '.site-cta', cls: 'ik-field--cta', mask: 'radial-gradient(ellipse 85% 90% at 50% 50%, #000 30%, transparent 82%)', fy: 0.5 },
+    { sel: '.ov-pricing-fold', cls: 'ik-field--header', mask: 'linear-gradient(to bottom, transparent 0, #FCFBFE 48px, #FCFBFE calc(100% - 72px), transparent 100%), linear-gradient(90deg, transparent 0, #FCFBFE 6%, #FCFBFE 94%, transparent 100%)', composite: true, fy: 0.16, fr: 0.5 },
+    { sel: '.site-cta', cls: 'ik-field--cta', mask: 'radial-gradient(ellipse 85% 90% at 50% 50%, #FCFBFE 30%, transparent 82%)', fy: 0.5 },
     // Login and Sign Up: the landing hero's field (same waves, same pointer
     // push) behind the whole screen, its glow centred on the form card. The
     // card stays opaque, so the dots never sit under the text. Each view is
     // mounted once; while a view is hidden its field is off-screen and the
     // shared loop skips it (and stops when nothing is visible).
-    { sel: '#view-login .au-view-wrap, #view-signup .au-view-wrap', cls: 'ik-field--auth', mask: 'radial-gradient(ellipse 95% 85% at 50% 50%, #000 40%, transparent 88%)', amp: 0.8, around: '.au-card', fr: 0.85 },
+    { sel: '#view-login .au-view-wrap, #view-signup .au-view-wrap', cls: 'ik-field--auth', mask: 'radial-gradient(ellipse 95% 85% at 50% 50%, #FCFBFE 40%, transparent 88%)', amp: 0.8, around: '.au-card', fr: 0.85 },
   ];
   function mountFields() {
     if (!window.HTMLCanvasElement) return;

@@ -6,13 +6,13 @@
 // Netlify serves the unmodified page (onError: 'bypass').
 export const ROUTES = {
   "/login": {
-    "title": "Log In to Your Ad Workspace | OrivenAI",
-    "desc": "Log in to your OrivenAI account to manage your advertising campaigns.",
+    "title": "Log In to Your Ad Workspace | CHAMO",
+    "desc": "Log in to your CHAMO account to manage your advertising campaigns.",
     "noindex": true
   },
   "/signup": {
-    "title": "Create Your Account | OrivenAI",
-    "desc": "Create your OrivenAI account to start creating, launching and managing advertising campaigns.",
+    "title": "Create Your Account | CHAMO",
+    "desc": "Create your CHAMO account to start creating, launching and managing advertising campaigns.",
     "noindex": true
   }
 };

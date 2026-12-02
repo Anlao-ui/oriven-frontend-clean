@@ -3,41 +3,41 @@
    onboarding overlay (#onx, z-index 10050) and the in-app plan picker.
    Dark, Geist, the app accent (Volt inside the onboarding, like its plans).
    ════════════════════════════════════════════════════════════════ */
-.pcf { position: fixed; inset: 0; z-index: 10100; display: grid; place-items: center; padding: 20px; --pcf-acc: var(--green, #B7FF2A); font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; }
-html.onx-lock .pcf { --pcf-acc: #EAFD13; }
-.pcf__scrim { position: absolute; inset: 0; background: rgba(4, 5, 4, .72); backdrop-filter: blur(3px); }
-.pcf__card { position: relative; width: min(460px, 100%); padding: 26px 26px 20px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .1); background: #101110; color: rgba(255, 255, 255, .72); box-shadow: 0 30px 90px rgba(0, 0, 0, .55); animation: pcf-in .22s cubic-bezier(.22, .61, .36, 1) both; }
+.pcf { position: fixed; inset: 0; z-index: 10100; display: grid; place-items: center; padding: 20px; --pcf-acc: var(--green, #7041C8); font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+html.onx-lock .pcf { --pcf-acc: #7041C8; }
+.pcf__scrim { position: absolute; inset: 0; background: rgba(252, 251, 254, .72); backdrop-filter: blur(3px); }
+.pcf__card { position: relative; width: min(460px, 100%); padding: 26px 26px 20px; border-radius: 18px; border: 1px solid rgba(23, 23, 37, .1); background: #F2F2FA; color: rgba(23, 23, 37, .72); box-shadow: 0 30px 90px rgba(23, 23, 37, .303); animation: pcf-in .22s cubic-bezier(.22, .61, .36, 1) both; }
 @keyframes pcf-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
 .pcf__eyebrow { margin: 0 0 6px; font: 600 11px/1.2 'Geist Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--pcf-acc); }
-.pcf__name { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.02em; color: #fff; }
+.pcf__name { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.02em; color: #171725; }
 .pcf__price { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.pcf__price b { font-size: 30px; font-weight: 650; color: #fff; font-variant-numeric: tabular-nums; }
-.pcf__price span { font-size: 13px; color: rgba(255, 255, 255, .55); }
-.pcf__vat { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .62); }
-.pcf__vat b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pcf__price b { font-size: 30px; font-weight: 650; color: #171725; font-variant-numeric: tabular-nums; }
+.pcf__price span { font-size: 13px; color: rgba(23, 23, 37, .75); }
+.pcf__vat { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: rgba(23, 23, 37, .78); }
+.pcf__vat b { color: #171725; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pcf__desc { margin: 14px 0 0; font-size: 14px; line-height: 1.55; }
-.pcf__facts { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .08); display: grid; gap: 9px; font-size: 14px; color: rgba(255, 255, 255, .86); }
+.pcf__facts { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(23, 23, 37, .08); display: grid; gap: 9px; font-size: 14px; color: rgba(23, 23, 37, .86); }
 .pcf__facts li { position: relative; padding-left: 22px; line-height: 1.45; }
 .pcf__facts li::before { content: ''; position: absolute; left: 2px; top: .38em; width: 10px; height: 6px; border-left: 2px solid var(--pcf-acc); border-bottom: 2px solid var(--pcf-acc); transform: rotate(-45deg); }
 .pcf__acts { margin-top: 22px; display: grid; gap: 8px; }
 .pcf__go, .pcf__back { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
-.pcf__go { background: var(--pcf-acc); color: #0B0C0A; gap: 10px; width: 100%; min-width: 0; }
+.pcf__go { background: var(--pcf-acc); color: #FCFBFE; gap: 10px; width: 100%; min-width: 0; }
 .pcf__go:hover:not(:disabled) { filter: brightness(1.05); }
 .pcf__lbl { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; padding: 6px 0; }
 /* The spinner sits inside the button; the button keeps its size. */
-.pcf__spin { display: none; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(11, 12, 10, .25); border-top-color: #0B0C0A; animation: pcf-spin .8s linear infinite; }
+.pcf__spin { display: none; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(23, 23, 37, .138); border-top-color: #FCFBFE; animation: pcf-spin .8s linear infinite; }
 .pcf__go.is-busy { cursor: progress; }
 .pcf__go.is-busy .pcf__spin { display: block; }
 .pcf__go:disabled, .pcf__back:disabled { cursor: default; }
 .pcf__back:disabled { opacity: .5; }
 @keyframes pcf-spin { to { transform: rotate(360deg); } }
-.pcf__err { margin: 18px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 120, 100, .35); background: rgba(255, 90, 70, .08); color: #FFC9BF; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.pcf__err { margin: 18px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(196, 61, 77, .35); background: rgba(196, 61, 77, .08); color: #A4746B; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
 .pcf__err[hidden] { display: none; }
 .pcf__link { color: var(--pcf-acc); text-decoration: underline; text-underline-offset: 2px; }
-.pcf__back { color: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .14); }
-.pcf__back:hover { border-color: rgba(255, 255, 255, .3); color: #fff; }
+.pcf__back { color: rgba(23, 23, 37, .78); border: 1px solid rgba(23, 23, 37, .14); }
+.pcf__back:hover { border-color: rgba(23, 23, 37, .3); color: #171725; }
 .pcf__go:focus-visible, .pcf__back:focus-visible { outline: 2px solid var(--pcf-acc); outline-offset: 3px; }
-.pcf__fine { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgba(255, 255, 255, .45); text-align: center; }
+.pcf__fine { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgba(23, 23, 37, .71); text-align: center; }
 @media (max-width: 480px) { .pcf__card { padding: 22px 18px 18px; } .pcf__name { font-size: 24px; } .pcf__price b { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { .pcf__card { animation: none; } .pcf__spin { animation-duration: 2.4s; } }
 

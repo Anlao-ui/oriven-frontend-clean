@@ -8,7 +8,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 8,
-  title: 'How to Automate Google Ads Safely | OrivenAI',
+  title: 'How to Automate Google Ads Safely | CHAMO',
   ogTitle: 'How to automate Google Ads safely',
   description: 'A checklist for automating Google Ads without losing control: tracking first, clear limits, approval steps and no conflicting automations.',
   crumb: 'How to automate Google Ads safely',
@@ -57,9 +57,9 @@ module.exports = {
   <li><strong>Approval:</strong> ask me before increasing budget by 20% on campaigns whose ROAS is above target.</li>
 </ul>
 
-<h2>Automating Google Ads with OrivenAI</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The OrivenAI Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in OrivenAI: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
-<p>OrivenAI connects to your Google Ads account through Google’s official API. Create builds Search, Performance Max and Demand Gen campaigns from a brief; Launch shows each draft’s readiness and publishes only when you choose; and Automations apply schedules and rules that can pause, resume or adjust budgets within a maximum you set, or notify you and request approval first. Shared budgets are never changed, and Control Center flags accounts where conversion tracking can’t be verified. See <a href="/product/google-ads">OrivenAI for Google Ads</a> and <a href="/ppc-automation-software/">PPC automation in OrivenAI</a>.</p>`,
+<h2>Automating Google Ads with CHAMO</h2>
+<figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The CHAMO Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in CHAMO: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
+<p>CHAMO connects to your Google Ads account through Google’s official API. Create builds Search, Performance Max and Demand Gen campaigns from a brief; Launch shows each draft’s readiness and publishes only when you choose; and Automations apply schedules and rules that can pause, resume or adjust budgets within a maximum you set, or notify you and request approval first. Shared budgets are never changed, and Control Center flags accounts where conversion tracking can’t be verified. See <a href="/product/google-ads">CHAMO for Google Ads</a> and <a href="/ppc-automation-software/">PPC automation in CHAMO</a>.</p>`,
   faq: [
     ['Should I use automated rules with smart bidding?', '<p>Yes, but not on the same setting. Let smart bidding own bids, and use rules for things it doesn’t control, such as pausing campaigns, budget caps and alerts.</p>'],
     ['How much data does a rule need before it acts?', '<p>Enough to separate a trend from noise. Many advertisers require a minimum number of clicks or a spend level relative to target CPA, and look at several days rather than one.</p>'],

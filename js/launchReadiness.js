@@ -3,7 +3,7 @@
 
    Used by the Launch cards, the Launch Control popup, the Launch workspace
    and the publish button (and, through the existing _launch* bridges in
-   app.html, by Control Center and Oriven Chat context).
+   app.html, by Control Center and CHAMO Chat context).
 
    Sources, in order of authority:
      1. The server campaign spec (POST /api/campaigns/spec, js/campaignSpec.js)
@@ -223,11 +223,11 @@
     // The last Activate didn't finish: the campaign was left paused (nothing spends).
     if ((st === 'paused' || ps === 'paused' || !LIVE_RE.test(ps)) && act.state === 'failed') return { state: 'live', kind: 'paused', label: T('lch_psActFailed'), text: T('lch_psActFailedText') };
     if (st === 'paused' || ps === 'paused') return { state: 'live', kind: 'paused', label: T('lch_psPaused'), text: T('lch_psPausedText') };
-    // On, but OrivenAI couldn't read back the ad sets and ads: not "active".
+    // On, but CHAMO couldn't read back the ad sets and ads: not "active".
     if (LIVE_RE.test(ps) && act.state === 'unverified') return { state: 'live', kind: 'unknown', label: T('lch_psUnverified'), text: T('lch_psUnverifiedText') };
     if (LIVE_RE.test(ps) && (act.state === 'partial' || c.childrenPaused) && act.stillPaused) return { state: 'live', kind: 'unknown', label: T('lch_psOnAdsPaused'), text: T('lch_psOnAdsPausedCount', { n: act.stillPaused }) };
     // Switched on, but the platform answer didn't confirm that the ad sets /
-    // ads OrivenAI created paused were switched on too: nothing delivers yet.
+    // ads CHAMO created paused were switched on too: nothing delivers yet.
     // Kind 'unknown' offers both Activate (which retries them) and Pause.
     if (LIVE_RE.test(ps) && c.childrenPaused) return { state: 'live', kind: 'unknown', label: T('lch_psOnAdsPaused'), text: T('lch_psOnAdsPausedText') };
     if (LIVE_RE.test(ps)) return { state: 'live', kind: 'active', label: T('lch_psActive'), text: T('lch_psActiveText') };

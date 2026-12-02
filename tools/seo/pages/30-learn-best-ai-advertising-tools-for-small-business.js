@@ -10,7 +10,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 10,
-  title: 'Best AI Advertising Tools for Small Business | OrivenAI',
+  title: 'Best AI Advertising Tools for Small Business | CHAMO',
   ogTitle: 'The best AI advertising tools for small businesses',
   description: 'AI advertising tools for small businesses: what each type does, the AI already built into Google and Meta, and how to choose without overspending.',
   crumb: 'Best AI advertising tools for small businesses',
@@ -23,7 +23,7 @@ module.exports = {
   body: `
 <div class="sp-tldr"><strong>Short answer</strong><p>The best AI advertising tools for a small business are the ones that fix its bottleneck. Start with the AI built into Google Ads and Meta Ads, which costs nothing extra. Add a creative tool if making ads is the bottleneck, an automation tool if keeping campaigns healthy is, and an all-in-one platform if switching between tools slows you down.</p></div>
 
-<p>“AI advertising tool” covers very different products: some generate images, some write copy, some adjust bids, and some try to run the whole process. A small business rarely needs all of them. This guide sorts the main options by the job they do, explains what each is good and less good at, and ends with a short checklist for choosing. We make OrivenAI, which is one of the options below; we’ve tried to describe the others fairly and without guessing at details we can’t verify.</p>
+<p>“AI advertising tool” covers very different products: some generate images, some write copy, some adjust bids, and some try to run the whole process. A small business rarely needs all of them. This guide sorts the main options by the job they do, explains what each is good and less good at, and ends with a short checklist for choosing. We make CHAMO, which is one of the options below; we’ve tried to describe the others fairly and without guessing at details we can’t verify.</p>
 
 <h2>First, decide which job you need help with</h2>
 <p>Most small advertisers get stuck in one of four places:</p>
@@ -52,9 +52,9 @@ module.exports = {
 <p><strong>Good for:</strong> accounts that already run several campaigns and lose money through slow reactions. <strong>Less good for:</strong> a business that hasn’t launched yet; there’s nothing to optimize. Rules also need limits. Our guides to <a href="/learn/what-is-ppc-automation/">PPC automation</a> and <a href="/learn/how-to-automate-google-ads-safely/">automating Google Ads safely</a> explain how to set them up without surprises.</p>
 
 <h2>4. All-in-one AI advertising platforms</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The OrivenAI Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in OrivenAI: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
+<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CHAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CHAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
 <p>A newer group of tools tries to cover the whole loop: research, creative, campaign setup, publishing and follow-up, across several ad networks. The benefit is less switching and one business profile that every step uses. The trade-off is depth: a specialist tool may go further in its one area. We explain the category in <a href="/learn/what-is-an-ai-advertising-platform/">What is an AI advertising platform?</a></p>
-<p>OrivenAI is in this group. Concretely, it does the following today:</p>
+<p>CHAMO is in this group. Concretely, it does the following today:</p>
 <ul>
   <li><strong>Control Center</strong> holds your business, brand and audience context, which every other step uses.</li>
   <li><strong><a href="/research">Research</a></strong> investigates a market, competitors and audiences and shows its sources.</li>
@@ -86,9 +86,9 @@ module.exports = {
 <p>Whatever you choose, judge it by one real campaign over a few weeks, compared with your own sales data rather than the tool’s own dashboard.</p>
 
 <h2>A sensible starting stack for a small business</h2>
-<p>For most small businesses, a lean setup looks like this: the platform’s own bidding and placements for delivery, one tool for creating ads, and a fixed weekly routine for checking results. Add automation once you have campaigns worth protecting, and a second platform once the first is working. If you’d rather have the creative, setup and publishing steps in one place, OrivenAI’s shortest <a href="/pricing">plan</a> gives 14 days of the full product for ${F.fromPrice}, with no automatic renewal.</p>`,
+<p>For most small businesses, a lean setup looks like this: the platform’s own bidding and placements for delivery, one tool for creating ads, and a fixed weekly routine for checking results. Add automation once you have campaigns worth protecting, and a second platform once the first is working. If you’d rather have the creative, setup and publishing steps in one place, CHAMO’s shortest <a href="/pricing">plan</a> gives 14 days of the full product for ${F.fromPrice}, with no automatic renewal.</p>`,
   faq: [
-    ['What is the best free AI advertising tool for a small business?', '<p>The AI built into Google Ads and Meta Ads, such as smart bidding and Advantage+ options, comes with your ad account at no extra cost. Beyond that, tools vary; OrivenAI is paid-only, from ' + F.fromPrice + ' for 14 days of the full product, paid once.</p>'],
+    ['What is the best free AI advertising tool for a small business?', '<p>The AI built into Google Ads and Meta Ads, such as smart bidding and Advantage+ options, comes with your ad account at no extra cost. Beyond that, tools vary; CHAMO is paid-only, from ' + F.fromPrice + ' for 14 days of the full product, paid once.</p>'],
     ['Do I need an AI advertising tool if Google and Meta already use AI?', '<p>Not always. Platform AI handles delivery well. Separate tools earn their place when producing creative, setting up campaigns correctly or working across several platforms is what costs you time.</p>'],
     ['Can AI run my ads without me?', '<p>It shouldn’t. AI is good at producing drafts and applying rules, but you should approve what gets published, set budget limits and review results against your own sales data.</p>'],
   ],

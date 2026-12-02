@@ -1,16 +1,16 @@
 /* ════════════════════════════════════════════════════════════════
-   /demo-app: the real OrivenAI app with sample data, read-only.
+   /demo-app: the real CHAMO app with sample data, read-only.
 
    Shown inside the large modal on the marketing page /demo (index.html
    #view-demo, a sandboxed iframe), and on its own at /demo-app. Loaded by
    app.html's first script, only on /demo-app, BEFORE every other script:
 
    1. Network: fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon and
-      window.open are replaced. Every OrivenAI API call and every Supabase
+      window.open are replaced. Every CHAMO API call and every Supabase
       call is answered here from js/demo-data.js (static sample data); every
       other request is refused, except GETs of this site's own files and of
       the static script/font CDNs the app already uses. A demo visit reaches
-      no OrivenAI server, no AI provider, no ad platform and no Stripe: it
+      no CHAMO server, no AI provider, no ad platform and no Stripe: it
       costs nothing per visitor.
    2. Storage: localStorage and sessionStorage are in-memory copies for this
       page, so the demo never reads or changes a real signed-in visitor's
@@ -60,7 +60,7 @@
     Object.defineProperty(window, 'sessionStorage', { configurable: true, get: function () { return SS; } });
   } catch (e) {
     // Never fall back to the real storage: without isolation there is no demo.
-    document.documentElement.innerHTML = '<body style="background:#0B0C0A;color:#ECEEE6;font:16px system-ui;padding:40px">The demo can’t run in this browser. <a style="color:#B6FF3B" href="/">Back to OrivenAI</a></body>';
+    document.documentElement.innerHTML = '<body style="background:#FCFBFE;color:#171725;font:16px system-ui;padding:40px">The demo can’t run in this browser. <a style="color:#7041C8" href="/">Back to CHAMO</a></body>';
     throw e;
   }
   if (window.localStorage !== LS) throw new Error('demo storage not isolated');
@@ -328,16 +328,16 @@
 
   // ── 5. Banner + messages ──────────────────────────────────────────
   var CSS = '' +
-    '.orv-demo-bar{position:fixed;z-index:2147483000;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:#0B0C0A;color:#ECEEE6;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 40px -12px rgba(0,0,0,.8);font:500 13.5px/1.35 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}' +
-    '.orv-demo-bar__dot{width:8px;height:8px;border-radius:50%;background:#B6FF3B;flex:0 0 auto}' +
+    '.orv-demo-bar{position:fixed;z-index:2147483000;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:#FCFBFE;color:#171725;border:1px solid rgba(23, 23, 37, .16);box-shadow:0 12px 40px -12px rgba(252, 251, 254, .8);font:500 13.5px/1.35 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}' +
+    '.orv-demo-bar__dot{width:8px;height:8px;border-radius:50%;background:#7041C8;flex:0 0 auto}' +
     '.orv-demo-bar__t{white-space:nowrap}.orv-demo-bar__t b{font-weight:600}' +
-    '.orv-demo-bar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:#B6FF3B;color:#0B0C0A;font-weight:600;text-decoration:none;white-space:nowrap}' +
-    '.orv-demo-bar a:hover{background:#C9FF6B}.orv-demo-bar a:focus-visible,.orv-demo-bar button:focus-visible{outline:2px solid #B6FF3B;outline-offset:2px}' +
-    '.orv-demo-bar button{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:rgba(236,238,230,.6);font-size:16px;line-height:1;cursor:pointer}.orv-demo-bar button:hover{color:#ECEEE6;background:rgba(255,255,255,.08)}' +
+    '.orv-demo-bar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:#7041C8;color:#FCFBFE;font-weight:600;text-decoration:none;white-space:nowrap}' +
+    '.orv-demo-bar a:hover{background:#7041C8}.orv-demo-bar a:focus-visible,.orv-demo-bar button:focus-visible{outline:2px solid #7041C8;outline-offset:2px}' +
+    '.orv-demo-bar button{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:rgba(23, 23, 37, .78);font-size:16px;line-height:1;cursor:pointer}.orv-demo-bar button:hover{color:#171725;background:rgba(23, 23, 37, .08)}' +
     '.orv-demo-bar.is-min .orv-demo-bar__t span{display:none}.orv-demo-s{display:none}' +
     '@media (max-width:640px){.orv-demo-bar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;max-width:none;gap:10px;padding-left:14px}.orv-demo-bar__t{flex:1 1 auto;font-size:13px}.orv-demo-bar__t span,.orv-demo-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.orv-demo-s{display:inline}.orv-demo-bar a{padding:0 12px;font-size:13px}}' +
-    '.orv-demo-toast a{color:#B6FF3B;font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap}.orv-demo-toast a:hover{text-decoration:underline}' +
-    '.orv-demo-toast{position:fixed;z-index:2147483001;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(460px,calc(100vw - 32px));padding:12px 16px;border-radius:12px;background:#1C1F1A;color:#ECEEE6;border:1px solid rgba(255,255,255,.14);font:14px/1.45 Geist,Inter,system-ui,sans-serif;box-shadow:0 12px 40px -12px rgba(0,0,0,.8)}' +
+    '.orv-demo-toast a{color:#7041C8;font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap}.orv-demo-toast a:hover{text-decoration:underline}' +
+    '.orv-demo-toast{position:fixed;z-index:2147483001;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(460px,calc(100vw - 32px));padding:12px 16px;border-radius:12px;background:#F2F2FA;color:#171725;border:1px solid rgba(23, 23, 37, .14);font:14px/1.45 Geist,Inter,system-ui,sans-serif;box-shadow:0 12px 40px -12px rgba(252, 251, 254, .8)}' +
     '@media (prefers-reduced-motion:no-preference){.orv-demo-toast{animation:orvDemoIn .18s ease-out}@keyframes orvDemoIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}}';
   var toastTimer = null;
   // "Not available in the demo — Try 2 weeks for €1" (the link opens the
@@ -372,7 +372,7 @@
   // ── After the app has started ─────────────────────────────────────
   function settle() {
     banner();
-    document.title = 'OrivenAI demo · sample data';
+    document.title = 'CHAMO demo · sample data';
     // No product tour or first-run dialogs over the demo.
     if (window.orvTour) { try { window.orvTour.open = function () {}; window.orvTour.close(); } catch (_) {} }
     document.querySelectorAll('#orvConsentBanner, .orv-cc').forEach(function (e) { e.remove(); });

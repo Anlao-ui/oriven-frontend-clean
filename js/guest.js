@@ -428,7 +428,7 @@ async function _guestGenerateText(prompt, resultImg, labelEl){
   if(!data || !data.result){ _guestResetAfterError(); return; }
   if(resultImg){
     resultImg.innerHTML =
-      '<div style="padding:20px 18px;font-size:13.5px;line-height:1.8;color:rgba(240,237,230,0.82);white-space:pre-wrap;font-family:inherit">'
+      '<div style="padding:20px 18px;font-size:13.5px;line-height:1.8;color:rgba(23, 23, 37, .82);white-space:pre-wrap;font-family:inherit">'
       + _guestEsc(data.result) + '</div>';
   }
   setTimeout(function(){ _showGcGate(); }, 2500);
@@ -709,7 +709,7 @@ function _gbeGenerate(){
   var idea  = input ? input.value.trim() : "";
   if(!idea){
     if(input){
-      input.style.borderColor = "rgba(183,255,42,0.6)";
+      input.style.borderColor = "rgba(112, 65, 200, .6)";
       input.focus();
       setTimeout(function(){ input.style.borderColor = ""; }, 1400);
     }

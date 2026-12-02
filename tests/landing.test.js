@@ -74,7 +74,7 @@ async function main() {
       login: [...ik.querySelectorAll('a')].filter((a) => /log in/i.test(a.textContent)).map((a) => a.getAttribute('href')),
       navAgents: [...document.querySelectorAll('#lpNav a, #lpMobileMenu a')].filter((a) => /#agents/.test(a.getAttribute('href') || '') || /^\s*Agents\s*$/.test(a.textContent)).length,
       navCta: (document.querySelector('#lpNav .lp-cta-btn') || {}).textContent, navLogin: (document.querySelector('#lpNav .lp-nav-login') || {}).textContent,
-      navPricing: !!document.querySelector('#lpNav a[href="/pricing"]') && !!document.querySelector('#lpMobileMenu a[href="/pricing"]'), navLogo: !!document.querySelector('#lpNav .lp-logo .lp-logo-ring'),
+      navPricing: !!document.querySelector('#lpNav a[href="/pricing"]') && !!document.querySelector('#lpMobileMenu a[href="/pricing"]'), navLogo: !!document.querySelector('#lpNav .lp-logo .lp-logo-mark'),
       cookieLink: !!ik.querySelector('footer [data-cookie-settings]'), consentFirst: document.head.querySelector('script').getAttribute('src'),
       title: document.title, canonical: (document.querySelector('link[rel="canonical"]') || {}).href, desc: (document.querySelector('meta[name="description"]') || {}).content,
       landingCss: !!document.querySelector('#view-landing link[href="/css/landing.css"]'), oldLanding: !!document.getElementById('ov-system') || !!document.getElementById('ov-pillars'),
@@ -82,7 +82,7 @@ async function main() {
   });
   check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'trust', 'problem', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
   check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
-  check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if OrivenAI isn’t right for me?")', st.faq === 13, st.faq);
+  check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if CHAMO isn’t right for me?")', st.faq === 13, st.faq);
   check('exactly one H1: "All your advertising. One workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your advertising. One workspace.', st.h1);
   check('six assistants with their specialisations', st.agents.join('|') === 'Scout:Research & Insights|Vector:Strategy & Direction|Nova:Creative & Content|Momentum:Growth & Execution|Metric:Performance & Optimisation|Flux:Automation & Systems', st.agents);
   check('every Start CTA goes to /signup; Log in goes to /login', st.signup.length >= 3 && st.signup.every((h) => h === '/signup') && st.login.length >= 1 && st.login.every((h) => h === '/login'), st);
@@ -95,7 +95,7 @@ async function main() {
     return {
       banned: (text.match(/one team|your team|team is ready|led by|works with (scout|vector|nova|momentum|metric|flux)|work together|working together|collaborat|hand(s|ing)? (it )?(off|over)|share what they learn|six ai marketers/gi) || []),
       selectorH2: document.getElementById('ik-agents-title').textContent.trim(),
-      one: /One assistant stays with you everywhere in OrivenAI/.test(text) && /Every assistant can guide you through all of OrivenAI/.test(text),
+      one: /One assistant stays with you everywhere in CHAMO/.test(text) && /Every assistant can guide you through all of CHAMO/.test(text),
       faqOne: faqQs.includes('Do I use all six assistants at once?'),
       perAgent: [...ik.querySelectorAll('.ik-agent')].map((a) => ({ tone: !!a.querySelector('.ik-agent__facts dt'), facts: [...a.querySelectorAll('.ik-agent__facts dt')].map((d) => d.textContent).join(','), strong: a.querySelectorAll('.ik-agent__skills li').length, helps: [...a.querySelectorAll('.ik-with a.ik-chip')].map((c) => c.getAttribute('href')), chatLabel: /Illustrative example/.test(a.querySelector('.ik-chat').textContent), turns: a.querySelectorAll('.ik-chat__msg').length, character: /^An imagined backstory:/.test(a.querySelectorAll('.ik-agent__facts dd')[1].textContent) })),
       stepsAgent: document.querySelectorAll('.ik-step[data-agent], .ik-loop__tag[style*="--sc"], .ik-ring--loop .ik-seg[style*="--sc"]').length,
@@ -107,13 +107,13 @@ async function main() {
   });
   check('no team / collaboration / section-ownership wording anywhere on the page', pos.banned.length === 0, pos.banned);
   check('assistant heading: "Meet your AI assistants." (the assistants support the workspace; they are not the product)', pos.selectorH2 === 'Meet your AI assistants.', pos.selectorH2);
-  check('the page says one assistant stays with you everywhere and can guide you through all of OrivenAI', pos.one && pos.faqOne);
+  check('the page says one assistant stays with you everywhere and can guide you through all of CHAMO', pos.one && pos.faqOne);
   check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, a labelled illustrative multi-turn example', pos.perAgent.length === 6 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h)) && p.chatLabel && p.turns === 4), pos.perAgent);
   check('workflow and hero ring carry no per-assistant colours (Volt only)', pos.stepsAgent === 0 && pos.heroRingAgent === 0, pos);
   check('trust section: founder card removed', !pos.founder);
   check('product films: each caption is only an "Explore …" link; the Oriven Chat line is gone', pos.capsText.length === 6 && pos.capsText.every((c) => /^Explore (Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot)$/.test(c)) && !pos.chatLine, pos.capsText);
   check('consent.js is still the first script in <head>; footer keeps Cookie settings', st.consentFirst === '/js/consent.js' && st.cookieLink, st.consentFirst);
-  check('SEO head kept: title, canonical /, description', /OrivenAI/.test(st.title) && st.canonical === 'https://orivenai.com/' && st.desc.length > 60, [st.title, st.canonical]);
+  check('SEO head kept: title, canonical /, description', /CHAMO/.test(st.title) && st.canonical === 'https://orivenai.com/' && st.desc.length > 60, [st.title, st.canonical]);
   check('new landing styles loaded; previous landing sections gone', st.landingCss && !st.oldLanding);
   check('no JavaScript errors on the homepage', errors.length === 0, errors);
   check('Google tag not loaded with advertising rejected', gtag.length === 0, gtag);
@@ -201,7 +201,7 @@ async function main() {
   await page.evaluate(() => { const v = document.getElementById('view-landing'); const st = document.querySelectorAll('.ik-step')[3]; v.scrollTop = st.getBoundingClientRect().top + v.scrollTop - v.getBoundingClientRect().top - v.clientHeight * 0.4; });
   await page.waitForTimeout(1100);
   const loop = await page.evaluate(() => { const segs = [...document.querySelectorAll('.ik-ring--loop .ik-seg')]; const act = segs.find((x) => x.classList.contains('is-active')); return { step: [...document.querySelectorAll('.ik-step')].findIndex((x) => x.classList.contains('is-active')), seg: segs.indexOf(act), done: segs.filter((x) => x.classList.contains('is-done')).length, tag: (document.querySelector('.ik-loop__tag.is-active') || {}).textContent, fill: act && getComputedStyle(act).fill, count: document.querySelector('[data-ik-loop-count]').textContent }; });
-  check('scrolling the loop activates step 4 (Analytics): its segment in Volt, earlier steps marked done, counter 04 / 06', loop.step === 3 && loop.seg === 3 && loop.done === 3 && loop.tag === 'Analytics' && loop.fill === 'rgb(234, 253, 19)' && loop.count === '04 / 06', loop);
+  check('scrolling the loop activates step 4 (Analytics): its segment in CHAMO purple, earlier steps marked done, counter 04 / 06', loop.step === 3 && loop.seg === 3 && loop.done === 3 && loop.tag === 'Analytics' && loop.fill === 'rgb(112, 65, 200)' && loop.count === '04 / 06', loop);
   const rail = await page.evaluate(() => +getComputedStyle(document.querySelector('.ik-steps')).getPropertyValue('--prog'));
   check('the dotted rail between the steps has filled about halfway at step 4', rail > 0.4 && rail < 0.75, rail);
   await scrollTo(page, 'how', -200); await page.waitForTimeout(300);
@@ -318,7 +318,7 @@ async function main() {
   const B = rgb(pairs.bg);
   const cr = { h1: contrast(rgb(pairs.h1), B), lead: contrast(rgb(pairs.lead), B), note: contrast(rgb(pairs.note), B), meta: contrast(rgb(pairs.meta), B), button: contrast(rgb(pairs.btnFg), rgb(pairs.btnBg)), ghostBorder: contrast(rgb(pairs.ghostBorder), B) };
   check('contrast: headline, body and notes ≥ 4.5:1; primary button text ≥ 4.5:1; control border ≥ 3:1', cr.h1 >= 7 && cr.lead >= 4.5 && cr.note >= 4.5 && cr.meta >= 4.5 && cr.button >= 4.5 && cr.ghostBorder >= 3, Object.fromEntries(Object.entries(cr).map(([k, v]) => [k, +v.toFixed(2)])));
-  check('primary button uses Volt #EAFD13 (the logo colour)', pairs.btnBg === 'rgb(234, 253, 19)', pairs.btnBg);
+  check('primary button uses CHAMO purple #7041C8 (the brand colour)', pairs.btnBg === 'rgb(112, 65, 200)', pairs.btnBg);
   await page.goto(BASE + '/pricing', { waitUntil: 'load' }); await page.waitForTimeout(900);
   check('pricing page unchanged: still renders its plan cards', (await page.evaluate(() => document.querySelectorAll('#lpPricingGrid > *').length)) >= 4);
   await ctx.close();

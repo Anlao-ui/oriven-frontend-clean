@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-// ORIVEN — Settings
+// CHAMO — Settings
 //
 // Persistence: localStorage key "oriven_settings" (JSON object).
 // initSettings() is called on DOMContentLoaded to apply saved state.
@@ -32,9 +32,9 @@ var SETTINGS_KEY = "oriven_settings";
 
 var SETTINGS_DEFAULTS = {
   wsName:            "My Workspace",
-  theme:             "dark", // OrivenAI is dark-only; kept for stored-settings compatibility
+  theme:             "dark", // CHAMO is dark-only; kept for stored-settings compatibility
   // Accent Color removed as a user-facing setting (Settings audit pass)
-  // — ORIVEN's lime accent is canonical. This key is kept only so a
+  // — CHAMO's lime accent is canonical. This key is kept only so a
   // value saved before this pass has somewhere harmless to sit; nothing
   // reads it to apply a non-canonical color anymore (see
   // _applyCanonicalAccent, below).
@@ -142,7 +142,7 @@ function initSettings(){
 // _syncPreferencesFromDB() (once the account's real preferences are known).
 function _applySettingsToUI(cfg){
   // Theme first (sets dark-mode class). Accent Color is gone as a user
-  // setting (Settings audit pass) — ORIVEN's lime accent is canonical
+  // setting (Settings audit pass) — CHAMO's lime accent is canonical
   // and non-configurable; _applyCanonicalAccent() below actively clears
   // any inline --green/--gm/etc overrides a STALE saved accent value
   // (from before this pass, in localStorage or profiles.preferences)
@@ -229,11 +229,11 @@ function saveWsName(){
   if(!inp) return;
   var name = inp.value.trim();
   if(!name){
-    if(hint){ hint.textContent = "Workspace name can't be empty."; hint.style.color = "#ef4444"; hint.style.display = ""; }
+    if(hint){ hint.textContent = "Workspace name can't be empty."; hint.style.color = "#C43D4D"; hint.style.display = ""; }
     return;
   }
   if(name.length > 60){
-    if(hint){ hint.textContent = "Keep it under 60 characters."; hint.style.color = "#ef4444"; hint.style.display = ""; }
+    if(hint){ hint.textContent = "Keep it under 60 characters."; hint.style.color = "#C43D4D"; hint.style.display = ""; }
     return;
   }
   if(btn){ btn.disabled = true; btn.textContent = "Saving…"; }
@@ -297,7 +297,7 @@ async function saveAccountName(){
   if(!inp) return;
   var name = inp.value.trim();
   if(name.length > 80){
-    if(hint){ hint.textContent = "Keep it under 80 characters."; hint.style.color = "#ef4444"; hint.style.display = ""; }
+    if(hint){ hint.textContent = "Keep it under 80 characters."; hint.style.color = "#C43D4D"; hint.style.display = ""; }
     return;
   }
   if(btn){ btn.disabled = true; btn.textContent = "Saving…"; }
@@ -305,7 +305,7 @@ async function saveAccountName(){
   try{
     var res = await apiFetch("/api/profile/name", { method: "PUT", body: JSON.stringify({ firstName: name }) });
     if(!res || !res.ok){
-      if(hint){ hint.textContent = (res && res.data && res.data.error) || "Could not save your name right now."; hint.style.color = "#ef4444"; hint.style.display = ""; }
+      if(hint){ hint.textContent = (res && res.data && res.data.error) || "Could not save your name right now."; hint.style.color = "#C43D4D"; hint.style.display = ""; }
       if(btn){ btn.textContent = "Save"; btn.disabled = false; }
       return;
     }
@@ -315,7 +315,7 @@ async function saveAccountName(){
     toast("Name updated");
     setTimeout(function(){ if(btn){ btn.textContent = "Save"; btn.disabled = true; } }, 1200);
   }catch(_){
-    if(hint){ hint.textContent = "Could not save your name right now."; hint.style.color = "#ef4444"; hint.style.display = ""; }
+    if(hint){ hint.textContent = "Could not save your name right now."; hint.style.color = "#C43D4D"; hint.style.display = ""; }
     if(btn){ btn.textContent = "Save"; btn.disabled = false; }
   }
 }
@@ -327,7 +327,7 @@ async function saveAccountName(){
 // sessions the user may be relying on right now), unlike a harmless
 // preference toggle.
 async function confirmSignOutAllSessions(btn){
-  if(!window.confirm("Sign out of ORIVEN on every other device? You'll stay signed in here.")) return;
+  if(!window.confirm("Sign out of CHAMO on every other device? You'll stay signed in here.")) return;
   if(btn){ btn.disabled = true; btn.textContent = "Signing out other sessions…"; }
   try{
     var res = await SB.auth.signOut({ scope: "others" });
@@ -353,7 +353,7 @@ async function _loadProfileEmail(){
       var provider = (session.user.app_metadata && session.user.app_metadata.provider) || "email";
       var authEl = document.getElementById("profileAuthVal");
       if(authEl) authEl.textContent = provider === "google" ? "Google" : "Email & Password";
-      /* OAuth accounts have no ORIVEN-managed password/email to change — Google owns that. */
+      /* OAuth accounts have no CHAMO-managed password/email to change — Google owns that. */
       var isOAuth = provider !== "email";
       var emailSaveBtn = document.getElementById("acctEmailSaveBtn");
       var pwSection = document.getElementById("acctPasswordSection");
@@ -407,7 +407,7 @@ async function saveAccountEmail(){
     if(!hint) return;
     hint.textContent = msg;
     hint.style.display = "";
-    hint.style.color = isErr ? "#ef4444" : "";
+    hint.style.color = isErr ? "#C43D4D" : "";
   };
 
   if(!newEmail || !_emailLooksValid(newEmail)){
@@ -459,7 +459,7 @@ async function saveAccountPassword(){
     if(!hint) return;
     hint.textContent = msg;
     hint.style.display = "";
-    hint.style.color = isErr ? "#ef4444" : "";
+    hint.style.color = isErr ? "#C43D4D" : "";
   };
 
   var current = curInp.value;
@@ -520,7 +520,7 @@ function _updateHint(id, isOn, onText, offText){
 // APPEARANCE — THEME
 // ════════════════════════════════════════════════════════════════
 
-// OrivenAI has one theme: dark. There is no Theme setting, no Light or
+// CHAMO has one theme: dark. There is no Theme setting, no Light or
 // System mode and no OS listener; stored values from before are ignored
 // (and migrated to "dark" in initSettings). setTheme stays as a harmless
 // alias for any old caller.
@@ -547,14 +547,14 @@ function _applyTheme(){
 
 // Final Polish — accent accessibility fix: `green`/`gm` (the slots every
 // solid-fill button/active-state/badge in the app uses as
-// `background:var(--green)` paired with hardcoded `color:#000`, e.g.
+// `background:var(--green)` paired with hardcoded `color:#FCFBFE`, e.g.
 // .btn-p, .orv-ni.orv-active, .cr2-gen-btn) previously held DARK, saturated
 // brand colors for blue/purple/red/orange/pink (e.g. blue light green was
-// navy #1e3a5f) -- black text on a dark navy/purple/maroon background is
+// navy #1E3A5F) -- black text on a dark navy/purple/maroon background is
 // exactly the poor-contrast bug reported. The default green accent never
-// had this problem because #B7FF2A is already light. Fix: every accent's
-// `green`/`gm` are now light/pastel, matching #B7FF2A's brightness class,
-// so the existing color:#000 rules across the app stay readable without
+// had this problem because #7041C8 is already light. Fix: every accent's
+// `green`/`gm` are now light/pastel, matching #7041C8's brightness class,
+// so the existing color:#FCFBFE rules across the app stay readable without
 // touching every individual component. `glt`/`gpale` (subtle background
 // tints, not solid fills) and `deep` (dark on-accent text/icon color, e.g.
 // .orv-ni.orv-active's color:var(--green-deep)) were already correctly
@@ -568,46 +568,46 @@ function _applyTheme(){
 // property values are resolved once per declaring element, not lazily
 // per element that reads them, so that var(--green) inside :root's own
 // --green-text declaration is forever pinned to :root's OWN --green
-// (the default #B7FF2A) -- it never actually followed accent switching,
+// (the default #7041C8) -- it never actually followed accent switching,
 // for ANY accent, even before this fix. Confirmed live: after
 // setAccent('blue'), getComputedStyle(el).getPropertyValue('--green-text')
-// still returned "color-mix(in srgb, #B7FF2A 55%, black)" verbatim.
+// still returned "color-mix(in srgb, #7041C8 55%, black)" verbatim.
 // Fix: pre-compute the equivalent color per accent here in JS and set it
 // as its own inline custom property in _applyAccent, exactly like `deep`
 // already is -- green's `text` value below is the literal color that
-// color-mix(#B7FF2A 55%, black) already produces (#658C17), so the
+// color-mix(#7041C8 55%, black) already produces (#82789F), so the
 // default accent's appearance is byte-for-byte unchanged; every other
 // accent gets the same "55% accent + 45% black" treatment computed
 // against its own new light color instead of silently reusing green's.
 var ACCENT_PALETTES = {
   green: {
-    light: { green:"#B7FF2A", gm:"#9FE81F", glt:"rgba(183,255,42,0.07)", gpale:"rgba(183,255,42,0.04)", deep:"#0A0A0A", text:"#658C17" },
-    dark:  { green:"#B7FF2A", gm:"#9FE81F", glt:"rgba(183,255,42,0.08)", gpale:"rgba(183,255,42,0.05)", deep:"#000000", text:"#658C17" }
+    light: { green:"#7041C8", gm:"#7041C8", glt:"rgba(112, 65, 200, .07)", gpale:"rgba(112, 65, 200, .04)", deep:"#FCFBFE", text:"#82789F" },
+    dark:  { green:"#7041C8", gm:"#7041C8", glt:"rgba(112, 65, 200, .08)", gpale:"rgba(112, 65, 200, .05)", deep:"#FCFBFE", text:"#82789F" }
   },
   blue: {
-    light: { green:"#8ECBFF", gm:"#6BB8FF", glt:"#DBEAFE", gpale:"#EFF6FF", deep:"#0D1F3C", text:"#4E708C" },
-    dark:  { green:"#8ECBFF", gm:"#6BB8FF", glt:"#172554", gpale:"#1e3058", deep:"#0A1628", text:"#4E708C" }
+    light: { green:"#5B5B70", gm:"#5B5B70", glt:"#171725", gpale:"#171725", deep:"#DCEFFF", text:"#4E708C" },
+    dark:  { green:"#5B5B70", gm:"#5B5B70", glt:"#DAE7FF", gpale:"#D2E1FF", deep:"#F2F2FA", text:"#4E708C" }
   },
   purple: {
-    light: { green:"#C9A8FF", gm:"#B98FFF", glt:"#EDE9FE", gpale:"#F5F3FF", deep:"#1E0336", text:"#6F5C8C" },
-    dark:  { green:"#C9A8FF", gm:"#B98FFF", glt:"#2e1065", gpale:"#1e1b4b", deep:"#120022", text:"#6F5C8C" }
+    light: { green:"#9575C7", gm:"#9C72DF", glt:"#171725", gpale:"#171725", deep:"#FAEDFF", text:"#6F5C8C" },
+    dark:  { green:"#9575C7", gm:"#9C72DF", glt:"#E9E1F7", gpale:"#E9E1F7", deep:"#FFF3FF", text:"#6F5C8C" }
   },
   red: {
-    light: { green:"#FF9B9B", gm:"#FF7F7F", glt:"#FEE2E2", gpale:"#FEF2F2", deep:"#450A0A", text:"#8C5555" },
-    dark:  { green:"#FF9B9B", gm:"#FF7F7F", glt:"#450a0a", gpale:"#3b0808", deep:"#2C0000", text:"#8C5555" }
+    light: { green:"#C43D4D", gm:"#C43D4D", glt:"#171725", gpale:"#171725", deep:"#FFE0DC", text:"#8C5555" },
+    dark:  { green:"#C43D4D", gm:"#C43D4D", glt:"#FFE0DC", gpale:"#FFE4DF", deep:"#FFEBE4", text:"#8C5555" }
   },
   orange: {
-    light: { green:"#FFC178", gm:"#FFAD4D", glt:"#FFEDD5", gpale:"#FFF7ED", deep:"#431407", text:"#8C6A42" },
-    dark:  { green:"#FFC178", gm:"#FFAD4D", glt:"#431407", gpale:"#2c1000", deep:"#2C0E00", text:"#8C6A42" }
+    light: { green:"#C77716", gm:"#C77716", glt:"#171725", gpale:"#171725", deep:"#FFE0D5", text:"#8C6A42" },
+    dark:  { green:"#C77716", gm:"#C77716", glt:"#FFE0D5", gpale:"#FFEAD7", deep:"#FFEAD8", text:"#8C6A42" }
   },
   pink: {
-    light: { green:"#FFA8D6", gm:"#FF8CC8", glt:"#FCE7F3", gpale:"#FDF2F8", deep:"#4A0E2A", text:"#8C5C76" },
-    dark:  { green:"#FFA8D6", gm:"#FF8CC8", glt:"#4a0e28", gpale:"#2d0019", deep:"#200010", text:"#8C5C76" }
+    light: { green:"#B76793", gm:"#CA5D98", glt:"#171725", gpale:"#171725", deep:"#FFDCE8", text:"#8C5C76" },
+    dark:  { green:"#B76793", gm:"#CA5D98", glt:"#FFDCE7", gpale:"#FFE8F7", deep:"#FFECFB", text:"#8C5C76" }
   }
 };
 
 // Settings audit pass — Accent Color removed as a user-facing setting
-// (no more .accent-swatch controls in Settings; ORIVEN's lime accent is
+// (no more .accent-swatch controls in Settings; CHAMO's lime accent is
 // canonical and part of the product's functional visual language —
 // primary CTAs, nav active-states, and status colors all depend on a
 // single deliberate accent). setAccent/_applyAccent/ACCENT_PALETTES are
@@ -676,7 +676,7 @@ var LANG_STRINGS = {
     goodMorning:"Good morning", goodAfternoon:"Good afternoon",
     goodEvening:"Good evening", goodNight:"Good night",
     // Dashboard / FAB
-    brandAssistant:"Oriven", openAIChat:"Start Creating",
+    brandAssistant:"CHAMO", openAIChat:"Start Creating",
     // Studio
     savedAssets:"Saved Assets", brandCore:"Brand Identity",
     brandCheck:"Brand Check", campaigns:"Campaigns",
@@ -789,21 +789,21 @@ var LANG_STRINGS = {
     settingsTitle:"Settings", settingsSub:"Manage your workspace and preferences.",
     spWorkspaceSub:"Manage your brand workspace details and preferences.",
     wsNameLabel:"Workspace Name",
-    wsNameHelp:"This is the name of your workspace inside ORIVEN. It appears in your sidebar and throughout the app.",
+    wsNameHelp:"This is the name of your workspace inside CHAMO. It appears in your sidebar and throughout the app.",
     saveBtn:"Save",
     brandLockLabel:"Brand Lock", lockBCLabel:"Lock Brand Identity",
     lockBCSub:"When enabled, your Brand Identity stays fixed and is applied consistently across all generated content. Disable to make changes to your brand setup.",
-    spAppearanceSub:"Choose how ORIVEN looks and feels. Your preference is saved and persists across sessions.",
+    spAppearanceSub:"Choose how CHAMO looks and feels. Your preference is saved and persists across sessions.",
     spLanguageSub:"Set the display and content generation language for your workspace. Your selection is saved and applied on every session.",
     langDisplayLabel:"Display & Generation Language",
-    langDisplayHelp:"ORIVEN will use this language for interface labels and when generating content with your Brand Identity.",
+    langDisplayHelp:"CHAMO will use this language for interface labels and when generating content with your Brand Identity.",
     spNotificationsSub:"Control in-app notifications. Changes are saved immediately.",
     notifBrandCheckLabel:"Brand Check alerts",
     notifBrandCheckSub:"Show a notification when your Brand Check score drops below 70%.",
     notifGenCompleteLabel:"Generation complete",
     notifGenCompleteSub:"Notify you when AI finishes generating content.",
     notifUpdatesLabel:"Product updates",
-    notifUpdatesSub:"Receive in-app announcements about new ORIVEN features and improvements.",
+    notifUpdatesSub:"Receive in-app announcements about new CHAMO features and improvements.",
     spExportTitle:"Export Preferences", spExportSub:"Control how your generated content is prepared for export and download.",
     expFormatLabel:"Default Export Format",
     expFormatHelp:"Choose the default file format when downloading generated assets. You can always change the format at the point of export.",
@@ -815,10 +815,10 @@ var LANG_STRINGS = {
     resetBCBtn:"Reset Brand Identity",
     // Banner
     // Builder
-    // Settings Completion — current live sidebar/workspace titles (Oriven 1.0)
+    // Settings Completion — current live sidebar/workspace titles (CHAMO 1.0)
     navLaunch:"Launch", navCreate:"Create", navResearch:"Research", navCampaigns:"Campaigns", navIntelligence:"Intelligence", navAutopilot:"Automations", navBusiness:"Control Center", navSettings:"Settings", adLibraryCta:"Browse your Ad Library →",
     wsTitleIntelligence:"Intelligence", wsSubIntelligence:"What deserves your attention today.",
-    wsTitleBusiness:"Business", wsSubBusiness:"Teach Oriven your business once — every campaign, conversation, and recommendation uses it automatically from then on.",
+    wsTitleBusiness:"Business", wsSubBusiness:"Teach CHAMO your business once — every campaign, conversation, and recommendation uses it automatically from then on.",
     wsTitleAutopilot:"Automations", wsSubAutopilot:"Schedule campaigns, monitor performance and manage advertising actions with rule-based automations.",
     wsTitlePerformance:"Performance", wsSubPerformance:"How are your campaigns performing?",
     wsTitleCampaigns:"Campaigns", wsSubCampaigns:"Manage your campaigns — drafts, active, and archived.",
@@ -861,7 +861,7 @@ var LANG_STRINGS = {
     toastVerificationInvalid:"Verification link is invalid or already used. Request a new one.",
     toastBrandCoreSavedCloud:"Brand Identity saved to cloud", toastCheckoutFailed:"Could not start checkout — please try again",
     toastCheckoutCanceled:"Checkout canceled — you can upgrade anytime.",
-    toastSubscriptionActive:"Your subscription is now active — welcome to ORIVEN!",
+    toastSubscriptionActive:"Your subscription is now active — welcome to CHAMO!",
     toastPaymentReceived:"Payment received — activating your account...",
     toastSubscriptionPending:"Subscription pending — please refresh in a moment.",
     toastPlatformConnectedSuccess:"connected successfully!",
@@ -887,7 +887,7 @@ var LANG_STRINGS = {
     notifCatLearning:"Learning", notifCatCritical:"Critical", notifCatWarning:"Warning",
     notifEmptyText:"No urgent notifications.", notifCatApproval:"Approval", notifDismissBtn:"Dismiss",
     // Autopilot page
-    apSectionBuilder:"Automation Builder", apSectionActive:"Active Automations", apSectionSuggested:"Suggested by Oriven",
+    apSectionBuilder:"Automation Builder", apSectionActive:"Active Automations", apSectionSuggested:"Suggested by CHAMO",
     apSectionHistory:"Automation History", apSectionSettings:"Automation Settings",
     apStepQPlatform:"What should I monitor?", apRecapLblPlatform:"Monitoring",
     apStepQCampaign:"Which campaign?", apRecapLblCampaign:"Campaign",
@@ -934,7 +934,7 @@ var LANG_STRINGS = {
     apTestingAgainstData:"Testing against your real campaign data…", apWouldTriggerNow:"Would trigger right now",
     apCheckedCampaignsPrefix:"Checked", apCampaignSingular:"campaign", apCampaignPlural:"campaigns",
     apNoneMatchCondition:"none currently meet this condition.",
-    apRuleSentenceWhen:"When", apRuleSentenceOrivenWill:", Oriven will",
+    apRuleSentenceWhen:"When", apRuleSentenceOrivenWill:", CHAMO will",
     // Business page
     bizTabOverview:"Overview", bizTabBusiness:"Business", bizTabProducts:"Products", bizTabMarket:"Market",
     bizTabBrand:"Brand", bizTabConnections:"Connections", bizTabMemory:"Memory",
@@ -944,12 +944,12 @@ var LANG_STRINGS = {
     bizAudienceHeading:"Audience", bizAddAudienceBtn:"+ Add an audience",
     bizCompetitorsHeading:"Competitors", bizAddCompetitorBtn:"+ Add a competitor",
     bizProfileCardTitle:"Business Profile", bizProfileCardSub:"The basics — who you are, what you do, and where you're headed.",
-    bizWebsiteCardTitle:"Website", bizWebsiteCardSub:"What Oriven has learned by reading your site.",
+    bizWebsiteCardTitle:"Website", bizWebsiteCardSub:"What CHAMO has learned by reading your site.",
     bizFieldWebsiteUrl:"Website URL", bizAnalyseWebsiteBtn:"Analyse my website", bizRefreshAnalysisBtn:"Refresh analysis",
-    bizVoiceCardTitle:"Brand Voice", bizVoiceCardSub:"Pick the traits that describe how your brand sounds. Oriven uses these in every headline and script it writes.",
-    bizConnectionsIntro:"Your advertising platforms. Connect an account and Oriven can read and manage campaigns on it directly.",
-    bizMemoryIntro:"Everything Oriven has learned along the way — from conversations, and from what's worked. This is Oriven's long-term memory of your business.",
-    bizEmptyMemory:"Nothing remembered yet — it builds up as you use Oriven.", bizMemoryDeleteBtn:"Delete",
+    bizVoiceCardTitle:"Brand Voice", bizVoiceCardSub:"Pick the traits that describe how your brand sounds. CHAMO uses these in every headline and script it writes.",
+    bizConnectionsIntro:"Your advertising platforms. Connect an account and CHAMO can read and manage campaigns on it directly.",
+    bizMemoryIntro:"Everything CHAMO has learned along the way — from conversations, and from what's worked. This is CHAMO's long-term memory of your business.",
+    bizEmptyMemory:"Nothing remembered yet — it builds up as you use CHAMO.", bizMemoryDeleteBtn:"Delete",
     bizVcardEditBtn:"Edit", bizVcardDeleteBtn:"Delete", bizVcardSaveBtn:"Save", bizVcardCloseBtn:"Close",
     bizVcardEmptyDetails:"No details yet — click Edit to fill this in.",
     conNotConnected:"Not connected", conStatusConnected:"Connected", conCheckingStatus:"Checking…",
@@ -969,45 +969,45 @@ var LANG_STRINGS = {
     kpiChgPlaceholder:"— vs last period",
     chartSpendOverTime:"Spend Over Time", chartLockConnectLive:"Connect an account to see live data", chartLockConnectUnlock:"Connect to unlock",
     chartRoasOverTime:"ROAS Over Time", chartCtrOverTime:"CTR Over Time",
-    orivenScoreTitle:"Oriven Score", orivenScoreSub:"AI-powered account health · 0–100",
+    orivenScoreTitle:"CHAMO Score", orivenScoreSub:"AI-powered account health · 0–100",
     aiAnalysisTitle:"AI Analysis", aiAnalysisDefaultSummary:"Analyse this account for wasted spend, low CTR, conversion issues, and scaling opportunities.",
     analyzeWithAiBtn:"Analyze with AI", aiSectionStrengths:"Strengths", aiSectionWeaknesses:"Weaknesses",
     aiSectionRecommendations:"Recommendations", aiSectionExpectedImpact:"Expected Impact", generateAdCopyBtn:"Generate ad copy →",
     analyzingEllipsis:"Analyzing…", analysisFailed:"Analysis failed", analysisFailedRetry:"Analysis failed — try again", reanalyzeBtn:"Re-analyze",
     searchCampaignsPlaceholder:"Search campaigns…", newCampaignBtnPlain:"New Campaign", noCampaignsYetDot:"No campaigns yet.",
-    noCampaignsYetSub:"Generate your first campaign from Create. Describe your product and Oriven will build a complete campaign instantly.",
+    noCampaignsYetSub:"Generate your first campaign from Create. Describe your product and CHAMO will build a complete campaign instantly.",
     createCampaignArrowBtn:"Create Campaign →", noCampaignsMatchSearch:"No campaigns match your search.",
     continueWorkingHeader:"Continue working",
     tiktokComingSoonSub:"TikTok integration is coming soon. Once your TikTok app is approved and connected, your campaigns will appear here.",
     // Settings modal — full audit pass
     smdHdTitle:"Settings", smdNavGeneral:"General", smdNavSubscription:"Subscription", smdNavNotifications:"Notifications",
     smdNavAccount:"Account", smdNavSecurity:"Security",
-    smdWsNameLabel:"Workspace Name", smdWsNameHelp:"The name of your OrivenAI workspace.",
-    smdThemeLabel:"Theme", smdThemeHelp:"Choose how ORIVEN appears on this device.", smdThemeLight:"Light", smdThemeDark:"Dark", smdThemeSystem:"System",
-    smdLangLabel:"Language", smdLangHelp:"The language OrivenAI uses for menus, buttons and messages.",
+    smdWsNameLabel:"Workspace Name", smdWsNameHelp:"The name of your CHAMO workspace.",
+    smdThemeLabel:"Theme", smdThemeHelp:"Choose how CHAMO appears on this device.", smdThemeLight:"Light", smdThemeDark:"Dark", smdThemeSystem:"System",
+    smdLangLabel:"Language", smdLangHelp:"The language CHAMO uses for menus, buttons and messages.",
     smdLoadingEllipsis:"Loading…",
     smdNotifChannelNote:"These control the in-app notification center (every plan). Automation emails are set in Automations → Settings.",
     smdNotifApTitle:"Automation approvals", smdNotifApSub:"Notify me when an automation needs my approval.",
     smdNotifApActTitle:"Automation actions", smdNotifApActSub:"Notify me when an automation changes a campaign.",
     smdNotifApFailTitle:"Automation failures", smdNotifApFailSub:"Notify me when an automation action fails.",
-    smdNotifDeployTitle:"Launch & Deployment Failures", smdNotifDeploySub:"Notify me when OrivenAI can’t complete a campaign launch.",
+    smdNotifDeployTitle:"Launch & Deployment Failures", smdNotifDeploySub:"Notify me when CHAMO can’t complete a campaign launch.",
     smdNotifBillTitle:"Credits & Billing", smdNotifBillSub:"Notify me about important credit or billing issues.",
-    smdCookieTitle:"Cookies and advertising", smdCookieSub:"Choose whether OrivenAI may use Google Ads cookies to measure its advertising.", smdCookieBtn:"Cookie settings",
+    smdCookieTitle:"Cookies and advertising", smdCookieSub:"Choose whether CHAMO may use Google Ads cookies to measure its advertising.", smdCookieBtn:"Cookie settings",
     emailOffersNote:"Your current consent covers tips and product updates only. Special offers aren’t included.", emailOffersBtn:"Also send me special offers", emailOffersDone:"Done. You’ll also get special offers. You can unsubscribe anytime.",
     smdNotifWeeklyTitle:"Weekly AI Performance Report", smdNotifWeeklySub:"Email me a report on my connected ad accounts every Monday.",
-    smdNameLabel:"Name", smdNameHelp:"The name associated with your ORIVEN account.",
-    smdSignedInWith:"Signed in with", smdEmailLabel:"Email Address", smdEmailHelp:"The email address used to sign in to ORIVEN.",
-    smdChangePwTitle:"Password", smdChangePwHelp:"Change the password used to sign in to ORIVEN.",
+    smdNameLabel:"Name", smdNameHelp:"The name associated with your CHAMO account.",
+    smdSignedInWith:"Signed in with", smdEmailLabel:"Email Address", smdEmailHelp:"The email address used to sign in to CHAMO.",
+    smdChangePwTitle:"Password", smdChangePwHelp:"Change the password used to sign in to CHAMO.",
     smdCurrentPwPlaceholder:"Current password", smdNewPwPlaceholder:"New password (min. 8 characters)", smdConfirmPwPlaceholder:"Confirm new password",
     smdUpdatePwBtn:"Update Password", smdForgotPwTitle:"Forgot your password?",
     smdForgotPwHelp:"Send a reset link to change your password by email instead.", smdSendResetBtn:"Send Password Reset Email",
     smdAllSessionsTitle:"Sign Out of All Devices", smdAllSessionsHelp:"Ends every other signed-in session for your account, on any device.", smdAllSessionsBtn:"Sign Out of All Devices",
-    smdDangerZoneTitle:"Danger Zone", smdSignOutTitle:"Sign Out", smdSignOutSub:"Sign out of ORIVEN on this device.", smdSignOutBtn:"Sign Out",
+    smdDangerZoneTitle:"Danger Zone", smdSignOutTitle:"Sign Out", smdSignOutSub:"Sign out of CHAMO on this device.", smdSignOutBtn:"Sign Out",
     smdDeleteAcctTitle:"Delete Account", smdDeleteAcctSub:"Permanently remove your account and all data. This cannot be undone.", smdDeleteAcctBtn:"Delete Account",
-    smdVersionLabel:"Version", smdVersionHelp:"The ORIVEN version currently running.",
+    smdVersionLabel:"Version", smdVersionHelp:"The CHAMO version currently running.",
     smdHelpGeneralHelp:"Workflow steps in the sidebar and the interface language. Both apply immediately.",
     smdHelpSubHelp:"Your current plan and when it ends, your credits, extending your access, cancelling, and your receipts.",
-    smdHelpNotifHelp:"Control which events appear in your OrivenAI notification bell — automation activity, deployment failures and billing. Automation emails are set in Automations → Settings.",
+    smdHelpNotifHelp:"Control which events appear in your CHAMO notification bell — automation activity, deployment failures and billing. Automation emails are set in Automations → Settings.",
     smdHelpAcctHelp:"Your name, sign-in method, and email address, plus sign out and account deletion. Email changes require confirming the new address before they take effect.",
     smdHelpSecHelp:"Change your password directly (current password required), send yourself a password-reset link by email, or sign out of every other device.",
     smdHelpBizHelp:"Your business details, brand voice, audiences, connected ad accounts and advertising plan live in Control Center — separate from personal Settings.",
@@ -1015,8 +1015,8 @@ var LANG_STRINGS = {
     helpTitle:"Help", helpSub:"What each Settings section does.",
     builderResultLabel:"Result", regenerateBtn:"Regenerate", saveToStudioBtn:"Save to Studio",
     // Onboarding tour
-    obWelcomeTitle:"Welcome to Oriven.",
-    obWelcomeDesc:"Oriven runs your advertising in six steps: Control Center, Research, Create, Launch, Campaigns and Automations.",
+    obWelcomeTitle:"Welcome to CHAMO.",
+    obWelcomeDesc:"CHAMO runs your advertising in six steps: Control Center, Research, Create, Launch, Campaigns and Automations.",
     obStartTourBtn:"Start Tour",
     obLaunchSection:"Create", obLaunchTitle:"Where every campaign begins.",
     obLaunchDesc:"Describe your business goal, choose a platform, and generate an AI campaign.",
@@ -1030,22 +1030,22 @@ var LANG_STRINGS = {
     obDraftsDesc:"Drafts contains campaigns that haven't been published yet.",
     obIntelligenceSection:"Intelligence", obIntelligenceTitle:"Your daily AI briefing.",
     obIntelligenceDesc:"Intelligence provides daily AI briefings. It tells you what deserves your attention today.",
-    obAutopilotSection:"Automations", obAutopilotTitle:"Oriven, working for you.",
+    obAutopilotSection:"Automations", obAutopilotTitle:"CHAMO, working for you.",
     obAutopilotDesc:"Schedules and rules for your published Google, Meta, TikTok and Pinterest campaigns. They act within your limits, or ask for your approval first.",
     obBusinessSection:"Control Center", obBusinessTitle:"Start in Control Center.",
-    obBusinessDesc:"Your business context, advertising overview and plan in one place. The better Oriven knows your business, the better every campaign gets.",
-    obBizTabOverviewDesc:"What is happening in your advertising, what needs you, what is planned next, and what Oriven knows about your business.",
+    obBusinessDesc:"Your business context, advertising overview and plan in one place. The better CHAMO knows your business, the better every campaign gets.",
+    obBizTabOverviewDesc:"What is happening in your advertising, what needs you, what is planned next, and what CHAMO knows about your business.",
     obBizTabBusinessDesc:"Your company profile and website understanding.",
     obBizTabMarketDesc:"Your audience and competitors.",
     obBizTabBrandDesc:"Your voice, identity, and visual direction.",
     obBizTabConnectionsDesc:"Your connected advertising accounts.",
-    obBizTabMemoryDesc:"Everything Oriven has learned about your business over time.",
+    obBizTabMemoryDesc:"Everything CHAMO has learned about your business over time.",
     obBizPlanningTitle:"Your marketing plan",
     obCcOverviewTitle:"What is happening.", obCcOverviewDesc:"Performance across your platforms, what needs you, and your campaigns and automations at a glance.",
     obCcContextTitle:"The business behind it.", obCcContextDesc:"Business, brand, audience, competition, advertising and knowledge: the context every plan, ad and recommendation uses.",
-    obResearchSection:"Research", obResearchTitle:"Know the market first.", obResearchDesc:"Investigate a market, competitors or an audience. Oriven maps what it finds, with sources.",
+    obResearchSection:"Research", obResearchTitle:"Know the market first.", obResearchDesc:"Investigate a market, competitors or an audience. CHAMO maps what it finds, with sources.",
     obLaunchPageSection:"Launch", obLaunchPageTitle:"Review, then launch.", obLaunchPageDesc:"Drafts from Create wait here with their readiness. Fix what blocks them and launch when you're ready.",
-    obBizPlanningDesc:"Where your marketing plan stands and the next task to do in OrivenAI. The campaign calendar for dates and budget is linked underneath.",
+    obBizPlanningDesc:"Where your marketing plan stands and the next task to do in CHAMO. The campaign calendar for dates and budget is linked underneath.",
     obSettingsSection:"Settings", obSettingsTitle:"Make it yours.",
     obSettingsDesc:"Personalise your workspace — language and account.",
     obYourTurnSection:"Your turn",
@@ -1060,10 +1060,10 @@ var LANG_STRINGS = {
     obWaitingPublish:"Waiting for you to click Publish…",
     obNextBtn:"Next →", obBackBtn:"← Back", obSkipBtn:"Skip Tour", obStepOfLabel:"Step {n} of {total}",
     obPaywallTitle:"Ready to Publish",
-    obPaywallSub:"You've built your first campaign with Oriven. Choose a plan to publish it to your connected ad account.",
+    obPaywallSub:"You've built your first campaign with CHAMO. Choose a plan to publish it to your connected ad account.",
     obPaywallEyebrow:"Your First Campaign Is Ready",
     smdRestartObTitle:"Product tour",
-    smdRestartObHelp:"Walk through the six parts of OrivenAI again: Control Center, Research, Create, Launch, Campaigns and Automations. Nothing in your account changes.",
+    smdRestartObHelp:"Walk through the six parts of CHAMO again: Control Center, Research, Create, Launch, Campaigns and Automations. Nothing in your account changes.",
     smdRestartObBtn:"Take a product tour",
     notifMarkAllRead:"Mark all read", notifClearInbox:"Clear inbox",
     notifClearConfirm:"Clear all notifications? This cannot be undone.",
@@ -1081,7 +1081,7 @@ var LANG_STRINGS = {
     goodMorning:"Bonjour", goodAfternoon:"Bon après-midi",
     goodEvening:"Bonsoir", goodNight:"Bonne nuit",
     // Dashboard / FAB
-    brandAssistant:"Oriven", openAIChat:"Commencer à créer",
+    brandAssistant:"CHAMO", openAIChat:"Commencer à créer",
     // Studio
     savedAssets:"Éléments enregistrés", brandCore:"Identité de marque",
     brandCheck:"Vérification de marque", campaigns:"Campagnes",
@@ -1190,21 +1190,21 @@ var LANG_STRINGS = {
     settingsTitle:"Paramètres", settingsSub:"Gérez votre espace de travail et vos préférences.",
     spWorkspaceSub:"Gérez les détails et préférences de votre espace de marque.",
     wsNameLabel:"Nom de l'espace de travail",
-    wsNameHelp:"C'est le nom de votre espace de travail dans ORIVEN. Il apparaît dans votre barre latérale et dans toute l'application.",
+    wsNameHelp:"C'est le nom de votre espace de travail dans CHAMO. Il apparaît dans votre barre latérale et dans toute l'application.",
     saveBtn:"Enregistrer",
     brandLockLabel:"Verrouillage de marque", lockBCLabel:"Verrouiller l'identité de marque",
     lockBCSub:"Lorsqu'il est activé, votre identité de marque reste fixe et est appliquée de façon cohérente à tout le contenu généré. Désactivez-le pour modifier la configuration de votre marque.",
-    spAppearanceSub:"Choisissez l'apparence d'ORIVEN. Votre préférence est enregistrée et conservée d'une session à l'autre.",
+    spAppearanceSub:"Choisissez l'apparence d'CHAMO. Votre préférence est enregistrée et conservée d'une session à l'autre.",
     spLanguageSub:"Définissez la langue d'affichage et de génération de contenu pour votre espace de travail. Votre choix est enregistré et appliqué à chaque session.",
     langDisplayLabel:"Langue d'affichage et de génération",
-    langDisplayHelp:"ORIVEN utilisera cette langue pour les libellés d'interface et lors de la génération de contenu avec votre identité de marque.",
+    langDisplayHelp:"CHAMO utilisera cette langue pour les libellés d'interface et lors de la génération de contenu avec votre identité de marque.",
     spNotificationsSub:"Gérez les notifications in-app. Les modifications sont enregistrées immédiatement.",
     notifBrandCheckLabel:"Alertes de vérification de marque",
     notifBrandCheckSub:"Afficher une notification lorsque votre score de vérification de marque passe sous 70 %.",
     notifGenCompleteLabel:"Génération terminée",
     notifGenCompleteSub:"Vous avertir lorsque l'IA termine de générer du contenu.",
     notifUpdatesLabel:"Mises à jour produit",
-    notifUpdatesSub:"Recevez des annonces in-app sur les nouvelles fonctionnalités et améliorations d'ORIVEN.",
+    notifUpdatesSub:"Recevez des annonces in-app sur les nouvelles fonctionnalités et améliorations d'CHAMO.",
     spExportTitle:"Préférences d'exportation", spExportSub:"Contrôlez la préparation de votre contenu généré pour l'exportation et le téléchargement.",
     expFormatLabel:"Format d'exportation par défaut",
     expFormatHelp:"Choisissez le format de fichier par défaut lors du téléchargement des éléments générés. Vous pouvez toujours changer le format au moment de l'exportation.",
@@ -1216,10 +1216,10 @@ var LANG_STRINGS = {
     resetBCBtn:"Réinitialiser l'identité de marque",
     // Banner
     // Builder
-    // Settings Completion — current live sidebar/workspace titles (Oriven 1.0)
+    // Settings Completion — current live sidebar/workspace titles (CHAMO 1.0)
     navLaunch:"Lancer", navCreate:"Créer", navResearch:"Recherche", navCampaigns:"Campagnes", navIntelligence:"Intelligence", navAutopilot:"Automatisations", navBusiness:"Control Center", navSettings:"Paramètres", adLibraryCta:"Parcourir votre bibliothèque publicitaire →",
     wsTitleIntelligence:"Intelligence", wsSubIntelligence:"Ce qui mérite votre attention aujourd'hui.",
-    wsTitleBusiness:"Business", wsSubBusiness:"Enseignez votre activité à Oriven une seule fois — chaque campagne, conversation et recommandation s'en sert automatiquement par la suite.",
+    wsTitleBusiness:"Business", wsSubBusiness:"Enseignez votre activité à CHAMO une seule fois — chaque campagne, conversation et recommandation s'en sert automatiquement par la suite.",
     wsTitleAutopilot:"Automatisations", wsSubAutopilot:"Planifiez vos campagnes, suivez leurs performances et gérez vos actions publicitaires avec des automatisations à base de règles.",
     wsTitlePerformance:"Performance", wsSubPerformance:"Comment vos campagnes performent-elles ?",
     wsTitleCampaigns:"Campagnes", wsSubCampaigns:"Gérez vos campagnes — brouillons, actives et archivées.",
@@ -1261,7 +1261,7 @@ var LANG_STRINGS = {
     toastVerificationInvalid:"Le lien de vérification est invalide ou déjà utilisé. Demandez-en un nouveau.",
     toastBrandCoreSavedCloud:"Identité de marque enregistrée dans le cloud", toastCheckoutFailed:"Impossible de démarrer le paiement — veuillez réessayer",
     toastCheckoutCanceled:"Paiement annulé — vous pouvez passer à niveau supérieur à tout moment.",
-    toastSubscriptionActive:"Votre abonnement est maintenant actif — bienvenue chez ORIVEN !",
+    toastSubscriptionActive:"Votre abonnement est maintenant actif — bienvenue chez CHAMO !",
     toastPaymentReceived:"Paiement reçu — activation de votre compte...",
     toastSubscriptionPending:"Abonnement en attente — veuillez actualiser dans un instant.",
     toastPlatformConnectedSuccess:"connecté avec succès !",
@@ -1284,7 +1284,7 @@ var LANG_STRINGS = {
     notifCatAutomation:"Automatisation", notifCatOpportunity:"Opportunité", notifCatCompleted:"Terminé",
     notifCatLearning:"Apprentissage", notifCatCritical:"Critique", notifCatWarning:"Avertissement",
     notifEmptyText:"Aucune notification urgente.", notifCatApproval:"Approbation", notifDismissBtn:"Ignorer",
-    apSectionBuilder:"Générateur d'automatisation", apSectionActive:"Automatisations actives", apSectionSuggested:"Suggéré par Oriven",
+    apSectionBuilder:"Générateur d'automatisation", apSectionActive:"Automatisations actives", apSectionSuggested:"Suggéré par CHAMO",
     apSectionHistory:"Historique des automatisations", apSectionSettings:"Paramètres d'automatisation",
     apStepQPlatform:"Que dois-je surveiller ?", apRecapLblPlatform:"Surveillance",
     apStepQCampaign:"Quelle campagne ?", apRecapLblCampaign:"Campagne",
@@ -1331,7 +1331,7 @@ var LANG_STRINGS = {
     apTestingAgainstData:"Test avec vos données de campagne réelles…", apWouldTriggerNow:"Se déclencherait maintenant",
     apCheckedCampaignsPrefix:"Vérifié", apCampaignSingular:"campagne", apCampaignPlural:"campagnes",
     apNoneMatchCondition:"aucune ne correspond actuellement à cette condition.",
-    apRuleSentenceWhen:"Quand", apRuleSentenceOrivenWill:", Oriven va",
+    apRuleSentenceWhen:"Quand", apRuleSentenceOrivenWill:", CHAMO va",
     bizTabOverview:"Aperçu", bizTabBusiness:"Entreprise", bizTabProducts:"Produits", bizTabMarket:"Marché",
     bizTabBrand:"Marque", bizTabConnections:"Connexions", bizTabMemory:"Mémoire",
     bizLearningLabel:"Apprentissage", bizGetReflectionBtn:"Obtenir une analyse", bizInsightsLabel:"Insights métier",
@@ -1340,12 +1340,12 @@ var LANG_STRINGS = {
     bizAudienceHeading:"Audience", bizAddAudienceBtn:"+ Ajouter une audience",
     bizCompetitorsHeading:"Concurrents", bizAddCompetitorBtn:"+ Ajouter un concurrent",
     bizProfileCardTitle:"Profil de l'entreprise", bizProfileCardSub:"L'essentiel — qui vous êtes, ce que vous faites et où vous allez.",
-    bizWebsiteCardTitle:"Site web", bizWebsiteCardSub:"Ce qu'Oriven a appris en lisant votre site.",
+    bizWebsiteCardTitle:"Site web", bizWebsiteCardSub:"Ce qu'CHAMO a appris en lisant votre site.",
     bizFieldWebsiteUrl:"URL du site web", bizAnalyseWebsiteBtn:"Analyser mon site", bizRefreshAnalysisBtn:"Actualiser l'analyse",
-    bizVoiceCardTitle:"Voix de marque", bizVoiceCardSub:"Choisissez les traits qui décrivent le ton de votre marque. Oriven les utilise dans chaque titre et script qu'il rédige.",
-    bizConnectionsIntro:"Vos plateformes publicitaires. Connectez un compte et Oriven pourra lire et gérer directement les campagnes qui s'y trouvent.",
-    bizMemoryIntro:"Tout ce qu'Oriven a appris en chemin — à partir des conversations et de ce qui a fonctionné. C'est la mémoire à long terme d'Oriven sur votre entreprise.",
-    bizEmptyMemory:"Rien de mémorisé pour l'instant — cela se construit au fur et à mesure que vous utilisez Oriven.", bizMemoryDeleteBtn:"Supprimer",
+    bizVoiceCardTitle:"Voix de marque", bizVoiceCardSub:"Choisissez les traits qui décrivent le ton de votre marque. CHAMO les utilise dans chaque titre et script qu'il rédige.",
+    bizConnectionsIntro:"Vos plateformes publicitaires. Connectez un compte et CHAMO pourra lire et gérer directement les campagnes qui s'y trouvent.",
+    bizMemoryIntro:"Tout ce qu'CHAMO a appris en chemin — à partir des conversations et de ce qui a fonctionné. C'est la mémoire à long terme d'CHAMO sur votre entreprise.",
+    bizEmptyMemory:"Rien de mémorisé pour l'instant — cela se construit au fur et à mesure que vous utilisez CHAMO.", bizMemoryDeleteBtn:"Supprimer",
     bizVcardEditBtn:"Modifier", bizVcardDeleteBtn:"Supprimer", bizVcardSaveBtn:"Enregistrer", bizVcardCloseBtn:"Fermer",
     bizVcardEmptyDetails:"Aucun détail pour l'instant — cliquez sur Modifier pour le renseigner.",
     conNotConnected:"Non connecté", conStatusConnected:"Connecté", conCheckingStatus:"Vérification…",
@@ -1364,13 +1364,13 @@ var LANG_STRINGS = {
     kpiChgPlaceholder:"— vs période précédente",
     chartSpendOverTime:"Dépenses dans le temps", chartLockConnectLive:"Connectez un compte pour voir les données en direct", chartLockConnectUnlock:"Connectez pour débloquer",
     chartRoasOverTime:"ROAS dans le temps", chartCtrOverTime:"CTR dans le temps",
-    orivenScoreTitle:"Score Oriven", orivenScoreSub:"Santé du compte alimentée par IA · 0–100",
+    orivenScoreTitle:"Score CHAMO", orivenScoreSub:"Santé du compte alimentée par IA · 0–100",
     aiAnalysisTitle:"Analyse IA", aiAnalysisDefaultSummary:"Analysez ce compte pour détecter les dépenses gaspillées, un CTR faible, des problèmes de conversion et des opportunités de croissance.",
     analyzeWithAiBtn:"Analyser avec l'IA", aiSectionStrengths:"Points forts", aiSectionWeaknesses:"Points faibles",
     aiSectionRecommendations:"Recommandations", aiSectionExpectedImpact:"Impact attendu", generateAdCopyBtn:"Générer le texte publicitaire →",
     analyzingEllipsis:"Analyse en cours…", analysisFailed:"Échec de l'analyse", analysisFailedRetry:"Échec de l'analyse — réessayez", reanalyzeBtn:"Réanalyser",
     searchCampaignsPlaceholder:"Rechercher des campagnes…", newCampaignBtnPlain:"Nouvelle campagne", noCampaignsYetDot:"Aucune campagne pour l'instant.",
-    noCampaignsYetSub:"Générez votre première campagne depuis Créer. Décrivez votre produit et Oriven créera instantanément une campagne complète.",
+    noCampaignsYetSub:"Générez votre première campagne depuis Créer. Décrivez votre produit et CHAMO créera instantanément une campagne complète.",
     createCampaignArrowBtn:"Créer une campagne →", noCampaignsMatchSearch:"Aucune campagne ne correspond à votre recherche.",
     continueWorkingHeader:"Poursuivre le travail",
     tiktokComingSoonSub:"L'intégration TikTok arrive bientôt. Une fois votre application TikTok approuvée et connectée, vos campagnes apparaîtront ici.",
@@ -1383,7 +1383,7 @@ var LANG_STRINGS = {
     smdNotifGenTitle:"Génération terminée", smdNotifGenSub:"Vous avertir lorsque l'IA termine de générer du contenu.",
     smdNotifPubTitle:"Publication terminée", smdNotifPubSub:"Vous avertir lorsque le contenu a été publié.",
     smdNotifBillTitle:"Mises à jour de facturation", smdNotifBillSub:"Alertes pour les renouvellements et l'activité de paiement.",
-    smdCookieTitle:"Cookies et publicité", smdCookieSub:"Choisissez si OrivenAI peut utiliser des cookies Google Ads pour mesurer sa publicité.", smdCookieBtn:"Paramètres des cookies",
+    smdCookieTitle:"Cookies et publicité", smdCookieSub:"Choisissez si CHAMO peut utiliser des cookies Google Ads pour mesurer sa publicité.", smdCookieBtn:"Paramètres des cookies",
     emailOffersNote:"Votre consentement actuel couvre uniquement les conseils et les nouveautés produit. Les offres spéciales n’en font pas partie.", emailOffersBtn:"M’envoyer aussi les offres spéciales", emailOffersDone:"C’est fait. Vous recevrez aussi les offres spéciales. Vous pouvez vous désabonner à tout moment.",
     smdNotifWeeklyTitle:"Rapport de performance IA hebdomadaire", smdNotifWeeklySub:"M’envoyer chaque lundi un rapport sur mes comptes publicitaires connectés.", smdNotifChannelNote:"Ces options règlent le centre de notifications dans l’app (Creator et Professional). Les e-mails d’automatisation se règlent dans Automations → Settings.",
     smdNotifUpdTitle:"Mises à jour produit", smdNotifUpdSub:"Annonces in-app sur les nouvelles fonctionnalités.",
@@ -1393,7 +1393,7 @@ var LANG_STRINGS = {
     smdCurrentPwPlaceholder:"Mot de passe actuel", smdNewPwPlaceholder:"Nouveau mot de passe (min. 8 caractères)", smdConfirmPwPlaceholder:"Confirmer le nouveau mot de passe",
     smdUpdatePwBtn:"Mettre à jour le mot de passe", smdForgotPwTitle:"Mot de passe oublié ?",
     smdForgotPwHelp:"Envoyez-vous plutôt un lien de réinitialisation par e-mail.", smdSendResetBtn:"Envoyer l'e-mail de réinitialisation",
-    smdDangerZoneTitle:"Zone de danger", smdSignOutTitle:"Se déconnecter", smdSignOutSub:"Se déconnecter d'ORIVEN sur cet appareil.", smdSignOutBtn:"Se déconnecter",
+    smdDangerZoneTitle:"Zone de danger", smdSignOutTitle:"Se déconnecter", smdSignOutSub:"Se déconnecter d'CHAMO sur cet appareil.", smdSignOutBtn:"Se déconnecter",
     smdDeleteAcctTitle:"Supprimer le compte", smdDeleteAcctSub:"Supprime définitivement votre compte et toutes vos données. Cette action est irréversible.", smdDeleteAcctBtn:"Supprimer le compte",
     smdHelpGeneralHelp:"Le nom de votre espace de travail et la langue de l'interface. La langue s'applique immédiatement ; le nom de l'espace de travail doit être enregistré.",
     smdHelpSubHelp:"Votre offre actuelle, votre utilisation et la gestion de la facturation. Passez à niveau supérieur, inférieur ou gérez vos informations de paiement ici.",
@@ -1403,7 +1403,7 @@ var LANG_STRINGS = {
     smdHelpBizHelp:"Gérez les détails de votre entreprise, la voix de marque, les audiences et les comptes publicitaires connectés depuis le Control Center — distinct des Paramètres personnels, car il peut être partagé entre coéquipiers.",
     smdHelpApHelp:"Planifications et règles qui gèrent vos campagnes publiées dans les limites que vous fixez. Les changements à approuver apparaissent dans Automatisations et comme notifications d’approbation.",
     smdRestartObTitle:"Visite du produit",
-    smdRestartObHelp:"Revoir les six parties d’OrivenAI : Control Center, Research, Create, Launch, Campaigns et Automatisations. Rien ne change dans votre compte.",
+    smdRestartObHelp:"Revoir les six parties d’CHAMO : Control Center, Research, Create, Launch, Campaigns et Automatisations. Rien ne change dans votre compte.",
     smdRestartObBtn:"Faire la visite du produit",
     helpTitle:"Aide", helpSub:"Ce que fait chaque section des Paramètres.",
     builderResultLabel:"Résultat", regenerateBtn:"Régénérer", saveToStudioBtn:"Enregistrer dans Studio",
@@ -1546,21 +1546,21 @@ var LANG_STRINGS = {
     settingsTitle:"Instellingen", settingsSub:"Beheer jouw werkruimte en voorkeuren.",
     spWorkspaceSub:"Beheer jouw merkwerkruimte en voorkeuren.",
     wsNameLabel:"Naam werkruimte",
-    wsNameHelp:"Dit is de naam van jouw werkruimte in ORIVEN. Het verschijnt in de zijbalk en door de hele app.",
+    wsNameHelp:"Dit is de naam van jouw werkruimte in CHAMO. Het verschijnt in de zijbalk en door de hele app.",
     saveBtn:"Opslaan",
     brandLockLabel:"Merkvergrendeling", lockBCLabel:"Vergrendel merkidentiteit",
     lockBCSub:"Wanneer ingeschakeld, blijft jouw merkidentiteit vast en wordt deze consistent toegepast op alle gegenereerde content.",
-    spAppearanceSub:"Kies hoe ORIVEN eruitziet en aanvoelt. Jouw voorkeur wordt opgeslagen.",
+    spAppearanceSub:"Kies hoe CHAMO eruitziet en aanvoelt. Jouw voorkeur wordt opgeslagen.",
     spLanguageSub:"Stel de weergave- en contentgeneratietaal in voor jouw werkruimte.",
     langDisplayLabel:"Weergave- en Generatietaal",
-    langDisplayHelp:"ORIVEN gebruikt deze taal voor interface-labels en bij het genereren van content met jouw merkidentiteit.",
+    langDisplayHelp:"CHAMO gebruikt deze taal voor interface-labels en bij het genereren van content met jouw merkidentiteit.",
     spNotificationsSub:"Beheer meldingen in de app. Wijzigingen worden direct opgeslagen.",
     notifBrandCheckLabel:"Merkcontrolemeldingen",
     notifBrandCheckSub:"Toon een melding wanneer jouw merkscore onder de 70% daalt.",
     notifGenCompleteLabel:"Generatie voltooid",
     notifGenCompleteSub:"Ontvang een melding wanneer de AI klaar is met het genereren van content.",
     notifUpdatesLabel:"Productupdates",
-    notifUpdatesSub:"Ontvang in-app aankondigingen over nieuwe ORIVEN-functies en verbeteringen.",
+    notifUpdatesSub:"Ontvang in-app aankondigingen over nieuwe CHAMO-functies en verbeteringen.",
     spExportTitle:"Exportvoorkeuren", spExportSub:"Bepaal hoe jouw gegenereerde content wordt voorbereid voor export.",
     expFormatLabel:"Standaard exportformaat",
     expFormatHelp:"Kies het standaard bestandsformaat bij het downloaden van gegenereerde bestanden.",
@@ -1572,7 +1572,7 @@ var LANG_STRINGS = {
     resetBCBtn:"Merkidentiteit resetten",
     navLaunch:"Launch", navCreate:"Maken", navResearch:"Onderzoek", navCampaigns:"Campagnes", navIntelligence:"Intelligentie", navAutopilot:"Automatiseringen", navBusiness:"Control Center", navSettings:"Instellingen", adLibraryCta:"Bekijk je advertentiebibliotheek →",
     wsTitleIntelligence:"Intelligentie", wsSubIntelligence:"Wat vandaag jouw aandacht verdient.",
-    wsTitleBusiness:"Bedrijf", wsSubBusiness:"Leer Oriven eenmalig over je bedrijf — elke campagne, elk gesprek en elke aanbeveling gebruikt dit vanaf dan automatisch.",
+    wsTitleBusiness:"Bedrijf", wsSubBusiness:"Leer CHAMO eenmalig over je bedrijf — elke campagne, elk gesprek en elke aanbeveling gebruikt dit vanaf dan automatisch.",
     wsTitleAutopilot:"Automatiseringen", wsSubAutopilot:"Plan campagnes, volg resultaten en beheer advertentieacties met automatiseringen op basis van regels.",
     wsTitlePerformance:"Prestaties", wsSubPerformance:"Hoe presteren jouw campagnes?",
     wsTitleCampaigns:"Campagnes", wsSubCampaigns:"Beheer jouw campagnes — concepten, actief en gearchiveerd.",
@@ -1614,7 +1614,7 @@ var LANG_STRINGS = {
     toastVerificationInvalid:"Verificatielink is ongeldig of al gebruikt. Vraag een nieuwe aan.",
     toastBrandCoreSavedCloud:"Merkidentiteit opgeslagen in de cloud", toastCheckoutFailed:"Kon afrekenen niet starten — probeer het opnieuw",
     toastCheckoutCanceled:"Afrekenen geannuleerd — je kunt op elk moment upgraden.",
-    toastSubscriptionActive:"Je abonnement is nu actief — welkom bij ORIVEN!",
+    toastSubscriptionActive:"Je abonnement is nu actief — welkom bij CHAMO!",
     toastPaymentReceived:"Betaling ontvangen — je account wordt geactiveerd...",
     toastSubscriptionPending:"Abonnement in behandeling — vernieuw over een moment.",
     toastPlatformConnectedSuccess:"succesvol verbonden!",
@@ -1637,7 +1637,7 @@ var LANG_STRINGS = {
     notifCatAutomation:"Automatisering", notifCatOpportunity:"Kans", notifCatCompleted:"Voltooid",
     notifCatLearning:"Leren", notifCatCritical:"Kritiek", notifCatWarning:"Waarschuwing",
     notifEmptyText:"Geen urgente meldingen.", notifCatApproval:"Goedkeuring", notifDismissBtn:"Negeren",
-    apSectionBuilder:"Automatiseringsbouwer", apSectionActive:"Actieve automatiseringen", apSectionSuggested:"Voorgesteld door Oriven",
+    apSectionBuilder:"Automatiseringsbouwer", apSectionActive:"Actieve automatiseringen", apSectionSuggested:"Voorgesteld door CHAMO",
     apSectionHistory:"Automatiseringsgeschiedenis", apSectionSettings:"Automatiseringsinstellingen",
     apStepQPlatform:"Wat moet ik in de gaten houden?", apRecapLblPlatform:"Bewaking",
     apStepQCampaign:"Welke campagne?", apRecapLblCampaign:"Campagne",
@@ -1684,7 +1684,7 @@ var LANG_STRINGS = {
     apTestingAgainstData:"Testen met je echte campagnegegevens…", apWouldTriggerNow:"Zou nu worden geactiveerd",
     apCheckedCampaignsPrefix:"Gecontroleerd", apCampaignSingular:"campagne", apCampaignPlural:"campagnes",
     apNoneMatchCondition:"geen enkele voldoet momenteel aan deze voorwaarde.",
-    apRuleSentenceWhen:"Wanneer", apRuleSentenceOrivenWill:", zal Oriven",
+    apRuleSentenceWhen:"Wanneer", apRuleSentenceOrivenWill:", zal CHAMO",
     bizTabOverview:"Overzicht", bizTabBusiness:"Bedrijf", bizTabProducts:"Producten", bizTabMarket:"Markt",
     bizTabBrand:"Merk", bizTabConnections:"Verbindingen", bizTabMemory:"Geheugen",
     bizLearningLabel:"Leren", bizGetReflectionBtn:"Reflectie ophalen", bizInsightsLabel:"Bedrijfsinzichten",
@@ -1693,12 +1693,12 @@ var LANG_STRINGS = {
     bizAudienceHeading:"Doelgroep", bizAddAudienceBtn:"+ Doelgroep toevoegen",
     bizCompetitorsHeading:"Concurrenten", bizAddCompetitorBtn:"+ Concurrent toevoegen",
     bizProfileCardTitle:"Bedrijfsprofiel", bizProfileCardSub:"De basis — wie je bent, wat je doet en waar je naartoe werkt.",
-    bizWebsiteCardTitle:"Website", bizWebsiteCardSub:"Wat Oriven heeft geleerd door je site te lezen.",
+    bizWebsiteCardTitle:"Website", bizWebsiteCardSub:"Wat CHAMO heeft geleerd door je site te lezen.",
     bizFieldWebsiteUrl:"Website-URL", bizAnalyseWebsiteBtn:"Mijn website analyseren", bizRefreshAnalysisBtn:"Analyse vernieuwen",
-    bizVoiceCardTitle:"Merkstem", bizVoiceCardSub:"Kies de eigenschappen die beschrijven hoe je merk klinkt. Oriven gebruikt deze in elke titel en elk script dat het schrijft.",
-    bizConnectionsIntro:"Je advertentieplatforms. Verbind een account en Oriven kan er direct campagnes op lezen en beheren.",
-    bizMemoryIntro:"Alles wat Oriven onderweg heeft geleerd — uit gesprekken en wat heeft gewerkt. Dit is Orivens langetermijngeheugen van je bedrijf.",
-    bizEmptyMemory:"Nog niets onthouden — dit bouwt zich op naarmate je Oriven gebruikt.", bizMemoryDeleteBtn:"Verwijderen",
+    bizVoiceCardTitle:"Merkstem", bizVoiceCardSub:"Kies de eigenschappen die beschrijven hoe je merk klinkt. CHAMO gebruikt deze in elke titel en elk script dat het schrijft.",
+    bizConnectionsIntro:"Je advertentieplatforms. Verbind een account en CHAMO kan er direct campagnes op lezen en beheren.",
+    bizMemoryIntro:"Alles wat CHAMO onderweg heeft geleerd — uit gesprekken en wat heeft gewerkt. Dit is Orivens langetermijngeheugen van je bedrijf.",
+    bizEmptyMemory:"Nog niets onthouden — dit bouwt zich op naarmate je CHAMO gebruikt.", bizMemoryDeleteBtn:"Verwijderen",
     bizVcardEditBtn:"Bewerken", bizVcardDeleteBtn:"Verwijderen", bizVcardSaveBtn:"Opslaan", bizVcardCloseBtn:"Sluiten",
     bizVcardEmptyDetails:"Nog geen details — klik op Bewerken om dit in te vullen.",
     conNotConnected:"Niet verbonden", conStatusConnected:"Verbonden", conCheckingStatus:"Controleren…",
@@ -1717,13 +1717,13 @@ var LANG_STRINGS = {
     kpiChgPlaceholder:"— t.o.v. vorige periode",
     chartSpendOverTime:"Uitgaven in de tijd", chartLockConnectLive:"Verbind een account om live gegevens te zien", chartLockConnectUnlock:"Verbind om te ontgrendelen",
     chartRoasOverTime:"ROAS in de tijd", chartCtrOverTime:"CTR in de tijd",
-    orivenScoreTitle:"Oriven-score", orivenScoreSub:"AI-gestuurde accountgezondheid · 0–100",
+    orivenScoreTitle:"CHAMO-score", orivenScoreSub:"AI-gestuurde accountgezondheid · 0–100",
     aiAnalysisTitle:"AI-analyse", aiAnalysisDefaultSummary:"Analyseer dit account op verspilde uitgaven, lage CTR, conversieproblemen en schaalkansen.",
     analyzeWithAiBtn:"Analyseren met AI", aiSectionStrengths:"Sterke punten", aiSectionWeaknesses:"Zwakke punten",
     aiSectionRecommendations:"Aanbevelingen", aiSectionExpectedImpact:"Verwachte impact", generateAdCopyBtn:"Advertentietekst genereren →",
     analyzingEllipsis:"Analyseren…", analysisFailed:"Analyse mislukt", analysisFailedRetry:"Analyse mislukt — probeer het opnieuw", reanalyzeBtn:"Opnieuw analyseren",
     searchCampaignsPlaceholder:"Campagnes zoeken…", newCampaignBtnPlain:"Nieuwe campagne", noCampaignsYetDot:"Nog geen campagnes.",
-    noCampaignsYetSub:"Genereer je eerste campagne vanuit Creëren. Beschrijf je product en Oriven bouwt direct een complete campagne.",
+    noCampaignsYetSub:"Genereer je eerste campagne vanuit Creëren. Beschrijf je product en CHAMO bouwt direct een complete campagne.",
     createCampaignArrowBtn:"Campagne aanmaken →", noCampaignsMatchSearch:"Geen campagnes komen overeen met je zoekopdracht.",
     continueWorkingHeader:"Verder werken",
     tiktokComingSoonSub:"TikTok-integratie komt binnenkort. Zodra je TikTok-app is goedgekeurd en verbonden, verschijnen je campagnes hier.",
@@ -1736,7 +1736,7 @@ var LANG_STRINGS = {
     smdNotifGenTitle:"Generatie voltooid", smdNotifGenSub:"Waarschuw me wanneer AI klaar is met content genereren.",
     smdNotifPubTitle:"Publicatie voltooid", smdNotifPubSub:"Waarschuw me wanneer content is gepubliceerd.",
     smdNotifBillTitle:"Facturatie-updates", smdNotifBillSub:"Meldingen voor verlengingen en betalingsactiviteit.",
-    smdCookieTitle:"Cookies en advertenties", smdCookieSub:"Kies of OrivenAI Google Ads-cookies mag gebruiken om zijn advertenties te meten.", smdCookieBtn:"Cookie-instellingen",
+    smdCookieTitle:"Cookies en advertenties", smdCookieSub:"Kies of CHAMO Google Ads-cookies mag gebruiken om zijn advertenties te meten.", smdCookieBtn:"Cookie-instellingen",
     emailOffersNote:"Je huidige toestemming geldt alleen voor tips en productupdates. Speciale aanbiedingen vallen er niet onder.", emailOffersBtn:"Stuur me ook speciale aanbiedingen", emailOffersDone:"Gelukt. Je krijgt voortaan ook speciale aanbiedingen. Je kunt je altijd afmelden.",
     smdNotifWeeklyTitle:"Wekelijks AI-prestatierapport", smdNotifWeeklySub:"Stuur me elke maandag een rapport over mijn gekoppelde advertentieaccounts.", smdNotifChannelNote:"Deze instellingen gelden voor het meldingencentrum in de app (Creator en Professional). E-mails van automatiseringen stel je in bij Automations → Settings.",
     smdNotifUpdTitle:"Productupdates", smdNotifUpdSub:"In-app aankondigingen over nieuwe functies.",
@@ -1746,7 +1746,7 @@ var LANG_STRINGS = {
     smdCurrentPwPlaceholder:"Huidig wachtwoord", smdNewPwPlaceholder:"Nieuw wachtwoord (min. 8 tekens)", smdConfirmPwPlaceholder:"Bevestig nieuw wachtwoord",
     smdUpdatePwBtn:"Wachtwoord bijwerken", smdForgotPwTitle:"Wachtwoord vergeten?",
     smdForgotPwHelp:"Stuur jezelf in plaats daarvan een reset-link per e-mail.", smdSendResetBtn:"Reset-e-mail verzenden",
-    smdDangerZoneTitle:"Gevarenzone", smdSignOutTitle:"Uitloggen", smdSignOutSub:"Log uit van ORIVEN op dit apparaat.", smdSignOutBtn:"Uitloggen",
+    smdDangerZoneTitle:"Gevarenzone", smdSignOutTitle:"Uitloggen", smdSignOutSub:"Log uit van CHAMO op dit apparaat.", smdSignOutBtn:"Uitloggen",
     smdDeleteAcctTitle:"Account verwijderen", smdDeleteAcctSub:"Verwijder je account en alle gegevens permanent. Dit kan niet ongedaan worden gemaakt.", smdDeleteAcctBtn:"Account verwijderen",
     smdHelpGeneralHelp:"Je werkruimtenaam en interfacetaal. De taal geldt direct; de werkruimtenaam moet je opslaan.",
     smdHelpSubHelp:"Je huidige abonnement, gebruik en facturatiebeheer. Upgrade, downgrade of beheer betaalgegevens vanaf hier.",
@@ -1756,7 +1756,7 @@ var LANG_STRINGS = {
     smdHelpBizHelp:"Beheer je bedrijfsgegevens, merkstem, doelgroepen en verbonden advertentieaccounts vanuit het Control Center — los van persoonlijke Instellingen, omdat deze met teamgenoten kan worden gedeeld.",
     smdHelpApHelp:"Planningen en regels die je gepubliceerde campagnes beheren binnen grenzen die jij instelt. Wijzigingen die goedkeuring nodig hebben verschijnen in Automatiseringen en als goedkeuringsmelding.",
     smdRestartObTitle:"Producttour",
-    smdRestartObHelp:"Loop opnieuw door de zes onderdelen van OrivenAI: Control Center, Research, Create, Launch, Campaigns en Automatiseringen. Er verandert niets in je account.",
+    smdRestartObHelp:"Loop opnieuw door de zes onderdelen van CHAMO: Control Center, Research, Create, Launch, Campaigns en Automatiseringen. Er verandert niets in je account.",
     smdRestartObBtn:"Productrondleiding starten",
     helpTitle:"Help", helpSub:"Wat elk instellingenonderdeel doet.",
     builderResultLabel:"Resultaat", regenerateBtn:"Opnieuw genereren", saveToStudioBtn:"Opslaan in Studio",
@@ -1855,21 +1855,21 @@ var LANG_STRINGS = {
     settingsTitle:"Ajustes", settingsSub:"Gestiona tu espacio de trabajo y preferencias.",
     spWorkspaceSub:"Gestiona los detalles y preferencias de tu espacio de trabajo de marca.",
     wsNameLabel:"Nombre del espacio de trabajo",
-    wsNameHelp:"Este es el nombre de tu espacio de trabajo en ORIVEN. Aparece en tu barra lateral y en toda la app.",
+    wsNameHelp:"Este es el nombre de tu espacio de trabajo en CHAMO. Aparece en tu barra lateral y en toda la app.",
     saveBtn:"Guardar",
     brandLockLabel:"Bloqueo de Marca", lockBCLabel:"Bloquear identidad de marca",
     lockBCSub:"Cuando está activado, tu identidad de marca permanece fija y se aplica de forma consistente.",
-    spAppearanceSub:"Elige cómo se ve y siente ORIVEN. Tu preferencia se guarda entre sesiones.",
+    spAppearanceSub:"Elige cómo se ve y siente CHAMO. Tu preferencia se guarda entre sesiones.",
     spLanguageSub:"Establece el idioma de visualización y generación de contenido para tu espacio de trabajo.",
     langDisplayLabel:"Idioma de visualización y generación",
-    langDisplayHelp:"ORIVEN usará este idioma para etiquetas de interfaz y al generar contenido con tu identidad de marca.",
+    langDisplayHelp:"CHAMO usará este idioma para etiquetas de interfaz y al generar contenido con tu identidad de marca.",
     spNotificationsSub:"Controla las notificaciones en la app. Los cambios se guardan inmediatamente.",
     notifBrandCheckLabel:"Alertas de verificación de marca",
     notifBrandCheckSub:"Muestra una notificación cuando tu puntuación de marca baje del 70%.",
     notifGenCompleteLabel:"Generación completa",
     notifGenCompleteSub:"Notifícate cuando la IA termine de generar contenido.",
     notifUpdatesLabel:"Actualizaciones del producto",
-    notifUpdatesSub:"Recibe anuncios en la app sobre nuevas funciones y mejoras de ORIVEN.",
+    notifUpdatesSub:"Recibe anuncios en la app sobre nuevas funciones y mejoras de CHAMO.",
     spExportTitle:"Preferencias de exportación", spExportSub:"Controla cómo se prepara tu contenido generado para exportar.",
     expFormatLabel:"Formato de exportación predeterminado",
     expFormatHelp:"Elige el formato de archivo predeterminado al descargar recursos generados.",
@@ -1881,7 +1881,7 @@ var LANG_STRINGS = {
     resetBCBtn:"Restablecer identidad de marca",
     navLaunch:"Lanzar", navCreate:"Crear", navResearch:"Investigación", navCampaigns:"Campañas", navIntelligence:"Inteligencia", navAutopilot:"Automatizaciones", navBusiness:"Control Center", navSettings:"Ajustes", adLibraryCta:"Explora tu biblioteca de anuncios →",
     wsTitleIntelligence:"Inteligencia", wsSubIntelligence:"Qué merece tu atención hoy.",
-    wsTitleBusiness:"Negocio", wsSubBusiness:"Enseña a Oriven tu negocio una vez — cada campaña, conversación y recomendación lo usará automáticamente a partir de entonces.",
+    wsTitleBusiness:"Negocio", wsSubBusiness:"Enseña a CHAMO tu negocio una vez — cada campaña, conversación y recomendación lo usará automáticamente a partir de entonces.",
     wsTitleAutopilot:"Automatizaciones", wsSubAutopilot:"Programa campañas, sigue su rendimiento y gestiona acciones publicitarias con automatizaciones basadas en reglas.",
     wsTitlePerformance:"Rendimiento", wsSubPerformance:"¿Cómo están funcionando tus campañas?",
     wsTitleCampaigns:"Campañas", wsSubCampaigns:"Gestiona tus campañas — borradores, activas y archivadas.",
@@ -1923,7 +1923,7 @@ var LANG_STRINGS = {
     toastVerificationInvalid:"El enlace de verificación no es válido o ya se usó. Solicita uno nuevo.",
     toastBrandCoreSavedCloud:"Identidad de marca guardada en la nube", toastCheckoutFailed:"No se pudo iniciar el pago — inténtalo de nuevo",
     toastCheckoutCanceled:"Pago cancelado — puedes mejorar tu plan cuando quieras.",
-    toastSubscriptionActive:"Tu suscripción ya está activa — ¡bienvenido a ORIVEN!",
+    toastSubscriptionActive:"Tu suscripción ya está activa — ¡bienvenido a CHAMO!",
     toastPaymentReceived:"Pago recibido — activando tu cuenta...",
     toastSubscriptionPending:"Suscripción pendiente — actualiza en un momento.",
     toastPlatformConnectedSuccess:"¡conectado correctamente!",
@@ -1946,7 +1946,7 @@ var LANG_STRINGS = {
     notifCatAutomation:"Automatización", notifCatOpportunity:"Oportunidad", notifCatCompleted:"Completado",
     notifCatLearning:"Aprendizaje", notifCatCritical:"Crítico", notifCatWarning:"Advertencia",
     notifEmptyText:"No hay notificaciones urgentes.", notifCatApproval:"Aprobación", notifDismissBtn:"Descartar",
-    apSectionBuilder:"Creador de automatizaciones", apSectionActive:"Automatizaciones activas", apSectionSuggested:"Sugerido por Oriven",
+    apSectionBuilder:"Creador de automatizaciones", apSectionActive:"Automatizaciones activas", apSectionSuggested:"Sugerido por CHAMO",
     apSectionHistory:"Historial de automatizaciones", apSectionSettings:"Configuración de automatización",
     apStepQPlatform:"¿Qué debo monitorear?", apRecapLblPlatform:"Monitoreo",
     apStepQCampaign:"¿Qué campaña?", apRecapLblCampaign:"Campaña",
@@ -1993,7 +1993,7 @@ var LANG_STRINGS = {
     apTestingAgainstData:"Probando con los datos reales de tu campaña…", apWouldTriggerNow:"Se activaría ahora mismo",
     apCheckedCampaignsPrefix:"Se revisaron", apCampaignSingular:"campaña", apCampaignPlural:"campañas",
     apNoneMatchCondition:"ninguna cumple actualmente esta condición.",
-    apRuleSentenceWhen:"Cuando", apRuleSentenceOrivenWill:", Oriven va a",
+    apRuleSentenceWhen:"Cuando", apRuleSentenceOrivenWill:", CHAMO va a",
     bizTabOverview:"Resumen", bizTabBusiness:"Negocio", bizTabProducts:"Productos", bizTabMarket:"Mercado",
     bizTabBrand:"Marca", bizTabConnections:"Conexiones", bizTabMemory:"Memoria",
     bizLearningLabel:"Aprendizaje", bizGetReflectionBtn:"Obtener un análisis", bizInsightsLabel:"Información del negocio",
@@ -2002,12 +2002,12 @@ var LANG_STRINGS = {
     bizAudienceHeading:"Audiencia", bizAddAudienceBtn:"+ Añadir una audiencia",
     bizCompetitorsHeading:"Competidores", bizAddCompetitorBtn:"+ Añadir un competidor",
     bizProfileCardTitle:"Perfil del negocio", bizProfileCardSub:"Lo básico — quién eres, qué haces y hacia dónde te diriges.",
-    bizWebsiteCardTitle:"Sitio web", bizWebsiteCardSub:"Lo que Oriven ha aprendido al leer tu sitio.",
+    bizWebsiteCardTitle:"Sitio web", bizWebsiteCardSub:"Lo que CHAMO ha aprendido al leer tu sitio.",
     bizFieldWebsiteUrl:"URL del sitio web", bizAnalyseWebsiteBtn:"Analizar mi sitio web", bizRefreshAnalysisBtn:"Actualizar análisis",
-    bizVoiceCardTitle:"Voz de marca", bizVoiceCardSub:"Elige los rasgos que describen cómo suena tu marca. Oriven los usa en cada titular y guion que escribe.",
-    bizConnectionsIntro:"Tus plataformas publicitarias. Conecta una cuenta y Oriven podrá leer y gestionar campañas en ella directamente.",
-    bizMemoryIntro:"Todo lo que Oriven ha aprendido en el camino — de conversaciones y de lo que ha funcionado. Esta es la memoria a largo plazo de Oriven sobre tu negocio.",
-    bizEmptyMemory:"Nada recordado todavía — se va acumulando a medida que usas Oriven.", bizMemoryDeleteBtn:"Eliminar",
+    bizVoiceCardTitle:"Voz de marca", bizVoiceCardSub:"Elige los rasgos que describen cómo suena tu marca. CHAMO los usa en cada titular y guion que escribe.",
+    bizConnectionsIntro:"Tus plataformas publicitarias. Conecta una cuenta y CHAMO podrá leer y gestionar campañas en ella directamente.",
+    bizMemoryIntro:"Todo lo que CHAMO ha aprendido en el camino — de conversaciones y de lo que ha funcionado. Esta es la memoria a largo plazo de CHAMO sobre tu negocio.",
+    bizEmptyMemory:"Nada recordado todavía — se va acumulando a medida que usas CHAMO.", bizMemoryDeleteBtn:"Eliminar",
     bizVcardEditBtn:"Editar", bizVcardDeleteBtn:"Eliminar", bizVcardSaveBtn:"Guardar", bizVcardCloseBtn:"Cerrar",
     bizVcardEmptyDetails:"Aún no hay detalles — haz clic en Editar para completarlo.",
     conNotConnected:"No conectado", conStatusConnected:"Conectado", conCheckingStatus:"Comprobando…",
@@ -2026,13 +2026,13 @@ var LANG_STRINGS = {
     kpiChgPlaceholder:"— vs. periodo anterior",
     chartSpendOverTime:"Gasto en el tiempo", chartLockConnectLive:"Conecta una cuenta para ver datos en vivo", chartLockConnectUnlock:"Conecta para desbloquear",
     chartRoasOverTime:"ROAS en el tiempo", chartCtrOverTime:"CTR en el tiempo",
-    orivenScoreTitle:"Puntuación Oriven", orivenScoreSub:"Salud de la cuenta impulsada por IA · 0–100",
+    orivenScoreTitle:"Puntuación CHAMO", orivenScoreSub:"Salud de la cuenta impulsada por IA · 0–100",
     aiAnalysisTitle:"Análisis de IA", aiAnalysisDefaultSummary:"Analiza esta cuenta en busca de gasto desperdiciado, CTR bajo, problemas de conversión y oportunidades de escalado.",
     analyzeWithAiBtn:"Analizar con IA", aiSectionStrengths:"Fortalezas", aiSectionWeaknesses:"Debilidades",
     aiSectionRecommendations:"Recomendaciones", aiSectionExpectedImpact:"Impacto esperado", generateAdCopyBtn:"Generar texto publicitario →",
     analyzingEllipsis:"Analizando…", analysisFailed:"Error en el análisis", analysisFailedRetry:"Error en el análisis — inténtalo de nuevo", reanalyzeBtn:"Volver a analizar",
     searchCampaignsPlaceholder:"Buscar campañas…", newCampaignBtnPlain:"Nueva campaña", noCampaignsYetDot:"Aún no hay campañas.",
-    noCampaignsYetSub:"Genera tu primera campaña desde Crear. Describe tu producto y Oriven creará una campaña completa al instante.",
+    noCampaignsYetSub:"Genera tu primera campaña desde Crear. Describe tu producto y CHAMO creará una campaña completa al instante.",
     createCampaignArrowBtn:"Crear campaña →", noCampaignsMatchSearch:"Ninguna campaña coincide con tu búsqueda.",
     continueWorkingHeader:"Continuar trabajando",
     tiktokComingSoonSub:"La integración con TikTok llegará pronto. Una vez que tu app de TikTok esté aprobada y conectada, tus campañas aparecerán aquí.",
@@ -2045,7 +2045,7 @@ var LANG_STRINGS = {
     smdNotifGenTitle:"Generación completa", smdNotifGenSub:"Avisarme cuando la IA termine de generar contenido.",
     smdNotifPubTitle:"Publicación completa", smdNotifPubSub:"Avisarme cuando el contenido haya sido publicado.",
     smdNotifBillTitle:"Actualizaciones de facturación", smdNotifBillSub:"Alertas de renovaciones y actividad de pago.",
-    smdCookieTitle:"Cookies y publicidad", smdCookieSub:"Elige si OrivenAI puede usar cookies de Google Ads para medir su publicidad.", smdCookieBtn:"Ajustes de cookies",
+    smdCookieTitle:"Cookies y publicidad", smdCookieSub:"Elige si CHAMO puede usar cookies de Google Ads para medir su publicidad.", smdCookieBtn:"Ajustes de cookies",
     emailOffersNote:"Tu consentimiento actual solo cubre consejos y novedades del producto. Las ofertas especiales no están incluidas.", emailOffersBtn:"Enviarme también ofertas especiales", emailOffersDone:"Listo. También recibirás ofertas especiales. Puedes darte de baja en cualquier momento.",
     smdNotifWeeklyTitle:"Informe semanal de rendimiento con IA", smdNotifWeeklySub:"Enviarme cada lunes un informe de mis cuentas publicitarias conectadas.", smdNotifChannelNote:"Estas opciones controlan el centro de notificaciones de la app (Creator y Professional). Los correos de automatizaciones se configuran en Automations → Settings.",
     smdNotifUpdTitle:"Actualizaciones de producto", smdNotifUpdSub:"Anuncios in-app sobre nuevas funciones.",
@@ -2055,7 +2055,7 @@ var LANG_STRINGS = {
     smdCurrentPwPlaceholder:"Contraseña actual", smdNewPwPlaceholder:"Nueva contraseña (mín. 8 caracteres)", smdConfirmPwPlaceholder:"Confirmar nueva contraseña",
     smdUpdatePwBtn:"Actualizar contraseña", smdForgotPwTitle:"¿Olvidaste tu contraseña?",
     smdForgotPwHelp:"Envíate un enlace de restablecimiento por correo en su lugar.", smdSendResetBtn:"Enviar correo de restablecimiento",
-    smdDangerZoneTitle:"Zona de peligro", smdSignOutTitle:"Cerrar sesión", smdSignOutSub:"Cerrar sesión de ORIVEN en este dispositivo.", smdSignOutBtn:"Cerrar sesión",
+    smdDangerZoneTitle:"Zona de peligro", smdSignOutTitle:"Cerrar sesión", smdSignOutSub:"Cerrar sesión de CHAMO en este dispositivo.", smdSignOutBtn:"Cerrar sesión",
     smdDeleteAcctTitle:"Eliminar cuenta", smdDeleteAcctSub:"Elimina permanentemente tu cuenta y todos tus datos. Esta acción no se puede deshacer.", smdDeleteAcctBtn:"Eliminar cuenta",
     smdHelpGeneralHelp:"El nombre de tu espacio de trabajo y el idioma de la interfaz. El idioma se aplica al instante; el nombre del espacio de trabajo requiere Guardar.",
     smdHelpSubHelp:"Tu plan actual, uso y gestión de facturación. Mejora, reduce o gestiona los datos de pago desde aquí.",
@@ -2065,7 +2065,7 @@ var LANG_STRINGS = {
     smdHelpBizHelp:"Gestiona los datos de tu negocio, voz de marca, audiencias y cuentas publicitarias conectadas desde el Control Center — independiente de los Ajustes personales, ya que puede compartirse con compañeros de equipo.",
     smdHelpApHelp:"Programaciones y reglas que gestionan tus campañas publicadas dentro de los límites que fijes. Los cambios que necesitan aprobación aparecen en Automatizaciones y como notificaciones de aprobación.",
     smdRestartObTitle:"Recorrido por el producto",
-    smdRestartObHelp:"Vuelve a recorrer las seis partes de OrivenAI: Control Center, Research, Create, Launch, Campaigns y Automatizaciones. Nada cambia en tu cuenta.",
+    smdRestartObHelp:"Vuelve a recorrer las seis partes de CHAMO: Control Center, Research, Create, Launch, Campaigns y Automatizaciones. Nada cambia en tu cuenta.",
     smdRestartObBtn:"Hacer el recorrido",
     helpTitle:"Ayuda", helpSub:"Qué hace cada sección de Ajustes.",
     builderResultLabel:"Resultado", regenerateBtn:"Regenerar", saveToStudioBtn:"Guardar en Studio",
@@ -2164,21 +2164,21 @@ var LANG_STRINGS = {
     settingsTitle:"Configurações", settingsSub:"Gerencie seu espaço de trabalho e preferências.",
     spWorkspaceSub:"Gerencie os detalhes e preferências do seu espaço de trabalho de marca.",
     wsNameLabel:"Nome do espaço de trabalho",
-    wsNameHelp:"Este é o nome do seu espaço de trabalho no ORIVEN. Aparece na barra lateral e em toda a app.",
+    wsNameHelp:"Este é o nome do seu espaço de trabalho no CHAMO. Aparece na barra lateral e em toda a app.",
     saveBtn:"Salvar",
     brandLockLabel:"Bloqueio de Marca", lockBCLabel:"Bloquear identidade de marca",
     lockBCSub:"Quando ativado, sua identidade de marca permanece fixa e é aplicada de forma consistente.",
-    spAppearanceSub:"Escolha como o ORIVEN parece e se sente. Sua preferência é salva entre sessões.",
+    spAppearanceSub:"Escolha como o CHAMO parece e se sente. Sua preferência é salva entre sessões.",
     spLanguageSub:"Defina o idioma de exibição e geração de conteúdo para seu espaço de trabalho.",
     langDisplayLabel:"Idioma de exibição e geração",
-    langDisplayHelp:"O ORIVEN usará este idioma para rótulos de interface e ao gerar conteúdo com sua identidade de marca.",
+    langDisplayHelp:"O CHAMO usará este idioma para rótulos de interface e ao gerar conteúdo com sua identidade de marca.",
     spNotificationsSub:"Controle notificações no app. As alterações são salvas imediatamente.",
     notifBrandCheckLabel:"Alertas de verificação de marca",
     notifBrandCheckSub:"Mostra uma notificação quando sua pontuação de marca cair abaixo de 70%.",
     notifGenCompleteLabel:"Geração completa",
     notifGenCompleteSub:"Notifique-se quando a IA terminar de gerar conteúdo.",
     notifUpdatesLabel:"Atualizações do produto",
-    notifUpdatesSub:"Receba anúncios no app sobre novos recursos e melhorias do ORIVEN.",
+    notifUpdatesSub:"Receba anúncios no app sobre novos recursos e melhorias do CHAMO.",
     spExportTitle:"Preferências de exportação", spExportSub:"Controle como seu conteúdo gerado é preparado para exportação.",
     expFormatLabel:"Formato de exportação padrão",
     expFormatHelp:"Escolha o formato de arquivo padrão ao baixar recursos gerados.",
@@ -2190,7 +2190,7 @@ var LANG_STRINGS = {
     resetBCBtn:"Redefinir identidade de marca",
     navLaunch:"Lançar", navCreate:"Criar", navResearch:"Pesquisa", navCampaigns:"Campanhas", navIntelligence:"Inteligência", navAutopilot:"Automações", navBusiness:"Control Center", navSettings:"Configurações", adLibraryCta:"Explore sua biblioteca de anúncios →",
     wsTitleIntelligence:"Inteligência", wsSubIntelligence:"O que merece sua atenção hoje.",
-    wsTitleBusiness:"Negócio", wsSubBusiness:"Ensine ao Oriven sobre o seu negócio uma vez — cada campanha, conversa e recomendação o usará automaticamente a partir de então.",
+    wsTitleBusiness:"Negócio", wsSubBusiness:"Ensine ao CHAMO sobre o seu negócio uma vez — cada campanha, conversa e recomendação o usará automaticamente a partir de então.",
     wsTitleAutopilot:"Automações", wsSubAutopilot:"Agende campanhas, acompanhe o desempenho e gerencie ações de anúncios com automações baseadas em regras.",
     wsTitlePerformance:"Desempenho", wsSubPerformance:"Como estão suas campanhas?",
     wsTitleCampaigns:"Campanhas", wsSubCampaigns:"Gerencie suas campanhas — rascunhos, ativas e arquivadas.",
@@ -2232,7 +2232,7 @@ var LANG_STRINGS = {
     toastVerificationInvalid:"O link de verificação é inválido ou já foi usado. Solicite um novo.",
     toastBrandCoreSavedCloud:"Identidade de marca salva na nuvem", toastCheckoutFailed:"Não foi possível iniciar o checkout — tente novamente",
     toastCheckoutCanceled:"Checkout cancelado — você pode fazer upgrade quando quiser.",
-    toastSubscriptionActive:"Sua assinatura está ativa agora — bem-vindo à ORIVEN!",
+    toastSubscriptionActive:"Sua assinatura está ativa agora — bem-vindo à CHAMO!",
     toastPaymentReceived:"Pagamento recebido — ativando sua conta...",
     toastSubscriptionPending:"Assinatura pendente — atualize em instantes.",
     toastPlatformConnectedSuccess:"conectado com sucesso!",
@@ -2255,7 +2255,7 @@ var LANG_STRINGS = {
     notifCatAutomation:"Automação", notifCatOpportunity:"Oportunidade", notifCatCompleted:"Concluído",
     notifCatLearning:"Aprendizado", notifCatCritical:"Crítico", notifCatWarning:"Aviso",
     notifEmptyText:"Nenhuma notificação urgente.", notifCatApproval:"Aprovação", notifDismissBtn:"Dispensar",
-    apSectionBuilder:"Criador de automações", apSectionActive:"Automações ativas", apSectionSuggested:"Sugerido pela Oriven",
+    apSectionBuilder:"Criador de automações", apSectionActive:"Automações ativas", apSectionSuggested:"Sugerido pela CHAMO",
     apSectionHistory:"Histórico de automações", apSectionSettings:"Configurações de automação",
     apStepQPlatform:"O que devo monitorar?", apRecapLblPlatform:"Monitoramento",
     apStepQCampaign:"Qual campanha?", apRecapLblCampaign:"Campanha",
@@ -2302,7 +2302,7 @@ var LANG_STRINGS = {
     apTestingAgainstData:"Testando com os dados reais da sua campanha…", apWouldTriggerNow:"Seria acionado agora",
     apCheckedCampaignsPrefix:"Verificadas", apCampaignSingular:"campanha", apCampaignPlural:"campanhas",
     apNoneMatchCondition:"nenhuma atende a essa condição no momento.",
-    apRuleSentenceWhen:"Quando", apRuleSentenceOrivenWill:", a Oriven vai",
+    apRuleSentenceWhen:"Quando", apRuleSentenceOrivenWill:", a CHAMO vai",
     bizTabOverview:"Visão geral", bizTabBusiness:"Negócio", bizTabProducts:"Produtos", bizTabMarket:"Mercado",
     bizTabBrand:"Marca", bizTabConnections:"Conexões", bizTabMemory:"Memória",
     bizLearningLabel:"Aprendizado", bizGetReflectionBtn:"Obter uma análise", bizInsightsLabel:"Insights do negócio",
@@ -2311,12 +2311,12 @@ var LANG_STRINGS = {
     bizAudienceHeading:"Público", bizAddAudienceBtn:"+ Adicionar um público",
     bizCompetitorsHeading:"Concorrentes", bizAddCompetitorBtn:"+ Adicionar um concorrente",
     bizProfileCardTitle:"Perfil da empresa", bizProfileCardSub:"O básico — quem você é, o que faz e para onde está indo.",
-    bizWebsiteCardTitle:"Site", bizWebsiteCardSub:"O que a Oriven aprendeu ao ler seu site.",
+    bizWebsiteCardTitle:"Site", bizWebsiteCardSub:"O que a CHAMO aprendeu ao ler seu site.",
     bizFieldWebsiteUrl:"URL do site", bizAnalyseWebsiteBtn:"Analisar meu site", bizRefreshAnalysisBtn:"Atualizar análise",
-    bizVoiceCardTitle:"Voz da marca", bizVoiceCardSub:"Escolha os traços que descrevem como sua marca soa. A Oriven os usa em cada título e roteiro que escreve.",
-    bizConnectionsIntro:"Suas plataformas de anúncios. Conecte uma conta e a Oriven poderá ler e gerenciar campanhas nela diretamente.",
-    bizMemoryIntro:"Tudo o que a Oriven aprendeu pelo caminho — de conversas e do que funcionou. Esta é a memória de longo prazo da Oriven sobre o seu negócio.",
-    bizEmptyMemory:"Nada memorizado ainda — isso se acumula conforme você usa a Oriven.", bizMemoryDeleteBtn:"Excluir",
+    bizVoiceCardTitle:"Voz da marca", bizVoiceCardSub:"Escolha os traços que descrevem como sua marca soa. A CHAMO os usa em cada título e roteiro que escreve.",
+    bizConnectionsIntro:"Suas plataformas de anúncios. Conecte uma conta e a CHAMO poderá ler e gerenciar campanhas nela diretamente.",
+    bizMemoryIntro:"Tudo o que a CHAMO aprendeu pelo caminho — de conversas e do que funcionou. Esta é a memória de longo prazo da CHAMO sobre o seu negócio.",
+    bizEmptyMemory:"Nada memorizado ainda — isso se acumula conforme você usa a CHAMO.", bizMemoryDeleteBtn:"Excluir",
     bizVcardEditBtn:"Editar", bizVcardDeleteBtn:"Excluir", bizVcardSaveBtn:"Salvar", bizVcardCloseBtn:"Fechar",
     bizVcardEmptyDetails:"Ainda sem detalhes — clique em Editar para preencher.",
     conNotConnected:"Não conectado", conStatusConnected:"Conectado", conCheckingStatus:"Verificando…",
@@ -2335,13 +2335,13 @@ var LANG_STRINGS = {
     kpiChgPlaceholder:"— vs. período anterior",
     chartSpendOverTime:"Gasto ao longo do tempo", chartLockConnectLive:"Conecte uma conta para ver dados em tempo real", chartLockConnectUnlock:"Conecte para desbloquear",
     chartRoasOverTime:"ROAS ao longo do tempo", chartCtrOverTime:"CTR ao longo do tempo",
-    orivenScoreTitle:"Pontuação Oriven", orivenScoreSub:"Saúde da conta com tecnologia de IA · 0–100",
+    orivenScoreTitle:"Pontuação CHAMO", orivenScoreSub:"Saúde da conta com tecnologia de IA · 0–100",
     aiAnalysisTitle:"Análise de IA", aiAnalysisDefaultSummary:"Analise esta conta em busca de gastos desperdiçados, CTR baixo, problemas de conversão e oportunidades de expansão.",
     analyzeWithAiBtn:"Analisar com IA", aiSectionStrengths:"Pontos fortes", aiSectionWeaknesses:"Pontos fracos",
     aiSectionRecommendations:"Recomendações", aiSectionExpectedImpact:"Impacto esperado", generateAdCopyBtn:"Gerar texto do anúncio →",
     analyzingEllipsis:"Analisando…", analysisFailed:"Falha na análise", analysisFailedRetry:"Falha na análise — tente novamente", reanalyzeBtn:"Reanalisar",
     searchCampaignsPlaceholder:"Pesquisar campanhas…", newCampaignBtnPlain:"Nova campanha", noCampaignsYetDot:"Ainda não há campanhas.",
-    noCampaignsYetSub:"Gere sua primeira campanha a partir de Criar. Descreva seu produto e a Oriven criará uma campanha completa instantaneamente.",
+    noCampaignsYetSub:"Gere sua primeira campanha a partir de Criar. Descreva seu produto e a CHAMO criará uma campanha completa instantaneamente.",
     createCampaignArrowBtn:"Criar campanha →", noCampaignsMatchSearch:"Nenhuma campanha corresponde à sua busca.",
     continueWorkingHeader:"Continuar trabalhando",
     tiktokComingSoonSub:"A integração com o TikTok chegará em breve. Assim que seu app do TikTok for aprovado e conectado, suas campanhas aparecerão aqui.",
@@ -2354,7 +2354,7 @@ var LANG_STRINGS = {
     smdNotifGenTitle:"Geração concluída", smdNotifGenSub:"Avisar quando a IA terminar de gerar conteúdo.",
     smdNotifPubTitle:"Publicação concluída", smdNotifPubSub:"Avisar quando o conteúdo tiver sido publicado.",
     smdNotifBillTitle:"Atualizações de cobrança", smdNotifBillSub:"Alertas de renovações e atividade de pagamento.",
-    smdCookieTitle:"Cookies e publicidade", smdCookieSub:"Escolha se a OrivenAI pode usar cookies do Google Ads para medir a sua publicidade.", smdCookieBtn:"Definições de cookies",
+    smdCookieTitle:"Cookies e publicidade", smdCookieSub:"Escolha se a CHAMO pode usar cookies do Google Ads para medir a sua publicidade.", smdCookieBtn:"Definições de cookies",
     emailOffersNote:"O seu consentimento atual abrange apenas dicas e novidades do produto. As ofertas especiais não estão incluídas.", emailOffersBtn:"Enviar-me também ofertas especiais", emailOffersDone:"Feito. Passará a receber também ofertas especiais. Pode cancelar a subscrição a qualquer momento.",
     smdNotifWeeklyTitle:"Relatório semanal de desempenho com IA", smdNotifWeeklySub:"Enviar-me todas as segundas-feiras um relatório das minhas contas de anúncios ligadas.", smdNotifChannelNote:"Estas opções controlam o centro de notificações na app (Creator e Professional). Os emails de automações configuram-se em Automations → Settings.",
     smdNotifUpdTitle:"Atualizações do produto", smdNotifUpdSub:"Anúncios no app sobre novos recursos.",
@@ -2364,7 +2364,7 @@ var LANG_STRINGS = {
     smdCurrentPwPlaceholder:"Senha atual", smdNewPwPlaceholder:"Nova senha (mín. 8 caracteres)", smdConfirmPwPlaceholder:"Confirmar nova senha",
     smdUpdatePwBtn:"Atualizar senha", smdForgotPwTitle:"Esqueceu sua senha?",
     smdForgotPwHelp:"Envie um link de redefinição por e-mail em vez disso.", smdSendResetBtn:"Enviar e-mail de redefinição",
-    smdDangerZoneTitle:"Zona de risco", smdSignOutTitle:"Sair", smdSignOutSub:"Sair da ORIVEN neste dispositivo.", smdSignOutBtn:"Sair",
+    smdDangerZoneTitle:"Zona de risco", smdSignOutTitle:"Sair", smdSignOutSub:"Sair da CHAMO neste dispositivo.", smdSignOutBtn:"Sair",
     smdDeleteAcctTitle:"Excluir conta", smdDeleteAcctSub:"Remove permanentemente sua conta e todos os dados. Isso não pode ser desfeito.", smdDeleteAcctBtn:"Excluir conta",
     smdHelpGeneralHelp:"O nome do seu espaço de trabalho e o idioma da interface. O idioma se aplica na hora; o nome do espaço de trabalho precisa ser salvo.",
     smdHelpSubHelp:"Seu plano atual, uso e gerenciamento de cobrança. Faça upgrade, downgrade ou gerencie os dados de pagamento por aqui.",
@@ -2374,7 +2374,7 @@ var LANG_STRINGS = {
     smdHelpBizHelp:"Gerencie os detalhes do seu negócio, voz da marca, públicos e contas de anúncios conectadas a partir do Control Center — separado das Configurações pessoais, já que pode ser compartilhado entre a equipe.",
     smdHelpApHelp:"Agendamentos e regras que gerenciam suas campanhas publicadas dentro dos limites que você definir. Mudanças que precisam de aprovação aparecem em Automações e como notificações de aprovação.",
     smdRestartObTitle:"Tour do produto",
-    smdRestartObHelp:"Percorra de novo as seis partes do OrivenAI: Control Center, Research, Create, Launch, Campaigns e Automações. Nada muda na sua conta.",
+    smdRestartObHelp:"Percorra de novo as seis partes do CHAMO: Control Center, Research, Create, Launch, Campaigns e Automações. Nada muda na sua conta.",
     smdRestartObBtn:"Fazer o tour do produto",
     helpTitle:"Ajuda", helpSub:"O que cada seção de Configurações faz.",
     builderResultLabel:"Resultado", regenerateBtn:"Regenerar", saveToStudioBtn:"Salvar no Studio",
@@ -2473,21 +2473,21 @@ var LANG_STRINGS = {
     settingsTitle:"Einstellungen", settingsSub:"Verwalte deinen Arbeitsbereich und deine Einstellungen.",
     spWorkspaceSub:"Verwalte die Details und Einstellungen deines Marken-Arbeitsbereichs.",
     wsNameLabel:"Name des Arbeitsbereichs",
-    wsNameHelp:"Dies ist der Name deines Arbeitsbereichs in ORIVEN. Er erscheint in deiner Seitenleiste und in der gesamten App.",
+    wsNameHelp:"Dies ist der Name deines Arbeitsbereichs in CHAMO. Er erscheint in deiner Seitenleiste und in der gesamten App.",
     saveBtn:"Speichern",
     brandLockLabel:"Marken-Sperre", lockBCLabel:"Markenidentität sperren",
     lockBCSub:"Wenn aktiviert, bleibt deine Markenidentität fest und wird konsistent auf alle generierten Inhalte angewendet.",
-    spAppearanceSub:"Wähle, wie ORIVEN aussieht und sich anfühlt. Deine Einstellung wird gespeichert.",
+    spAppearanceSub:"Wähle, wie CHAMO aussieht und sich anfühlt. Deine Einstellung wird gespeichert.",
     spLanguageSub:"Lege die Anzeige- und Inhaltssprache für deinen Arbeitsbereich fest.",
     langDisplayLabel:"Anzeige- und Generierungssprache",
-    langDisplayHelp:"ORIVEN verwendet diese Sprache für Interface-Labels und bei der Inhaltsgenerierung mit deiner Markenidentität.",
+    langDisplayHelp:"CHAMO verwendet diese Sprache für Interface-Labels und bei der Inhaltsgenerierung mit deiner Markenidentität.",
     spNotificationsSub:"Steuere In-App-Benachrichtigungen. Änderungen werden sofort gespeichert.",
     notifBrandCheckLabel:"Markenprüfungs-Benachrichtigungen",
     notifBrandCheckSub:"Zeige eine Benachrichtigung, wenn dein Markenscore unter 70% fällt.",
     notifGenCompleteLabel:"Generierung abgeschlossen",
     notifGenCompleteSub:"Benachrichtige dich, wenn die KI die Inhaltsgenerierung abgeschlossen hat.",
     notifUpdatesLabel:"Produktaktualisierungen",
-    notifUpdatesSub:"Erhalte In-App-Ankündigungen zu neuen ORIVEN-Funktionen und Verbesserungen.",
+    notifUpdatesSub:"Erhalte In-App-Ankündigungen zu neuen CHAMO-Funktionen und Verbesserungen.",
     spExportTitle:"Exporteinstellungen", spExportSub:"Steuere, wie dein generierter Inhalt für den Export vorbereitet wird.",
     expFormatLabel:"Standard-Exportformat",
     expFormatHelp:"Wähle das Standard-Dateiformat beim Herunterladen generierter Assets.",
@@ -2499,7 +2499,7 @@ var LANG_STRINGS = {
     resetBCBtn:"Markenidentität zurücksetzen",
     navLaunch:"Starten", navCreate:"Erstellen", navResearch:"Forschung", navCampaigns:"Kampagnen", navIntelligence:"Intelligenz", navAutopilot:"Automatisierungen", navBusiness:"Control Center", navSettings:"Einstellungen", adLibraryCta:"Durchsuche deine Anzeigenbibliothek →",
     wsTitleIntelligence:"Intelligenz", wsSubIntelligence:"Was heute Ihre Aufmerksamkeit verdient.",
-    wsTitleBusiness:"Unternehmen", wsSubBusiness:"Bringen Sie Oriven einmal Ihr Unternehmen bei — jede Kampagne, jedes Gespräch und jede Empfehlung nutzt dies ab sofort automatisch.",
+    wsTitleBusiness:"Unternehmen", wsSubBusiness:"Bringen Sie CHAMO einmal Ihr Unternehmen bei — jede Kampagne, jedes Gespräch und jede Empfehlung nutzt dies ab sofort automatisch.",
     wsTitleAutopilot:"Automatisierungen", wsSubAutopilot:"Kampagnen planen, Leistung beobachten und Werbeaktionen mit regelbasierten Automatisierungen steuern.",
     wsTitlePerformance:"Leistung", wsSubPerformance:"Wie schneiden Ihre Kampagnen ab?",
     wsTitleCampaigns:"Kampagnen", wsSubCampaigns:"Verwalten Sie Ihre Kampagnen — Entwürfe, aktiv und archiviert.",
@@ -2541,7 +2541,7 @@ var LANG_STRINGS = {
     toastVerificationInvalid:"Der Bestätigungslink ist ungültig oder bereits verwendet. Fordere einen neuen an.",
     toastBrandCoreSavedCloud:"Markenidentität in der Cloud gespeichert", toastCheckoutFailed:"Checkout konnte nicht gestartet werden — bitte erneut versuchen",
     toastCheckoutCanceled:"Checkout abgebrochen — du kannst jederzeit upgraden.",
-    toastSubscriptionActive:"Dein Abo ist jetzt aktiv — willkommen bei ORIVEN!",
+    toastSubscriptionActive:"Dein Abo ist jetzt aktiv — willkommen bei CHAMO!",
     toastPaymentReceived:"Zahlung erhalten — dein Konto wird aktiviert...",
     toastSubscriptionPending:"Abo ausstehend — bitte in einem Moment aktualisieren.",
     toastPlatformConnectedSuccess:"erfolgreich verbunden!",
@@ -2564,7 +2564,7 @@ var LANG_STRINGS = {
     notifCatAutomation:"Automatisierung", notifCatOpportunity:"Chance", notifCatCompleted:"Abgeschlossen",
     notifCatLearning:"Lernen", notifCatCritical:"Kritisch", notifCatWarning:"Warnung",
     notifEmptyText:"Keine dringenden Benachrichtigungen.", notifCatApproval:"Genehmigung", notifDismissBtn:"Verwerfen",
-    apSectionBuilder:"Automatisierungs-Builder", apSectionActive:"Aktive Automatisierungen", apSectionSuggested:"Von Oriven vorgeschlagen",
+    apSectionBuilder:"Automatisierungs-Builder", apSectionActive:"Aktive Automatisierungen", apSectionSuggested:"Von CHAMO vorgeschlagen",
     apSectionHistory:"Automatisierungsverlauf", apSectionSettings:"Automatisierungseinstellungen",
     apStepQPlatform:"Was soll ich überwachen?", apRecapLblPlatform:"Überwachung",
     apStepQCampaign:"Welche Kampagne?", apRecapLblCampaign:"Kampagne",
@@ -2611,7 +2611,7 @@ var LANG_STRINGS = {
     apTestingAgainstData:"Wird mit deinen echten Kampagnendaten getestet…", apWouldTriggerNow:"Würde jetzt ausgelöst werden",
     apCheckedCampaignsPrefix:"Geprüft:", apCampaignSingular:"Kampagne", apCampaignPlural:"Kampagnen",
     apNoneMatchCondition:"keine erfüllt derzeit diese Bedingung.",
-    apRuleSentenceWhen:"Wenn", apRuleSentenceOrivenWill:", wird Oriven",
+    apRuleSentenceWhen:"Wenn", apRuleSentenceOrivenWill:", wird CHAMO",
     bizTabOverview:"Übersicht", bizTabBusiness:"Unternehmen", bizTabProducts:"Produkte", bizTabMarket:"Markt",
     bizTabBrand:"Marke", bizTabConnections:"Verbindungen", bizTabMemory:"Gedächtnis",
     bizLearningLabel:"Lernen", bizGetReflectionBtn:"Analyse abrufen", bizInsightsLabel:"Unternehmenseinblicke",
@@ -2620,12 +2620,12 @@ var LANG_STRINGS = {
     bizAudienceHeading:"Zielgruppe", bizAddAudienceBtn:"+ Zielgruppe hinzufügen",
     bizCompetitorsHeading:"Wettbewerber", bizAddCompetitorBtn:"+ Wettbewerber hinzufügen",
     bizProfileCardTitle:"Unternehmensprofil", bizProfileCardSub:"Die Grundlagen — wer du bist, was du tust und wohin du dich entwickelst.",
-    bizWebsiteCardTitle:"Website", bizWebsiteCardSub:"Was Oriven durch das Lesen deiner Website gelernt hat.",
+    bizWebsiteCardTitle:"Website", bizWebsiteCardSub:"Was CHAMO durch das Lesen deiner Website gelernt hat.",
     bizFieldWebsiteUrl:"Website-URL", bizAnalyseWebsiteBtn:"Meine Website analysieren", bizRefreshAnalysisBtn:"Analyse aktualisieren",
-    bizVoiceCardTitle:"Markenstimme", bizVoiceCardSub:"Wähle die Eigenschaften, die beschreiben, wie deine Marke klingt. Oriven verwendet diese in jeder Überschrift und jedem Skript, das es schreibt.",
-    bizConnectionsIntro:"Deine Werbeplattformen. Verbinde ein Konto, und Oriven kann Kampagnen darauf direkt lesen und verwalten.",
-    bizMemoryIntro:"Alles, was Oriven unterwegs gelernt hat — aus Gesprächen und aus dem, was funktioniert hat. Dies ist Orivens Langzeitgedächtnis über dein Unternehmen.",
-    bizEmptyMemory:"Noch nichts gespeichert — das baut sich auf, während du Oriven nutzt.", bizMemoryDeleteBtn:"Löschen",
+    bizVoiceCardTitle:"Markenstimme", bizVoiceCardSub:"Wähle die Eigenschaften, die beschreiben, wie deine Marke klingt. CHAMO verwendet diese in jeder Überschrift und jedem Skript, das es schreibt.",
+    bizConnectionsIntro:"Deine Werbeplattformen. Verbinde ein Konto, und CHAMO kann Kampagnen darauf direkt lesen und verwalten.",
+    bizMemoryIntro:"Alles, was CHAMO unterwegs gelernt hat — aus Gesprächen und aus dem, was funktioniert hat. Dies ist Orivens Langzeitgedächtnis über dein Unternehmen.",
+    bizEmptyMemory:"Noch nichts gespeichert — das baut sich auf, während du CHAMO nutzt.", bizMemoryDeleteBtn:"Löschen",
     bizVcardEditBtn:"Bearbeiten", bizVcardDeleteBtn:"Löschen", bizVcardSaveBtn:"Speichern", bizVcardCloseBtn:"Schließen",
     bizVcardEmptyDetails:"Noch keine Details — klicke auf Bearbeiten, um sie auszufüllen.",
     conNotConnected:"Nicht verbunden", conStatusConnected:"Verbunden", conCheckingStatus:"Wird geprüft…",
@@ -2644,13 +2644,13 @@ var LANG_STRINGS = {
     kpiChgPlaceholder:"— ggü. letztem Zeitraum",
     chartSpendOverTime:"Ausgaben im Zeitverlauf", chartLockConnectLive:"Verbinde ein Konto, um Live-Daten zu sehen", chartLockConnectUnlock:"Zum Freischalten verbinden",
     chartRoasOverTime:"ROAS im Zeitverlauf", chartCtrOverTime:"CTR im Zeitverlauf",
-    orivenScoreTitle:"Oriven-Score", orivenScoreSub:"KI-gestützte Kontogesundheit · 0–100",
+    orivenScoreTitle:"CHAMO-Score", orivenScoreSub:"KI-gestützte Kontogesundheit · 0–100",
     aiAnalysisTitle:"KI-Analyse", aiAnalysisDefaultSummary:"Analysiere dieses Konto auf verschwendete Ausgaben, niedrige CTR, Conversion-Probleme und Skalierungsmöglichkeiten.",
     analyzeWithAiBtn:"Mit KI analysieren", aiSectionStrengths:"Stärken", aiSectionWeaknesses:"Schwächen",
     aiSectionRecommendations:"Empfehlungen", aiSectionExpectedImpact:"Erwartete Auswirkung", generateAdCopyBtn:"Anzeigentext generieren →",
     analyzingEllipsis:"Wird analysiert…", analysisFailed:"Analyse fehlgeschlagen", analysisFailedRetry:"Analyse fehlgeschlagen — bitte erneut versuchen", reanalyzeBtn:"Erneut analysieren",
     searchCampaignsPlaceholder:"Kampagnen suchen…", newCampaignBtnPlain:"Neue Kampagne", noCampaignsYetDot:"Noch keine Kampagnen.",
-    noCampaignsYetSub:"Erstelle deine erste Kampagne über Erstellen. Beschreibe dein Produkt, und Oriven baut sofort eine vollständige Kampagne.",
+    noCampaignsYetSub:"Erstelle deine erste Kampagne über Erstellen. Beschreibe dein Produkt, und CHAMO baut sofort eine vollständige Kampagne.",
     createCampaignArrowBtn:"Kampagne erstellen →", noCampaignsMatchSearch:"Keine Kampagnen entsprechen deiner Suche.",
     continueWorkingHeader:"Weiterarbeiten",
     tiktokComingSoonSub:"Die TikTok-Integration kommt bald. Sobald deine TikTok-App genehmigt und verbunden ist, erscheinen deine Kampagnen hier.",
@@ -2663,7 +2663,7 @@ var LANG_STRINGS = {
     smdNotifGenTitle:"Generierung abgeschlossen", smdNotifGenSub:"Benachrichtige mich, wenn die KI die Inhaltserstellung abgeschlossen hat.",
     smdNotifPubTitle:"Veröffentlichung abgeschlossen", smdNotifPubSub:"Benachrichtige mich, wenn Inhalte veröffentlicht wurden.",
     smdNotifBillTitle:"Abrechnungsaktualisierungen", smdNotifBillSub:"Hinweise zu Verlängerungen und Zahlungsaktivitäten.",
-    smdCookieTitle:"Cookies und Werbung", smdCookieSub:"Entscheide, ob OrivenAI Google-Ads-Cookies nutzen darf, um seine Werbung zu messen.", smdCookieBtn:"Cookie-Einstellungen",
+    smdCookieTitle:"Cookies und Werbung", smdCookieSub:"Entscheide, ob CHAMO Google-Ads-Cookies nutzen darf, um seine Werbung zu messen.", smdCookieBtn:"Cookie-Einstellungen",
     emailOffersNote:"Deine aktuelle Einwilligung gilt nur für Tipps und Produkt-Updates. Sonderangebote sind nicht enthalten.", emailOffersBtn:"Schick mir auch Sonderangebote", emailOffersDone:"Erledigt. Du bekommst jetzt auch Sonderangebote. Du kannst dich jederzeit abmelden.",
     smdNotifWeeklyTitle:"Wöchentlicher KI-Leistungsbericht", smdNotifWeeklySub:"Schick mir jeden Montag einen Bericht zu meinen verbundenen Werbekonten.", smdNotifChannelNote:"Diese Optionen steuern das Benachrichtigungscenter in der App (Creator und Professional). Automations-E-Mails stellst du unter Automations → Settings ein.",
     smdNotifUpdTitle:"Produktaktualisierungen", smdNotifUpdSub:"In-App-Ankündigungen zu neuen Funktionen.",
@@ -2673,7 +2673,7 @@ var LANG_STRINGS = {
     smdCurrentPwPlaceholder:"Aktuelles Passwort", smdNewPwPlaceholder:"Neues Passwort (mind. 8 Zeichen)", smdConfirmPwPlaceholder:"Neues Passwort bestätigen",
     smdUpdatePwBtn:"Passwort aktualisieren", smdForgotPwTitle:"Passwort vergessen?",
     smdForgotPwHelp:"Sende dir stattdessen einen Zurücksetzungslink per E-Mail.", smdSendResetBtn:"Zurücksetzungs-E-Mail senden",
-    smdDangerZoneTitle:"Gefahrenzone", smdSignOutTitle:"Abmelden", smdSignOutSub:"Auf diesem Gerät von ORIVEN abmelden.", smdSignOutBtn:"Abmelden",
+    smdDangerZoneTitle:"Gefahrenzone", smdSignOutTitle:"Abmelden", smdSignOutSub:"Auf diesem Gerät von CHAMO abmelden.", smdSignOutBtn:"Abmelden",
     smdDeleteAcctTitle:"Konto löschen", smdDeleteAcctSub:"Entfernt dein Konto und alle Daten dauerhaft. Dies kann nicht rückgängig gemacht werden.", smdDeleteAcctBtn:"Konto löschen",
     smdHelpGeneralHelp:"Dein Arbeitsbereichsname und die Oberflächensprache. Die Sprache gilt sofort; den Namen musst du speichern.",
     smdHelpSubHelp:"Dein aktueller Plan, deine Nutzung und Abrechnungsverwaltung. Upgrade, Downgrade oder Zahlungsdaten von hier aus verwalten.",
@@ -2683,7 +2683,7 @@ var LANG_STRINGS = {
     smdHelpBizHelp:"Verwalte deine Unternehmensdetails, Markenstimme, Zielgruppen und verbundenen Werbekonten über das Control Center — getrennt von den persönlichen Einstellungen, da er mit Teammitgliedern geteilt werden kann.",
     smdHelpApHelp:"Zeitpläne und Regeln, die deine veröffentlichten Kampagnen innerhalb deiner Grenzen verwalten. Änderungen, die eine Freigabe brauchen, erscheinen in Automatisierungen und als Freigabe-Benachrichtigung.",
     smdRestartObTitle:"Produkttour",
-    smdRestartObHelp:"Die sechs Bereiche von OrivenAI noch einmal durchgehen: Control Center, Research, Create, Launch, Campaigns und Automatisierungen. An deinem Konto ändert sich nichts.",
+    smdRestartObHelp:"Die sechs Bereiche von CHAMO noch einmal durchgehen: Control Center, Research, Create, Launch, Campaigns und Automatisierungen. An deinem Konto ändert sich nichts.",
     smdRestartObBtn:"Produkttour starten",
     helpTitle:"Hilfe", helpSub:"Was jeder Einstellungsbereich bewirkt.",
     builderResultLabel:"Ergebnis", regenerateBtn:"Neu generieren", saveToStudioBtn:"In Studio speichern",
@@ -2782,21 +2782,21 @@ var LANG_STRINGS = {
     settingsTitle:"设置", settingsSub:"管理您的工作区和偏好。",
     spWorkspaceSub:"管理您的品牌工作区详细信息和偏好。",
     wsNameLabel:"工作区名称",
-    wsNameHelp:"这是您在ORIVEN中的工作区名称。它出现在您的侧边栏和整个应用程序中。",
+    wsNameHelp:"这是您在CHAMO中的工作区名称。它出现在您的侧边栏和整个应用程序中。",
     saveBtn:"保存",
     brandLockLabel:"品牌锁定", lockBCLabel:"锁定品牌标识",
     lockBCSub:"启用后，您的品牌标识保持固定并一致应用于所有生成的内容。",
-    spAppearanceSub:"选择ORIVEN的外观和感觉。您的偏好会在会话间保存。",
+    spAppearanceSub:"选择CHAMO的外观和感觉。您的偏好会在会话间保存。",
     spLanguageSub:"为您的工作区设置显示和内容生成语言。",
     langDisplayLabel:"显示和生成语言",
-    langDisplayHelp:"ORIVEN将使用此语言显示界面标签并使用您的品牌标识生成内容。",
+    langDisplayHelp:"CHAMO将使用此语言显示界面标签并使用您的品牌标识生成内容。",
     spNotificationsSub:"控制应用内通知。更改立即保存。",
     notifBrandCheckLabel:"品牌检查提醒",
     notifBrandCheckSub:"当您的品牌得分低于70%时显示通知。",
     notifGenCompleteLabel:"生成完成",
     notifGenCompleteSub:"当AI完成内容生成时通知您。",
     notifUpdatesLabel:"产品更新",
-    notifUpdatesSub:"在应用内接收关于新ORIVEN功能和改进的公告。",
+    notifUpdatesSub:"在应用内接收关于新CHAMO功能和改进的公告。",
     spExportTitle:"导出偏好", spExportSub:"控制如何为导出准备您的生成内容。",
     expFormatLabel:"默认导出格式",
     expFormatHelp:"选择下载生成素材时的默认文件格式。",
@@ -2808,7 +2808,7 @@ var LANG_STRINGS = {
     resetBCBtn:"重置品牌标识",
     navLaunch:"启动", navCreate:"创建", navResearch:"研究", navCampaigns:"广告系列", navIntelligence:"智能", navAutopilot:"自动化", navBusiness:"Control Center", navSettings:"设置", adLibraryCta:"浏览广告素材库 →",
     wsTitleIntelligence:"智能", wsSubIntelligence:"今天值得关注的内容。",
-    wsTitleBusiness:"业务", wsSubBusiness:"教会Oriven了解您的业务一次——之后每次营销活动、对话和建议都会自动使用它。",
+    wsTitleBusiness:"业务", wsSubBusiness:"教会CHAMO了解您的业务一次——之后每次营销活动、对话和建议都会自动使用它。",
     wsTitleAutopilot:"自动化", wsSubAutopilot:"按计划管理广告系列、监控效果，并用基于规则的自动化处理广告操作。",
     wsTitlePerformance:"表现", wsSubPerformance:"您的广告系列表现如何？",
     wsTitleCampaigns:"广告系列", wsSubCampaigns:"管理您的广告系列——草稿、进行中和已归档。",
@@ -2872,7 +2872,7 @@ function applyLanguage(){
     if(page && t(page) !== page) el.textContent = t(page);
   });
 
-  // ── Sidebar nav labels (Oriven 1.0 — current live sidebar) ──────────────────
+  // ── Sidebar nav labels (CHAMO 1.0 — current live sidebar) ──────────────────
   var orvNavMap = { research:"navResearch", create:"navCreate", launch:"navLaunch", performance:"navCampaigns", intelligence:"navIntelligence", autopilot:"navAutopilot", businessbrain:"navBusiness" };
   document.querySelectorAll(".orv-ni[data-orv-page]").forEach(function(btn){
     var key = orvNavMap[btn.getAttribute("data-orv-page")];
@@ -2882,7 +2882,7 @@ function applyLanguage(){
   var settingsLabel = document.querySelector('.orv-sb-bottom .orv-ni .orv-ni-label');
   if(settingsLabel && t("navSettings") !== "navSettings") settingsLabel.textContent = t("navSettings");
 
-  // ── Workspace titles (Oriven 1.0 — current live pages) ───────────────────────
+  // ── Workspace titles (CHAMO 1.0 — current live pages) ───────────────────────
   // Business's own subtitle is intentionally NOT in this table anymore — it
   // now carries data-i18n="bizPageSub" like the rest of the Business page's
   // copy, and this selector-based table was silently overwriting that new
@@ -3295,7 +3295,7 @@ async function renderPlanPanel(){
     html += '<p class="sub-access-text">Monthly subscriptions are no longer sold, and yours keeps working as it is. When it ends you can choose one of the plans below; they don’t renew automatically.</p>';
     if(billing === "stripe" && !cancelScheduled) html += '<div class="sub-access-actions"><button type="button" class="btn btn-g btn-sm sub-cancel-btn" id="planCancelBtn" onclick="_showCancelConfirm()">Cancel plan</button></div>';
   } else if(hasAccess){
-    html += '<div class="sub-access-name">' + (period ? period.name : 'OrivenAI') + (period ? ' <span class="sub-access-kind">' + orvPlanT(period.periodLabel) + '</span>' : '') + '</div>';
+    html += '<div class="sub-access-name">' + (period ? period.name : 'CHAMO') + (period ? ' <span class="sub-access-kind">' + orvPlanT(period.periodLabel) + '</span>' : '') + '</div>';
     html += '<div class="sub-renewal">Active until ' + _formatPlanDate(accessEnd) + '</div>';
     html += '<p class="sub-access-text">Your plan doesn’t renew automatically: nothing is charged when it ends. Buy another period below whenever you want to continue; its credits arrive right away and its time starts after ' + _formatPlanDate(accessEnd) + '. Unused credits expire when your access ends.</p>';
     html += '<div class="sub-access-actions"><button type="button" class="btn btn-g btn-sm sub-cancel-btn" id="planCancelBtn" onclick="_showPeriodCancelInfo()">Cancel plan</button></div>';
@@ -3418,10 +3418,10 @@ async function renderPlanPanel(){
     html += '<div class="sub-card-eyebrow">Priority Support</div>';
     html += '<div id="supportThread" style="max-height:260px;overflow-y:auto;margin:12px 0;display:flex;flex-direction:column;gap:8px"></div>';
     html += '<div style="display:flex;gap:8px">';
-    html += '<textarea id="supportMsgInput" rows="2" placeholder="Message the Oriven team..." style="flex:1;resize:vertical;border-radius:8px;padding:8px 10px;font-family:inherit"></textarea>';
+    html += '<textarea id="supportMsgInput" rows="2" placeholder="Message the CHAMO team..." style="flex:1;resize:vertical;border-radius:8px;padding:8px 10px;font-family:inherit"></textarea>';
     html += '<button class="btn btn-p btn-sm" onclick="sendSupportMessage()">Send</button>';
     html += '</div>';
-    html += '<div class="smd-field-help" style="margin-top:10px">Replies from the OrivenAI team appear here. You can also email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</div>';
+    html += '<div class="smd-field-help" style="margin-top:10px">Replies from the CHAMO team appear here. You can also email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</div>';
     html += '</div>';
   }
   if(_hasPrioritySupport && typeof loadSupportThread === 'function') setTimeout(loadSupportThread, 0);
@@ -3449,7 +3449,7 @@ function _showPeriodCancelInfo(){
   if(document.getElementById("planCancelConfirm")) return;
   var info = window._orvSubInfo || {};
   var period = info.access_plan && typeof orvPeriodPlan === "function" ? orvPeriodPlan(info.access_plan) : null;
-  var name = period ? period.name : "OrivenAI";
+  var name = period ? period.name : "CHAMO";
   var end = info.access_expires_at ? _formatPlanDate(info.access_expires_at) : null;
   var email = (typeof _currentUser !== "undefined" && _currentUser && _currentUser.email) || "";
   var mail = "mailto:contact@orivenai.com?subject=" + encodeURIComponent("Refund request — " + name + " plan") + "&body=" + encodeURIComponent("Account email: " + email + "\nPlan: " + name + "\nReason: ");
@@ -3583,7 +3583,7 @@ async function _confirmCancelPlan(){
 // ── Priority Support chat (Professional plan only) ─────────────
 function _supportBubbleHtml(msg){
   var mine = msg.sender === 'user';
-  return '<div style="align-self:' + (mine ? 'flex-end' : 'flex-start') + ';max-width:80%;padding:8px 12px;border-radius:10px;background:' + (mine ? 'var(--accent,#B7FF2A)' : 'rgba(127,127,127,.15)') + ';color:' + (mine ? '#0A0A0A' : 'inherit') + ';font-size:13px;white-space:pre-wrap">' + String(msg.body || '').replace(/</g,'&lt;') + '</div>';
+  return '<div style="align-self:' + (mine ? 'flex-end' : 'flex-start') + ';max-width:80%;padding:8px 12px;border-radius:10px;background:' + (mine ? 'var(--accent,#7041C8)' : 'rgba(124, 124, 134, .15)') + ';color:' + (mine ? '#FCFBFE' : 'inherit') + ';font-size:13px;white-space:pre-wrap">' + String(msg.body || '').replace(/</g,'&lt;') + '</div>';
 }
 
 async function loadSupportThread(){
@@ -3600,7 +3600,7 @@ async function loadSupportThread(){
     var msgs = (data && data.messages) || [];
     thread.innerHTML = msgs.length
       ? msgs.map(_supportBubbleHtml).join('')
-      : '<div style="opacity:.6;font-size:13px">No messages yet — send one and the Oriven team will reply here.</div>';
+      : '<div style="opacity:.6;font-size:13px">No messages yet — send one and the CHAMO team will reply here.</div>';
     thread.scrollTop = thread.scrollHeight;
   } catch(_){}
 }
@@ -4592,7 +4592,7 @@ function _orvClearLocalAccountData(){
 }
 
 async function confirmDeleteAccount(btn){
-  if(!confirm("Permanently delete your ORIVEN account and all data? This cannot be undone.")) return;
+  if(!confirm("Permanently delete your CHAMO account and all data? This cannot be undone.")) return;
   if(!confirm("Final confirmation: your campaigns, saved assets, and account will be permanently deleted. Continue?")) return;
 
   var originalText = btn ? btn.textContent : "Delete Account";

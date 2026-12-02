@@ -14,7 +14,7 @@ module.exports = {
   path: '/solutions/structured-automation',
   kind: 'commercial',
   lastmod: '2026-10-29',
-  title: 'Automate Repetitive Advertising Tasks With Rules | OrivenAI',
+  title: 'Automate Repetitive Advertising Tasks With Rules | CHAMO',
   ogTitle: 'More structure, less repetitive work',
   description: 'Schedules and rules for your published campaigns that notify you, ask first or act within limits you set, with a record of everything they did.',
   breadcrumbs: [{ name: 'Solutions', path: '/solutions' }],
@@ -22,7 +22,7 @@ module.exports = {
   teaser: 'Schedules and rules for published campaigns, within your limits.',
   eyebrow: 'Solution 05 · Structured automation',
   h1: 'Hand the routine checks to rules you can read',
-  lede: 'Switching campaigns on in the morning, checking overnight cost per result, pausing what stopped converting: the same checks, every week. OrivenAI Automations take the repetitive part, only in the way you set up, and keep a record of everything they did.',
+  lede: 'Switching campaigns on in the morning, checking overnight cost per result, pausing what stopped converting: the same checks, every week. CHAMO Automations take the repetitive part, only in the way you set up, and keep a record of everything they did.',
   secondary: { href: '/autopilot', label: 'Explore Automations' },
   heroNote: 'Automations are included in every plan. A new automation costs ' + F.costs.automationCreate + ' credits once; its checks and changes are free.',
   body: `
@@ -32,7 +32,7 @@ module.exports = {
 </div></section>
 
 <section class="sp-section" aria-labelledby="how-h"><div class="sp-wrap">
-  <h2 id="how-h">How OrivenAI adds structure</h2>
+  <h2 id="how-h">How CHAMO adds structure</h2>
   ${path(['Scheduler', 'Rules', 'Activity'])}
   <div class="sp-grid">
     <div class="sp-card"><span class="sp-tag">Scheduler</span><h3>On and off at set times</h3><p>Switch published campaigns on or off at the times you choose, for example during business hours, also when you’re offline.</p></div>
@@ -63,12 +63,12 @@ module.exports = {
 
 <section class="sp-section" aria-labelledby="scope-h"><div class="sp-wrap">
   <h2 id="scope-h">What is automated, and what isn’t</h2>
-  <p>Automated, once you switch it on: schedules, and rules that pause, resume or adjust daily budgets, or notify you. Not automated: researching, planning, creating and publishing campaigns, which stay steps you take yourself. Shared Google Ads budgets and lifetime budgets are never changed, and TikTok doesn’t report return on ad spend, so ROAS rules aren’t offered there. OrivenAI doesn’t run your whole marketing operation.</p>
+  <p>Automated, once you switch it on: schedules, and rules that pause, resume or adjust daily budgets, or notify you. Not automated: researching, planning, creating and publishing campaigns, which stay steps you take yourself. Shared Google Ads budgets and lifetime budgets are never changed, and TikTok doesn’t report return on ad spend, so ROAS rules aren’t offered there. CHAMO doesn’t run your whole marketing operation.</p>
 </div></section>`,
   faq: [
     ['Will an automation change something I didn’t ask for?', '<p>No. Automations only act on schedules and rules you switched on, and a rule can be set to notify you or ask first instead of acting.</p>'],
     ['Can I see what an automation did?', '<p>Yes. The Activity tab shows every run with its result, and history stays after an automation is deleted.</p>'],
-    ['Are Automations included in every plan?', '<p>Yes. OrivenAI has no free plan, and every paid plan includes Automations. A new automation costs ' + F.costs.automationCreate + ' credits once; its checks and changes are free.</p>'],
+    ['Are Automations included in every plan?', '<p>Yes. CHAMO has no free plan, and every paid plan includes Automations. A new automation costs ' + F.costs.automationCreate + ' credits once; its checks and changes are free.</p>'],
   ],
   related: ['/solutions/advertising-campaigns', '/solutions/connected-workflow', '/solutions/research-before-creation', '/solutions/plan-to-content', '/autopilot', '/ppc-automation-software/'],
   relatedTitle: 'Other solutions and guides',

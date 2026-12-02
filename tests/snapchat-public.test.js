@@ -49,7 +49,7 @@ const srv = http.createServer((q, r) => {
     const n = d.nodes, hc = d.hub, close = (a, b) => Math.abs(a - b) <= 2;
     const dist = (k) => Math.hypot(n[k][0] - hc[0], n[k][1] - hc[1]);
     check(w + ' · five platform nodes, five lines and five list rows, in the same order', ids.every((k) => n[k]) && d.pulses.join() === ids.join() && d.rows.join() === ids.join(), d);
-    check(w + ' · the OrivenAI logo is centred in the network', close(hc[0], d.w / 2) && close(hc[1], d.w / 2), { hub: hc, w: d.w });
+    check(w + ' · the CHAMO logo is centred in the network', close(hc[0], d.w / 2) && close(hc[1], d.w / 2), { hub: hc, w: d.w });
     check(w + ' · nodes on one circle around the logo (regular pentagon)', ids.every((k) => Math.abs(dist(k) - dist('google')) <= 2), ids.map((k) => Math.round(dist(k))));
     check(w + ' · mirror-symmetric: Google on the axis, Meta/Snapchat and TikTok/Pinterest level and equidistant', close(n.google[0], hc[0]) && close(n.meta[1], n.snapchat[1]) && close(n.tiktok[1], n.pinterest[1]) && close(n.meta[0] - hc[0], hc[0] - n.snapchat[0]) && close(n.tiktok[0] - hc[0], hc[0] - n.pinterest[0]), n);
     check(w + ' · Snapchat row links to its product page; nothing scrolls sideways', d.snapHref === '/product/snapchat-ads' && d.overflow <= 0, d);
@@ -60,7 +60,7 @@ const srv = http.createServer((q, r) => {
   const resp = await page.goto(BASE + '/product/snapchat-ads');
   const p = await page.evaluate(() => ({ title: document.title, canonical: (document.querySelector('link[rel="canonical"]') || {}).href, h1: (document.querySelector('#view-product-snapchat-ads .ov-sp-h1') || {}).textContent, depth: (document.querySelector('#deep-product-snapchat-ads-h') || {}).textContent, foot: !!document.querySelector('.site-foot a[href="/product/snapchat-ads"]'), login: /Login Kit|Public Profile API/.test(document.body.innerText), traffic: /Traffic and Awareness campaigns only/.test(document.body.innerText) }));
   check('/product/snapchat-ads is served (Netlify rewrite) with its own title and canonical', resp.status() === 200 && /Snapchat Ads Tool/.test(p.title) && /\/product\/snapchat-ads$/.test(p.canonical || ''), p);
-  check('product page: hero, generated "In detail" section, footer link', /Snapchat Ads,\s*fully connected/.test(p.h1 || '') && /What OrivenAI builds on Snapchat/.test(p.depth || '') && p.foot, p);
+  check('product page: hero, generated "In detail" section, footer link', /Snapchat Ads,\s*fully connected/.test(p.h1 || '') && /What CHAMO builds on Snapchat/.test(p.depth || '') && p.foot, p);
   check('product page states the real limits (Traffic/Awareness only) and never calls it Login Kit / Public Profile API', p.traffic && !p.login, p);
   await page.close();
   await browser.close(); srv.close();

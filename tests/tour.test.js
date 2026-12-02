@@ -30,7 +30,7 @@ check('js/orivenRing.js exposes OrvRing with six paths', !!Ring && Ring.PATHS.le
 marks.forEach((m) => check(`same geometry as the landing ${m.name}`, JSON.stringify(m.paths) === JSON.stringify(Ring.PATHS)));
 check('same viewBox as the landing (when the landing draws the O)', marks.length ? index.includes('viewBox="' + Ring.VIEWBOX + '"') : /^\d+ \d+ \d+ \d+$/.test(Ring.VIEWBOX), Ring.VIEWBOX);
 const landingScript = index.slice(index.indexOf('id="ov-landing-experience-script"'));
-check('state colours match the landing story (lime / dark / neutral)', Ring.COLOR.active === '#B6FF3B' && Ring.COLOR.past === '#343a2e' && Ring.COLOR.idle === '#d9dfcf' && /'#B6FF3B'/.test(landingScript) && /'#343a2e'/.test(landingScript) && /'#d9dfcf'/.test(landingScript));
+check('state colours match the landing story (purple / light / ink)', Ring.COLOR.active === '#7041C8' && Ring.COLOR.past === '#DCDCE2' && Ring.COLOR.idle === '#171725' && /'#7041C8'/.test(landingScript) && /'#DCDCE2'/.test(landingScript) && /'#171725'/.test(landingScript));
 check('intro offsets match the landing story', /varvectors=\[\[\.55,-\.85\],\[1,\.1\],\[\.4,\.9\],\[-\.5,\.85\],\[-1,0\],\[-\.55,-\.85\]\]/.test(landingScript.replace(/\s/g, '')) && JSON.stringify(Ring.VECTORS) === JSON.stringify([[.55, -.85], [1, .1], [.4, .9], [-.5, .85], [-1, 0], [-.55, -.85]]));
 
 console.log('\nB. Six real pages, in workflow order');

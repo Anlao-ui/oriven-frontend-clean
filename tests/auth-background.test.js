@@ -70,7 +70,7 @@ const server = app.listen(PORT, async () => {
     check('1.1 one field canvas behind the Login screen, from the shared engine (js/dot-field.js), in its single loop', L.engine && L.canvases === 1 && L.first && L.inLoop === 2, L);
     check('1.2 the field is decorative: aria-hidden, no pointer events, painted under everything (z-index -1, isolated wrap)', L.aria === 'true' && L.pe === 'none' && L.z === '-1' && L.iso === 'isolate', L);
     check('1.3 the form is on top: the email field, the Login button and "Forgot password?" receive the clicks', L.hitInput && L.hitBtn && L.hitForgot, L);
-    check('1.4 the card stays opaque (the dots never run under the text)', /^rgb\(17, 17, 17\)$/.test(L.cardBg), L.cardBg);
+    check('1.4 the card stays opaque (the dots never run under the text)', /^rgb\(242, 242, 250\)$/.test(L.cardBg), L.cardBg);
     const card0 = await page.evaluate(() => { const c = document.querySelector('#view-login canvas.ik-field--auth'), card = document.querySelector('#view-login .au-card'); const m = () => { const r = card.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(','); }; const a = m(); c.style.display = 'none'; const b = m(); c.style.display = ''; return { a, b }; });
     check('1.5 no layout shift: the field takes no space (the card is in the same place with or without it)', card0.a === card0.b, card0);
     check('1.6 no horizontal overflow; the canvas is exactly as wide as the screen', L.ov <= 0 && L.cw === L.ww, L);

@@ -1,13 +1,14 @@
 {
-  "name": "OrivenAI",
-  "short_name": "OrivenAI",
+  "name": "CHAMO",
+  "short_name": "CHAMO",
   "description": "AI advertising platform for small businesses.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0A0A0A",
-  "theme_color": "#0A0A0A",
+  "background_color": "#FCFBFE",
+  "theme_color": "#7041C8",
   "icons": [
-    { "src": "/assets/orivenlogo-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/orivenlogo-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/assets/chamo/chamo-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/chamo/chamo-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/chamo/chamo-app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

@@ -1,11 +1,11 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI — Campaign settings review (window.OrivenSpec)
+   CHAMO — Campaign settings review (window.OrivenSpec)
 
    The backend builds one complete, validated campaign spec per platform
    (POST /api/campaigns/spec — services/campaignSpec.js). This module shows
    it and edits it:
      • load(pkg, platform, {changes})  → spec, issues, account options; with
-       `changes`, the server applies them under the same rules as Oriven Chat
+       `changes`, the server applies them under the same rules as CHAMO Chat
        and returns the updated package (nothing is stored server-side).
      • forCampaign(camp)               → cached result for Launch readiness;
        fetches in the background and calls _orvReadinessChanged when ready.

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   OrivenAI — shared components for Home's summary blocks and Business →
+   CHAMO — shared components for Home's summary blocks and Business →
    Planning (orivenOps.js, orivenOpsPages.js, orivenPlan.js), plus the
    optional sidebar workflow steps.
 
@@ -27,7 +27,7 @@
 .op-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .op-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
 .op-warn-t { color: var(--ow-amber); font-size: 12.5px; }
-.is-good { color: var(--ow-lime); }
+.is-good { color: #1F7F50; }
 .is-bad { color: var(--ow-coral); }
 
 /* ── Controls ─────────────────────────────────────────────────────── */
@@ -43,7 +43,7 @@
 .op-btn:disabled { opacity: .45; cursor: not-allowed; }
 .op-btn-primary { background: var(--ow-ink); color: var(--bg); border-color: var(--ow-ink); }
 .op-btn-primary:hover:not(:disabled) { border-color: var(--ow-ink); opacity: .9; }
-body.dark-mode .op-btn-primary { background: var(--ow-lime-fill); color: #0A0A0A; border-color: var(--ow-lime-fill); }
+body.dark-mode .op-btn-primary { background: var(--ow-lime-fill); color: #FCFBFE; border-color: var(--ow-lime-fill); }
 .op-btn-ghost { background: transparent; }
 .op-btn-text { background: none; border-color: transparent; padding: 0 8px; color: var(--ow-sub); }
 .op-btn-text:hover:not(:disabled) { color: var(--ow-ink); border-color: transparent; }
@@ -100,7 +100,7 @@ body.dark-mode .op-tab[aria-selected="true"]::after { background: var(--ow-lime-
 .op-kpi-l { font-size: 11.5px; font-weight: 500; color: var(--ow-sub); letter-spacing: .01em; }
 .op-kpi-v { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .op-kpi-d { font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; color: var(--ow-sub); }
-.op-kpi-d.is-good { color: var(--ow-lime); }
+.op-kpi-d.is-good { color: #1F7F50; }
 .op-kpi-d.is-bad { color: var(--ow-coral); }
 .op-kpi-dl { color: var(--ow-sub); }
 .op-kpi-n { font-size: 11.5px; color: var(--ow-sub); margin-top: 3px; }
@@ -150,7 +150,7 @@ body.dark-mode .op-bar { background: var(--ow-lime-fill); opacity: .8; }
 .op-plat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ow-ink); white-space: nowrap; }
 .op-plat i { width: 7px; height: 7px; border-radius: 50%; background: var(--ow-muted-tone); flex-shrink: 0; }
 .op-plat-meta i { background: #0866FF; }
-.op-plat-google i { background: #34A853; }
+.op-plat-google i { background: #269B62; }
 .op-plat-tiktok i { background: #FE2C55; }
 .op-plat-pinterest i { background: #E60023; }
 .op-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
@@ -160,7 +160,7 @@ body.dark-mode .op-bar { background: var(--ow-lime-fill); opacity: .8; }
 .op-status-ended { color: var(--ow-sub); }
 .op-status-scheduled::before { background: var(--ow-blue); }
 .op-chip { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 500; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--ow-line); color: var(--ow-ink); background: var(--ow-raise); white-space: nowrap; }
-.op-chip-live, .op-chip-ready { border-color: color-mix(in srgb, var(--ow-lime) 45%, var(--ow-line)); color: var(--ow-lime); }
+.op-chip-live, .op-chip-ready { border-color: color-mix(in srgb, #269B62 45%, var(--ow-line)); color: #1F7F50; }
 .op-chip-attention { border-color: color-mix(in srgb, var(--ow-amber) 45%, var(--ow-line)); color: var(--ow-amber); }
 .op-chip-risk { border-color: color-mix(in srgb, var(--ow-coral) 45%, var(--ow-line)); color: var(--ow-coral); }
 .op-chip-info { color: var(--ow-ink); }
@@ -215,7 +215,7 @@ body.dark-mode .op-bar { background: var(--ow-lime-fill); opacity: .8; }
 .op-movers .op-link { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; font-weight: 500; }
 .op-movers .op-link:hover { text-decoration: underline; }
 
-/* ── OrivenAI drafts strip ────────────────────────────────────────── */
+/* ── CHAMO drafts strip ────────────────────────────────────────── */
 .op-drafts { margin: 0 0 28px; }
 .op-draft-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 .op-draft { display: flex; flex-direction: column; gap: 6px; text-align: left; border: 1px solid var(--ow-line); border-radius: 10px; padding: 12px; background: var(--ow-card); cursor: pointer; font: inherit; color: var(--ow-ink); transition: border-color var(--ow-fast), transform var(--ow-fast); }
@@ -224,7 +224,7 @@ body.dark-mode .op-bar { background: var(--ow-lime-fill); opacity: .8; }
 .op-draft-name { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ── Campaign drawer ──────────────────────────────────────────────── */
-.op-drawer-bg { position: fixed; inset: 0; z-index: 1005; background: rgba(10, 10, 10, .32); opacity: 0; pointer-events: none; transition: opacity var(--ow-med) var(--ow-ease); }
+.op-drawer-bg { position: fixed; inset: 0; z-index: 1005; background: rgba(23, 23, 37, .176); opacity: 0; pointer-events: none; transition: opacity var(--ow-med) var(--ow-ease); }
 .op-drawer-bg.is-open { opacity: 1; pointer-events: auto; }
 .op-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: min(760px, 100vw); background: var(--bg); border-left: 1px solid var(--ow-line); transform: translateX(24px); transition: transform var(--ow-med) var(--ow-ease); display: flex; flex-direction: column; }
 .op-drawer-bg.is-open .op-drawer { transform: none; }
@@ -421,7 +421,7 @@ body.dark-mode .op-quick-i:focus-visible { outline-color: var(--ow-lime-fill); }
 .op-sec-flush { margin-top: 0; }
 .op-h4 { font-size: 12.5px; font-weight: 600; margin: 18px 0 8px; color: var(--ow-ink); }
 .op-tone-attention { color: var(--ow-amber) !important; }
-.op-tone-ready { color: var(--ow-lime) !important; }
+.op-tone-ready { color: #1F7F50 !important; }
 .op-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }
 
 /* Figures — four numbers in one quiet row, not a wall of cards. */
@@ -431,7 +431,7 @@ body.dark-mode .op-quick-i:focus-visible { outline-color: var(--ow-lime-fill); }
 .op-fig-l { font-size: 12px; color: var(--ow-sub); }
 .op-fig-v { font-size: 26px; font-weight: 600; letter-spacing: -.025em; margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .op-fig-d { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--ow-sub); }
-.op-fig-d.is-good { color: var(--ow-lime); }
+.op-fig-d.is-good { color: #1F7F50; }
 .op-fig-d.is-bad { color: var(--ow-coral); }
 .op-fig-n { font-size: 11.5px; color: var(--ow-sub); margin-top: 2px; }
 .op-figs-sm { margin: 0; }
@@ -494,7 +494,7 @@ body.dark-mode .op-dsec > summary:focus-visible { outline-color: var(--ow-lime-f
 .op-check { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; font-size: 13px; }
 .op-check + .op-check { border-top: 1px solid var(--ow-line); }
 .op-check-ic { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 1px solid var(--ow-line); }
-.op-check-pass .op-check-ic { color: var(--ow-lime); border-color: color-mix(in srgb, var(--ow-lime) 50%, var(--ow-line)); }
+.op-check-pass .op-check-ic { color: #1F7F50; border-color: color-mix(in srgb, #269B62 50%, var(--ow-line)); }
 .op-check-warning .op-check-ic { color: var(--ow-amber); border-color: color-mix(in srgb, var(--ow-amber) 50%, var(--ow-line)); }
 .op-check-blocked .op-check-ic { color: var(--ow-coral); border-color: color-mix(in srgb, var(--ow-coral) 50%, var(--ow-line)); }
 .op-check-b { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -502,7 +502,7 @@ body.dark-mode .op-dsec > summary:focus-visible { outline-color: var(--ow-lime-f
 .op-check .op-btn { min-height: 30px; font-size: 12.5px; }
 .op-ready-state { margin: 0 0 10px; font-size: 13px; color: var(--ow-sub); }
 .op-ready-state b { color: var(--ow-ink); margin-right: 4px; }
-.op-ready-ready b { color: var(--ow-lime); }
+.op-ready-ready b { color: #1F7F50; }
 .op-ready-warning b { color: var(--ow-amber); }
 .op-ready-blocked b { color: var(--ow-coral); }
 .op-lineage { margin-top: 10px; }
@@ -538,7 +538,7 @@ body.dark-mode .op-ch-cur { stroke: var(--ow-lime-fill); }
 body.dark-mode .op-ch-end { fill: var(--ow-lime-fill); }
 .op-ch-cross { stroke: var(--ow-sub); stroke-width: 1; }
 .op-ch-hit { fill: transparent; cursor: crosshair; }
-.op-ch-tip { position: absolute; top: 4px; transform: translateX(-50%); pointer-events: none; background: var(--ow-card); border: 1px solid var(--ow-line); border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 6px 18px rgba(0,0,0,.18); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.op-ch-tip { position: absolute; top: 4px; transform: translateX(-50%); pointer-events: none; background: var(--ow-card); border: 1px solid var(--ow-line); border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 6px 18px rgba(23, 23, 37, .099); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .op-ch-tip[hidden] { display: none; }
 .op-ch-tip .op-ch-key { margin-right: 6px; }
 .op-ch-tip em { font-style: normal; color: var(--ow-sub); }
@@ -567,20 +567,20 @@ body.dark-mode .op-ch-end { fill: var(--ow-lime-fill); }
 /* ══════════════════════════════════════════════════════════════════
    Block-based surfaces; platform colour used to organise
    (always paired with the platform name); Electric Lime stays the
-   OrivenAI signal for "live/on/selected".
+   CHAMO signal for "live/on/selected".
    ══════════════════════════════════════════════════════════════════ */
 body {
-  --pl-meta: #0866FF;      --pl-meta-ink: #FFFFFF;
-  --pl-google: #FBBC04;    --pl-google-ink: #1A1A1A;
-  --pl-pinterest: #BD081C; --pl-pinterest-ink: #FFFFFF;
-  --pl-tiktok: #000000;    --pl-tiktok-ink: #FFFFFF;
-  --tk-cyan: #25F4EE; --tk-red: #FE2C55;
+  --pl-meta: #0866FF;      --pl-meta-ink: #171725;
+  --pl-google: #C77716;    --pl-google-ink: #F2F2FA;
+  --pl-pinterest: #BD081C; --pl-pinterest-ink: #171725;
+  --pl-tiktok: #FCFBFE;    --pl-tiktok-ink: #171725;
+  --tk-cyan: #009C98; --tk-red: #FE2C55;
 }
 .ov-pl-meta { --pl: var(--pl-meta); --pl-ink: var(--pl-meta-ink); }
 .ov-pl-google { --pl: var(--pl-google); --pl-ink: var(--pl-google-ink); }
 .ov-pl-pinterest { --pl: var(--pl-pinterest); --pl-ink: var(--pl-pinterest-ink); }
 .ov-pl-tiktok { --pl: var(--pl-tiktok); --pl-ink: var(--pl-tiktok-ink); }
-.ov-pl-none { --pl: var(--ow-muted-tone); --pl-ink: #fff; }
+.ov-pl-none { --pl: var(--ow-muted-tone); --pl-ink: #171725; }
 .op-btn-sm { min-height: 30px; padding: 0 11px; font-size: 12.5px; }
 
 /* ── Business · Planning ──────────────────────────────────────────── */
@@ -634,7 +634,7 @@ body:not(.dark-mode) .pl-b { box-shadow: 0 0 0 1px var(--ow-line); }
 .pl-cal-g::before { content: ''; position: absolute; top: -4px; bottom: -4px; left: calc(var(--today) / 42 * 100%); width: 2px; background: var(--ow-lime-fill); border-radius: 1px; }
 .pl-cal-bar { grid-column: var(--a) / var(--b); background: var(--pl); color: var(--pl-ink); border-radius: 6px; padding: 0 8px; font-size: 11.5px; font-weight: 600; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .pl-cal-bar.ov-pl-tiktok { box-shadow: inset 2px 0 0 var(--tk-cyan), inset -2px 0 0 var(--tk-red); }
-body:not(.dark-mode) .pl-cal-bar.ov-pl-none { background: #3A3D36; }
+body:not(.dark-mode) .pl-cal-bar.ov-pl-none { background: #D9D9DF; }
 .pl-cal-none { grid-column: 1 / -1; font-size: 12px; color: var(--ow-sub); line-height: 22px; }
 /* Plan rows: date · name + platforms · state · next steps. */
 .pl-plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -654,8 +654,8 @@ body:not(.dark-mode) .pl-cal-bar.ov-pl-none { background: #3A3D36; }
 .pl-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
 .pl-state:empty { display: none; }
 .pl-acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.pl-soon { font-size: 11.5px; color: var(--ow-amber, #B7791F); }
-body.dark-mode .pl-soon { color: #F5C26B; }
+.pl-soon { font-size: 11.5px; color: var(--ow-amber, #A86210); }
+body.dark-mode .pl-soon { color: #A86210; }
 .pl-camp { display: inline-flex; align-items: center; gap: 6px; max-width: 240px; padding: 3px 8px 3px 4px; border-radius: 999px; border: 1px solid var(--ow-line); background: transparent; font: inherit; font-size: 12px; color: var(--ow-ink); cursor: pointer; }
 .pl-camp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-camp em { font-style: normal; color: var(--ow-sub); white-space: nowrap; }
@@ -666,17 +666,17 @@ body.dark-mode .pl-soon { color: #F5C26B; }
 /* Status chips: words first; colour only supports them. */
 .op-chip.pl-st-idea { color: var(--ow-sub); }
 .op-chip.pl-st-planned { color: var(--ow-ink); }
-.op-chip.pl-st-ready { color: #3F6212; background: rgba(132, 204, 22, .16); border-color: rgba(132, 204, 22, .45); }
-body.dark-mode .op-chip.pl-st-ready { color: var(--ow-lime); background: rgba(182, 255, 59, .1); border-color: rgba(182, 255, 59, .35); }
-.op-chip.pl-st-progress { color: #92400E; background: rgba(245, 158, 11, .14); border-color: rgba(245, 158, 11, .4); }
-body.dark-mode .op-chip.pl-st-progress { color: #F5C26B; background: rgba(245, 194, 107, .1); border-color: rgba(245, 194, 107, .35); }
+.op-chip.pl-st-ready { color: #BAB2D5; background: rgba(38, 155, 98, .16); border-color: rgba(38, 155, 98, .45); }
+body.dark-mode .op-chip.pl-st-ready { color: #1F7F50; background: rgba(38, 155, 98, .1); border-color: rgba(38, 155, 98, .35); }
+.op-chip.pl-st-progress { color: #92400E; background: rgba(199, 119, 22, .14); border-color: rgba(199, 119, 22, .4); }
+body.dark-mode .op-chip.pl-st-progress { color: #A86210; background: rgba(199, 119, 22, .1); border-color: rgba(199, 119, 22, .35); }
 .op-chip.pl-st-done { color: var(--ow-sub); }
 /* Platform choice in the plan dialog. */
 .pl-pf { border: 0; padding: 0; margin: 0; min-width: 0; }
 .pl-pf legend { font-size: 12.5px; font-weight: 600; margin-bottom: 6px; padding: 0; }
 .pl-pf-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .pl-pf-o { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 10px; border-radius: 10px; border: 1px solid var(--ow-line); cursor: pointer; font-size: 13px; position: relative; }
-.pl-pf-o::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pl); box-shadow: 0 0 0 1px rgba(127,127,127,.35); }
+.pl-pf-o::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pl); box-shadow: 0 0 0 1px rgba(124, 124, 134, .35); }
 .pl-pf-o input { position: absolute; opacity: 0; pointer-events: none; }
 .pl-pf-o:has(input:checked) { border-color: var(--ow-ink); background: var(--ow-raise-2); font-weight: 600; }
 .pl-pf-o:has(input:focus-visible) { outline: 2px solid var(--ow-ink); outline-offset: 2px; }
@@ -722,19 +722,19 @@ body.orv-wf-off .orv-sb .orv-ni[data-wf]::before { display: none !important; }
    (it redefines its tokens) — so its overview and Planning use the dark
    values of the --ow-* tokens too, whatever the app theme. */
 #bizPanelPlanning, #bizPanelOverview {
-  --ow-lime: #B6FF3B; --ow-amber: #F5B84A; --ow-coral: #FF6B5E; --ow-blue: #7CB7FF; --ow-muted-tone: #5E5F5A;
-  --ow-raise: rgba(255, 255, 255, .025); --ow-raise-2: rgba(255, 255, 255, .05); --ow-line: rgba(255, 255, 255, .08);
-  --ow-card: #0d0e0c; --ow-ink: #F0F0F0; --ow-sub: rgba(240, 240, 240, .62);
+  --ow-lime: #7041C8; --ow-amber: #C77716; --ow-coral: #C43D4D; --ow-blue: #5B5B70; --ow-muted-tone: #A9A9B2;
+  --ow-raise: rgba(23, 23, 37, .025); --ow-raise-2: rgba(23, 23, 37, .05); --ow-line: rgba(23, 23, 37, .08);
+  --ow-card: #FCFBFE; --ow-ink: #171725; --ow-sub: rgba(23, 23, 37, .78);
   color-scheme: dark;
 }
-#bizPanelPlanning .op-btn-primary, #bizPanelOverview .op-btn-primary { background: var(--ow-lime-fill); color: #0A0A0A; border-color: var(--ow-lime-fill); }
+#bizPanelPlanning .op-btn-primary, #bizPanelOverview .op-btn-primary { background: var(--ow-lime-fill); color: #FCFBFE; border-color: var(--ow-lime-fill); }
 #bizPanelPlanning .op-btn:focus-visible, #bizPanelPlanning .op-link:focus-visible, #bizPanelOverview .op-btn:focus-visible, #bizPanelOverview .op-link:focus-visible,
 #bizPanelPlanning .pl-name:focus-visible, #bizPanelPlanning .pl-camp:focus-visible, #bizPanelPlanning .pl-done > summary:focus-visible { outline-color: var(--ow-lime-fill); }
 #bizPanelPlanning .pl-b { box-shadow: none; }
-#bizPanelPlanning .op-chip.pl-st-ready { color: var(--ow-lime); background: rgba(182, 255, 59, .1); border-color: rgba(182, 255, 59, .35); }
-#bizPanelPlanning .op-chip.pl-st-progress { color: #F5C26B; background: rgba(245, 194, 107, .1); border-color: rgba(245, 194, 107, .35); }
-#bizPanelPlanning .pl-soon { color: #F5C26B; }
-#bizPanelPlanning .pl-cal-bar.ov-pl-none { background: #3A3D36; color: #F0F0F0; }
+#bizPanelPlanning .op-chip.pl-st-ready { color: #1F7F50; background: rgba(38, 155, 98, .1); border-color: rgba(38, 155, 98, .35); }
+#bizPanelPlanning .op-chip.pl-st-progress { color: #A86210; background: rgba(199, 119, 22, .1); border-color: rgba(199, 119, 22, .35); }
+#bizPanelPlanning .pl-soon { color: #A86210; }
+#bizPanelPlanning .pl-cal-bar.ov-pl-none { background: #D9D9DF; color: #171725; }
 
 /* Control Center page frame. Everything inside it: css/controlCenter.css. */
 #page-business-brain.biz-canvas-active .orv-page-wrap-biz { height: auto; min-height: 100vh; max-width: var(--orv-page-maxw, 1400px); padding-top: var(--orv-page-top, 24px); padding-bottom: 20px; }
@@ -756,7 +756,7 @@ body {
   --orv-card-r: 16px;          /* block radius                             */
   /* Platform accents — one source of truth for thin platform lines/dots.
      TikTok uses its red here (its black brand fill stays for tiles). */
-  --pl-accent-google: #FBBC04;
+  --pl-accent-google: #C77716;
   --pl-accent-meta: #0866FF;
   --pl-accent-tiktok: #FE2C55;
   --pl-accent-pinterest: #BD081C;
@@ -781,20 +781,20 @@ body {
 @media (min-width: 1101px) {
   #researchInstrument.rsc-split > .rsc-control-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); column-gap: 28px; align-items: start; }
   #researchInstrument.rsc-split > .rsc-control-bar > * { grid-column: 1; }
-  #researchInstrument.rsc-split > .rsc-control-bar > .rsc-side { grid-column: 2; grid-row: 1 / span 20; border-left: 1px solid rgba(255, 255, 255, .08); padding-left: 24px; align-self: stretch; }
+  #researchInstrument.rsc-split > .rsc-control-bar > .rsc-side { grid-column: 2; grid-row: 1 / span 20; border-left: 1px solid rgba(23, 23, 37, .08); padding-left: 24px; align-self: stretch; }
 }
 .rsc-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .rsc-side:empty { display: none; }
-.rsc-side-b h2 { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: rgba(255, 255, 255, .45); }
-.rsc-side-name { margin: 0; font-size: 15px; font-weight: 700; color: #F2F2EE; }
-.rsc-side-q { margin: 0; font-size: 13.5px; font-weight: 600; color: #F2F2EE; line-height: 1.45; }
-.rsc-side-muted, .rsc-side-note { margin: 2px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, .55); line-height: 1.5; }
+.rsc-side-b h2 { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: rgba(23, 23, 37, .71); }
+.rsc-side-name { margin: 0; font-size: 15px; font-weight: 700; color: #171725; }
+.rsc-side-q { margin: 0; font-size: 13.5px; font-weight: 600; color: #171725; line-height: 1.45; }
+.rsc-side-muted, .rsc-side-note { margin: 2px 0 0; font-size: 12.5px; color: rgba(23, 23, 37, .75); line-height: 1.5; }
 .rsc-side-note { margin-top: 8px; }
-.rsc-side-list { margin: 0; padding-left: 16px; display: grid; gap: 6px; font-size: 12.5px; color: rgba(255, 255, 255, .7); line-height: 1.45; }
-.rsc-side-link { margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: #B6FF3B; cursor: pointer; }
-.rsc-side-link:focus-visible { outline: 2px solid #B6FF3B; outline-offset: 2px; border-radius: 4px; }
+.rsc-side-list { margin: 0; padding-left: 16px; display: grid; gap: 6px; font-size: 12.5px; color: rgba(23, 23, 37, .7); line-height: 1.45; }
+.rsc-side-link { margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: #7041C8; cursor: pointer; }
+.rsc-side-link:focus-visible { outline: 2px solid #7041C8; outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 1100px) {
-  .rsc-side { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .08); }
+  .rsc-side { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(23, 23, 37, .08); }
 }
 
 /* ── 03 Create ─────────────────────────────────────────────────────── */
@@ -849,7 +849,7 @@ body {
 .prf-metric-explorer { margin-top: 14px; }
 .prf-explorer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px; align-items: start; }
 .prf-mgroup { border: 1px solid var(--border); border-radius: var(--orv-card-r); padding: 10px 12px 12px; min-width: 0; }
-body.dark-mode .prf-mgroup { border-color: rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .015); }
+body.dark-mode .prf-mgroup { border-color: rgba(23, 23, 37, .08); background: rgba(23, 23, 37, .015); }
 .prf-mgroup-h { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
 .prf-mgroup-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .prf-mgroup[data-category="conversion"] .prf-mgroup-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -885,7 +885,7 @@ body.dark-mode .prf-mgroup { border-color: rgba(255, 255, 255, .08); background:
 #apPageWrap .ap-active-list { max-width: none; margin: 0; }
 #apPageWrap .ap-active-list > * { max-width: none; margin-left: 0; margin-right: 0; }
 #apPageWrap > #owApWatching, #apPageWrap > #owApHappened, #apPageWrap > #apUnmatchedApprovalsSection { border: 1px solid var(--border); border-radius: var(--orv-card-r); padding: 14px 16px !important; }
-body.dark-mode #apPageWrap > #owApWatching, body.dark-mode #apPageWrap > #owApHappened, body.dark-mode #apPageWrap > #apUnmatchedApprovalsSection { border-color: rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .015); }
+body.dark-mode #apPageWrap > #owApWatching, body.dark-mode #apPageWrap > #owApHappened, body.dark-mode #apPageWrap > #apUnmatchedApprovalsSection { border-color: rgba(23, 23, 37, .08); background: rgba(23, 23, 37, .015); }
 /* Create · Campaign structure inside Advanced settings: same controls,
    slimmer head and no "Click to configure" line (the head is the button). */
 #cr2AdvancedGroup .cst2-struct-head { padding: 8px 14px; }
@@ -896,7 +896,7 @@ body.dark-mode #apPageWrap > #owApWatching, body.dark-mode #apPageWrap > #owApHa
 #apPageWrap .ov3-sh { margin-top: 0; padding: 0 !important; }
 #apPageWrap > .ov3-section, #apPageWrap > .ow-ap-section { border-top: 0 !important; }
 #page-autopilot .ap-shell-hdr-wrap { margin-bottom: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-body.dark-mode #page-autopilot .ap-shell-hdr-wrap { border-bottom-color: rgba(255, 255, 255, .08); }
+body.dark-mode #page-autopilot .ap-shell-hdr-wrap { border-bottom-color: rgba(23, 23, 37, .08); }
 #apPageWrap .ov3-sh { max-width: none; margin-left: 0; margin-right: 0; }
 /* Narrower composer (1280–1400): keep campaign types on one row. */
 @media (max-width: 1400px) and (min-width: 1181px) {
@@ -941,7 +941,7 @@ body.dark-mode #page-autopilot .ap-shell-hdr-wrap { border-bottom-color: rgba(25
   #page-research .orv-page-wrap { padding-top: 40px !important; }
   #page-research .rsc-page-hdr { padding-right: 0; }
 }
-.rsc-action-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.rsc-action-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(23, 23, 37, .07); }
 .rsc-action-row .rsc-outcome-line { margin: 0; padding: 0; }
 .rsc-action-row .rsc-control-btn-col { flex-direction: row-reverse; align-items: center; align-self: auto; gap: 12px; }
 .rsc-action-row .rsc-cost-hint { margin: 0; white-space: nowrap; }
@@ -958,7 +958,7 @@ body.dark-mode #page-autopilot .ap-shell-hdr-wrap { border-bottom-color: rgba(25
    as the badge icon on the image. */
 .lq-card[data-platform]::before { background: transparent; }
 .lq-card[data-platform] { border-color: color-mix(in srgb, var(--lq-accent) 42%, var(--border)); }
-body.dark-mode .lq-card[data-platform] { border-color: color-mix(in srgb, var(--lq-accent) 45%, rgba(255, 255, 255, .08)); }
+body.dark-mode .lq-card[data-platform] { border-color: color-mix(in srgb, var(--lq-accent) 45%, rgba(23, 23, 37, .08)); }
 .lq-card[data-platform]:hover, body.dark-mode .lq-card[data-platform]:hover { border-color: color-mix(in srgb, var(--lq-accent) 70%, transparent); }
 .lq-card.lq-card-selected[data-platform] { border-color: var(--green); }
 .lq-card.lq-card-selected[data-platform]::before { background: var(--green); }
@@ -978,24 +978,24 @@ body.dark-mode .lq-card[data-platform] { border-color: color-mix(in srgb, var(--
 /* ── Settings → Subscriptions: cancel plan (V8) ──
    Confirmation modal + "Cancellation scheduled" chip. Theme tokens only;
    both buttons are equal-weight (no dark patterns). */
-.orv-cancel-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 10, 12, .55); animation: orvCancelFade .16s ease; }
-.orv-cancel-modal-card { width: 100%; max-width: 420px; background: var(--surface); color: var(--charcoal); border: 1px solid var(--border); border-radius: var(--orv-card-r, 16px); padding: 22px 22px 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
+.orv-cancel-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(23, 23, 37, .303); animation: orvCancelFade .16s ease; }
+.orv-cancel-modal-card { width: 100%; max-width: 420px; background: var(--surface); color: var(--charcoal); border: 1px solid var(--border); border-radius: var(--orv-card-r, 16px); padding: 22px 22px 18px; box-shadow: 0 24px 60px rgba(23, 23, 37, .154); }
 .orv-cancel-modal-title { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--charcoal); }
 .orv-cancel-modal-text { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--c2, var(--charcoal)); }
-.orv-cancel-modal-err { margin: -4px 0 14px; padding: 9px 11px; border-radius: 8px; font-size: 13px; line-height: 1.45; color: #B3261E; background: rgba(229, 57, 53, .08); border: 1px solid rgba(229, 57, 53, .25); }
+.orv-cancel-modal-err { margin: -4px 0 14px; padding: 9px 11px; border-radius: 8px; font-size: 13px; line-height: 1.45; color: #C43D4D; background: rgba(196, 61, 77, .08); border: 1px solid rgba(196, 61, 77, .25); }
 .orv-cancel-modal-btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 .orv-cancel-modal-btns .btn { min-width: 112px; min-height: 36px; }
 .orv-cancel-modal-btns .btn:disabled { opacity: .6; cursor: progress; }
-.orv-cancel-modal-btns .btn:focus-visible { outline: 2px solid var(--green, #B7FF2A); outline-offset: 2px; }
-body.dark-mode .orv-cancel-modal-card { background: #1C1C1F; border-color: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .92); }
-body.dark-mode .orv-cancel-modal-title { color: rgba(255, 255, 255, .95); }
-body.dark-mode .orv-cancel-modal-text { color: rgba(255, 255, 255, .72); }
-body.dark-mode .orv-cancel-modal-err { color: #FF8A80; background: rgba(255, 82, 82, .1); border-color: rgba(255, 82, 82, .3); }
+.orv-cancel-modal-btns .btn:focus-visible { outline: 2px solid var(--green, #7041C8); outline-offset: 2px; }
+body.dark-mode .orv-cancel-modal-card { background: #F2F2FA; border-color: rgba(23, 23, 37, .1); color: rgba(23, 23, 37, .92); }
+body.dark-mode .orv-cancel-modal-title { color: rgba(23, 23, 37, .95); }
+body.dark-mode .orv-cancel-modal-text { color: rgba(23, 23, 37, .72); }
+body.dark-mode .orv-cancel-modal-err { color: #C43D4D; background: rgba(196, 61, 77, .1); border-color: rgba(196, 61, 77, .3); }
 @keyframes orvCancelFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .orv-cancel-modal { animation: none; } }
 @media (max-width: 480px) { .orv-cancel-modal-btns .btn { flex: 1 1 0; } }
-.sub-cancel-chip { display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: #8A5300; background: rgba(255, 171, 0, .14); border: 1px solid rgba(255, 171, 0, .32); }
-body.dark-mode .sub-cancel-chip { color: #FFC857; background: rgba(255, 171, 0, .1); border-color: rgba(255, 171, 0, .28); }
+.sub-cancel-chip { display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: #8A5300; background: rgba(199, 119, 22, .14); border: 1px solid rgba(199, 119, 22, .32); }
+body.dark-mode .sub-cancel-chip { color: #A86210; background: rgba(199, 119, 22, .1); border-color: rgba(199, 119, 22, .28); }
 #planResumeBtn:disabled { opacity: .6; cursor: progress; }
 #planResumeBtn { padding: 4px 10px; min-height: 28px; font-size: 12px; }
 
@@ -1034,72 +1034,72 @@ body.dark-mode .sub-cancel-chip { color: #FFC857; background: rgba(255, 171, 0, 
 
 /* ── Settings → Subscription (V9) ──
    "Cancel plan" reads as a destructive subscription action: red text, not a
-   button, never the primary CTA. Light: #B42318 on the light modal (≥ 5.9:1);
-   dark: #FF7A6E on the #0E0E0E modal (≥ 7:1). The confirmation flow and the
+   button, never the primary CTA. Light: #C43D4D on the light modal (≥ 5.9:1);
+   dark: #C43D4D on the #FCFBFE modal (≥ 7:1). The confirmation flow and the
    Stripe cancel-at-period-end behaviour are unchanged. */
 /* Cancel plan: a clear red button (white text), same shape as the other
    settings buttons; the confirmation modal (_showCancelConfirm) is unchanged. */
 #planCancelBtn.sub-cancel-link, body.dark-mode #planCancelBtn.sub-cancel-link {
   display: inline-flex; align-items: center; justify-content: center;
-  background: #D92D20 !important; color: #fff !important; opacity: 1 !important;
-  border: 1px solid #D92D20; border-radius: 10px; padding: 9px 18px;
+  background: #C43D4D !important; color: #171725 !important; opacity: 1 !important;
+  border: 1px solid #C43D4D; border-radius: 10px; padding: 9px 18px;
   font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none;
   cursor: pointer; transition: background .15s ease, border-color .15s ease;
 }
-#planCancelBtn.sub-cancel-link:hover, body.dark-mode #planCancelBtn.sub-cancel-link:hover { background: #B42318 !important; border-color: #B42318; color: #fff !important; }
+#planCancelBtn.sub-cancel-link:hover, body.dark-mode #planCancelBtn.sub-cancel-link:hover { background: #C43D4D !important; border-color: #C43D4D; color: #171725 !important; }
 #planCancelBtn.sub-cancel-link:active, body.dark-mode #planCancelBtn.sub-cancel-link:active { background: #912018 !important; border-color: #912018; }
-#planCancelBtn.sub-cancel-link:focus-visible, body.dark-mode #planCancelBtn.sub-cancel-link:focus-visible { outline: 2px solid #FF7A6E; outline-offset: 2px; }
+#planCancelBtn.sub-cancel-link:focus-visible, body.dark-mode #planCancelBtn.sub-cancel-link:focus-visible { outline: 2px solid #C43D4D; outline-offset: 2px; }
 #planCancelBtn.sub-cancel-link:disabled { opacity: .6 !important; cursor: default; }
 
 /* ── Sidebar workflow progress (V9) ──
    orivenOps.js wfSync() marks steps before the current one .orv-wf-done,
    the current one .orv-wf-cur, and every segment up to the current step
    .orv-wf-seg (each step's ::before is the segment to the next step).
-   Lime #B6FF3B for the travelled path; size/weight also differ, so colour
+   Lime #7041C8 for the travelled path; size/weight also differ, so colour
    is not the only cue (done = solid dot, current = larger ringed dot,
    future = small faint dot; travelled line 2px, future line 1px faint).
    Visual only — nothing is gated. Hidden with the rest when the workflow
    setting is off (body.orv-wf-off, rules above). */
-.orv-sb .orv-ni[data-wf].orv-wf-done::after { opacity: 1; background: #B6FF3B; width: 6px; height: 6px; margin-top: -3px; left: -7.5px; transform: none; }
-.orv-sb .orv-ni[data-wf].orv-wf-cur::after { opacity: 1; background: #B6FF3B; width: 8px; height: 8px; margin-top: -4px; left: -8.5px; transform: none; box-shadow: 0 0 0 3px rgba(182, 255, 59, .22); }
-.orv-sb .orv-ni[data-wf].orv-wf-seg:not([data-wf-last])::before { opacity: 1; background: #B6FF3B; width: 2px; left: -5.5px; }
-.orv-sb .orv-ni[data-wf].orv-wf-done .orv-wf, .orv-sb .orv-ni[data-wf].orv-wf-cur .orv-wf { color: #B6FF3B; opacity: 1; }
+.orv-sb .orv-ni[data-wf].orv-wf-done::after { opacity: 1; background: #7041C8; width: 6px; height: 6px; margin-top: -3px; left: -7.5px; transform: none; }
+.orv-sb .orv-ni[data-wf].orv-wf-cur::after { opacity: 1; background: #7041C8; width: 8px; height: 8px; margin-top: -4px; left: -8.5px; transform: none; box-shadow: 0 0 0 3px rgba(112, 65, 200, .22); }
+.orv-sb .orv-ni[data-wf].orv-wf-seg:not([data-wf-last])::before { opacity: 1; background: #7041C8; width: 2px; left: -5.5px; }
+.orv-sb .orv-ni[data-wf].orv-wf-done .orv-wf, .orv-sb .orv-ni[data-wf].orv-wf-cur .orv-wf { color: #7041C8; opacity: 1; }
 .orv-sb .orv-ni[data-wf].orv-wf-cur .orv-wf { color: inherit; }
 body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-done::after,
-body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-cur::after { box-shadow: 0 0 0 1px rgba(60, 90, 0, .55); }
-body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-cur::after { box-shadow: 0 0 0 1px rgba(60, 90, 0, .55), 0 0 0 4px rgba(182, 255, 59, .3); }
-body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-seg:not([data-wf-last])::before { background: #9AD92B; }
-body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-done .orv-wf { color: #3F6212; }
+body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-cur::after { box-shadow: 0 0 0 1px rgba(198, 190, 225, .55); }
+body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-cur::after { box-shadow: 0 0 0 1px rgba(198, 190, 225, .55), 0 0 0 4px rgba(112, 65, 200, .3); }
+body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-seg:not([data-wf-last])::before { background: #7041C8; }
+body:not(.dark-mode) .orv-sb .orv-ni[data-wf].orv-wf-done .orv-wf { color: #BAB2D5; }
 /* Mobile drawer: the step number turns lime and done steps get a check. */
-.orv-mob-drawer .orv-ni[data-wf].orv-wf-done .orv-wf, .orv-mob-drawer .orv-ni[data-wf].orv-wf-cur .orv-wf { opacity: 1; color: #B6FF3B; }
+.orv-mob-drawer .orv-ni[data-wf].orv-wf-done .orv-wf, .orv-mob-drawer .orv-ni[data-wf].orv-wf-cur .orv-wf { opacity: 1; color: #7041C8; }
 .orv-mob-drawer .orv-ni[data-wf].orv-wf-done .orv-wf::before { content: '✓ '; }
-body:not(.dark-mode) .orv-mob-drawer .orv-ni[data-wf].orv-wf-done .orv-wf, body:not(.dark-mode) .orv-mob-drawer .orv-ni[data-wf].orv-wf-cur .orv-wf { color: #3F6212; }
+body:not(.dark-mode) .orv-mob-drawer .orv-ni[data-wf].orv-wf-done .orv-wf, body:not(.dark-mode) .orv-mob-drawer .orv-ni[data-wf].orv-wf-cur .orv-wf { color: #BAB2D5; }
 @media (prefers-reduced-motion: reduce) { .orv-sb .orv-ni[data-wf]::before { transition: none; } }
 
 /* Ad Platforms: a page destination, active while the Platforms page is open. */
 .orv-sb .orv-launcher-btn.orv-active .orv-launcher-dots i { opacity: 1; }
 .orv-mob-drawer-bottom .orv-launcher-dots { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
 .biz-conn-title { margin: 0 0 6px; font-size: var(--orv-title-size, 26px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; color: var(--charcoal); }
-body.dark-mode .biz-conn-title { color: #fff; }
+body.dark-mode .biz-conn-title { color: #171725; }
 .con-card-top { position: relative; }
 .con-card-open { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: auto; margin-right: 8px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: color .15s ease, border-color .15s ease, transform .15s ease; }
 .con-card-open:hover { color: var(--charcoal); border-color: color-mix(in srgb, var(--green) 45%, var(--border)); transform: translate(1px, -1px); }
 .con-card-open:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-body.dark-mode .con-card-open { border-color: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .6); }
-body.dark-mode .con-card-open:hover { color: #fff; }
+body.dark-mode .con-card-open { border-color: rgba(23, 23, 37, .12); color: rgba(23, 23, 37, .78); }
+body.dark-mode .con-card-open:hover { color: #171725; }
 .con-card-status-unknown { opacity: .75; }
 @media (prefers-reduced-motion: reduce) { .con-card-open:hover { transform: none; } }
 
 /* ── Business context: real per-platform status (_bicPlatStrip). ── */
 /* Advertising: real per-platform status on the card itself. */
-.bic-card-plats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: rgba(242, 242, 238, .78); }
+.bic-card-plats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: rgba(23, 23, 37, .78); }
 .bic-plat-chip { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .bic-plat-chip i { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.bic-plat-on i { background: #34D399; }
-.bic-plat-off i { border: 1.5px solid rgba(242, 242, 238, .45); }
-.bic-plat-off { color: rgba(242, 242, 238, .55); }
-.bic-plat-unknown i { border: 1.5px dashed rgba(242, 242, 238, .4); }
-.bic-plat-unknown { color: rgba(242, 242, 238, .5); }
+.bic-plat-on i { background: #269B62; }
+.bic-plat-off i { border: 1.5px solid rgba(23, 23, 37, .45); }
+.bic-plat-off { color: rgba(23, 23, 37, .75); }
+.bic-plat-unknown i { border: 1.5px dashed rgba(23, 23, 37, .4); }
+.bic-plat-unknown { color: rgba(23, 23, 37, .73); }
 .bic-plat-status.bic-plat-unknown { opacity: .7; }
 /* ── Plan entitlements (V10) ──
    Premium surfaces only for plans that include them (orivenOps.js
@@ -1110,14 +1110,14 @@ body.orv-no-notif .smd-ni[data-smd="notifications"], body.orv-no-notif #smdp-not
 /* Locked workflow steps (Free: Research, Autopilot) stay visible and readable,
    with a lock badge — never only a colour change. */
 .orv-ni.orv-locked { position: relative; }
-.orv-ni .orv-lock { position: absolute; right: 4px; bottom: 4px; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #2A2B27; color: #E8E8E2; box-shadow: 0 0 0 1.5px #0A0A0A; pointer-events: none; }
+.orv-ni .orv-lock { position: absolute; right: 4px; bottom: 4px; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #E6E5ED; color: #171725; box-shadow: 0 0 0 1.5px #FCFBFE; pointer-events: none; }
 .orv-mob-drawer .orv-ni .orv-lock { position: static; width: auto; height: auto; padding: 2px 7px; margin-left: 8px; border-radius: 999px; box-shadow: none; font-size: 10.5px; }
 .orv-mob-drawer .orv-ni .orv-lock::after { content: 'Starter'; margin-left: 4px; font-weight: 600; letter-spacing: .01em; }
 /* In-page upgrade state (replaces the page's tools on Free). */
 body:not(.orv-tour-preview) .page.orv-gated > :not(.orv-gate) { display: none !important; }
 .page.orv-gated { display: none; }
 body:not(.orv-tour-preview) .page.orv-gated.active { display: flex !important; flex-direction: column; justify-content: center; min-height: 100%; }
-/* Discover OrivenAI tour (js/tour.js): while the tour is open the page's real
+/* Discover CHAMO tour (js/tour.js): while the tour is open the page's real
    interface is shown instead of the upgrade card — a look only. The app is
    inert under the tour (no clicks, no keyboard focus) and the server checks
    the plan on every Research / Autopilot request, so nothing becomes usable.
@@ -1125,18 +1125,18 @@ body:not(.orv-tour-preview) .page.orv-gated.active { display: flex !important; f
 body.orv-tour-preview .page.orv-gated > .orv-gate { display: none !important; }
 body.orv-tour-preview .page.orv-gated.active { display: block; }
 .orv-gate { width: 100%; padding: clamp(24px, 6vh, 72px) 16px; box-sizing: border-box; display: flex; justify-content: center; }
-.orv-gate-card { width: 100%; max-width: 560px; padding: 28px 28px 24px; border-radius: var(--orv-card-r, 16px); border: 1px solid rgba(255, 255, 255, .09); background: linear-gradient(160deg, rgba(182, 255, 59, .06), rgba(255, 255, 255, .015) 60%); color: #F2F2EE; }
+.orv-gate-card { width: 100%; max-width: 560px; padding: 28px 28px 24px; border-radius: var(--orv-card-r, 16px); border: 1px solid rgba(23, 23, 37, .09); background: linear-gradient(160deg, rgba(112, 65, 200, .06), rgba(23, 23, 37, .015) 60%); color: #171725; }
 .orv-gate-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.orv-gate-step { color: #B6FF3B; }
-.orv-gate-lock { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .07); color: #E8E8E2; letter-spacing: .04em; }
-.orv-gate-title { margin: 0 0 8px; font-size: var(--orv-title-size, 26px); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; color: #fff; }
-.orv-gate-lead { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: rgba(242, 242, 238, .86); }
-.orv-gate-text { margin: 0 0 20px; font-size: 13.5px; line-height: 1.55; color: rgba(242, 242, 238, .7); }
+.orv-gate-step { color: #7041C8; }
+.orv-gate-lock { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: rgba(23, 23, 37, .07); color: #171725; letter-spacing: .04em; }
+.orv-gate-title { margin: 0 0 8px; font-size: var(--orv-title-size, 26px); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; color: #171725; }
+.orv-gate-lead { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: rgba(23, 23, 37, .86); }
+.orv-gate-text { margin: 0 0 20px; font-size: 13.5px; line-height: 1.55; color: rgba(23, 23, 37, .7); }
 .orv-gate-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
-.orv-gate-btn { min-height: 40px; padding: 0 18px; border-radius: 10px; border: 0; background: #B6FF3B; color: #0A0A0A; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.orv-gate-btn:hover { background: #C8FF6A; }
-.orv-gate-btn:focus-visible { outline: 2px solid #B6FF3B; outline-offset: 3px; }
-.orv-gate-price { font-size: 12.5px; color: rgba(242, 242, 238, .62); font-variant-numeric: tabular-nums; }
+.orv-gate-btn { min-height: 40px; padding: 0 18px; border-radius: 10px; border: 0; background: #7041C8; color: #FCFBFE; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.orv-gate-btn:hover { background: #7041C8; }
+.orv-gate-btn:focus-visible { outline: 2px solid #7041C8; outline-offset: 3px; }
+.orv-gate-price { font-size: 12.5px; color: rgba(23, 23, 37, .78); font-variant-numeric: tabular-nums; }
 /* Settings plan cards: shared feature notes and excluded items. */
 .sub-pcard-note { display: block; font-size: 10.5px; line-height: 1.35; opacity: .75; margin-top: 1px; }
 .sub-pcard-feats li.sub-pcard-feat-off { opacity: .62; text-decoration: line-through; text-decoration-thickness: 1px; }
@@ -1145,24 +1145,24 @@ body.orv-tour-preview .page.orv-gated.active { display: block; }
 /* Settings → Plan: the account's current period plan, "Extend with …" for the
    others, and the "Cancel plan" action in Your access (js/settings.js). */
 .sub-pcard-current { box-shadow: inset 0 0 0 1px var(--green); }
-.sub-pcard-badge-current { color: var(--green-deep, #2F6B00); }
+.sub-pcard-badge-current { color: var(--green-deep, #B3ABCE); }
 body.dark-mode .sub-pcard-badge-current { color: var(--green); }
 .sub-pcard-btn.sub-pcard-btn-current, .sub-pcard-btn.sub-pcard-btn-current:disabled { opacity: 1; background: transparent; border-color: var(--green); color: var(--charcoal); font-weight: 600; cursor: default; }
-body.dark-mode .sub-pcard-btn.sub-pcard-btn-current { color: #fff; }
+body.dark-mode .sub-pcard-btn.sub-pcard-btn-current { color: #171725; }
 .sub-plans-lead { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 640px; }
 .sub-access-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.sub-cancel-btn { border-color: color-mix(in srgb, #D92D20 45%, var(--border)) !important; color: #B42318 !important; }
-.sub-cancel-btn:hover { background: color-mix(in srgb, #D92D20 8%, transparent) !important; }
-body.dark-mode .sub-cancel-btn { color: #FF8A80 !important; }
+.sub-cancel-btn { border-color: color-mix(in srgb, #C43D4D 45%, var(--border)) !important; color: #C43D4D !important; }
+.sub-cancel-btn:hover { background: color-mix(in srgb, #C43D4D 8%, transparent) !important; }
+body.dark-mode .sub-cancel-btn { color: #C43D4D !important; }
 .orv-cancel-modal-text p { margin: 0 0 10px; }
 .orv-cancel-modal-text p:last-child { margin-bottom: 0; }
 .orv-cancel-modal-text a { color: inherit; text-decoration: underline; }
 .orv-cancel-modal-btns a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 
-/* Launch empty state: readable in dark mode (the title resolved to 50% white
+/* Launch empty state: readable in dark mode (the title resolved to 50% #171725
    and read as disabled). */
-body.dark-mode .camp-hub-empty-title { color: rgba(255, 255, 255, .94) !important; }
-body.dark-mode .camp-hub-empty-sub { color: rgba(255, 255, 255, .62) !important; }
+body.dark-mode .camp-hub-empty-title { color: rgba(23, 23, 37, .94) !important; }
+body.dark-mode .camp-hub-empty-sub { color: rgba(23, 23, 37, .78) !important; }
 
 /* Modals above the app chrome. .mbk was z-index 900 while the sidebar is
    9200, so Settings and the other modals opened UNDER the sidebar (their left
