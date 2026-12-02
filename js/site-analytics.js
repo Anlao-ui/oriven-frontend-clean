@@ -67,9 +67,46 @@
     lastPath = path; lastAt = now;
   }
 
+  // Funnel steps on the site (Get started, Demo, Pricing, product tabs,
+  // assistants): only with statistics allowed. Stored first-party
+  // (POST /api/events, allowlisted names and props, no personal data) under
+  // the tab's activation session id, so a later sign-up links them to the
+  // account (js/tracking.js); also handed to Google Tag Manager's dataLayer,
+  // which only loads with consent (js/consent.js).
+  function sessionId() {
+    var id = null;
+    try { id = localStorage.getItem('session_id'); } catch (_) {}
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'sess-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+      try { localStorage.setItem('session_id', id); } catch (_) {}
+    }
+    return id;
+  }
+  function funnel(name, props) {
+    if (!allowed()) return;
+    var p = {}; Object.keys(props || {}).forEach(function (k) { if (props[k] != null) p[k] = cut(String(props[k]), 60); });
+    p.from = cut(location.pathname, 60);
+    try { fetch(API + '/api/events', { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: name, sessionId: sessionId(), props: p }) }).catch(function () {}); } catch (_) {}
+    try { if (window.dataLayer && window.dataLayer.push) window.dataLayer.push(Object.assign({ event: name }, p)); } catch (_) {}
+  }
+  var lastFeature = '';
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a, button, [role="tab"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (a.closest('#top, .ik-hero') && /^\/signup(\?|$)/.test(href)) funnel('hero_get_started_click', { target: 'hero' });
+    else if (/^\/signup(\?|$)/.test(href) && a.closest('.lp-nav, .lp-mobile-menu, .lp-mm')) funnel('hero_get_started_click', { target: 'nav' });
+    if (/^\/demo(\?|#|$)/.test(href) || a.hasAttribute('data-orv-demo')) funnel('demo_click', { target: a.closest('nav, .lp-nav') ? 'nav' : 'page' });
+    if (/^\/pricing(\?|#|$)/.test(href)) funnel('pricing_click', { target: a.closest('nav, .lp-nav') ? 'nav' : 'page' });
+    var tab = a.closest('#inside [role="tab"], #features [data-feature], .ik-feat');
+    if (tab) { var key = cut(tab.getAttribute('data-ik-tab') || tab.getAttribute('data-feature') || tab.textContent.trim(), 40); if (key && key !== lastFeature) { lastFeature = key; funnel('feature_interaction', { target: key }); } }
+    if (a.closest('#agents')) funnel('agent_section_interaction', { target: cut(a.getAttribute('data-agent') || a.getAttribute('data-ik-agent') || a.textContent.trim(), 40) });
+  }, true);
+
   window.orvSiteAnalytics = {
     pageview: pageview,
-    signupStarted: function () { send('signup_started', '/signup'); },
+    funnel: funnel,
+    signupStarted: function () { send('signup_started', '/signup'); funnel('signup_started'); },
     // Attribution sent with signup requests (sanitized and classified on the server).
     attribution: function () { return allowed() ? (firstTouch() || undefined) : { optOut: true }; },
   };

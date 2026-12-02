@@ -80,10 +80,10 @@ async function main() {
       landingCss: !!document.querySelector('#view-landing link[href="/css/landing.css"]'), oldLanding: !!document.getElementById('ov-system') || !!document.getElementById('ov-pillars'),
     };
   });
-  check('sections in the approved order (2026-11 final): hero, problem, assistant, workspace (seven blocks), inside (the six tutorials), how, plan, integrations, trust, FAQ, final CTA (+ header, footer); no standalone tutorials section', JSON.stringify(st.order) === JSON.stringify(['top', 'problem', 'agents', 'workspace', 'inside', 'how', 'plan', 'integrations', 'trust', 'faq', 'start']) && st.footer && st.header, st.order);
-  check('no pricing section on the landing page (no plan grid, no pricing block, no prices); /pricing still linked', !st.pricing.grid && st.pricing.sections === 0 && !st.pricing.perMonth && st.pricing.link, st.pricing);
-  check('FAQ present (11 questions, incl. "What if OrivenAI isn’t right for me?")', st.faq === 11, st.faq);
-  check('exactly one H1: "Your new ad workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'Your new ad workspace.', st.h1);
+  check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'trust', 'problem', 'workspace', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
+  check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
+  check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if OrivenAI isn’t right for me?")', st.faq === 13, st.faq);
+  check('exactly one H1: "All your advertising. One workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your advertising. One workspace.', st.h1);
   check('six assistants with their specialisations', st.agents.join('|') === 'Scout:Research & Insights|Vector:Strategy & Direction|Nova:Creative & Content|Momentum:Growth & Execution|Metric:Performance & Optimisation|Flux:Automation & Systems', st.agents);
   check('every Start CTA goes to /signup; Log in goes to /login', st.signup.length >= 3 && st.signup.every((h) => h === '/signup') && st.login.length >= 1 && st.login.every((h) => h === '/login'), st);
   check('header: no Agents link (desktop or mobile); logo, Pricing, Log in and Get started kept (paid-only: no "Start free")', st.navAgents === 0 && st.navLogo && st.navPricing && /Log in/.test(st.navLogin) && /Get started/.test(st.navCta) && !/free/i.test(st.navCta), [st.navAgents, st.navCta, st.navLogin]);
@@ -106,7 +106,7 @@ async function main() {
     };
   });
   check('no team / collaboration / section-ownership wording anywhere on the page', pos.banned.length === 0, pos.banned);
-  check('assistant heading: "An assistant inside your workspace." (the assistant supports the workspace; it is not the product)', pos.selectorH2 === 'An assistant inside your workspace.', pos.selectorH2);
+  check('assistant heading: "Meet your AI assistants." (the assistants support the workspace; they are not the product)', pos.selectorH2 === 'Meet your AI assistants.', pos.selectorH2);
   check('the page says one assistant stays with you everywhere and can guide you through all of OrivenAI', pos.one && pos.faqOne);
   check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, a labelled illustrative multi-turn example', pos.perAgent.length === 6 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h)) && p.chatLabel && p.turns === 4), pos.perAgent);
   check('workflow and hero ring carry no per-assistant colours (Volt only)', pos.stepsAgent === 0 && pos.heroRingAgent === 0, pos);
@@ -226,7 +226,7 @@ async function main() {
   console.log('── D. Header + dot field ──');
   await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(300);
   const nav = await page.evaluate(() => { const a = document.querySelector('.ik-hero .ik-btn--ghost'); return { text: a && a.textContent.trim(), href: a && a.getAttribute('href') }; });
-  check('hero secondary action "View live demo" links to /demo', nav.text === 'View live demo' && nav.href === '/demo', nav);
+  check('hero secondary action "See the live demo" links to /demo', nav.text === 'See the live demo' && nav.href === '/demo', nav);
   // (as before: start from the workspace section, so the bands below have drawn once)
   await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTo({ top: document.getElementById('workspace').offsetTop, behavior: 'smooth' }); }); await page.waitForTimeout(1800);
   // Pointer displacement, measured on the problem band (no waves, so it is deterministic once
@@ -294,7 +294,7 @@ async function main() {
   ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } }); page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'load' });
   const nj = await page.evaluate(() => { const v = document.getElementById('view-landing'); const h = document.querySelector('h1'); return { visible: getComputedStyle(v).display !== 'none' && h.getBoundingClientRect().height > 0, agents: [...document.querySelectorAll('.ik-agent')].filter((a) => a.getBoundingClientRect().height > 0).length, faq: document.querySelectorAll('#faq details').length, cta: (document.querySelector('.ik-hero a.ik-btn--primary') || {}).getAttribute && document.querySelector('.ik-hero a.ik-btn--primary').getAttribute('href') }; });
-  check('no JavaScript: homepage content visible, all six agents readable, FAQ present, CTA is a real link', nj.visible && nj.agents === 6 && nj.faq === 11 && nj.cta === '/signup', nj);
+  check('no JavaScript: homepage content visible, all six agents readable, FAQ present, CTA is a real link', nj.visible && nj.agents === 6 && nj.faq === 13 && nj.cta === '/signup', nj);
   await ctx.close();
 
   ({ ctx, page, errors } = await open({ ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } }));

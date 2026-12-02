@@ -38,6 +38,9 @@
   function currency() { var c = S.conn || {}, ps = connected(); return (ps.length && c[ps[0]].currency) || 'EUR'; }
   function load(force) {
     var A = window.orvAnalytics; if (!A) return;
+    loadSetup();
+    // Funnel: the Dashboard was opened (once per tab; signed-in only, see js/tracking.js).
+    try { if (!window.ORV_DEMO && !sessionStorage.getItem('orv_dash_opened') && typeof trackEvent === 'function' && typeof _currentUser !== 'undefined' && _currentUser) { sessionStorage.setItem('orv_dash_opened', '1'); trackEvent('dashboard_opened', null, { source: 'app' }); } } catch (_) {}
     if (!force && S.data && Date.now() - S.loadedAt < 60000) { paint(); return; }
     var g = ++S.gen; S.loadedAt = Date.now(); S.data = null; paint();
     A.connections().then(function (conn) {
@@ -105,11 +108,55 @@
     // js/appNav.js orvAppNavFirstName). Never the workspace/business name, never the email.
     var name = firstName();
     // No period control on the Dashboard: it always shows the last 30 days (the cards say what they compare with).
-    var head = '<header class="dsh-head"><div><h1 data-dsh-greeting>' + esc(greeting() + (name ? ', ' + name : '') + '.') + '</h1><p>' + esc(T('sub')) + '</p></div></header>';
+    var head = '<header class="dsh-head"><div><h1 data-dsh-greeting>' + esc(greeting() + (name ? ', ' + name : '') + '.') + '</h1><p>' + esc(T('sub')) + '</p></div>' + setupCard() + '</header>';
     r.innerHTML = head + '<div class="dsh-row1">' + perfCard() + '<div class="dsh-side">' + attentionCard() + platformsCard() + '</div></div>' +
       '<div class="dsh-row2">' + campsCard() + recsCard() + autoCard() + '</div>';
     if (A.bindCharts) A.bindCharts(r);
   }
+  // ── Complete your OrivenAI setup ─────────────────────────────────
+  // Real data only: each step is done (true), not done (false) or not known
+  // yet (null, never shown as done). Hidden once everything is done, or when
+  // the person closes it (per account, this browser).
+  function setupKey() { try { return 'orv_setup_hidden:' + ((typeof _currentUser !== 'undefined' && _currentUser && _currentUser.id) || ''); } catch (_) { return 'orv_setup_hidden:'; } }
+  function setupSteps() {
+    var OW = window.orvWorkspace, camp = null;
+    if (OW && OW.campaigns && OW.campaigns.settled) { var n = OW.campaigns.counts(); camp = (n.total || 0) + (n.live || 0) > 0; }
+    var ag = window.orvAgent;
+    return [
+      { key: 'plan', done: S.planReady, label: 'Review plan', go: 'plan' },
+      { key: 'assistant', done: ag && ag.current() ? ag.isChosen() : null, label: 'Choose assistant', go: 'assistant' },
+      { key: 'connect', done: S.conn ? connected().length > 0 : null, label: 'Connect ad account', go: 'platforms' },
+      { key: 'campaign', done: camp, label: 'Create first ad', go: 'create' },
+    ];
+  }
+  function setupCard() {
+    if (window.ORV_DEMO) return '';
+    try { if (localStorage.getItem(setupKey())) return ''; } catch (_) {}
+    var steps = setupSteps(), done = steps.filter(function (x) { return x.done === true; }).length;
+    if (done === steps.length) return '';
+    return '<aside class="dsh-setup" aria-labelledby="dshSetupH"><div class="dsh-setup__h"><h2 id="dshSetupH">Complete your OrivenAI setup</h2>' +
+      '<span class="dsh-setup__n">' + done + ' of ' + steps.length + ' done</span>' +
+      '<button type="button" class="dsh-setup__x" data-dsh-setup-hide aria-label="Hide setup checklist">Hide</button></div>' +
+      '<ol class="dsh-setup__l">' + steps.map(function (x) {
+        var st = x.done === true ? 'is-done' : x.done === false ? 'is-todo' : 'is-unknown';
+        var inner = '<span class="dsh-setup__m" aria-hidden="true"></span><span>' + esc(x.label) + '</span><span class="dsh-setup__s">' + (x.done === true ? 'Done' : x.done === null ? 'Checking…' : 'Start') + '</span>';
+        return '<li class="' + st + '">' + (x.done === false ? '<button type="button" data-dsh-setup="' + x.go + '">' + inner + '</button>' : '<div>' + inner + '</div>') + '</li>';
+      }).join('') + '</ol></aside>';
+  }
+  function setupGo(k) {
+    if (k === 'plan' && window.orvPlanPages) return window.orvPlanPages.open('plan');
+    if (k === 'assistant' && typeof window.openSettingsModal === 'function') { window.openSettingsModal(); var b = document.querySelector('.smd-ni[data-smd="assistant"]'); if (b) b.click(); return; }
+    if (k === 'platforms' && typeof window._orvOpenPlatforms === 'function') return window._orvOpenPlatforms();
+    if (k === 'create' && typeof window._orvNav === 'function') return window._orvNav('create', 'page-create');
+  }
+  function loadSetup() {
+    if (S.planAsked || typeof apiFetch !== 'function' || window.ORV_DEMO) return;
+    S.planAsked = true;
+    apiFetch('/api/onboarding/plan').then(function (r) {
+      S.planReady = r && r.ok && r.data ? r.data.status === 'ready' : null; paint();
+    }).catch(function () { S.planReady = null; });
+  }
+
   function perfCard() {
     var A = window.orvAnalytics;
     if (S.conn && !connected().length) return '<section class="dsh-card dsh-perf"><div class="dsh-card__h"><h2>' + esc(T('perf')) + '</h2></div><div class="dsh-empty"><p>' + esc(T('connectFirst')) + '</p><button type="button" class="dsh-btn dsh-btn--primary" data-dsh="connect">' + esc(T('connect')) + '</button></div></section>';
@@ -194,6 +241,11 @@
 
   // ── Events ─────────────────────────────────────────────────────
   function onClick(e) {
+    var st = e.target.closest('[data-dsh-setup], [data-dsh-setup-hide]');
+    if (st) {
+      if (st.hasAttribute('data-dsh-setup-hide')) { try { localStorage.setItem(setupKey(), '1'); } catch (_) {} paint(); return; }
+      setupGo(st.getAttribute('data-dsh-setup')); return;
+    }
     var b = e.target.closest('[data-dsh], [data-dsh-metric]'); if (!b) return;
     if (b.hasAttribute('data-dsh-metric')) { S.metric = b.getAttribute('data-dsh-metric'); paint(); return; }
     var a = b.getAttribute('data-dsh');

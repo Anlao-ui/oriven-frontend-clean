@@ -7,7 +7,7 @@
 // Answers are HTML (links allowed) and must describe the product as it is
 // today: the six sections (Overview, Campaigns, Creative Studio, Analytics,
 // Research, Autopilot — the app's sidebar, js/appNav.js), plans from js/plans.js / tools/seo/facts.js,
-// and the assistant choice as "being introduced in stages".
+// and the assistant: chosen during setup (recommended from the answers), switchable in Settings.
 // After editing: node tools/seo/faq-sync.js, then the prerender
 // (node tools/seo/prerender.js). `node tools/seo/faq-sync.js --check`
 // exits 1 when index.html is out of sync with this file.
@@ -20,9 +20,11 @@ const n = (x) => x.toLocaleString('en-US');
 const INTRO = require('../../js/plans.js').orvIntroOffer();
 const core = [
   ['What is OrivenAI?', 'OrivenAI is one connected workspace for your advertising, in six sections: Overview for your dashboard, AI plans and tasks, and what needs your attention; Campaigns to check and launch campaigns and try budgets first; Creative Studio to make and test ads; Analytics to follow results across your platforms; Research for audience and competitive research; and Autopilot for schedules and rules that act within your limits.'],
+  ['Who is OrivenAI for?', 'For people who run paid advertising themselves: small businesses and online stores, freelance performance marketers and small marketing teams. You don’t need marketing experience; each section guides you through its part. One account is one workspace.'],
+  ['How does the marketing plan work?', 'During setup you answer questions about your business, audience, offer, goals, budget and time. OrivenAI then writes a short first version of your plan for free, so you can see what it makes of your business, with what it assumed and what is still missing listed separately. After you choose a plan, it writes your full marketing plan for that period: priorities, the ad platforms that fit your budget and time, and weekly tasks that open the tool each one is done in. It works only from your answers (and your website, if you add it) and never invents competitors or figures.'],
   ['What is an OrivenAI assistant?', 'An assistant is the AI personality you work with in OrivenAI. There are six, each with its own specialisation, tone and character. Whichever one you choose can help you across the whole platform, not just in its specialist area. Choosing your assistant is being introduced in stages.'],
   ['Do I use all six assistants at once?', 'No. You choose one assistant, and it stays with you as you move between research, planning, creating, launching and following results. The other five are simply different styles you could pick instead.'],
-  ['Can I switch assistants?', 'Choosing an assistant is being introduced in stages, so there is nothing to switch yet. Until then, <a href="/#agents">meet all six</a> to see which style fits you best: each one can help with the whole platform, and they differ in where they are strongest and how they talk to you.'],
+  ['Can I switch assistants?', 'Yes. You choose one assistant during setup, and OrivenAI recommends one based on your answers. You can switch any time in Settings → Your assistant; your work and conversations stay in your account. <a href="/#agents">Meet all six</a> to see which style fits you best.'],
   ['Do I need marketing experience?', 'No. You start from your business profile, and each section guides you through its part: researching your market, making ads, launching campaigns and following the results. Experienced advertisers keep full manual control over every campaign.'],
   ['Which advertising platforms are supported?', 'Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads. Every integration uses OAuth: you never share your passwords with OrivenAI, and we never store your credentials.'],
   ['Can OrivenAI launch campaigns automatically?', 'Only the way you set it up. Campaigns you publish from Campaign Studio are created paused, so you decide when they start. Autopilot acts only on schedules and rules you explicitly switch on, and each rule either notifies you, asks for your approval or acts within the limits you set.'],

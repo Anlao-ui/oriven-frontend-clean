@@ -99,7 +99,7 @@ const server = app.listen(PORT, async () => {
       path: location.pathname, shown: getComputedStyle(document.getElementById('view-signup')).display !== 'none',
       canvases: document.querySelectorAll('canvas.ik-field--auth').length, inLoop: window.IkDotField.fields.filter((f) => /ik-field--auth/.test(f.c.className)).length,
       vis: window.IkDotField.fields.filter((f) => /ik-field--auth/.test(f.c.className)).map((f) => (f.c.closest('#view-signup') ? 'signup' : 'login') + ':' + f.visible),
-      hit: (function () { const el = document.getElementById('auPassConfirmSignup'), r = el.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el; })(),
+      hit: (function () { const el = document.getElementById('auPassSignup'), r = el.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el; })(),
       opt: (function () { const el = document.getElementById('auOptInSignup'), r = el.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el; })(),
       drawn: !!document.querySelector('#view-signup canvas.ik-field--auth.is-on'),
     }));

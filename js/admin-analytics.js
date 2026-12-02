@@ -152,7 +152,18 @@
 
     // Re-rendering replaces the controls; keep keyboard focus on the one in use.
     var a = document.activeElement, keep = a && root.contains(a) ? (a.getAttribute('data-days') ? 'button[data-days="' + a.getAttribute('data-days') + '"]' : a.name ? '#adCustom [name="' + a.name + '"]' : a.type === 'submit' ? '#adCustom button' : null) : null;
-    root.innerHTML = top + funnel + site + regs + acti + subs + system;
+    // The onboarding journey (2026-12 events): same cohort, each step from the server's own events.
+    var jr = d.journey, journey = '';
+    if (jr && jr.steps) {
+      var j0 = jr.steps[0].value || 0, sc = jr.site || {};
+      journey = '<div class="ad-section"><h2>Onboarding journey <span class="ad-pill">Cohort: signups in this range</span></h2><div class="ad-card"><div class="ad-funnel">' +
+        jr.steps.map(function (st, i) {
+          var prev = i ? jr.steps[i - 1].value : null, r = i && prev ? Math.round(st.value / prev * 1000) / 10 : null;
+          return '<div class="ad-fstep"><div class="lbl">' + esc(st.label) + '</div><div class="ad-fbar"><div style="width:' + (j0 ? Math.max(1, Math.round(st.value / j0 * 100)) : 0) + '%"></div></div><div class="ad-fval"><b>' + fmt(st.value) + '</b><small>' + (r == null ? '' : r + '% of previous step') + '</small></div></div>';
+        }).join('') +
+        '</div><div class="ad-note">Recorded since the December 2026 release; accounts from before have no journey events. Website clicks in this range (visitors who allowed statistics): Get started ' + fmt(sc.hero_get_started_click || 0) + ' · Demo ' + fmt(sc.demo_click || 0) + ' · Pricing ' + fmt(sc.pricing_click || 0) + ' · Product tabs ' + fmt(sc.feature_interaction || 0) + ' · Assistants ' + fmt(sc.agent_section_interaction || 0) + ' · Sign-up attempts ' + fmt(sc.signup_started || 0) + ' · Rejected sign-ups ' + fmt(sc.signup_failed || 0) + '.</div></div></div>';
+    }
+    root.innerHTML = top + funnel + journey + site + regs + acti + subs + system;
     root.classList.toggle('ad-loading', !!state.loading);
     root.setAttribute('aria-busy', state.loading ? 'true' : 'false');
     if (keep) { var el = root.querySelector(keep); if (el) el.focus(); }

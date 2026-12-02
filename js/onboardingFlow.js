@@ -97,6 +97,7 @@
     { id: 'marketing', t: 4 }, { id: 'marketing-challenge', t: 4 }, { id: 'marketing-paid', t: 4 },
     { id: 'budget', t: 5 }, { id: 'budget-capacity', t: 5 },
     { id: 'quote2' },
+    { id: 'preview' },
     { id: 'assistant', t: 6 },
     { id: 'paywall' }, { id: 'done' },
   ];
@@ -117,6 +118,29 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || S.el).querySelectorAll(sel)); }
   function sec(name) { return S.answers[name] || (S.answers[name] = {}); }
   function track(name, props) { if (typeof trackEvent === 'function') trackEvent(name, null, props); }
+  // The first name, asked on the welcome screen when sign-up didn't have one.
+  function needsName() { try { var u = typeof _currentUser !== 'undefined' ? _currentUser : null; return !!u && !((u.user_metadata || {}).first_name || '').trim(); } catch (_) { return false; } }
+  function saveName() {
+    var inp = $('#onx-firstname'), v = inp ? inp.value.trim() : '';
+    if (!v) return;
+    api('/api/profile/name', 'PUT', { firstName: v.slice(0, 80) });
+    try { if (_currentUser) { _currentUser.user_metadata = Object.assign({}, _currentUser.user_metadata || {}, { first_name: v.slice(0, 80) }); } } catch (_) {}
+  }
+  // The server's recommendation (rules on the answers, services/onboardingFlow.js recommendAgent).
+  function recommended() { return (S.pv && S.pv.recommended) || (S.session && S.session.preview && S.session.preview.recommended) || null; }
+  // The free first version of the plan (POST /api/onboarding/preview): one real AI call.
+  function makePreview(regenerate) {
+    if (S.pvBusy) return;
+    S.pvBusy = true; S.pvError = null;
+    if (S.step === 'preview') go('preview', { noSave: true });
+    flush().then(function () { return api('/api/onboarding/preview', 'POST', regenerate ? { regenerate: true } : {}); }).then(function (r) {
+      S.pvBusy = false;
+      if (r.ok && r.data && r.data.preview) { S.pv = r.data.preview; if (S.session) S.session.preview = S.pv; }
+      else if (r.data && r.data.code === 'ANSWERS_INCOMPLETE' && r.data.missing) { missingAnswers(r.data.missing); return; }
+      else S.pvError = (r.data && r.data.error) || 'We couldn’t reach OrivenAI. Check your connection and try again.';
+      if (S.step === 'preview') go('preview', { noSave: true });
+    });
+  }
   function api(path, method, body) {
     return apiFetch(path, method ? { method: method, body: body ? JSON.stringify(body) : undefined } : undefined)
       .then(function (r) { return r || { ok: false, status: 0, data: null }; })
@@ -303,10 +327,12 @@
     welcome: function () {
       return '<section class="onx-welcome">' +
         '<p class="onx-kicker">About 5 minutes · 7 topics, one question at a time</p>' +
-        '<h1 id="onxTitle" class="onx-display">Welcome to OrivenAI.</h1>' +
-        '<p class="onx-lede onx-lede--lg">Let’s build a marketing strategy around your business, your goals and the way you want to grow.</p>' +
-        '<p class="onx-body">Answer a few questions and we’ll prepare a personalized marketing strategy for your business.</p>' +
-        '<div class="onx-nav onx-nav--start"><button type="button" class="onx-btn onx-btn--primary onx-btn--lg" data-next="business" data-autofocus>Continue<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
+        '<h1 id="onxTitle" class="onx-display">Let’s build your advertising strategy.</h1>' +
+        '<p class="onx-lede onx-lede--lg">First, let’s understand your business. OrivenAI uses your answers to write a personalized marketing plan and to recommend the assistant that fits you best.</p>' +
+        '<p class="onx-body">You’ll see a first version of your plan before you choose a plan. Optional questions are marked; your answers are saved as you go.</p>' +
+        (needsName() ? '<div class="onx-namefield"><label class="onx-label" for="onx-firstname">What should we call you? <span class="onx-opt">Optional</span></label>' +
+          '<input class="onx-input" type="text" id="onx-firstname" maxlength="80" autocomplete="given-name" placeholder="Your first name"></div>' : '') +
+        '<div class="onx-nav onx-nav--start"><button type="button" class="onx-btn onx-btn--primary onx-btn--lg" data-start-setup data-next="business" data-autofocus>Start setup<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
         '<span class="onx-note">Your answers are saved as you go.</span></div>' +
       '</section>';
     },
@@ -413,7 +439,50 @@
       return '<section class="onx-quote onx-quote--b" aria-labelledby="onxTitle">' +
         '<div class="onx-quote__rule" aria-hidden="true"><span></span></div>' +
         '<h1 id="onxTitle" class="onx-quote__t">Your strategy should fit your business — <em>not the other way around.</em></h1>' +
-        '<p class="onx-quote__n">Last step: choose who works with you</p>' + nav(prevOf('quote2'), 'assistant') + '</section>';
+        '<p class="onx-quote__n">Next: a first look at your plan</p>' + nav(prevOf('quote2'), 'preview') + '</section>';
+    },
+
+    preview: function () {
+      var pv = S.pv || {}, p = pv.preview, busy = S.pvBusy, err = S.pvError;
+      var steps = '<ol class="onx-pv__steps" aria-label="Progress">' +
+        '<li class="is-done">Your answers are saved</li>' +
+        '<li class="is-done">Your business profile is complete</li>' +
+        '<li class="' + (p && !busy ? 'is-done' : busy ? 'is-active' : '') + '">' + (busy ? 'Writing a first version of your plan from your answers…' : 'A first version of your plan') + '</li></ol>';
+      if (busy || (!p && !err)) {
+        return '<section class="onx-pv" aria-busy="' + (busy ? 'true' : 'false') + '">' +
+          head('Your first plan', 'Your business profile is ready. Let’s build your advertising strategy.', 'OrivenAI writes a short first version of your plan from your answers. This usually takes 15–40 seconds.') +
+          steps + (busy ? '<p class="onx-pv__wait" role="status"><span class="onx-spin" aria-hidden="true"></span>Writing your plan — this is a real AI call, not an animation.</p>' :
+            '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="quote2">Back</button><button type="button" class="onx-btn onx-btn--primary" data-pv-make data-autofocus>Show my first plan<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>') +
+        '</section>';
+      }
+      if (!p) {
+        return '<section class="onx-pv">' + head('Your first plan', 'We couldn’t write your first plan just now.', err || 'Please try again.') + steps +
+          '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="quote2">Back</button>' +
+          (pv.left !== 0 ? '<button type="button" class="onx-btn onx-btn--primary" data-pv-make>Try again</button>' : '') +
+          '<button type="button" class="onx-btn onx-btn--text" data-go="assistant">Skip for now</button></div></section>';
+      }
+      var li = function (list) { return '<ul class="onx-pv__list">' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+      var block = function (title, body) { return body ? '<div class="onx-pv__b"><h2 class="onx-pv__h">' + title + '</h2>' + body + '</div>' : ''; };
+      return '<section class="onx-pv onx-pv--ready">' +
+        head('Your first plan', sec('business').name ? sec('business').name + ': your first plan' : 'Your first plan', p.summary) +
+        (err ? '<p class="onx-pv__note" role="status">' + esc(err) + '</p>' : '') +
+        (!pv.current ? '<p class="onx-pv__note" role="status">You changed some answers since this version was written.' + (pv.left ? ' <button type="button" class="onx-btn onx-btn--text" data-pv-make data-regen>Update it</button>' : '') + '</p>' : '') +
+        '<div class="onx-pv__grid">' +
+          block('Your business', '<p>' + esc(p.business) + '</p>') +
+          block('Who you’re reaching', '<p>' + esc(p.audience) + '</p>') +
+          block('Your objective', '<p>' + esc(p.objective) + '</p>') +
+          block('Recommended ad platforms', '<ul class="onx-pv__ch">' + p.channels.map(function (c) { return '<li><b>' + esc(c.channel) + '</b> ' + esc(c.why) + '</li>'; }).join('') + '</ul>') +
+          block('Budget', p.budget ? '<p>' + esc(p.budget) + '</p>' : '') +
+          block('First steps', p.first_steps.length ? li(p.first_steps) : '') +
+        '</div>' +
+        '<div class="onx-pv__honest">' +
+          block('What we assumed', p.assumptions.length ? li(p.assumptions) : '') +
+          block('What’s still missing', p.missing.length ? li(p.missing) + '<p class="onx-pv__fine">OrivenAI’s research or you can fill these in later.</p>' : '') +
+          '<p class="onx-pv__fine">Based only on the answers you gave — no outside research has been done yet. After you choose a plan, your full marketing plan is written for that period, with priorities and weekly tasks.</p>' +
+        '</div>' +
+        '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="business">Edit my answers</button>' +
+          '<button type="button" class="onx-btn onx-btn--primary" data-next="assistant" data-autofocus>Choose your assistant<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
+      '</section>';
     },
 
     assistant: function () {
@@ -421,25 +490,26 @@
       if (S.locked && assistant(S.assistant)) {
         var mine = assistant(S.assistant);
         return '<section class="onx-asst onx-asst--locked">' +
-          '<div class="onx-asst__intro">' + head('Your assistant', esc(mine.name) + ' is your personal assistant.', esc(mine.name) + ' writes your strategy and works with you everywhere in OrivenAI. Your assistant stays the same from now on.') + '</div>' +
+          '<div class="onx-asst__intro">' + head('Your assistant', esc(mine.name) + ' is your personal assistant.', esc(mine.name) + ' writes your strategy and works with you everywhere in OrivenAI. You can change your assistant later in Settings.') + '</div>' +
           '<div class="onx-asst__grid"><article class="onx-asst__card" style="--ac:' + mine.color + '">' + previewCard(mine) + '</article></div>' +
-          '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="quote2">Back</button>' +
+          '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="preview">Back</button>' +
             '<button type="button" class="onx-btn onx-btn--primary" data-confirm-agent>Continue with ' + esc(mine.name) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
         '</section>';
       }
-      var cur = S.preview || S.assistant || 'vector', a = assistant(cur);
+      var rec = recommended(), cur = S.preview || S.assistant || (rec && rec.id) || 'vector', a = assistant(cur);
       return '<section class="onx-asst">' +
-        '<div class="onx-asst__intro">' + head('Your assistant', 'Choose the assistant you’ll work with.', 'All six can do everything in OrivenAI. Your choice sets the voice of your strategy and becomes your personal assistant in the app — it stays yours, so choose the one that suits you.') + '</div>' +
+        '<div class="onx-asst__intro">' + head('Your assistant', 'Choose your AI assistant.', 'All six can do everything in OrivenAI; each has its own focus and voice. Your choice sets the voice of your plan and becomes your personal assistant in the app. You can change it later in Settings.') + '</div>' +
+        (rec && assistant(rec.id) ? '<p class="onx-rec" style="--ac:' + assistant(rec.id).color + '">' + glyph(rec.id) + '<span>' + (rec.answer ? 'Based on your answer “' + esc(rec.answer) + '”, we recommend <b>' + esc(assistant(rec.id).name) + '</b> (' + esc(assistant(rec.id).role) + ').' : 'We recommend <b>' + esc(assistant(rec.id).name) + '</b> to start with.') + ' You’re free to choose another.</span></p>' : '') +
         '<div class="onx-asst__grid">' +
           '<div class="onx-asst__list" role="radiogroup" aria-label="Assistants">' + ASSISTANTS.map(function (x) {
             var on = x.id === S.assistant;
-            return '<button type="button" role="radio" class="onx-agent" data-agent="' + x.id + '" style="--ac:' + x.color + '" aria-checked="' + on + '" tabindex="' + (x.id === cur ? 0 : -1) + '">' +
-              glyph(x.id) + '<span class="onx-agent__n">' + x.name + '</span><span class="onx-agent__r">' + esc(x.role) + '</span></button>';
+            return '<button type="button" role="radio" class="onx-agent' + (rec && rec.id === x.id ? ' is-rec' : '') + '" data-agent="' + x.id + '" style="--ac:' + x.color + '" aria-checked="' + on + '" tabindex="' + (x.id === cur ? 0 : -1) + '">' +
+              glyph(x.id) + '<span class="onx-agent__n">' + x.name + '</span><span class="onx-agent__r">' + esc(x.role) + '</span>' + (rec && rec.id === x.id ? '<em class="onx-agent__tag">Recommended</em>' : '') + '</button>';
           }).join('') + '</div>' +
           '<article class="onx-asst__card" style="--ac:' + a.color + '" aria-live="polite">' + previewCard(a) + '</article>' +
         '</div>' +
         '<div class="onx-compare"' + (S.compare ? '' : ' hidden') + '>' + compareTable() + '</div>' +
-        '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="quote2">Back</button>' +
+        '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="preview">Back</button>' +
           '<button type="button" class="onx-btn onx-btn--text" data-compare aria-expanded="' + S.compare + '">' + (S.compare ? 'Hide comparison' : 'Compare all six') + '</button>' +
           '<button type="button" class="onx-btn onx-btn--primary" data-confirm-agent>' + 'Continue with ' + esc(a.name) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
       '</section>';
@@ -457,7 +527,7 @@
         ? head('Your 2 weeks have ended', 'Choose a plan to keep going.', 'Your campaigns, content and settings are kept. Longer plans cost less per month. You pay once; nothing renews automatically.')
         : S.renewal
         ? head('Your access has ended', 'Choose a plan to continue with OrivenAI.', 'Your campaigns, content and settings are kept. Every plan includes every feature. You pay once; nothing renews automatically.')
-        : head('Choose your plan', 'Pick how long you want OrivenAI. Your marketing plan is written for exactly that period.', 'Every plan includes every feature. Right after payment we write your marketing plan from your answers — for 14 days, 1, 3, 6 or 12 months, matching the plan you choose. You pay once; nothing renews automatically.');
+        : head('Choose your plan', 'Pick how long you want OrivenAI. Your full marketing plan is written for exactly that period.', 'Every plan includes every feature. Right after payment we turn your first version into your full marketing plan — priorities and weekly tasks for 14 days, 1, 3, 6 or 12 months, matching the plan you choose. You pay once; nothing renews automatically.');
       return '<section class="onx-pay">' +
         '<div class="onx-pay__head">' + heading + '</div>' +
         // Only shown when a payment is still being processed after the silent check (no green banners).
@@ -491,8 +561,8 @@
         '<div class="onx-ready__mark" aria-hidden="true">' + (a ? glyph(a.id) : '') + '</div>' +
         '<p class="onx-kicker">Payment confirmed</p>' +
         '<h1 id="onxTitle" class="onx-display onx-display--md">You’re in.</h1>' +
-        '<p class="onx-lede onx-lede--lg">We’re writing your marketing plan' + (S.horizon ? ' for the next ' + esc(S.horizon) : '') + ' from your answers now. You’ll find it in Control Center → Marketing Plan' + (a ? ', with ' + esc(a.name) + ' ready to help' : '') + '.</p>' +
-        '<div class="onx-nav onx-nav--start"><button type="button" class="onx-btn onx-btn--primary onx-btn--lg" data-finish data-autofocus>Open Control Center<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
+        '<p class="onx-lede onx-lede--lg">We’re writing your marketing plan' + (S.horizon ? ' for the next ' + esc(S.horizon) : '') + ' from your answers now. You’ll find it in Overview → AI Plans & Tasks' + (a ? ', with ' + esc(a.name) + ' ready to help' : '') + '.</p>' +
+        '<div class="onx-nav onx-nav--start"><button type="button" class="onx-btn onx-btn--primary onx-btn--lg" data-finish data-autofocus>Open your workspace<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
       '</section>';
     },
   };
@@ -636,6 +706,7 @@
       var b = e.target.closest('button, a');
       if (!b || !main.contains(b)) return;
       if (b.hasAttribute('data-go')) { flush(); go(b.getAttribute('data-go')); return; }
+      if (b.hasAttribute('data-start-setup')) { saveName(); track('next_step_clicked', { action: 'onboarding_start' }); }
       if (b.hasAttribute('data-next')) { next(b.getAttribute('data-next')); return; }
       if (b.classList.contains('onx-choice')) { pick(b); return; }
       if (b.hasAttribute('data-example')) { var inp = $('#onx-success'); sec('goals').success = b.getAttribute('data-example'); if (inp) { inp.value = sec('goals').success; inp.focus(); } markDirty('goals'); var er = $('#onx-success-err'); if (er) er.textContent = ''; return; }
@@ -647,8 +718,20 @@
       if (b.hasAttribute('data-buy')) { buy(b); return; }
       if (b.hasAttribute('data-signout')) { if (typeof authSignOut === 'function') authSignOut(); return; }
       if (b.hasAttribute('data-finish')) { finish(); return; }
+      if (b.hasAttribute('data-pv-make')) { makePreview(b.hasAttribute('data-regen') || !!(S.pv && S.pv.preview)); return; }
     };
-    if (step === 'assistant') { if (!S.assistant) S.assistant = null; showCreature(S.preview || S.assistant || 'vector'); }
+    if (step === 'preview' && !S.pvBusy && !(S.pv && S.pv.preview) && !S.pvError && !S.pvAsked) { S.pvAsked = true; makePreview(false); }
+    // Back after editing answers: ask the server whether this version still matches them.
+    if (step === 'preview' && S.pv && S.pv.preview && !S.pvBusy) flush().then(function () { return api('/api/onboarding/session'); }).then(function (r) {
+      var v = r && r.ok && r.data && r.data.session && r.data.session.preview;
+      if (v && S.step === 'preview' && v.current !== S.pv.current) { S.pv = v; S.session = r.data.session; go('preview', { noSave: true }); }
+    });
+    if (step === 'assistant') {
+      if (!S.assistant) S.assistant = null;
+      var rc = recommended();
+      if (!S.locked && !S.assistant && rc && assistant(rc.id)) { S.preview = rc.id; S.assistant = rc.id; }
+      showCreature(S.preview || S.assistant || 'vector');
+    }
     else stopCreature();
     if (step === 'paywall') { checkAccess(returningFromCheckout || S.pendingCheckout ? 'checkout' : S.resumedAtPaywall ? 'resume' : false); S.resumedAtPaywall = false; S.pendingCheckout = false; }
   }
@@ -860,6 +943,7 @@
     S.assistant = (session && session.assistant) || null;
     S.preview = S.assistant;
     S.locked = !!S.assistant; // the server sends the account's saved assistant
+    S.pv = (session && session.preview) || null; S.pvBusy = false; S.pvError = null; S.pvAsked = false;
     mount();
     track('onboarding_shown', { source: 'guided_flow' });
     var step = (session && session.step) || 'welcome';

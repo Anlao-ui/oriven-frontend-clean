@@ -97,10 +97,10 @@
       </div>
       <!-- Sign Up -->
       <div id="authSignupForm" style="display:none">
-        <div class="fg"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl">First name *</label><input class="inp" id="suFirst" placeholder="Jane" autocomplete="given-name"></div><div><label class="lbl">Last name</label><input class="inp" id="suLast" placeholder="Smith" autocomplete="family-name"></div></div></div>
+        <div class="fg" hidden><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl">First name</label><input class="inp" id="suFirst" placeholder="Jane" autocomplete="given-name"></div><div><label class="lbl">Last name</label><input class="inp" id="suLast" placeholder="Smith" autocomplete="family-name"></div></div></div>
         <div class="fg"><label class="lbl">Email *</label><input class="inp" id="suEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
         <div class="fg"><label class="lbl">Password *</label><input class="inp" id="suPass" type="password" placeholder="Min. 6 characters" autocomplete="new-password" onkeydown="if(event.key==='Enter')handleSignUp()"></div>
-        <div class="fg"><label class="lbl">Phone <span style="font-weight:400;color:var(--muted,#888)">(optional)</span></label><input class="inp" id="suPhone" type="tel" placeholder="+1 234 567 8900" autocomplete="tel"></div>
+        <div class="fg" hidden><label class="lbl">Phone <span style="font-weight:400;color:var(--muted,#888)">(optional)</span></label><input class="inp" id="suPhone" type="tel" placeholder="+1 234 567 8900" autocomplete="tel"></div>
         <label class="orv-optin"><input type="checkbox" id="suOptIn"> <span>Send me tips and product updates by email. You can unsubscribe anytime.</span></label>
         <div id="authErrorSu" style="font-size:12px;color:#EF4444;margin-bottom:12px;padding:8px 10px;background:rgba(239,68,68,.08);border-radius:8px;display:none"></div>
         <button id="authSignupBtn" class="btn btn-p" style="width:100%;justify-content:center" onclick="handleSignUp()">Create Account</button>
@@ -6201,6 +6201,7 @@
           <p class="smd-grp-d" data-onv-t="Your account, plan and preferences">Your account, plan and preferences</p>
           <button class="smd-ni active" data-smd="general" onclick="smdNav(this)" data-i18n="smdNavGeneral">General</button>
           <button class="smd-ni" data-smd="account" onclick="smdNav(this)" data-i18n="smdNavAccount">Account</button>
+          <button class="smd-ni" data-smd="assistant" onclick="smdNav(this);if(window.orvAssistantSettings)orvAssistantSettings.render()">Your assistant</button>
           <button class="smd-ni" data-smd="notifications" onclick="smdNav(this)" data-i18n="smdNavNotifications">Notifications</button>
           <button class="smd-ni" data-smd="security" onclick="smdNav(this)" data-i18n="smdNavSecurity">Security</button>
           <button class="smd-ni" data-smd="subscription" onclick="smdNav(this)" data-i18n="smdNavSubscription">Subscription</button>
@@ -6227,6 +6228,7 @@
              Meta/Google/TikTok/Pinterest/Snapchat items on the left without leaving Settings. -->
         <div class="smd-panel" id="smdp-ads" role="region" aria-label="Advertising settings"></div>
 
+        <div class="smd-panel" id="smdp-assistant" role="region" aria-label="Your assistant"></div>
         <div class="smd-panel active" id="smdp-general">
           <div class="smd-panel-hd"><div class="smd-panel-title" data-i18n="smdNavGeneral">General</div></div>
           <!-- Workspace Name: no longer shown anywhere (the sidebar shows the
@@ -6963,6 +6965,7 @@
 <!-- The user's personal assistant (agent identity, result cards, saved conversation) on top of Oriven Chat. -->
 <script src="js/pageRegistry.js"></script>
 <script src="js/orivenAgent.js"></script>
+<script src="/js/assistantSettings.js"></script>
 <script src="js/onboarding.js"></script>
 <script src="js/videoads.js"></script>
 <script src="js/productshoots.js"></script>
@@ -7532,7 +7535,7 @@
         Back
       </button>
       <div class="gg-form-title">Create your account</div>
-      <div class="gg-field-row">
+      <div class="gg-field-row" hidden>
         <div class="gg-field">
           <input type="text" id="ggFirst" class="gg-input" placeholder="First name" autocomplete="given-name">
         </div>

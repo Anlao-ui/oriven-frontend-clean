@@ -86,11 +86,12 @@ async function main() {
   const landingFaq = await page.evaluate(() => [...document.querySelectorAll('#faq details')].map((d) => ({ q: d.querySelector('summary').textContent.trim(), a: d.querySelector('div').textContent.trim() })));
   const nav = await page.evaluate(() => ({
     desk: [...document.querySelectorAll('#lpDdProduct .lp-dd-col')].map((c) => [...c.querySelectorAll('.lp-dd-item-name')].map((n) => n.textContent.trim())),
-    deskHref: [...document.querySelectorAll('#lpDdProduct .lp-dd-col:nth-child(2) a')].map((a) => a.getAttribute('href')),
+    deskHref: [...document.querySelectorAll('#lpDdProduct .lp-dd-col:nth-child(2) a.lp-dd-item')].map((a) => a.getAttribute('href')),
+    all: (document.querySelector('#lpDdProduct a.lp-dd-all') || {}).textContent,
     mob: [...document.querySelectorAll('#lpMobileMenu a')].map((a) => a.getAttribute('href')),
     agents: [...document.querySelectorAll('#lpNav a, #lpMobileMenu a')].filter((a) => /^\s*agents\s*$/i.test(a.textContent)).length,
   }));
-  check('desktop nav: Products lists the six sections in order, each to its product page', JSON.stringify(nav.desk[1]) === JSON.stringify(SECTIONS) && JSON.stringify(nav.deskHref) === JSON.stringify(SECTIONS.map((s) => ROUTE[s])), nav.desk[1]);
+  check('desktop nav: Products lists the six sections in order, each to its product page, then "Explore all features"', JSON.stringify(nav.desk[1]) === JSON.stringify(SECTIONS) && JSON.stringify(nav.deskHref) === JSON.stringify(SECTIONS.map((s) => ROUTE[s])) && /Explore all features/.test(nav.all || ''), nav);
   const mobProducts = nav.mob.filter((h) => Object.values(ROUTE).includes(h)).slice(0, 6);
   check('mobile nav: the same six product pages in the same order; no Agents link anywhere in the nav', JSON.stringify(mobProducts) === JSON.stringify(SECTIONS.map((s) => ROUTE[s])) && nav.agents === 0, { mobProducts, agents: nav.agents });
   check('homepage: no JavaScript errors', errors.length === 0, errors);
@@ -234,9 +235,10 @@ async function main() {
   const sol = await page.evaluate(() => ({ cards: [...document.querySelectorAll('.sol__card')].map((c) => ({ id: c.id, h: c.querySelector('h3').textContent.trim(), links: [...c.querySelectorAll('.sol__links a')].map((a) => a.getAttribute('href')) })), nav: [...document.querySelectorAll('#lpDdSolutions a')].map((a) => a.getAttribute('href')) }));
   const SOL_PAGES = ['/solutions/connected-workflow', '/solutions/research-before-creation', '/solutions/plan-to-content', '/solutions/advertising-campaigns', '/solutions/structured-automation'];
   check('/solutions: five concepts, each leading first to its OWN page, then to existing product sections', sol.cards.length === 5 && JSON.stringify(sol.cards.map((c) => c.links[0])) === JSON.stringify(SOL_PAGES) && sol.cards.every((c) => c.links.length >= 2 && c.links.every(ctaOk)), sol.cards);
-  check('Solutions menu (desktop): the same five dedicated pages, no shared destination', JSON.stringify(sol.nav) === JSON.stringify(SOL_PAGES), sol.nav);
+  // 2026-12 navbar (Products, Resources, Demo, Pricing): no Solutions menu; the five pages stay, reached from /solutions and the footer.
+  check('no Solutions menu in the navbar (2026-12); /solutions is linked from the footer', sol.nav.length === 0 && await page.evaluate(() => !!document.querySelector('footer a[href="/solutions"]')), sol.nav);
   const mobSol = await page.evaluate(() => [...document.querySelectorAll('#lpMobileMenu a[href^="/solutions"]')].map((a) => a.getAttribute('href')));
-  check('Solutions menu (mobile): the same five dedicated pages', JSON.stringify(mobSol) === JSON.stringify(SOL_PAGES), mobSol);
+  check('no Solutions accordion in the mobile menu (2026-12)', mobSol.length === 0, mobSol);
   await ctx.close();
 
   // ── F2. The five solution pages ──

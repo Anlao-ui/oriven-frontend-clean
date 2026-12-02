@@ -87,6 +87,14 @@ app.put('/api/onboarding/session', (q, r) => {
   if (b.assistant) M.session.assistant = b.assistant;
   send(r, 200, { session: M.session });
 });
+// The free first version of the plan (server: onboardingFlow.planPreview).
+M.preview = { summary: 'Use Meta to reach gift shoppers in Utrecht.', business: 'Bloom & Wick sells soy candles.', audience: 'Gift shoppers.', objective: '50 orders a month.',
+  channels: [{ channel: 'Meta', why: 'Visual product' }], budget: 'Start small.', first_steps: ['Connect Meta Ads'], assumptions: ['Most orders come online'], missing: ['Competitors'] };
+app.post('/api/onboarding/preview', (q, r) => {
+  const view = { preview: M.preview, generatedAt: new Date().toISOString(), current: true, left: 2, recommended: { id: 'flux', basis: 'challenge', answer: 'Not enough time' } };
+  M.session.preview = view;
+  setTimeout(() => send(r, 200, { preview: view }), 300);
+});
 app.post('/api/onboarding/website', (q, r) => {
   const url = String((q.body || {}).url || '');
   M.session.websiteReadsLeft--;
@@ -163,7 +171,7 @@ const server = app.listen(PORT, async () => {
     await boot(page);
     check('1.1 the gate opens the guided flow (not the old tour) for an eligible account', (await step(page)) === 'welcome' && !(await page.evaluate(() => window.__tourOpened)));
     const w = await page.evaluate(() => ({ h: document.querySelector('#onx h1').textContent, t: document.querySelector('#onx .onx-welcome').textContent, logo: !!document.querySelector('#onx .onx-brand img'), field: getComputedStyle(document.querySelector('#onx .onx-field')).display, dialog: document.getElementById('onx').getAttribute('aria-modal') }));
-    check('1.2 welcome copy, logo, estimated time, Continue, modal dialog', w.h === 'Welcome to OrivenAI.' && /Let’s build a marketing strategy around your business, your goals and the way you want to grow\./.test(w.t) && /Answer a few questions and we’ll prepare a personalized marketing strategy for your business\./.test(w.t) && /About 5 minutes/.test(w.t) && w.logo && w.dialog === 'true', w);
+    check('1.2 welcome copy (why we ask), logo, estimated time, Start setup, modal dialog', w.h === 'Let’s build your advertising strategy.' && /First, let’s understand your business\./.test(w.t) && /personalized marketing plan/.test(w.t) && /first version of your plan before you choose a plan/.test(w.t) && /Start setup/.test(w.t) && /About 5 minutes/.test(w.t) && w.logo && w.dialog === 'true', w);
     check('1.3 the dot field shows on the welcome screen', w.field === 'block');
     await page.waitForTimeout(800);
     check('1.4 one dot-field canvas in the page and it has drawn', await page.evaluate(() => document.querySelectorAll('#onx canvas.onx-field__c').length === 1 && document.querySelector('#onx canvas.onx-field__c').classList.contains('is-on')));
@@ -279,6 +287,16 @@ const server = app.listen(PORT, async () => {
     check('4.14 each of the question screens saved its step to the server (resume works from any of them)', QUESTIONS.every((q) => visited.has(q)), QUESTIONS.filter((q) => !visited.has(q)));
     check('4.15 every answer the old form collected is still collected', ['name', 'industry', 'industryOther', 'offer', 'area', 'website'].every((k) => k in M.session.answers.business) && ['type', 'ideal', 'location', 'problem'].every((k) => k in M.session.answers.audience) && ['main', 'different', 'price'].every((k) => k in M.session.answers.offer) && ['primary', 'success'].every((k) => k in M.session.answers.goals) && ['channels', 'working', 'challenge', 'paidAds'].every((k) => k in M.session.answers.marketing) && ['budget', 'time', 'team'].every((k) => k in M.session.answers.budget), M.session.answers);
     await shot(page, 'quote2-1440');
+    await clickNext(page);
+
+    // ── 4b. First plan (free preview before payment) ────────────────
+    console.log('\n4b. First plan');
+    check('4b.1 after quote 2: the first-plan screen, generating with a real request (not a fake animation)', (await step(page)) === 'preview' && M.calls.some((c) => c.m === 'POST' && c.p === '/api/onboarding/preview'));
+    await page.waitForSelector('#onx .onx-pv--ready', { timeout: 6000 });
+    const pvw = await page.evaluate(() => ({ t: document.querySelector('#onx .onx-pv').textContent, ch: document.querySelectorAll('#onx .onx-pv__ch li').length }));
+    check('4b.2 the preview shows the plan, what was assumed, what is missing, and says it is based only on the answers', /Use Meta to reach gift shoppers/.test(pvw.t) && /What we assumed/.test(pvw.t) && /Most orders come online/.test(pvw.t) && /What’s still missing/.test(pvw.t) && /Competitors/.test(pvw.t) && /Based only on the answers you gave/.test(pvw.t) && pvw.ch === 1, pvw);
+    check('4b.3 no full plan was requested and nothing is unlocked before payment', M.calls.filter((c) => c.m === 'POST' && c.p === '/api/onboarding/plan').length === 0 && !SECRET.test(pvw.t));
+    await shot(page, 'preview-1440');
     await clickNext(page);
 
     // ── 5. Assistant ───────────────────────────────────────────────

@@ -93,11 +93,11 @@ const srv = http.createServer((q, r) => {
   // Since 2026-11-26 Advertising Settings lives inside Settings (Settings → Advertising settings → a platform).
   check('no separate Advertising Settings item in the sidebar', await p.evaluate(() => !document.querySelector('.orv-sb [data-onv-foot="adsettings"]')));
   await p.click('.orv-sb [data-onv-foot="settings"]'); await p.waitForTimeout(700);
-  check('Settings shows two groups: General settings and Advertising settings (Meta, Google, TikTok, Pinterest, Snapchat)', await p.evaluate(() => {
+  check('Settings shows two groups: General settings (with Your assistant, 2026-12) and Advertising settings (Meta, Google, TikTok, Pinterest, Snapchat)', await p.evaluate(() => {
     const h = [...document.querySelectorAll('#modal-settings .smd-grp-h')].map((e) => e.textContent.trim());
     const gen = [...document.querySelectorAll('#modal-settings .smd-grp:first-child .smd-ni')].map((e) => e.getAttribute('data-smd'));
     const ads = [...document.querySelectorAll('#modal-settings [data-smd-ads]')].map((e) => e.getAttribute('data-smd-ads'));
-    return JSON.stringify(h) === '["General settings","Advertising settings"]' && JSON.stringify(gen) === '["general","account","notifications","security","subscription","help"]' && JSON.stringify(ads) === '["meta","google","tiktok","pinterest","snapchat"]';
+    return JSON.stringify(h) === '["General settings","Advertising settings"]' && JSON.stringify(gen) === '["general","account","assistant","notifications","security","subscription","help"]' && JSON.stringify(ads) === '["meta","google","tiktok","pinterest","snapchat"]';
   }));
   await p.click('#modal-settings [data-smd-ads="meta"]'); await p.waitForTimeout(2200);
   // Since the second design pass the platform's settings open inside Settings itself (no page change).

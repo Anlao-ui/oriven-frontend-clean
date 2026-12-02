@@ -509,9 +509,30 @@ function orvApplyIntroCopy(root){
     if(icon) el.appendChild(icon);
   });
 }
+// ── Render: homepage pricing preview ([data-orv-home-pricing]) ─────
+// The same plans and facts as the pricing page (ORIVEN_PERIOD_PLANS,
+// orvPlanCardFacts), compact: name, price, period, per month, credits.
+// The full comparison and the buttons to buy stay on /pricing.
+function orvRenderHomePricing(root){
+  if(typeof document === "undefined") return;
+  var scope = root || document; if(!scope || typeof scope.querySelector !== "function") return;
+  var el = scope.querySelector("[data-orv-home-pricing]"); if(!el) return;
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  el.innerHTML = '<ul class="ik-price__cards">' + ORIVEN_PERIOD_PLANS.map(function(p){
+    var f = orvPlanCardFacts(p);
+    var price = f.intro ? '<b>' + esc(f.intro.price) + '</b> <s class="orv-was">' + esc(f.price) + '</s>' : '<b>' + esc(f.price) + '</b>';
+    return '<li class="ik-price__c' + (f.badge ? ' is-hl' : '') + '"><h3>' + esc(p.name) + '</h3>' +
+      (f.badge ? '<span class="ik-price__badge">' + esc(f.badge) + '</span>' : '') +
+      '<p class="ik-price__p">' + price + '</p>' +
+      '<p class="ik-price__d">' + esc(f.intro ? f.intro.label : f.period) + (f.perMonth ? ' · ' + esc(f.perMonth) : '') + '</p>' +
+      '<p class="ik-price__cr">' + esc(f.credits) + '</p>' +
+      (f.intro ? '<p class="ik-price__m">' + esc(f.intro.then) + '</p>' : '') + '</li>';
+  }).join('') + '</ul>';
+}
 if(typeof document !== "undefined"){
-  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ orvApplyIntroCopy(); });
-  else orvApplyIntroCopy();
+  var _orvHomeInit = function(){ orvApplyIntroCopy(); orvRenderHomePricing(); };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", _orvHomeInit);
+  else _orvHomeInit();
 }
 
 if (typeof module !== "undefined" && module.exports) {

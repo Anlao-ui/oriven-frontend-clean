@@ -332,3 +332,43 @@ html.orv-routing #authOverlay > :not(:first-child) { visibility: hidden; }
 html.orv-routing #authOverlay::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .18); border-top-color: #EAFD13; animation: orv-routing-spin .8s linear infinite; }
 @keyframes orv-routing-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { html.orv-routing #authOverlay::after { animation-duration: 2.4s; } }
+
+/* ── Welcome: optional first name ─────────────────────────────── */
+.onx-namefield { max-width: 360px; margin: 22px auto 0; text-align: left; }
+
+/* ── First plan (free preview before payment) ─────────────────── */
+.onx-pv { max-width: 860px; margin: 0 auto; text-align: center; }
+.onx-pv__steps { list-style: none; margin: 22px auto 0; padding: 0; max-width: 460px; display: grid; gap: 10px; text-align: left; }
+.onx-pv__steps li { position: relative; padding-left: 28px; color: var(--text-3); font-size: 15px; }
+.onx-pv__steps li::before { content: ''; position: absolute; left: 0; top: 3px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.onx-pv__steps li.is-done { color: var(--text-2); }
+.onx-pv__steps li.is-done::before { background: var(--volt); border-color: var(--volt); }
+.onx-pv__steps li.is-active { color: var(--text); }
+.onx-pv__steps li.is-active::before { border-color: var(--volt); border-right-color: transparent; animation: onxPvSpin 1s linear infinite; }
+@keyframes onxPvSpin { to { transform: rotate(360deg); } }
+.onx-pv__wait { margin: 22px auto 0; color: var(--text-2); font-size: 14px; display: inline-flex; align-items: center; gap: 10px; }
+.onx-pv__note { margin: 14px auto 0; max-width: 60ch; padding: 10px 14px; border-radius: var(--r-s); border: 1px solid var(--volt-line); background: var(--volt-soft); color: var(--text); font-size: 14px; }
+.onx-pv__grid { margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.onx-pv__b { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.onx-pv__b p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.55; }
+.onx-pv__h { margin: 0 0 8px; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.onx-pv__list, .onx-pv__ch { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 15px; line-height: 1.55; display: grid; gap: 6px; }
+.onx-pv__ch b { color: var(--text); font-weight: 600; margin-right: 4px; }
+.onx-pv__honest { margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.onx-pv__honest .onx-pv__b { background: transparent; border-style: dashed; }
+.onx-pv__honest > .onx-pv__fine { grid-column: 1 / -1; }
+.onx-pv__fine { margin: 8px 0 0; color: var(--text-3); font-size: 13px; line-height: 1.5; }
+
+/* ── Assistant: the recommendation ────────────────────────────── */
+.onx-rec { max-width: 680px; margin: 16px auto 0; padding: 12px 16px; display: flex; align-items: center; gap: 12px; text-align: left;
+  border: 1px solid color-mix(in srgb, var(--ac, var(--volt)) 45%, transparent); border-radius: var(--r-m); background: color-mix(in srgb, var(--ac, var(--volt)) 8%, transparent); color: var(--text-2); font-size: 15px; }
+.onx-rec .onx-glyph { width: 28px; height: 28px; flex: none; fill: var(--ac, var(--volt)); }
+.onx-rec b { color: var(--text); }
+.onx-agent__tag { grid-column: 2; justify-self: start; margin-top: 4px; font: 500 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: var(--ac, var(--volt)); }
+
+@media (max-width: 700px) {
+  .onx-pv__grid, .onx-pv__honest { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onx-pv__steps li.is-active::before { animation: none; }
+}

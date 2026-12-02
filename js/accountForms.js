@@ -52,7 +52,8 @@
     var s = function (v) { return typeof v === 'string' ? v.trim() : ''; };
     var firstName = s(f.firstName), lastName = s(f.lastName), email = normalizeEmail(f.email), password = typeof f.password === 'string' ? f.password : '';
     var bad = function (field, message) { return { ok: false, field: field, message: message }; };
-    if (!firstName) return bad('firstName', hidden.firstName ? MSG.autofill : MSG.firstName);
+    // Names are optional at sign-up (services/accounts.js): asked later in the onboarding.
+    if (opts.requireFirstName && !firstName) return bad('firstName', hidden.firstName ? MSG.autofill : MSG.firstName);
     if (firstName.length > 80) return bad('firstName', MSG.firstNameLong);
     if (opts.requireLastName && !lastName) return bad('lastName', hidden.lastName ? MSG.autofill : MSG.lastName);
     if (lastName.length > 80) return bad('lastName', MSG.lastNameLong);

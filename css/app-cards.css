@@ -424,3 +424,46 @@ body.dark-mode .cmx-list .camp-hub-empty-ico { color: var(--og-fresh, #C9F27A); 
 @media (max-width: 1000px) { .dsh-row1 { grid-template-columns: minmax(0, 1fr); } .dsh-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .dsh-row2 { grid-template-columns: minmax(0, 1fr); } .dsh-head { flex-direction: column; align-items: flex-start; } .dsh-sel select { max-width: 100%; } }
 .dsh-empty .dsh-btn { align-self: center; margin-top: 0; }
+
+/* ── Settings → Your assistant (js/assistantSettings.js) ───────── */
+#smdp-assistant .orv-ast__lede { margin: 0 0 16px; color: rgba(240,240,240,.7); font-size: 14px; line-height: 1.55; max-width: 62ch; }
+#smdp-assistant .orv-ast__lede b { color: #F0F0F0; }
+#smdp-assistant .orv-ast__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#smdp-assistant .orv-ast__a { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); color: inherit; font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
+#smdp-assistant .orv-ast__a:hover { border-color: color-mix(in srgb, var(--ac) 45%, transparent); }
+#smdp-assistant .orv-ast__a.is-on { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 9%, transparent); }
+#smdp-assistant .orv-ast__a:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+#smdp-assistant .orv-ast__g { width: 34px; height: 34px; flex: none; color: var(--ac); display: grid; place-items: center; }
+#smdp-assistant .orv-ast__g svg { width: 30px; height: 30px; }
+#smdp-assistant .orv-ast__t { display: grid; gap: 3px; font-size: 13px; color: rgba(240,240,240,.62); }
+#smdp-assistant .orv-ast__t b { color: #F0F0F0; font-size: 14px; font-weight: 600; }
+#smdp-assistant .orv-ast__t em { font-style: normal; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ac); margin-left: 6px; }
+#smdp-assistant .orv-ast__tone { color: rgba(240,240,240,.45); font-size: 12px; }
+#smdp-assistant .orv-ast__act { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#smdp-assistant .orv-ast__btn { padding: 10px 18px; border-radius: 40px; border: 0; background: var(--green, #B7FF2A); color: #000; font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
+#smdp-assistant .orv-ast__btn:disabled { opacity: .5; cursor: default; }
+#smdp-assistant .orv-ast__m { color: rgba(240,240,240,.6); font-size: 13px; }
+@media (max-width: 640px) { #smdp-assistant .orv-ast__list { grid-template-columns: 1fr; } }
+
+/* ── Dashboard: Complete your OrivenAI setup (js/dashboardV2.js) ──
+   A compact strip inside the greeting card, so the Dashboard still fits one screen. */
+#dshRoot .dsh-head { flex-wrap: wrap; }
+#dshRoot .dsh-head:has(.dsh-setup) { flex-wrap: nowrap; padding-block: 14px; }
+#dshRoot .dsh-setup { flex: 1 1 0; margin-left: auto; display: grid; justify-items: end; gap: 6px; min-width: 0; }
+#dshRoot .dsh-setup__h { display: flex; align-items: center; gap: 10px; }
+#dshRoot .dsh-setup__h h2 { margin: 0; font-size: 13px; font-weight: 600; }
+#dshRoot .dsh-setup__n { font-size: 12px; color: var(--muted, rgba(240,240,240,.55)); }
+#dshRoot .dsh-setup__x { margin-left: auto; background: transparent; border: 0; color: var(--muted, rgba(240,240,240,.55)); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+#dshRoot .dsh-setup__x:hover { color: #F0F0F0; background: rgba(255,255,255,.06); }
+#dshRoot .dsh-setup__l { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+#dshRoot .dsh-setup__l > li > button, #dshRoot .dsh-setup__l > li > div { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); color: #F0F0F0; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+#dshRoot .dsh-setup__l > li > button { cursor: pointer; }
+#dshRoot .dsh-setup__l > li > button:hover { border-color: color-mix(in srgb, var(--green, #B7FF2A) 50%, transparent); }
+#dshRoot .dsh-setup__l > li > button:focus-visible { outline: 2px solid var(--green, #B7FF2A); outline-offset: 2px; }
+#dshRoot .dsh-setup__m { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); flex: none; }
+#dshRoot .dsh-setup__s { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#dshRoot .dsh-setup__l .is-done .dsh-setup__m { background: var(--green, #B7FF2A); border-color: var(--green, #B7FF2A); }
+#dshRoot .dsh-setup__l .is-done > div { color: rgba(240,240,240,.5); text-decoration: line-through; text-decoration-color: rgba(240,240,240,.3); }
+#dshRoot .dsh-setup__l .is-unknown > div { color: rgba(240,240,240,.5); }
+#dshRoot .dsh-setup__l .is-todo .dsh-setup__m { border-color: var(--green, #B7FF2A); }
+@media (max-width: 1100px) { #dshRoot .dsh-head:has(.dsh-setup) { flex-wrap: wrap; } #dshRoot .dsh-setup { flex-basis: 100%; margin-left: 0; justify-items: start; } #dshRoot .dsh-setup__l { justify-content: flex-start; } }

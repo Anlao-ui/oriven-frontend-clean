@@ -69,15 +69,15 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   // ── A. Public site ──
   let { ctx, page } = await open('/');
   const nav = await page.evaluate(() => Array.from(document.querySelectorAll('#lpNav .lp-nav-links > .lp-nav-item > button, #lpNav .lp-nav-links > .lp-nav-item > a, #lpNav .lp-nav-links > a')).map((e) => e.textContent.trim().split(/\s/)[0]));
-  check('desktop navbar: Product, Solutions, Resources, Demo, Pricing', nav.join() === 'Product,Solutions,Resources,Demo,Pricing', nav);
+  check('desktop navbar (2026-12): Products, Resources, Demo, Pricing', nav.join() === 'Products,Resources,Demo,Pricing', nav);
   const mm = await page.evaluate(() => Array.from(document.querySelectorAll('#lpMobileMenu .lp-mm-nav > .lp-mm-item > button, #lpMobileMenu .lp-mm-nav > a')).map((e) => e.textContent.trim().split(/\s/)[0]));
   check('mobile menu: … Demo, Pricing (Demo links to /demo)', mm.slice(-2).join() === 'Demo,Pricing' && await page.evaluate(() => !!document.querySelector('#lpMobileMenu a.lp-mm-link[href="/demo"]')), mm);
   const hero = await page.evaluate(() => { const b = document.querySelectorAll('.ik-hero .ik-actions a'); return { p: b[0] && b[0].textContent.trim(), ph: b[0] && b[0].getAttribute('href'), s: b[1] && b[1].textContent.trim(), sh: b[1] && b[1].getAttribute('href'), fine: (document.querySelector('.ik-hero__fine') || {}).textContent, icon: !!(b[0] && b[0].querySelector('svg')) }; });
-  check('hero: "Try 2 weeks for €1" (icon kept), "View live demo" → /demo, "14-day money-back guarantee on regular plans."', hero.p === 'Try 2 weeks for €1' && hero.icon && hero.ph === '/signup' && hero.s === 'View live demo' && hero.sh === '/demo' && /^14-day money-back guarantee on regular plans\.$/.test((hero.fine || '').trim()), hero);
+  check('hero: "Get started" (icon kept) → /signup, "See the live demo" → /demo, the €1 offer and the money-back line under it', hero.p === 'Get started' && hero.icon && hero.ph === '/signup' && hero.s === 'See the live demo' && hero.sh === '/demo' && /Start with 2 weeks for €1, paid once\./.test(hero.fine || '') && /14-day money-back guarantee on regular plans\./.test(hero.fine || ''), hero);
   const note = await page.evaluate(() => { const n = document.querySelector('#integrations .ik-demo-note'); return n && { t: n.textContent.trim(), h: n.querySelector('a').getAttribute('href') }; });
   check('Integrations: "Want to look around first? Try the demo, no account connection needed."', note && /Want to look around first\? Try the demo, no account connection needed\./.test(note.t) && note.h === '/demo', note);
   const fin = await page.evaluate(() => { const b = document.querySelector('.ik-final .ik-actions a'); return { b: b.textContent.trim(), lead: document.querySelector('.ik-final .ik-lead').textContent.trim() }; });
-  check('final call to action: "Try 2 weeks for €1" and line', fin.b === 'Try 2 weeks for €1' && /2 weeks for €1/.test(fin.lead), fin);
+  check('final call to action: "Get started", "Bring your advertising together." line, the €1 offer under it', fin.b === 'Get started' && /more organized way to manage/.test(fin.lead) && /2 weeks for €1/.test(await page.evaluate(() => document.querySelector('.ik-final__fine').textContent)), fin);
   const faq = await page.evaluate(() => Array.from(document.querySelectorAll('#faq summary, .ik-faq summary')).map((s) => s.textContent.trim()));
   check('homepage FAQ has "What if OrivenAI isn’t right for me?"', faq.some((q) => /What if OrivenAI isn’t right for me\?/.test(q)), faq);
   await page.screenshot({ path: path.join(SHOTS, 'home-hero.png') });
@@ -116,7 +116,7 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   // Kill switch: the offer off → the old copy everywhere
   plansOverride = fs.readFileSync(path.join(ROOT, 'js', 'plans.js'), 'utf8').replace('var ORIVEN_INTRO_OFFER = { enabled: true,', 'var ORIVEN_INTRO_OFFER = { enabled: false,');
   ({ ctx, page } = await open('/'));
-  const off = await page.evaluate(() => ({ hero: document.querySelector('.ik-hero .ik-actions a').textContent.trim(), fin: document.querySelector('.ik-final .ik-lead').textContent.trim() }));
+  const off = await page.evaluate(() => ({ hero: document.querySelector('.ik-hero .ik-actions a').textContent.trim(), fin: document.querySelector('.ik-final__fine [data-orv-intro-text]').textContent.trim() }));
   await ctx.close();
   ({ ctx, page } = await open('/pricing'));
   const offCards = await page.evaluate(() => { const x = document.querySelector('#lpPricingGrid .ov-pc[data-plan="flex"]'); return { m: x.querySelector('.ov-pc-price-num').textContent, offers: document.querySelectorAll('#lpPricingGrid .ov-pc-was').length, btn: x.querySelector('.ov-pc-btn').textContent.trim(), flex: (x.querySelector('.ov-pc-badge') || {}).textContent, refunds: document.querySelectorAll('#lpPricingGrid .ov-pc-refund:not(.ov-pc-refund--none)').length }; });

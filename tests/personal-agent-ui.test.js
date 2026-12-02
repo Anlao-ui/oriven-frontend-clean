@@ -55,8 +55,8 @@ app.put('/api/agent', (q, r) => {
   if (/^tok-/.test(t)) {
     ACC.puts.push([t, q.body.agentId]);
     if (!AGENTS.some((a) => a.id === q.body.agentId)) return r.status(400).json({ error: 'Choose one of the six assistants.' });
-    // Chosen once, as the server (services/agents.js chooseAgent)
-    if (ACC.store[t] && ACC.store[t] !== q.body.agentId) return r.status(409).json({ error: pub(ACC.store[t]).name + ' is already your personal assistant.', code: 'ASSISTANT_ALREADY_CHOSEN', agent: pub(ACC.store[t]), assigned: true });
+    // Chosen once, as the server (services/agents.js chooseAgent) — unless Settings asks to change it ({ change: true }).
+    if (ACC.store[t] && ACC.store[t] !== q.body.agentId && q.body.change !== true) return r.status(409).json({ error: pub(ACC.store[t]).name + ' is already your personal assistant.', code: 'ASSISTANT_ALREADY_CHOSEN', agent: pub(ACC.store[t]), assigned: true });
     ACC.store[t] = q.body.agentId; return r.json({ agent: pub(q.body.agentId), assigned: true });
   } M.puts.push(q.body); if (!AGENTS.some((a) => a.id === q.body.agentId)) return r.status(400).json({ error: 'Choose one of the six assistants.' }); M.agent = q.body.agentId; M.assigned = true; r.json({ agent: pub(M.agent), assigned: true }); });
 app.post('/api/ai/chat', (q, r) => { M.chatBodies.push(q.body); const next = M.chat.shift() || { status: 200, body: { reply: 'Here is a short answer.' } }; const go = () => r.status(next.status).json(next.body); next.delay ? setTimeout(go, next.delay) : go(); });
@@ -436,6 +436,24 @@ const server = app.listen(PORT, async () => {
       check('J2 the retry loads the saved assistant (Momentum) once the server answers', (await fabText(jp)) === 'Momentum' && ACC.fail['tok-zed'] === 0, { fab: await fabText(jp), left: ACC.fail['tok-zed'] });
       check('J3 nothing was written for the account while it failed (no PUT)', !ACC.puts.some((x) => x[0] === 'tok-zed') && ACC.store['tok-zed'] === 'momentum', ACC.puts);
       await jc.close();
+    }
+
+    console.log('\nK. Settings → Your assistant (switching)');
+    {
+      const kc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      ACC.store['tok-kim'] = 'momentum';
+      const kp = await openApp(kc, 'kim'); kp.on('pageerror', (e) => errors.push(e.message));
+      await kp.evaluate(() => { openSettingsModal(); document.querySelector('.smd-ni[data-smd="assistant"]').click(); });
+      await kp.waitForSelector('#smdp-assistant .orv-ast__a', { timeout: 6000 });
+      const k1 = await kp.evaluate(() => ({ active: document.getElementById('smdp-assistant').classList.contains('active'), n: document.querySelectorAll('#smdp-assistant .orv-ast__a').length, cur: (document.querySelector('#smdp-assistant .orv-ast__a[aria-checked="true"] b') || {}).textContent, btn: document.querySelector('#smdp-assistant [data-ast-save]').disabled }));
+      check('K1 Settings has "Your assistant": six assistants, the current one (Momentum) marked, nothing to save yet', k1.active && k1.n === 6 && /Momentum/.test(k1.cur || '') && k1.btn, k1);
+      await kp.click('#smdp-assistant [data-ast="scout"]');
+      await kp.screenshot({ path: path.join(SHOTS, 'settings-assistant.png') });
+      await kp.click('#smdp-assistant [data-ast-save]'); await kp.waitForTimeout(900);
+      const put = ACC.puts.filter((x) => x[0] === 'tok-kim').pop();
+      check('K2 switching saves to the account (PUT /api/agent with change: true) and the widget shows Scout right away', put && put[1] === 'scout' && ACC.store['tok-kim'] === 'scout' && (await fabText(kp)) === 'Scout', { put, store: ACC.store['tok-kim'], fab: await fabText(kp) });
+      check('K3 the panel confirms it in words', /Scout is now your assistant/.test(await kp.textContent('#smdp-assistant')));
+      await kc.close();
     }
 
     console.log('\nG. Phone');
