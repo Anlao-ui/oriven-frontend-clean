@@ -82,10 +82,12 @@ const server = app.listen(PORT, async () => {
     let p = await page();
     await p.goto(BASE + '/index.html', { waitUntil: 'load' }); await p.evaluate(() => lpNavigate('/signup')); await p.waitForTimeout(500);
     const fillPub = async (o) => { for (const [id, val] of Object.entries(o)) await p.fill('#' + id, val); await p.click('#auSubmitSignup'); await p.waitForTimeout(600); return { msg: await p.textContent('#auErrorSignup'), marked: await p.evaluate(() => [...document.querySelectorAll('.au-err')].map((e) => e.id)) }; };
-    // 2026-12: sign-up asks only email + password (the name is asked in the onboarding).
-    check('the public sign-up form has email and password only (no name, no repeat-password field)', await p.evaluate(() => !document.getElementById('auFirstNameSignup') && !document.getElementById('auLastNameSignup') && !document.getElementById('auPassConfirmSignup') && !!document.getElementById('auEmailSignup') && !!document.getElementById('auPassSignup')));
-    let r = await fillPub({ auEmailSignup: '  Jane.Doe@Example.COM ', auPassSignup: 'secret123' });
-    check('filled form → request with email/password, email normalised, no name required', M.bodies.length === 1 && M.bodies[0].email === 'jane.doe@example.com' && M.bodies[0].password === 'secret123' && !M.bodies[0].firstName, M.bodies[0]);
+    // CHAMO final pass: sign-up asks Name, Email, Password (in that order); the name is sent as firstName.
+    check('the public sign-up form asks Name, Email, Password in that order (no last name, no repeat-password field)', await p.evaluate(() => { const ids = [...document.querySelectorAll('#view-signup .au-input')].map((e) => e.id); return ids.join() === 'auNameSignup,auEmailSignup,auPassSignup' && !document.getElementById('auLastNameSignup') && !document.getElementById('auPassConfirmSignup'); }));
+    let r = await fillPub({ auNameSignup: '', auEmailSignup: 'jane@example.com', auPassSignup: 'secret123' });
+    check('no name → "Enter your first name.", Name field marked, no request', r.msg === 'Enter your first name.' && r.marked.includes('auNameSignup') && M.bodies.length === 0, r);
+    r = await fillPub({ auNameSignup: '  Jane ', auEmailSignup: '  Jane.Doe@Example.COM ', auPassSignup: 'secret123' });
+    check('filled form → request with firstName/email/password, name trimmed, email normalised', M.bodies.length === 1 && M.bodies[0].firstName === 'Jane' && M.bodies[0].email === 'jane.doe@example.com' && M.bodies[0].password === 'secret123', M.bodies[0]);
     check('duplicate → "already exists. Please sign in or reset your password.", email field marked', /already exists\. Please sign in or reset your password\./.test(r.msg) && r.marked.includes('auEmailSignup') && !GENERIC.test(r.msg), r);
     r = await fillPub({ auEmailSignup: 'jane@example.com', auPassSignup: '123' });
     check('short password → "at least 6 characters", password field marked, no request', /at least 6 characters/.test(r.msg) && r.marked.includes('auPassSignup') && M.bodies.length === 1, r);

@@ -58,7 +58,7 @@ async function main() {
   async function fill(page, email) {
     await page.evaluate((em) => {
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-      set('auFirstNameSignup', 'Sam'); set('auLastNameSignup', 'Test'); set('auEmailSignup', em); set('auPassSignup', 'secret123'); set('auPassConfirmSignup', 'secret123');
+      set('auNameSignup', 'Sam'); set('auFirstNameSignup', 'Sam'); set('auLastNameSignup', 'Test'); set('auEmailSignup', em); set('auPassSignup', 'secret123'); set('auPassConfirmSignup', 'secret123');
     }, email);
   }
   const ok = (n) => ({ status: 200, body: { ok: true, userId: UID(n) } });

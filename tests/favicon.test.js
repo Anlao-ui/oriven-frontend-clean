@@ -64,7 +64,7 @@ console.log('\n2. The referenced files exist and are right');
 const hrefs = Array.from(new Set(BLOCK.map((t) => t.match(/href="([^"]+)"/)[1])));
 const missing = hrefs.filter((h) => !fs.existsSync(path.join(ROOT, h)));
 check('every referenced file exists: ' + hrefs.join(', '), missing.length === 0, missing);
-for (const [file, size] of [['assets/favicon-32.png', 32], ['assets/favicon-48.png', 48], ['assets/apple-touch-icon.png', 180], ['assets/orivenlogo-192.png', 192], ['assets/orivenlogo-512.png', 512]]) {
+for (const [file, size] of [['assets/favicon-32.png', 32], ['assets/favicon-48.png', 48], ['assets/apple-touch-icon.png', 180], ['assets/chamo/chamo-icon-192.png', 192], ['assets/chamo/chamo-icon-512.png', 512]]) {
   const s = fs.existsSync(path.join(ROOT, file)) ? pngSize(fs.readFileSync(path.join(ROOT, file))) : null;
   check(file + ' is a ' + size + '×' + size + ' PNG', !!s && s[0] === size && s[1] === size, s);
 }

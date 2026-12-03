@@ -1,4 +1,4 @@
-# OrivenAI keyword strategy (November 2026)
+# CHAMO (formerly OrivenAI) keyword strategy (November 2026)
 
 Research date: 12 November 2026. Implemented on branch `seo/keyword-strategy` (not deployed).
 

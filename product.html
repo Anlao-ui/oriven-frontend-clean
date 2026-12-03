@@ -3342,7 +3342,7 @@ if(window._pubView === 'signup'){
 }
 
 // Field → input on this page (js/accountForms.js reports the field).
-var AU_SIGNUP_IDS = { email: 'auEmailSignup', password: 'auPassSignup' };
+var AU_SIGNUP_IDS = { firstName: 'auNameSignup', email: 'auEmailSignup', password: 'auPassSignup' };
 function auTogglePass(btn){
   var i = document.getElementById('auPassSignup'); if(!i) return;
   var show = i.type === 'password'; i.type = show ? 'text' : 'password';
@@ -3360,9 +3360,10 @@ async function auSignup(){
   _auSetError('auErrorSignup', '');
   Object.keys(AU_SIGNUP_IDS).forEach(function(k){ var el = document.getElementById(AU_SIGNUP_IDS[k]); if(el) el.classList.remove('au-err'); });
   // The same rules and messages as the server: one specific reason per field.
-  // Email + password only (names are asked later in the onboarding).
-  var v = F.validate({ email: r.email.value, password: r.password.value },
-    { hidden: { email: r.email.autofillHidden, password: r.password.autofillHidden } });
+  // Name, email and password. The name is sent as firstName: the server stores it on the
+  // profile (profiles.first_name) and in the account metadata, so CHAMO can greet the user by name.
+  var v = F.validate({ firstName: r.firstName.value, email: r.email.value, password: r.password.value },
+    { requireFirstName: true, hidden: { firstName: r.firstName.autofillHidden, email: r.email.autofillHidden, password: r.password.autofillHidden } });
   if(!v.ok){ _auSignupFieldError(v.field, v.message); return; }
   var email = v.value.email, pass = v.value.password;
   btn.disabled = true; btn.textContent = 'Creating account…';

@@ -1,4 +1,4 @@
-# OrivenAI — functionality & wiring audit (26 November 2026)
+# CHAMO (formerly OrivenAI) — functionality & wiring audit (26 November 2026)
 
 Branch `release/design-evolution` (frontend), backend `main` plus local changes (see the end).
 How this was checked:

@@ -214,7 +214,7 @@
 
 /* ── Hero dot field (js/dot-field.js: dual tint, pointer push, replaying gather) ── */
 #ik-home .chx-hero2__field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease;
-  -webkit-mask-image: radial-gradient(ellipse 34% 40% at 50% 38%, rgba(0, 0, 0, .18), #000 78%); mask-image: radial-gradient(ellipse 34% 40% at 50% 38%, rgba(0, 0, 0, .18), #000 78%); }
+  -webkit-mask-image: radial-gradient(ellipse 46% 44% at 50% 34%, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .35) 62%, #000 96%); mask-image: radial-gradient(ellipse 46% 44% at 50% 34%, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .35) 62%, #000 96%); }
 #ik-home .chx-hero2__field.is-on { opacity: 1; }
 #ik-home .chx-hero2::before { display: none; }
 
@@ -311,3 +311,36 @@
 @keyframes chx-float-in { from { opacity: 0; transform: translateY(46px) rotate(var(--pr, 0deg)); } to { opacity: 1; transform: none; } }
 #ik-home .ik-vs__side--without li:nth-child(1) { --lx: -30px; --ly: -8px; --lr: -5deg; } #ik-home .ik-vs__side--without li:nth-child(2) { --lx: -14px; --ly: 14px; --lr: 3deg; } #ik-home .ik-vs__side--without li:nth-child(3) { --lx: -36px; --ly: 6px; --lr: -2deg; }
 #ik-home .ik-price__c:nth-child(odd) { --pr: -1.5deg; } #ik-home .ik-price__c:nth-child(even) { --pr: 1.5deg; }
+
+/* ── Login and Get Started: one accent per page ─────────────────────
+ * Login is purple, Get Started is green. Every accent on these screens reads
+ * --green / --gm (the app's accent tokens), so redefining them per view
+ * recolours the button, focus rings, links, toggles and loading states at once.
+ * The green is the darker AA shade (white button text stays readable). */
+#view-login  { --au-acc: #7041C8; --au-acc-dk: #5A30AE; --au-acc-rgb: 112, 65, 200; }
+#view-signup { --au-acc: #1F7F50; --au-acc-dk: #196B43; --au-acc-rgb: 31, 127, 80; }
+#view-login, #view-signup { --green: var(--au-acc); --gm: var(--au-acc-dk); }
+#view-login .au-nav-logo img, #view-signup .au-nav-logo img { width: auto; }
+#view-login .au-btn, #view-signup .au-btn { background: var(--au-acc); }
+#view-login .au-btn:hover:not(:disabled), #view-signup .au-btn:hover:not(:disabled) { background: var(--au-acc-dk); box-shadow: 0 6px 20px rgba(var(--au-acc-rgb), .24); }
+#view-login .au-input, #view-signup .au-input { caret-color: var(--au-acc); }
+#view-login .au-input:hover:not(:focus), #view-signup .au-input:hover:not(:focus) { border-color: rgba(var(--au-acc-rgb), .28); }
+#view-login .au-input:focus, #view-signup .au-input:focus { border-color: rgba(var(--au-acc-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--au-acc-rgb), .14); }
+#view-login a, #view-signup a { color: var(--au-acc); }
+#view-login a:hover, #view-signup a:hover { color: var(--au-acc-dk); }
+#view-login .au-nav-logo, #view-signup .au-nav-logo { color: inherit; }
+#view-signup .au-terms { color: rgba(23, 23, 37, .55); }
+#view-signup .au-terms a { color: var(--au-acc) !important; text-decoration: none; font-weight: 600; }
+#view-signup .au-terms a:hover { text-decoration: underline; }
+#view-login .au-forgot:hover { color: var(--au-acc-dk); }
+#view-signup .orv-optin input { accent-color: var(--au-acc); }
+#view-login :focus-visible, #view-signup :focus-visible { outline: 2px solid rgba(var(--au-acc-rgb), .75); outline-offset: 2px; }
+#view-login .au-input:focus-visible, #view-signup .au-input:focus-visible { outline: none; }
+#view-login ::selection, #view-signup ::selection { background: rgba(var(--au-acc-rgb), .2); }
+
+/* Final call to action: the hero's dot field, cleared behind the message so the copy reads first */
+#ik-home .ik-final .ik-field { -webkit-mask-image: radial-gradient(ellipse 40% 46% at 50% 50%, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .35) 62%, #000 96%); mask-image: radial-gradient(ellipse 40% 46% at 50% 50%, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .35) 62%, #000 96%); }
+@media (max-width: 760px) {
+  #ik-home .chx-hero2__field { -webkit-mask-image: radial-gradient(ellipse 80% 40% at 50% 34%, rgba(0, 0, 0, .05) 35%, #000 100%); mask-image: radial-gradient(ellipse 80% 40% at 50% 34%, rgba(0, 0, 0, .05) 35%, #000 100%); }
+  #ik-home .ik-final .ik-field { -webkit-mask-image: radial-gradient(ellipse 80% 42% at 50% 50%, rgba(0, 0, 0, .05) 35%, #000 100%); mask-image: radial-gradient(ellipse 80% 42% at 50% 50%, rgba(0, 0, 0, .05) 35%, #000 100%); }
+}

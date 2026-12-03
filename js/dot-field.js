@@ -172,7 +172,7 @@
         h.insertBefore(c, h.firstChild);
         if (!c.getContext) return;
         var near = m.around && h.querySelector(m.around);
-        h._ikField = add(new Field(c, { tint: VOLT, amp: m.amp == null ? 0.5 : m.amp, focus: near ? function (fl) { var p = rel(near, fl); return p.w ? { x: p.x, y: p.y, r: Math.max(300, p.w * m.fr) } : { x: fl.w / 2, y: fl.h / 2, r: Math.min(fl.w, 900) * 0.42 }; } : function (fl) { return { x: fl.w / 2, y: fl.h * m.fy, r: Math.min(fl.w, 900) * (m.fr || 0.42) }; } }));
+        h._ikField = add(new Field(c, { tint: h.closest('#view-signup') ? GREEN : VOLT, amp: m.amp == null ? 0.5 : m.amp, focus: near ? function (fl) { var p = rel(near, fl); return p.w ? { x: p.x, y: p.y, r: Math.max(300, p.w * m.fr) } : { x: fl.w / 2, y: fl.h / 2, r: Math.min(fl.w, 900) * 0.42 }; } : function (fl) { return { x: fl.w / 2, y: fl.h * m.fy, r: Math.min(fl.w, 900) * (m.fr || 0.42) }; } }));
       });
     });
   }
