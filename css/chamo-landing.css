@@ -222,6 +222,7 @@
 #ik-home .ik-btn.chx-btn--green { background: #1F7F50; color: #FFFFFF; border-color: #1F7F50; }
 #ik-home .ik-btn.chx-btn--green:hover { background: #196B43; border-color: #196B43; box-shadow: 0 12px 30px -14px rgba(38, 155, 98, .7); }
 #ik-home .ik-btn.chx-btn--green svg { color: currentColor; }
+#ik-home .ik-btn.chx-btn--green:focus-visible { outline: 2px solid #1F7F50; outline-offset: 3px; }
 
 /* ── Six modules: the CHAMO head in the centre; its two colour areas swap on every step ── */
 #ik-home .ik-loop__ringbox .chx-logo { position: absolute; left: 50%; top: 50%; width: 42%; height: auto; transform: translate(-50%, -50%); overflow: visible; }
