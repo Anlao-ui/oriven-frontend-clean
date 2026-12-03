@@ -8,7 +8,6 @@
   "theme_color": "#7041C8",
   "icons": [
     { "src": "/assets/chamo/chamo-icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/chamo/chamo-icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/assets/chamo/chamo-app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/assets/chamo/chamo-icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

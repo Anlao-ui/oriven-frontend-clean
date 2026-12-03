@@ -14,7 +14,7 @@ a{color:var(--lime)}
 .ad-wrap{width:min(1240px,100% - 32px);margin:0 auto;padding:24px 0 64px}
 .ad-top{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;margin-bottom:22px}
 .ad-brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
-.ad-brand img{width:28px;height:28px}
+.ad-brand img{width:28px;height:28px;object-fit:contain}
 .ad-brand small{font-weight:600;color:var(--muted);margin-left:4px}
 .ad-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ad-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px}

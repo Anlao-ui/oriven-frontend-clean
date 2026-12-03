@@ -33,10 +33,10 @@
 #lpNav .lp-nav-link::after { background: var(--sc-volt); }
 #lpNav :focus-visible, #lpMobileMenu :focus-visible { outline: 2px solid var(--sc-volt); outline-offset: 3px; }
 #lpMobileMenu { font-family: var(--sc-font); }
-/* Logo: the CHAMO lockup (mascot + wordmark, assets/chamo/chamo-logo.svg).
+/* Logo: the official CHAMO chameleon icon (assets/chamo/chamo-symbol.png), no wordmark.
    Hover: a small tilt of the whole mark, like the old ring's short turn. */
 #lpNav .lp-logo { overflow: visible; border-radius: 8px; }
-#lpNav .lp-logo-mark { display: block; width: 39px; height: 36px; transform-origin: 50% 60%; transition: transform .9s var(--sc-ease-out); }
+#lpNav .lp-logo-mark { display: block; width: 40px; height: 36px; transform-origin: 50% 60%; transition: transform .9s var(--sc-ease-out); }
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) and (pointer: fine) {
     #lpNav .lp-logo:hover .lp-logo-mark { transform: rotate(-4deg); }
@@ -83,7 +83,7 @@
 .site-foot__in { max-width: 1280px; margin: 0 auto; }
 .site-foot__top { display: grid; grid-template-columns: minmax(200px, 1.3fr) repeat(5, minmax(0, 1fr)); gap: 32px 24px; }
 .site-foot__brand { display: grid; gap: 14px; align-content: start; }
-.site-foot__brand img { width: 147px; height: 48px; display: block; margin: 0 0 0 -4px; } /* CHAMO lockup */
+.site-foot__brand img { width: 53px; height: 48px; display: block; margin: 0; } /* CHAMO icon only, no wordmark */
 .site-foot__brand .site-foot__tag { font: 500 12px/1.4 var(--sc-mono); letter-spacing: .06em; text-transform: uppercase; color: #1F7F50; }
 .site-foot__brand p { margin: 0; font-size: 14px; line-height: 1.55; max-width: 30ch; color: var(--sc-text-2); }
 .site-foot__col { display: grid; gap: 10px; align-content: start; }
@@ -266,7 +266,7 @@
   .site-foot { padding: 40px 20px 24px; }
   .site-foot__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
   .site-foot__brand { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--sc-line); }
-  .site-foot__brand img { width: 122px; height: 40px; margin: 0; }
+  .site-foot__brand img { width: 44px; height: 40px; margin: 0; }
   .site-foot__brand p { font-size: 13px; line-height: 1.5; max-width: none; }
   .site-foot__col { gap: 4px; }
   .site-foot .site-foot__col h2 { margin-bottom: 6px; font-size: 11px; }

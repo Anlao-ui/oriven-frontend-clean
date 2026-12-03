@@ -188,7 +188,7 @@
     root.innerHTML =
       '<div class="onx-field" aria-hidden="true"><canvas class="onx-field__c"></canvas></div>' +
       '<header class="onx-top">' +
-        '<span class="onx-brand"><img src="assets/chamo/chamo-symbol.svg" alt="" width="28" height="28"><span>CHAMO</span></span>' +
+        '<span class="onx-brand"><img src="assets/chamo/chamo-symbol.png" alt="" width="31" height="28"><span>CHAMO</span></span>' +
         '<div class="onx-progress" aria-hidden="true"></div>' +
         '<span class="onx-save" aria-live="polite"></span>' +
       '</header>' +

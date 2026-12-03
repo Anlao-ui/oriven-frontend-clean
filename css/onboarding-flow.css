@@ -42,7 +42,7 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 .onx-top { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
   padding: 14px var(--gut); background: linear-gradient(var(--ink) 70%, rgba(23, 23, 37, 0)); }
 .onx-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
-.onx-brand img { width: 28px; height: 28px; }
+.onx-brand img { width: 28px; height: 28px; object-fit: contain; }
 .onx-progress { display: flex; align-items: center; gap: 4px; }
 .onx-progress i { position: relative; overflow: hidden; width: 28px; height: 3px; border-radius: 2px; background: var(--line-strong); }
 .onx-progress i::after { content: ''; position: absolute; inset: 0; background: var(--volt); transform: scaleX(var(--f, 0)); transform-origin: left; transition: transform .35s var(--ease); }
