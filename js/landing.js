@@ -68,8 +68,11 @@
   function rel(el, field) { var a = el.getBoundingClientRect(), b = field.c.getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, w: a.width }; }
   function startFields() {
     if (!window.HTMLCanvasElement || !Field) return;
-    var hero = $('canvas[data-field="hero"]'), mark = $('.ik-hero__mark') || $('.ik-split__shot');
-    if (hero && hero.getContext && mark) fields.push(new Field(hero, { tint: VOLT, focus: function (fl) { var p = rel(mark, fl); return { x: p.x, y: p.y, r: p.w * 0.7 }; } }));
+    // CHAMO hero: purple dots on the left, green on the right; they gather each time the hero comes into view
+    // and move aside for a fine pointer (js/dot-field.js).
+    var GREEN = DF.GREEN || [38, 155, 98];
+    var hero = $('canvas[data-field="hero"]');
+    if (hero && hero.getContext) fields.push(new Field(hero, { tint: VOLT, tint2: GREEN, dual: true, intro: 1400, amp: 0.7, focus: function (fl) { return { x: fl.w / 2, y: fl.h * 0.4, r: fl.w * 0.42 }; } }));
     var prob = $('canvas[data-field="problem"]');
     if (prob && prob.getContext) {
       // The band: scatter stays inside it (sy), and once the dots are in
@@ -88,7 +91,7 @@
       onScroll(sync); window.addEventListener('resize', sync); sync();
     }
     var fin = $('canvas[data-field="final"]'), fring = $('.ik-final__ring');
-    if (fin && fin.getContext) fields.push(new Field(fin, { tint: VOLT, amp: 0.6, focus: function (fl) { var p = rel(fring, fl); return { x: p.x, y: p.y, r: Math.max(280, p.w * 2.6) }; } }));
+    if (fin && fin.getContext) fields.push(new Field(fin, { tint: VOLT, tint2: GREEN, dual: true, intro: 1200, amp: 0.55, focus: function (fl) { var p = rel(fring, fl); return { x: p.x, y: p.y, r: Math.max(280, p.w * 2.6) }; } }));
     startCreatures();
     tick();
   }

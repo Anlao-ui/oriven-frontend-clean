@@ -21,7 +21,7 @@
   if (window.IkDotField) return;
   var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: true };
-  var VOLT = [112, 65, 200], NEUTRAL = [119, 119, 137];
+  var VOLT = [112, 65, 200], GREEN = [38, 155, 98], NEUTRAL = [119, 119, 137];
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smoothstep(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
   var fields = [];
@@ -34,7 +34,8 @@
     this.seed = 7;
     var self = this, host = canvas.parentNode;
     if (window.ResizeObserver) new ResizeObserver(function () { self.layout(); self.frame(performance.now()); }).observe(host);
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; tick(); }, { rootMargin: '120px 0px' }).observe(host);
+    // cfg.intro (ms): each time the field comes into view, its dots gather from a loose scatter (replays on re-entry).
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { var was = self.visible; self.visible = es[0].isIntersecting; if (self.visible && !was && cfg.intro && !reduceMq.matches) self.introAt = performance.now(); tick(); }, { rootMargin: cfg.intro ? '0px' : '120px 0px' }).observe(host);
     else this.visible = true;
     host.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch' || !finePointer.matches || reduceMq.matches) return;
@@ -68,6 +69,7 @@
   Field.prototype.needsFrame = function () {
     if (!this.visible || !this.w) return false;
     if (!this.drawn || this.pointerActive()) return true;
+    if (this.cfg.intro && this.introAt && performance.now() - this.introAt < this.cfg.intro + 100) return true;
     return this.cfg.mode !== 'assemble' && !reduceMq.matches && !document.hidden;
   };
   Field.prototype.frame = function (now) {
@@ -79,9 +81,12 @@
     var push = p.s, R = 140, R2 = R * R, PX = p.sx, PY = p.sy;
     var f = cfg.focus ? cfg.focus(this) : null, fx = f ? f.x : w / 2, fy = f ? f.y : h / 2, fr = f ? f.r : Math.max(w, h) * 0.4;
     var amp = cfg.amp == null ? 1 : cfg.amp, scatter = cfg.mode === 'assemble' ? 1 - smoothstep(this.progress) : 0, sy = cfg.sy == null ? 1 : cfg.sy;
+    if (cfg.intro && this.introAt) scatter = Math.max(scatter, 1 - smoothstep((now - this.introAt) / cfg.intro));
+    // cfg.dual: two brand colours across the width (cfg.tint on the left, cfg.tint2 on the right), every dot tinted.
+    var dual = !!cfg.dual, t2 = cfg.tint2 || this.tint, NB = dual ? 48 : 12;
     ctx.clearRect(0, 0, w, h);
     // 12 buckets: 6 alpha steps × neutral/tinted, one path each.
-    var B = []; for (var b = 0; b < 12; b++) B.push([]);
+    var B = []; for (var b = 0; b < NB; b++) B.push([]);
     for (var i = 0; i < n; i++) {
       var x0 = this.xs[i], y0 = this.ys[i];
       var w1 = Math.sin(x0 * 0.011 + t * 0.55) * Math.cos(y0 * 0.015 - t * 0.42);
@@ -95,15 +100,18 @@
         if (d2 < R2) { var dd = Math.sqrt(d2) || 0.001, kk = 1 - dd / R; kk = kk * kk * push; x += (dd > 0.01 ? dx / dd : 1) * kk * 26; y += (dd > 0.01 ? dy / dd : 0) * kk * 26; lift = kk; }
       }
       var d = Math.sqrt((x - fx) * (x - fx) + (y - fy) * (y - fy)), fo = d < fr ? 1 - d / fr : 0; fo = fo * Math.sqrt(fo);
-      var a = 0.075 + e * 0.42 + fo * 0.34 + lift * 0.4, mix = fo * 1.4 + e * fo;
+      var a = (dual ? 0.3 : 0.075) + e * 0.42 + fo * (dual ? 0.22 : 0.34) + lift * 0.4, mix = fo * 1.4 + e * fo;
       if (scatter > 0) a = a * (1 - scatter * 0.25) + scatter * 0.05;
       var r = 1.2 + e * 0.9 + fo * 0.5 + lift * 0.7;
       var q = Math.min(5, Math.floor(a * 7));
-      B[q + (mix > 0.45 ? 6 : 0)].push(x, y, r);
+      if (dual) { var cx = smoothstep((x0 / w - 0.36) / 0.28); B[Math.round(cx * 7) * 6 + q].push(x, y, r); }
+      else B[q + (mix > 0.45 ? 6 : 0)].push(x, y, r);
     }
-    for (var bi = 0; bi < 12; bi++) {
+    for (var bi = 0; bi < NB; bi++) {
       var arr = B[bi]; if (!arr.length) continue;
-      var col = bi >= 6 ? this.tint : NEUTRAL, alpha = ((bi % 6) + 0.6) / 7;
+      var col, alpha = ((bi % 6) + 0.6) / 7;
+      if (dual) { var u = Math.floor(bi / 6) / 7, tt = this.tint; col = [tt[0] + (t2[0] - tt[0]) * u, tt[1] + (t2[1] - tt[1]) * u, tt[2] + (t2[2] - tt[2]) * u]; }
+      else col = bi >= 6 ? this.tint : NEUTRAL;
       ctx.fillStyle = 'rgba(' + Math.round(col[0]) + ',' + Math.round(col[1]) + ',' + Math.round(col[2]) + ',' + alpha.toFixed(3) + ')';
       ctx.beginPath();
       for (var j = 0; j < arr.length; j += 3) { ctx.moveTo(arr[j] + arr[j + 2], arr[j + 1]); ctx.arc(arr[j], arr[j + 1], arr[j + 2], 0, 6.2832); }
@@ -171,5 +179,5 @@
   function later(fn) { (window.requestIdleCallback || function (f) { return setTimeout(f, 120); })(fn, { timeout: 1200 }); }
   if (document.readyState === 'complete') later(mountFields); else window.addEventListener('load', function () { later(mountFields); });
 
-  window.IkDotField = { Field: Field, add: add, tick: tick, fields: fields, rel: rel, VOLT: VOLT, reduce: reduceMq, finePointer: finePointer };
+  window.IkDotField = { Field: Field, add: add, tick: tick, fields: fields, rel: rel, VOLT: VOLT, GREEN: GREEN, reduce: reduceMq, finePointer: finePointer };
 })();

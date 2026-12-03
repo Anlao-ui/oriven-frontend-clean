@@ -12,15 +12,9 @@
   --chx-white: #FFFFFF; --chx-ink: #171725;
 }
 
-/* ── Hero: light ground, two brand circles, the message in the centre ── */
+/* ── Hero: light ground, a field of small dots (purple left, green right), the message in the centre ── */
 #ik-home .chx-hero2 { position: relative; isolation: isolate; overflow: hidden; min-height: 0; height: auto !important; max-height: none; display: block;
   padding: clamp(40px, 4.6vw, 68px) 0 clamp(40px, 4.6vw, 64px); background: var(--chx-white); text-align: center; }
-.chx-orbs { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.chx-orb { position: absolute; border-radius: 50%; }
-.chx-orb--purple { width: clamp(300px, 34vw, 500px); aspect-ratio: 1; left: calc(clamp(300px, 34vw, 500px) * -.56); top: 40%; background: var(--chx-purple); }
-.chx-orb--green { width: clamp(280px, 32vw, 480px); aspect-ratio: 1; right: calc(clamp(280px, 32vw, 480px) * -.5); top: -14%; background: var(--chx-green); }
-.chx-orb::after { content: ""; position: absolute; inset: -18%; border-radius: 50%; border: 1px solid currentColor; opacity: .18; }
-.chx-orb--purple::after { color: var(--chx-purple); } .chx-orb--green::after { color: var(--chx-green); }
 #ik-home .chx-hero2__in { display: grid; justify-items: center; gap: clamp(28px, 3.4vw, 40px); }
 #ik-home .chx-hero2__copy { max-width: 820px; display: grid; justify-items: center; }
 #ik-home .chx-hero2 .ik-hero__eyebrow { color: var(--chx-purple); }
@@ -58,31 +52,21 @@
   .chx-flow__plats li { justify-self: auto; padding: 0 10px; } .chx-flow__plats li span { display: none; }
   .chx-flow__hub { width: 72px; height: 72px; } .chx-flow__hub img { width: 44px; }
   /* on phones the circles frame the page edges and stay clear of the text */
-  .chx-orb--purple { width: 230px; left: -178px; top: auto; bottom: 6%; }
-  .chx-orb--green { width: 210px; right: -160px; top: -120px; }
-  .chx-orb::after { display: none; }
 }
 
-/* Motion (all off with reduced motion): the circles drift, the message rises once, the work flows. */
+/* Motion (all off with reduced motion): the dots gather on entry, the message rises once, the work flows. */
 @media (prefers-reduced-motion: no-preference) {
-  .chx-orb--purple { animation: chx-drift-a 18s ease-in-out infinite alternate; }
-  .chx-orb--green { animation: chx-drift-b 22s ease-in-out infinite alternate; }
   .ik-js .chx-hero2:not(.chx-done) .chx-hero2__copy > * { animation: chx-rise .7s cubic-bezier(.16, 1, .3, 1) both; }
   .ik-js .chx-hero2:not(.chx-done) .chx-hero2__copy > :nth-child(2) { animation-delay: .06s; }
   .ik-js .chx-hero2:not(.chx-done) .chx-hero2__copy > :nth-child(3) { animation-delay: .14s; }
   .ik-js .chx-hero2:not(.chx-done) .chx-hero2__copy > :nth-child(n+4) { animation-delay: .22s; }
   .ik-js .chx-hero2:not(.chx-done) .chx-flow { animation: chx-rise .8s cubic-bezier(.16, 1, .3, 1) .32s both; }
-  .ik-js .chx-hero2:not(.chx-done) .chx-orb { animation-name: chx-orb-in, var(--drift); animation-duration: 1.1s, var(--dur); animation-timing-function: cubic-bezier(.16, 1, .3, 1), ease-in-out; animation-iteration-count: 1, infinite; animation-direction: normal, alternate; animation-fill-mode: both, none; }
-  .chx-orb--purple { --drift: chx-drift-a; --dur: 18s; } .chx-orb--green { --drift: chx-drift-b; --dur: 22s; }
   .chx-flow__wires path { animation: chx-flow 1.8s linear infinite; }
   .chx-flow__plats li, .chx-flow__steps li { transition: transform .25s cubic-bezier(.16, 1, .3, 1), border-color .25s; }
   .chx-flow__plats li:hover { transform: translateX(-3px); border-color: var(--chx-purple-soft); }
   .chx-flow__steps li:hover { transform: translateX(3px); border-color: var(--chx-green); }
 }
 @keyframes chx-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes chx-orb-in { from { opacity: 0; scale: .86; } to { opacity: 1; scale: 1; } }
-@keyframes chx-drift-a { from { translate: 0 0; } to { translate: 18px -22px; } }
-@keyframes chx-drift-b { from { translate: 0 0; } to { translate: -20px 16px; } }
 
 /* ── Trust strip: compact, purple and green marks ─────────────────── */
 #ik-home .ik-trust__list svg { box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 10px; margin-top: -4px; color: var(--chx-purple); background: var(--chx-purple-soft); }
@@ -186,11 +170,12 @@
   #ik-home #agents .ik-pager { order: 3; flex-basis: 100%; justify-content: center; }
 }
 @media (max-width: 760px) {
+  #ik-home #agents .ik-stage { padding-top: 60px; }
   .chx-info { top: 8px; left: auto; right: 8px; }
   #ik-home.ik-js #agents .ik-panels.chx-pop { top: 48px; left: 50%; transform: translateX(-50%); }
 }
 
-/* ── Assistant showcase: echoes the hero's two circles behind the stage ── */
+/* ── Assistant showcase: a soft purple/green glow behind the stage ── */
 #ik-home #agents .ik-stage::before { content: ""; position: absolute; inset: 8% 22%; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side at 32% 50%, rgba(112, 65, 200, .12), transparent 70%), radial-gradient(closest-side at 68% 50%, rgba(38, 155, 98, .12), transparent 70%); }
 #ik-home #agents .ik-arrow { transition: border-color .2s, background .2s, color .2s, transform .2s; }
@@ -226,3 +211,103 @@
   .ik-js #ik-home .chx-final__mascot img { animation: chx-bob 5s ease-in-out infinite; }
 }
 @keyframes chx-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-2deg); } }
+
+/* ── Hero dot field (js/dot-field.js: dual tint, pointer push, replaying gather) ── */
+#ik-home .chx-hero2__field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease;
+  -webkit-mask-image: radial-gradient(ellipse 34% 40% at 50% 38%, rgba(0, 0, 0, .18), #000 78%); mask-image: radial-gradient(ellipse 34% 40% at 50% 38%, rgba(0, 0, 0, .18), #000 78%); }
+#ik-home .chx-hero2__field.is-on { opacity: 1; }
+#ik-home .chx-hero2::before { display: none; }
+
+/* green secondary action (#1F7F50: white text at 5:1) */
+#ik-home .ik-btn.chx-btn--green { background: #1F7F50; color: #FFFFFF; border-color: #1F7F50; }
+#ik-home .ik-btn.chx-btn--green:hover { background: #196B43; border-color: #196B43; box-shadow: 0 12px 30px -14px rgba(38, 155, 98, .7); }
+#ik-home .ik-btn.chx-btn--green svg { color: currentColor; }
+
+/* ── Six modules: the CHAMO head in the centre; its two colour areas swap on every step ── */
+#ik-home .ik-loop__ringbox .chx-logo { position: absolute; left: 50%; top: 50%; width: 42%; height: auto; transform: translate(-50%, -50%); overflow: visible; }
+.chx-logo__back { fill: #7041C8; transition: fill .7s cubic-bezier(.22, .61, .36, 1); }
+.chx-logo__face { fill: #269B62; transition: fill .7s cubic-bezier(.22, .61, .36, 1); }
+.chx-logo.is-alt .chx-logo__back { fill: #269B62; }
+.chx-logo.is-alt .chx-logo__face { fill: #7041C8; }
+@media (min-width: 901px) {
+#ik-home .ik-loop__ringbox { width: min(100%, 400px); height: auto; aspect-ratio: 1; margin-inline: auto; }
+/* the six modules evenly around the head (the old ring's irregular positions no longer apply) */
+#ik-home .ik-loop__ringbox .ik-loop__tag[data-i="0"] { left: 77.6% !important; top: 14.4% !important; }
+#ik-home .ik-loop__ringbox .ik-loop__tag[data-i="1"] { left: 96.3% !important; top: 57.6% !important; }
+#ik-home .ik-loop__ringbox .ik-loop__tag[data-i="2"] { left: 69.1% !important; top: 90.2% !important; }
+#ik-home .ik-loop__ringbox .ik-loop__tag[data-i="3"] { left: 27.9% !important; top: 88.8% !important; }
+#ik-home .ik-loop__ringbox .ik-loop__tag[data-i="4"] { left: 3.7% !important; top: 57.6% !important; }
+#ik-home .ik-loop__ringbox .ik-loop__tag[data-i="5"] { left: 25.1% !important; top: 12.7% !important; }
+#ik-home .ik-loop__ringbox .ik-loop__tag { transform: translate(-50%, -50%); white-space: nowrap; }
+#ik-home .ik-loop__ringbox .ik-loop__center { position: absolute; inset: auto 0 -14% 0; top: auto; display: block; text-align: center; }
+}
+@media (max-width: 900px) {
+  #ik-home .ik-loop__ringbox .chx-logo { width: 46%; }
+  #ik-home .ik-loop__ringbox .ik-loop__center { display: none; }
+}
+#ik-home .ik-loop__tag { transition: color .4s, opacity .4s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+#ik-home .ik-loop__tag.is-active { transform: translate(-50%, -50%) scale(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-chx-anim].chx-in .ik-loop__ringbox .chx-logo { animation: chx-logo-in .9s cubic-bezier(.16, 1, .3, 1) both; }
+  [data-chx-anim].chx-in .ik-loop__tag { animation: chx-fade .6s ease both; animation-delay: calc(.25s + var(--ti, 0) * 90ms); }
+}
+@keyframes chx-logo-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.78) rotate(-8deg); } to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); } }
+@keyframes chx-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Four steps: one flowing path through the four nodes, a light travelling along it ── */
+.chx-steps { position: relative; }
+.chx-path { position: absolute; left: 0; top: 0; width: 100%; height: 44px; overflow: visible; pointer-events: none; }
+.chx-path__base { fill: none; stroke: #E6E5ED; stroke-width: 2; }
+.chx-path__line { fill: none; stroke: url(#chxPathGrad); stroke-width: 3; stroke-linecap: round; }
+.chx-path__light { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #FFFFFF; opacity: 0;
+  box-shadow: 0 0 0 3px rgba(112, 65, 200, .35), 0 0 18px 6px rgba(38, 155, 98, .35); pointer-events: none; offset-rotate: 0deg; }
+#ik-home .chx-steps .ik-4steps::before, #ik-home .chx-steps .ik-4steps::after { display: none; }
+#ik-home .chx-steps .ik-4steps__n { z-index: 2; background: #FFFFFF; border: 1.5px solid #E6E5ED; color: var(--text-2); transition: border-color .4s, color .4s, box-shadow .4s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+#ik-home .chx-steps .ik-4steps > li:nth-child(odd) .ik-4steps__n { --node: #7041C8; --glow: rgba(112, 65, 200, .18); }
+#ik-home .chx-steps .ik-4steps > li:nth-child(even) .ik-4steps__n { --node: #269B62; --glow: rgba(38, 155, 98, .2); }
+#ik-home [data-chx-anim].chx-in .chx-steps .ik-4steps__n, #ik-home .chx-steps.is-static .ik-4steps__n { border-color: var(--node); color: var(--node); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-chx-anim].chx-in .chx-path__line { animation: chx-draw-path 1.6s cubic-bezier(.65, 0, .35, 1) .15s both; }
+  [data-chx-anim].chx-in .chx-path__light { animation: chx-travel 4.2s cubic-bezier(.45, 0, .55, 1) 1.6s infinite; }
+  [data-chx-anim].chx-in .chx-steps .ik-4steps__n { animation: chx-node 4.2s ease-in-out infinite; animation-delay: calc(1.6s + var(--ni) * 1.05s); }
+  [data-chx-anim].chx-in .chx-steps .ik-4steps > li { animation: chx-rise .7s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.15s + var(--ni) * .28s); }
+}
+@keyframes chx-draw-path { from { stroke-dashoffset: var(--len, 1200); } to { stroke-dashoffset: 0; } }
+@keyframes chx-travel { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes chx-node { 0%, 18%, 100% { box-shadow: 0 0 0 0 transparent; transform: none; } 6% { box-shadow: 0 0 0 8px var(--glow); transform: scale(1.08); } }
+@media (max-width: 900px) { .chx-path, .chx-path__light { display: none; } #ik-home .chx-steps .ik-4steps::before { display: block; } }
+
+/* ── AI: plain numbers, no connecting dashes ── */
+#ik-home .ik-ai3::before { display: none; }
+#ik-home .ik-ai3__n span { width: auto; height: auto; border: 0 !important; border-radius: 0; background: none; font: 600 13px/1 var(--mono); letter-spacing: .04em; color: var(--chx-purple) !important; }
+#ik-home .ik-ai3 > li:nth-child(odd) .ik-ai3__n span { color: var(--chx-green-deep) !important; }
+
+/* ── Replaying section animations (one observer: .chx-in on entry, removed when fully out) ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* AI: the three stages arrive one after the other; each card's outline lights up in turn */
+  [data-chx-anim].chx-in .ik-ai3 > li { animation: chx-rise .7s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.1s + var(--si) * .35s); }
+  [data-chx-anim].chx-in .ik-ai3 > li .ik-ai3__fig { animation: chx-outline 1s ease both; animation-delay: calc(.45s + var(--si) * .35s); }
+  /* Assistants: heading, stage and controls settle in */
+  [data-chx-anim].chx-in .ik-head { animation: chx-rise .7s cubic-bezier(.16, 1, .3, 1) both; }
+  [data-chx-anim].chx-in .ik-stage { animation: chx-stage 1s cubic-bezier(.16, 1, .3, 1) .15s both; }
+  [data-chx-anim].chx-in .ik-sel__nav { animation: chx-rise .6s cubic-bezier(.16, 1, .3, 1) .45s both; }
+  /* Without / With: the loose items drift in from different angles, the arrow travels, the CHAMO side settles */
+  [data-chx-anim].chx-in .ik-vs__side--without li { animation: chx-loose .8s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.1s + var(--li) * .12s); }
+  [data-chx-anim].chx-in .ik-vs__mid svg { animation: chx-arrow 1s cubic-bezier(.16, 1, .3, 1) .55s both; }
+  [data-chx-anim].chx-in .ik-vs__side--with { animation: chx-settle .9s cubic-bezier(.16, 1, .3, 1) .7s both; }
+  [data-chx-anim].chx-in .ik-vs__side--with li { animation: chx-rise .55s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.95s + var(--li) * .12s); }
+  /* Pricing: the plans float up one by one and settle with a small overshoot */
+  [data-chx-anim].chx-in .ik-price__c { animation: chx-float-in 1s cubic-bezier(.34, 1.36, .64, 1) both; animation-delay: calc(.08s + var(--pi) * .11s); }
+  /* Final CTA: the message rises after the dots have gathered */
+  [data-chx-anim].chx-in .ik-final__ring, [data-chx-anim].chx-in .ik-wrap > h2, [data-chx-anim].chx-in .ik-wrap > .ik-lead, [data-chx-anim].chx-in .ik-wrap > .ik-actions { animation: chx-rise .7s cubic-bezier(.16, 1, .3, 1) both; }
+  [data-chx-anim].chx-in .ik-wrap > h2 { animation-delay: .12s; } [data-chx-anim].chx-in .ik-wrap > .ik-lead { animation-delay: .2s; } [data-chx-anim].chx-in .ik-wrap > .ik-actions { animation-delay: .28s; }
+}
+@keyframes chx-outline { 0% { box-shadow: 0 0 0 0 transparent, 0 22px 50px -30px rgba(23, 23, 37, .35); } 45% { box-shadow: 0 0 0 6px var(--ring, rgba(38, 155, 98, .16)), 0 22px 50px -30px rgba(23, 23, 37, .35); } 100% { box-shadow: 0 0 0 0 transparent, 0 22px 50px -30px rgba(23, 23, 37, .35); } }
+#ik-home .ik-ai3 > li:nth-child(2) .ik-ai3__fig { --ring: rgba(112, 65, 200, .16); }
+@keyframes chx-stage { from { opacity: 0; } to { opacity: 1; } } /* opacity only: nothing moves under the pointer while it plays */
+@keyframes chx-loose { from { opacity: 0; transform: translate(var(--lx, -24px), var(--ly, 10px)) rotate(var(--lr, -4deg)); } to { opacity: 1; transform: none; } }
+@keyframes chx-arrow { from { opacity: 0; transform: translateX(-18px); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes chx-settle { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes chx-float-in { from { opacity: 0; transform: translateY(46px) rotate(var(--pr, 0deg)); } to { opacity: 1; transform: none; } }
+#ik-home .ik-vs__side--without li:nth-child(1) { --lx: -30px; --ly: -8px; --lr: -5deg; } #ik-home .ik-vs__side--without li:nth-child(2) { --lx: -14px; --ly: 14px; --lr: 3deg; } #ik-home .ik-vs__side--without li:nth-child(3) { --lx: -36px; --ly: 6px; --lr: -2deg; }
+#ik-home .ik-price__c:nth-child(odd) { --pr: -1.5deg; } #ik-home .ik-price__c:nth-child(even) { --pr: 1.5deg; }

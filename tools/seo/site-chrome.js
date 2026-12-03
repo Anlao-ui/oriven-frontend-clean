@@ -30,7 +30,7 @@ function footer() {
 ${COLS.map(([h, links]) => `      <nav class="site-foot__col" aria-label="${h}"><h2>${h}</h2>${links.map(([href, label, extra]) => `<a href="${href}"${extra || ''}>${label}</a>`).join('')}</nav>`).join('\n')}
     </div>
     <div class="site-foot__bottom">
-      <span>&copy; 2026 Oriven &middot; KVK: 42039993 &middot; Netherlands &middot; All rights reserved.</span>
+      <span>&copy; 2026 CHAMO &middot; KVK: 42039993 &middot; Netherlands &middot; All rights reserved.</span>
       <button type="button" class="site-foot__totop" data-scroll-top>Scroll to top <span aria-hidden="true">&uarr;</span></button>
     </div>
   </div>

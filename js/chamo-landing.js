@@ -70,10 +70,87 @@
     box.hidden = false;
   }
 
-  // ── Pricing timeline: the tail grows when the cards come into view
-  var track = $('.chx-track');
-  if (track) {
-    if (!('IntersectionObserver' in window) || reduce.matches) track.classList.add('is-in');
-    else new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { track.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 }).observe(track);
+  // ── Replaying section animations ──────────────────────────────────
+  // One observer for every [data-chx-anim] section: .chx-in when a fifth of it is on screen,
+  // removed once it is completely off screen, so its animation plays again on the next visit.
+  // CSS (css/chamo-landing.css) keys every section animation on .chx-in; with reduced motion the
+  // class is set once and the sections simply show their final state.
+  var index = function (sel, prop) { $$(sel).forEach(function (el, i) { el.style.setProperty(prop, i); }); };
+  index('.chx-steps .ik-4steps > li', '--ni');
+  index('#ai .ik-ai3 > li', '--si');
+  index('#why .ik-vs__side--without li', '--li'); index('#why .ik-vs__side--with li', '--li');
+  index('#how .ik-loop__tag', '--ti');
+  var priceList = $('[data-orv-home-pricing]');
+  var indexPrices = function () { if (priceList) $$('.ik-price__c', priceList).forEach(function (el, i) { el.style.setProperty('--pi', i); }); };
+  indexPrices();
+  if (priceList && window.MutationObserver) new MutationObserver(indexPrices).observe(priceList, { childList: true, subtree: true });
+  var animated = $$('[data-chx-anim]'), sectionIO = null;
+  if (reduce.matches || !('IntersectionObserver' in window)) animated.forEach(function (el) { el.classList.add('chx-in'); });
+  else {
+    sectionIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.2) e.target.classList.add('chx-in');
+        else if (!e.isIntersecting) e.target.classList.remove('chx-in');
+      });
+    }, { threshold: [0, 0.2] });
+    animated.forEach(function (el) { sectionIO.observe(el); });
+  }
+
+  // ── Four steps: one flowing path through the four nodes (built from their real positions) ──
+  var steps = $('[data-chx-steps]');
+  if (steps) {
+    var svgEl = $('.chx-path', steps), base = $('.chx-path__base', steps), line = $('.chx-path__line', steps), light = $('.chx-path__light', steps);
+    var buildPath = function () {
+      var nodes = $$('.ik-4steps__n', steps), box = steps.getBoundingClientRect();
+      if (nodes.length < 2 || !box.width) return;
+      var pts = nodes.map(function (n) { var r = n.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+      if (Math.abs(pts[0][1] - pts[pts.length - 1][1]) > 4) { steps.classList.add('is-static'); return; } // stacked (mobile): no path
+      steps.classList.remove('is-static');
+      var y = pts[0][1], d = 'M' + pts[0][0].toFixed(1) + ' ' + y.toFixed(1);
+      for (var i = 1; i < pts.length; i++) {
+        var x1 = pts[i - 1][0], x2 = pts[i][0], dx = x2 - x1, amp = (i % 2 ? -1 : 1) * 13;
+        d += ' C' + (x1 + dx * 0.36).toFixed(1) + ' ' + (y + amp).toFixed(1) + ' ' + (x2 - dx * 0.36).toFixed(1) + ' ' + (y - amp).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      svgEl.setAttribute('viewBox', '0 0 ' + box.width.toFixed(0) + ' 44'); svgEl.setAttribute('preserveAspectRatio', 'none');
+      svgEl.style.height = '44px'; svgEl.style.top = (y - 22).toFixed(1) + 'px';
+      var dd = d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, function (m, a, b) { return a + ' ' + (b - (y - 22)).toFixed(1); });
+      base.setAttribute('d', dd); line.setAttribute('d', dd);
+      var len = Math.ceil(line.getTotalLength ? line.getTotalLength() : box.width);
+      line.style.strokeDasharray = len; line.style.setProperty('--len', len);
+      if (light) light.style.offsetPath = "path('" + d + "')";
+    };
+    buildPath();
+    if (window.ResizeObserver) new ResizeObserver(buildPath).observe(steps); else window.addEventListener('resize', buildPath);
+  }
+
+  // ── Six modules: the head's purple and green swap on every step ────
+  var logo = $('#how .chx-logo'), loopSteps = $$('#how .ik-step');
+  if (logo && loopSteps.length && window.MutationObserver) {
+    var syncLogo = function () { var i = loopSteps.findIndex(function (s) { return s.classList.contains('is-active'); }); logo.classList.toggle('is-alt', i > 0 && i % 2 === 1); };
+    var mo = new MutationObserver(syncLogo);
+    loopSteps.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+    syncLogo();
+  }
+
+  // ── Assistants: the info button sits just outside the top-right corner of the
+  // selected assistant's illustration, whichever assistant it is (never over it).
+  var stage = $('#agents .ik-stage');
+  if (info && pop && stage) {
+    var place = function () {
+      var fig = $('#agents .ik-fig.is-active .ik-creature'); if (!fig) return;
+      var sb = stage.getBoundingClientRect(), fb = fig.getBoundingClientRect(); if (!fb.width) return;
+      var size = info.offsetWidth || 40;
+      var left = fb.right - sb.left + 6, top = fb.top - sb.top - size * 0.35;
+      // no room beside it (phones): just above its top-right corner instead
+      if (left + size > sb.width - 2) { left = fb.right - sb.left - size; top = fb.top - sb.top - size - 6; }
+      top = Math.max(0, top);
+      info.style.left = left.toFixed(0) + 'px'; info.style.top = top.toFixed(0) + 'px'; info.style.right = 'auto';
+      var pw = pop.offsetWidth || 340;
+      pop.style.left = Math.max(4, Math.min(left + size - pw, sb.width - pw - 4)).toFixed(0) + 'px'; pop.style.top = (top + size + 8).toFixed(0) + 'px'; pop.style.transform = 'none';
+    };
+    place();
+    if (window.ResizeObserver) new ResizeObserver(place).observe(stage); else window.addEventListener('resize', place);
+    if (window.MutationObserver) { var figMo = new MutationObserver(function () { requestAnimationFrame(place); }); $$('#agents .ik-fig').forEach(function (f) { figMo.observe(f, { attributes: true, attributeFilter: ['class', 'style'] }); }); }
+    stage.addEventListener('transitionend', place);
   }
 })();
