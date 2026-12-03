@@ -80,12 +80,12 @@ async function main() {
       landingCss: !!document.querySelector('#view-landing link[href="/css/landing.css"]'), oldLanding: !!document.getElementById('ov-system') || !!document.getElementById('ov-pillars'),
     };
   });
-  check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'trust', 'problem', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
+  check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'trust', 'reviews', 'problem', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
   check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
   check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if CHAMO isn’t right for me?")', st.faq === 13, st.faq);
   check('exactly one H1: "All your advertising. One workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your advertising. One workspace.', st.h1);
   check('six assistants with their specialisations', st.agents.join('|') === 'Scout:Research & Insights|Vector:Strategy & Direction|Nova:Creative & Content|Momentum:Growth & Execution|Metric:Performance & Optimisation|Flux:Automation & Systems', st.agents);
-  check('every Start CTA goes to /signup; Log in goes to /login', st.signup.length >= 3 && st.signup.every((h) => h === '/signup') && st.login.length >= 1 && st.login.every((h) => h === '/login'), st);
+  check('every Start CTA goes to /signup; Log in goes to /login', st.signup.length >= 2 && st.signup.every((h) => h === '/signup') && st.login.length >= 1 && st.login.every((h) => h === '/login'), st);
   check('header: no Agents link (desktop or mobile); logo, Pricing, Log in and Get started kept (paid-only: no "Start free")', st.navAgents === 0 && st.navLogo && st.navPricing && /Log in/.test(st.navLogin) && /Get started/.test(st.navCta) && !/free/i.test(st.navCta), [st.navAgents, st.navCta, st.navLogin]);
 
   // Product positioning: one platform, ONE chosen assistant, no team.
@@ -106,8 +106,8 @@ async function main() {
     };
   });
   check('no team / collaboration / section-ownership wording anywhere on the page', pos.banned.length === 0, pos.banned);
-  check('assistant heading: "Meet your AI assistants." (the assistants support the workspace; they are not the product)', pos.selectorH2 === 'Meet your AI assistants.', pos.selectorH2);
-  check('the page says one assistant stays with you everywhere and can guide you through all of CHAMO', pos.one && pos.faqOne);
+  check('assistant heading: "Meet Your AI Assistant" (one assistant stays with you; centred, no intro paragraph)', pos.selectorH2 === 'Meet Your AI Assistant', pos.selectorH2);
+  check('one assistant at a time is explained in the FAQ (the long intro paragraph was removed from the showcase)', pos.faqOne);
   check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, a labelled illustrative multi-turn example', pos.perAgent.length === 6 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h)) && p.chatLabel && p.turns === 4), pos.perAgent);
   check('workflow and hero ring carry no per-assistant colours (Volt only)', pos.stepsAgent === 0 && pos.heroRingAgent === 0, pos);
   check('trust section: founder card removed', !pos.founder);
@@ -128,16 +128,16 @@ async function main() {
       tabindex: [...sel.querySelectorAll('.ik-pager [role="tab"]')].map((t) => t.tabIndex).join(''),
       shown: [...sel.querySelectorAll('.ik-agent')].filter((p) => !p.hidden).map((p) => p.dataset.agent),
       fig: [...sel.querySelectorAll('.ik-fig')].findIndex((f) => f.classList.contains('is-active')),
-      start: sel.querySelector('[data-ik-start]').textContent.trim(), count: sel.querySelector('[data-ik-count]').textContent,
+      start: sel.querySelector('[data-ik-start]') ? 'present' : '', count: sel.querySelector('[data-ik-count]').textContent,
       live: sel.querySelector('[data-ik-live]').textContent, seg: [...sel.querySelectorAll('.ik-pager .ik-seg')].findIndex((s) => s.classList.contains('is-active')),
       focus: document.activeElement && document.activeElement.id,
     };
   });
   let s = await selState();
-  check('initial agent is Scout: tab, panel, figure, ring segment, count, CTA', s.tab === 0 && s.shown.join() === 'scout' && s.fig === 0 && s.seg === 0 && s.count === '1 / 6' && /Start with Scout/.test(s.start) && s.tabindex === '0-1-1-1-1-1', s);
+  check('initial agent is Scout: tab, panel, figure, count; no CTA row in the showcase', s.tab === 0 && s.shown.join() === 'scout' && s.fig === 0 && s.count === '1 / 6' && s.start === '' && s.tabindex === '0-1-1-1-1-1', s);
   check('panels are tabpanels labelled by their ring tabs', await page.evaluate(() => [...document.querySelectorAll('.ik-agent')].every((p) => p.getAttribute('role') === 'tabpanel' && document.getElementById(p.getAttribute('aria-labelledby')).getAttribute('aria-controls') === p.id)));
   await page.click('[data-ik-next]'); s = await selState();
-  check('Next → Vector (panel, CTA, live announcement)', s.shown.join() === 'vector' && /Start with Vector/.test(s.start) && /Vector, Strategy & Direction\. 2 of 6/.test(s.live), s);
+  check('Next → Vector (panel, live announcement)', s.shown.join() === 'vector' && /Vector, Strategy & Direction\. 2 of 6/.test(s.live), s);
   await page.click('[data-ik-prev]'); await page.click('[data-ik-prev]'); s = await selState();
   check('Previous wraps around: Scout → Flux', s.shown.join() === 'flux' && s.count === '6 / 6', s);
   await page.focus('#ik-tab-flux'); await page.keyboard.press('ArrowRight'); s = await selState();
@@ -145,7 +145,7 @@ async function main() {
   await page.keyboard.press('End'); s = await selState();
   check('keyboard: End → Flux, Home → Scout', s.shown.join() === 'flux' && s.focus === 'ik-tab-flux' && (await page.keyboard.press('Home'), (await selState()).shown.join() === 'scout'));
   await page.click('#ik-tab-nova'); s = await selState();
-  check('clicking a ring segment selects that agent (Nova)', s.shown.join() === 'nova' && s.seg === 2, s);
+  check('clicking a pager dot selects that agent (Nova)', s.shown.join() === 'nova', s);
   await page.locator('.ik-fig[data-agent="momentum"]').click({ force: true }); s = await selState();
   check('clicking a neighbouring figure selects it (Momentum)', s.shown.join() === 'momentum', s);
   const box = await page.locator('.ik-stage').boundingBox();
@@ -156,7 +156,7 @@ async function main() {
   check('"Also helps you with" chips link to real product pages', await page.evaluate(() => [...document.querySelectorAll('#agent-flux .ik-with a')].map((a) => a.getAttribute('href')).join()) === '/business,/launch,/campaigns');
   await page.waitForTimeout(900); // let the 700 ms colour transition finish
   check('the focused creature is at full strength in its own colour; neighbours are dimmed', await page.evaluate(() => { const f = [...document.querySelectorAll('.ik-fig')]; const a = f.find((x) => x.classList.contains('is-active')); return getComputedStyle(a).color === 'rgb(143, 92, 255)' && getComputedStyle(a.querySelector('.ik-creature')).opacity === '1' && f.filter((x) => x !== a).every((x) => getComputedStyle(x.querySelector('.ik-creature')).opacity === '0.6'); }));
-  check('Start with [agent] still goes to the existing /signup route', await page.getAttribute('[data-ik-start]', 'href') === '/signup');
+  check('the showcase has no action buttons (no Start / See the workflow / View full profile on screen)', await page.evaluate(() => !document.querySelector('#agents [data-ik-start]') && [...document.querySelectorAll('#agents [data-ik-profile]')].every((b) => b.getBoundingClientRect().height === 0)));
 
   // ── B2. Particle creatures, dot pattern, reveals ──
   console.log('── B2. Creatures, dot pattern, reveals ──');
@@ -179,8 +179,8 @@ async function main() {
   check('six particle creatures, one per assistant, each built from hundreds of particles', crt.kinds === 'scout,vector,nova,momentum,metric,flux' && crt.counts.every((n) => n >= 200), crt);
   check('the creature in focus is drawn; a figure turned away (opacity 0) is not drawn', crt.active === true && crt.hiddenIdle, crt);
   check('six distinct dot glyphs for labels and chips (same silhouettes, a few dots each)', crt.glyphs.every((n) => n >= 8 && n <= 40) && crt.glyphShapes === 6, crt.glyphs);
-  check('dot pattern: canvases only in the hero, the problem band and the final CTA; none in the selector', crt.fields === 'hero,problem,final' && crt.selectorDots === 0, crt);
-  check('no double dots: once the hero canvas is live its static lattice is gone', crt.heroLive && crt.heroFallback === '0', crt);
+  check('dot pattern: a canvas only behind the final CTA (the hero is the purple/green split, the problem band is the connection visual); none in the selector', crt.fields === 'final' && crt.selectorDots === 0, crt);
+  check('hero: no dot lattice behind the purple/green split', crt.heroFallback === '0' || !crt.heroLive, crt);
   const cbox = await page.locator('.ik-fig.is-active .ik-creature').boundingBox();
   const offs = () => page.evaluate(() => document.getElementById('ik-home')._ikFields.filter((f) => f.kind && f.visible && !f.lite).map((f) => Math.max(...Array.from(f.ox, Math.abs), ...Array.from(f.oy, Math.abs)))[0]);
   await page.mouse.move(cbox.x + 10, cbox.y + cbox.height / 2); await page.mouse.move(cbox.x + cbox.width / 2, cbox.y + cbox.height / 2, { steps: 6 }); await page.waitForTimeout(700);
@@ -188,9 +188,9 @@ async function main() {
   await page.mouse.move(20, 880, { steps: 3 }); await page.waitForTimeout(1800);
   const pout = await offs();
   check('creature: particles move away from the pointer (more than 1% of the creature’s width) and return to their shape after it leaves', pin > Math.max(2.5, cbox.width * 0.01) && pout < 0.5, { pin, pout, w: cbox.width });
-  // 2026-12: the trust cards became one strip; its reveal is the element under test.
-  const ruleState = () => page.evaluate(() => document.querySelector('.ik-trust__in').classList.contains('is-in'));
-  const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.ik-trust__list').getBoundingClientRect().top - 200; });
+  // CHAMO: the problem section's connection visual is the element under test (the trust strip stays in view at the top).
+  const ruleState = () => page.evaluate(() => document.querySelector('.chx-connect').classList.contains('is-in'));
+  const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.chx-connect').getBoundingClientRect().top - 200; });
   await toRules(); await page.waitForTimeout(1000); const rv1 = await ruleState();
   await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(700); const rv2 = await ruleState();
   await toRules(); await page.waitForTimeout(1000); const rv3 = await ruleState();
@@ -228,30 +228,17 @@ async function main() {
   await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(300);
   const nav = await page.evaluate(() => { const a = document.querySelector('.ik-hero .ik-btn--ghost'); return { text: a && a.textContent.trim(), href: a && a.getAttribute('href') }; });
   check('hero secondary action "See the live demo" links to /demo', nav.text === 'See the live demo' && nav.href === '/demo', nav);
-  // (as before: start from the workspace section, so the bands below have drawn once)
-  await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTo({ top: document.getElementById('how').offsetTop, behavior: 'smooth' }); }); await page.waitForTimeout(1800);
-  // Pointer displacement, measured on the problem band (no waves, so it is deterministic once
-  // the dots have settled into the grid): the lattice dot under the pointer moves away, then returns.
-  await page.evaluate(() => { const v = document.getElementById('view-landing'), b = document.querySelector('.ik-band').getBoundingClientRect(); v.scrollTop += b.top + b.height / 2 - innerHeight * 0.4; });
-  await page.waitForTimeout(900);
-  const P = await page.evaluate(() => { const c = document.querySelector('canvas[data-field="problem"]'); const r = c.getBoundingClientRect(); return { x: Math.round(r.left + 12 + 24 * 16), y: Math.round(r.top + 12 + 24 * 2) }; });
-  const inkAt = () => page.evaluate(({ x, y }) => { const c = document.querySelector('canvas[data-field="problem"]'); const r = c.getBoundingClientRect(); const k = c.width / r.width; const R = 12; const d = c.getContext('2d').getImageData(Math.round((x - r.left - R) * k), Math.round((y - r.top - R) * k), Math.round(2 * R * k), Math.round(2 * R * k)).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; return s; }, P);
-  await page.mouse.move(40, 880); await page.waitForTimeout(400);
-  const before = await inkAt();
-  await page.mouse.move(P.x - 60, P.y, { steps: 3 }); await page.mouse.move(P.x, P.y, { steps: 4 }); await page.waitForTimeout(900);
-  const during = await inkAt();
-  await page.mouse.move(40, 880, { steps: 3 }); await page.waitForTimeout(1600);
-  const after = await inkAt();
-  check('pointer: the dot under the pointer moves away, then eases back after the pointer leaves', before > 0 && during === 0 && Math.abs(after - before) <= before * 0.15, { before, during, after, P });
+  // CHAMO: the hero is the purple/green split and the problem band became the connection visual,
+  // so the only dot field left is the one behind the final call to action.
+  await scrollTo(page, 'start', 200); await page.waitForTimeout(1200);
+  const snap = () => page.evaluate(() => { const c = document.querySelector('canvas[data-field="final"]'); return c.toDataURL().length + ':' + c.toDataURL().slice(-60); });
   const handles = await page.evaluate(() => [...document.querySelectorAll('.ik-field')].every((c) => getComputedStyle(c).pointerEvents === 'none'));
   check('dot canvases never intercept clicks (pointer-events: none)', handles);
-  await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(600);
-  const snap = () => page.evaluate(() => document.querySelector('canvas[data-field="hero"]').toDataURL().length + ':' + document.querySelector('canvas[data-field="hero"]').toDataURL().slice(-60));
-  const f1 = await snap(); await page.waitForTimeout(400); const f2 = await snap();
-  check('hero dot field is drawn and animates while on screen', await page.evaluate(() => [...document.querySelectorAll('.ik-field')].every((c) => c.classList.contains('is-on'))) && f1 !== f2);
-  await scrollTo(page, 'problem', 400); await page.waitForTimeout(700); const g1 = await snap(); await page.waitForTimeout(500); const g2 = await snap(); // well past the hero (the trust strip right under it is short)
-  check('hero dot field stops drawing when scrolled off screen', g1 === g2);
-  const dots = await page.evaluate(() => { const c = document.querySelector('canvas[data-field="hero"]'); return { w: c.width, h: c.height, dpr: devicePixelRatio, cssW: c.clientWidth }; });
+  const f1 = await snap(); await page.waitForTimeout(500); const f2 = await snap();
+  check('final CTA dot field is drawn and animates while on screen', await page.evaluate(() => document.querySelector('canvas[data-field="final"]').classList.contains('is-on')) && f1 !== f2);
+  await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(800); const g1 = await snap(); await page.waitForTimeout(500); const g2 = await snap();
+  check('final CTA dot field stops drawing when scrolled off screen', g1 === g2);
+  const dots = await page.evaluate(() => { const c = document.querySelector('canvas[data-field="final"]'); return { w: c.width, h: c.height, dpr: devicePixelRatio, cssW: c.clientWidth }; });
   check('canvas backing store capped at DPR 2', dots.w <= Math.ceil(dots.cssW * 2), dots);
   await ctx.close();
 
@@ -272,11 +259,10 @@ async function main() {
   // ── F. Reduced motion, no JavaScript, mobile, contrast ──
   console.log('── F. Reduced motion / no JS / mobile / contrast ──');
   ({ ctx, page, errors } = await open({ ctx: { reducedMotion: 'reduce' } }));
-  const r1 = await page.evaluate(() => document.querySelector('canvas[data-field="hero"]').toDataURL()); await page.waitForTimeout(600);
-  const rm = await page.evaluate(() => ({ drawn: document.querySelector('canvas[data-field="hero"]').classList.contains('is-on'), anims: [...document.querySelectorAll('.ik-hero .ik-seg')].reduce((n, s) => n + s.getAnimations().length, 0) }));
-  check('reduced motion: field drawn once and still, no ring intro animation', rm.drawn && rm.anims === 0 && r1 === await page.evaluate(() => document.querySelector('canvas[data-field="hero"]').toDataURL()), rm);
-  await page.mouse.move(600, 700); await page.mouse.move(660, 820, { steps: 4 }); await page.waitForTimeout(500);
-  check('reduced motion: no entrance motion, content visible, pointer does not move the dots', await page.evaluate(() => !document.getElementById('ik-home').classList.contains('ik-motion') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')) && r1 === await page.evaluate(() => document.querySelector('canvas[data-field="hero"]').toDataURL()));
+  await page.waitForTimeout(600);
+  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, purple: getComputedStyle(h.querySelector('.chx-hero__half--purple')).clipPath, green: getComputedStyle(h.querySelector('.chx-hero__half--green')).clipPath }; });
+  check('reduced motion: the hero shows its final purple/green split at once, with no entrance animation', rm.done && rm.anims === 0 && /56% 0/.test(rm.purple) && /100% 0/.test(rm.green), rm);
+  check('reduced motion: no entrance motion, content visible', await page.evaluate(() => !document.getElementById('ik-home').classList.contains('ik-motion') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')));
   await page.click('[data-ik-next]');
   check('reduced motion: selector still works', await page.evaluate(() => !document.getElementById('agent-vector').hidden));
   await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.ik-stage').getBoundingClientRect().top - 120; }); await page.waitForTimeout(700);
@@ -312,13 +298,15 @@ async function main() {
     return {
       bg, h1: css(pick('.ik-h1'), 'color'), lead: css(pick('.ik-hero__sub'), 'color'), note: css(pick('.ik-note'), 'color'), meta: css(pick('.ik-problem__answer'), 'color'),
       btnFg: css(pick('.ik-hero a.ik-btn--primary'), 'color'), btnBg: css(pick('.ik-hero a.ik-btn--primary'), 'backgroundColor'),
+      heroBg: css(pick('.chx-hero__half--purple'), 'backgroundColor'), finalBtnBg: css(pick('#start a.ik-btn--primary'), 'backgroundColor'), finalBtnFg: css(pick('#start a.ik-btn--primary'), 'color'),
       ghostBorder: css(pick('.ik-hero a.ik-btn--ghost'), 'borderTopColor'), flux: getComputedStyle(pick('.ik')).getPropertyValue('--flux'),
     };
   });
   const B = rgb(pairs.bg);
-  const cr = { h1: contrast(rgb(pairs.h1), B), lead: contrast(rgb(pairs.lead), B), note: contrast(rgb(pairs.note), B), meta: contrast(rgb(pairs.meta), B), button: contrast(rgb(pairs.btnFg), rgb(pairs.btnBg)), ghostBorder: contrast(rgb(pairs.ghostBorder), B) };
-  check('contrast: headline, body and notes ≥ 4.5:1; primary button text ≥ 4.5:1; control border ≥ 3:1', cr.h1 >= 7 && cr.lead >= 4.5 && cr.note >= 4.5 && cr.meta >= 4.5 && cr.button >= 4.5 && cr.ghostBorder >= 3, Object.fromEntries(Object.entries(cr).map(([k, v]) => [k, +v.toFixed(2)])));
-  check('primary button uses CHAMO purple #7041C8 (the brand colour)', pairs.btnBg === 'rgb(112, 65, 200)', pairs.btnBg);
+  const HB = rgb(pairs.heroBg); // the hero copy sits on the purple half
+  const cr = { h1: contrast(rgb(pairs.h1), HB), lead: contrast(rgb(pairs.lead), HB), note: contrast(rgb(pairs.note), B), meta: contrast(rgb(pairs.meta), B), button: contrast(rgb(pairs.btnFg), rgb(pairs.btnBg)), ghostBorder: contrast(rgb(pairs.ghostBorder), HB) };
+  check('contrast: headline, body and notes ≥ 4.5:1; primary button text ≥ 4.5:1; control border ≥ 3:1', cr.h1 >= 4.5 && cr.lead >= 4.5 && cr.note >= 4.5 && cr.meta >= 4.5 && cr.button >= 4.5 && cr.ghostBorder >= 3, Object.fromEntries(Object.entries(cr).map(([k, v]) => [k, +v.toFixed(2)])));
+  check('CHAMO purple carries the actions: white button with purple text on the purple hero, purple button in the final call to action', pairs.btnBg === 'rgb(255, 255, 255)' && pairs.btnFg === 'rgb(112, 65, 200)' && pairs.finalBtnBg === 'rgb(112, 65, 200)' && contrast(rgb(pairs.finalBtnFg), rgb(pairs.finalBtnBg)) >= 4.5, pairs);
   await page.goto(BASE + '/pricing', { waitUntil: 'load' }); await page.waitForTimeout(900);
   check('pricing page unchanged: still renders its plan cards', (await page.evaluate(() => document.querySelectorAll('#lpPricingGrid > *').length)) >= 4);
   await ctx.close();

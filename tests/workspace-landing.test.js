@@ -42,11 +42,11 @@ const srv = http.createServer((q, r) => {
     });
     check('1.1 "Everything your advertising needs, in one place." with the six sections in the app’s order; the old seven-step block is gone', ws.h2 === 'Everything your advertising needs, in one place.' && ws.steps.map((x) => x.name).join('|') === 'Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot' && ws.workspaceGone, ws.steps.map((x) => x.name));
     check('1.2 each section: its number, one short line (under 60 characters), its pages; no legend and no "You get" lines', ws.steps.every((x, i) => x.num === String(i + 1).padStart(2, '0') && x.line.length > 0 && x.line.length < 60 && x.pages >= 2 && !x.youGet) && !ws.legend, ws.steps);
-    check('1.3 the real screen of each section (six recordings’ stills, files on disk), labelled as a sample workspace; the first one shows', ws.shots.length === 6 && ws.shots.every((x) => fs.existsSync(path.join(ROOT, x.src.slice(1))) && /sample workspace/.test(x.alt)) && ws.shots.filter((x) => x.on).length === 1 && ws.shots[0].on, ws.shots);
+    check('1.3 the block has no product screen of its own (the films below show the real app)', ws.shots.length === 0, ws.shots);
     check('1.5 the hero offers Get started and the live demo; the shared design layer (css/ow-system.css, js/ow-ui.js) is loaded', ws.heroCta.join() === '/signup,/demo' && ws.ow && ws.owJs, ws);
     await page.evaluate(() => { const v = document.getElementById('view-landing'); const st = document.querySelectorAll('#how .ik-step')[2]; v.scrollTop += st.getBoundingClientRect().top - innerHeight * 0.4; }); await page.waitForTimeout(900);
     const on = await page.evaluate(() => [...document.querySelectorAll('#how [data-ik-loop-screen] img')].findIndex((i) => i.classList.contains('is-on')));
-    check('1.6 scrolling to Creative Studio shows its screen (the screen follows the active section)', on === 2, on);
+    check('1.6 scrolling through the sections shows no extra screen', on === -1, on);
 
     console.log('\n2. AI: understand, analyze, recommend');
     const ai = await page.evaluate(() => { const s = document.getElementById('ai'); return { h2: s.querySelector('h2').textContent, stages: [...s.querySelectorAll('.ik-ai3 > li')].map((li) => ({ n: li.querySelector('.ik-ai3__n').textContent.replace(/^\d+/, '').trim(), t: li.querySelector('.ik-ai3__t').textContent, img: li.querySelector('img').getAttribute('src'), alt: li.querySelector('img').alt })), words: s.innerText.split(/\s+/).length }; });
@@ -58,14 +58,10 @@ const srv = http.createServer((q, r) => {
     await scrollTo(page, 'agents'); await page.waitForTimeout(1200);
     const ag = await page.evaluate(() => { const a = [...document.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const vis = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight && r.top >= 0; };
       return { name: a.querySelector('.ik-agent__name').textContent, nameVis: vis(a.querySelector('.ik-agent__name')), skillsVis: vis(a.querySelector('.ik-agent__skills')), moreVis: vis(a.querySelector('[data-ik-profile]')), chatHidden: getComputedStyle(a.querySelector('.ik-chat')).display === 'none', h2: document.getElementById('ik-agents-title').textContent }; });
-    check('3.1 heading (2026-12): "Meet your AI assistants."', ag.h2 === 'Meet your AI assistants.', ag.h2);
-    check('3.2 at 1440×900 the name, strengths and "View full profile" are on screen without scrolling further', ag.nameVis && ag.skillsVis && ag.moreVis, ag);
-    await page.click('.ik-agent:not([hidden]) [data-ik-profile]'); await page.waitForTimeout(400);
-    const pr = await page.evaluate(() => { const d = document.getElementById('ikProfile'); return { open: d.classList.contains('is-open'), modal: d.getAttribute('aria-modal'), title: (document.getElementById('ikProfileTitle') || {}).textContent, story: /imagined backstory/i.test(d.textContent), chat: !!d.querySelector('.ik-chat'), focusIn: d.contains(document.activeElement), cta: (d.querySelector('.ik-profile__cta a') || {}).getAttribute && d.querySelector('.ik-profile__cta a').getAttribute('href'), dupIds: [...d.querySelectorAll('[id]')].map((x) => x.id).filter((id) => id !== 'ikProfile' && id !== 'ikProfileTitle' && document.querySelectorAll('#' + id).length > 1) }; });
-    check('3.3 "View full profile" opens a dialog with the backstory, strengths and the illustrative conversation; focus moves into it', pr.open && pr.modal === 'true' && pr.title === ag.name && pr.story && pr.chat && pr.focusIn && pr.cta === '/signup' && !pr.dupIds.length, pr);
-    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
-    const cl = await page.evaluate(() => ({ open: document.getElementById('ikProfile').classList.contains('is-open'), focus: document.activeElement && document.activeElement.hasAttribute('data-ik-profile') }));
-    check('3.4 Esc closes it and focus returns to the button', !cl.open && cl.focus, cl);
+    check('3.1 heading: "Meet Your AI Assistant"', ag.h2 === 'Meet Your AI Assistant', ag.h2);
+    const info = await page.evaluate(() => { const b = document.querySelector('[data-chx-info]'); b.click(); const pop = document.querySelector('[data-chx-pop]'); const a = [...pop.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const r = a.querySelector('.ik-agent__skills').getBoundingClientRect(); const out = { open: pop.classList.contains('is-open'), expanded: b.getAttribute('aria-expanded'), skillsVis: r.height > 0 && r.bottom <= innerHeight, chatHidden: getComputedStyle(a.querySelector('.ik-chat')).display === 'none' }; b.click(); out.closed = !pop.classList.contains('is-open'); return out; });
+    check('3.2 at 1440×900 the info button opens the assistant’s specialisation and strengths on screen, and closes again', info.open && info.expanded === 'true' && info.skillsVis && info.chatHidden && info.closed, info);
+    check('3.3 the showcase stays minimal: no "View full profile" button on screen', !ag.moreVis, ag);
 
     console.log('\n4. Final call to action');
     const fin = await page.evaluate(() => { const s = document.getElementById('start'); return { h2: s.querySelector('h2').textContent, team: !!s.querySelector('.ik-team, [data-agent]'), h: Math.round(s.getBoundingClientRect().height), links: [...s.querySelectorAll('a')].map((a) => a.getAttribute('href')) }; });

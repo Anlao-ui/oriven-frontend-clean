@@ -56,7 +56,7 @@ html body .orv-sb.onv-mounted .orv-sb-logo { justify-content: flex-start !import
 html body #orvSidebar.orv-sb.onv-mounted .orv-sb-logo { padding: 10px 12px 9px !important; }
 html body .orv-sb.onv-mounted .orv-sb-logo { align-items: center !important; min-height: 72px; box-sizing: border-box; }
 /* 52px (was 40px): the asset has its own margin, so the visible mark was small; the row keeps its 72px height. */
-html body #orvSidebar.orv-sb.onv-mounted .orv-sb-logo-img { width: 132px !important; height: 44px !important; aspect-ratio: 3 / 1; object-fit: contain; } /* id: outranks styles.css #orvSidebar .orv-sb-logo-img (40px) */
+html body #orvSidebar.orv-sb.onv-mounted .orv-sb-logo-img { width: 145px !important; height: 44px !important; aspect-ratio: 33 / 10; object-fit: contain; } /* id: outranks styles.css #orvSidebar .orv-sb-logo-img (40px) */
 /* Logo only at the top of the sidebar (no wordmark). */
 html body .orv-sb.onv-mounted .orv-sb-logo-name { display: none !important; }
 /* The phone/tablet drawer (≤1024px) shows the same logo a little larger too: 42px (was 32px). */
@@ -297,7 +297,7 @@ body:not(.dark-mode) .orv-related b { color: #F2F2FA; }
 @media (min-width: 769px) and (max-height: 870px) {
   html body .orv-sb.onv-mounted .orv-sb-logo { min-height: 52px; padding: 10px 18px 8px !important; }
   html body #orvSidebar.orv-sb.onv-mounted .orv-sb-logo { padding: 5px 12px !important; }
-  html body #orvSidebar.orv-sb.onv-mounted .orv-sb-logo-img { width: 114px !important; height: 38px !important; }
+  html body #orvSidebar.orv-sb.onv-mounted .orv-sb-logo-img { width: 125px !important; height: 38px !important; }
   html body .orv-sb.onv-mounted .orv-sb-bottom { padding: 4px 12px 8px !important; }
 }
 /* Breathing room between the pages of a section (the list's gap; nine gaps
