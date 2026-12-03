@@ -53,7 +53,7 @@
         '<form class="sp-reply" id="spForm"><label for="spBody" class="sp-note">Reply (the customer reads it in Settings → Subscription → Priority Support)</label>' +
         '<textarea id="spBody" maxlength="4000" required></textarea><button type="submit"' + (state.sending ? ' disabled' : '') + '>' + (state.sending ? 'Sending…' : 'Send reply') + '</button></form>';
     }
-    root.innerHTML = '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/chamo/chamo-mascot.svg" alt="">CHAMO <small>Priority Support</small></a>' +
+    root.innerHTML = '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/chamo/chamo-symbol.svg" alt="">CHAMO <small>Priority Support</small></a>' +
       '<a class="ad-btn" href="/admin/">Analytics</a></div>' +
       '<div class="sp-grid"><div class="sp-list" aria-label="Conversations">' + list + '</div><div class="ad-card">' + view + '</div></div>';
     root.querySelectorAll('.sp-item').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-uid')); }); });

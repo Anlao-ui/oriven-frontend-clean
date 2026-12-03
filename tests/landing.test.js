@@ -260,8 +260,8 @@ async function main() {
   console.log('── F. Reduced motion / no JS / mobile / contrast ──');
   ({ ctx, page, errors } = await open({ ctx: { reducedMotion: 'reduce' } }));
   await page.waitForTimeout(600);
-  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, purple: getComputedStyle(h.querySelector('.chx-hero__half--purple')).clipPath, green: getComputedStyle(h.querySelector('.chx-hero__half--green')).clipPath }; });
-  check('reduced motion: the hero shows its final purple/green split at once, with no entrance animation', rm.done && rm.anims === 0 && /56% 0/.test(rm.purple) && /100% 0/.test(rm.green), rm);
+  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, orbs: h.querySelectorAll('.chx-orb').length, flow: !!h.querySelector('.chx-flow') }; });
+  check('reduced motion: the hero (two brand circles, message, connected-work visual) is shown at once, with no animation at all', rm.done && rm.anims === 0 && rm.orbs === 2 && rm.flow, rm);
   check('reduced motion: no entrance motion, content visible', await page.evaluate(() => !document.getElementById('ik-home').classList.contains('ik-motion') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')));
   await page.click('[data-ik-next]');
   check('reduced motion: selector still works', await page.evaluate(() => !document.getElementById('agent-vector').hidden));
@@ -298,15 +298,15 @@ async function main() {
     return {
       bg, h1: css(pick('.ik-h1'), 'color'), lead: css(pick('.ik-hero__sub'), 'color'), note: css(pick('.ik-note'), 'color'), meta: css(pick('.ik-problem__answer'), 'color'),
       btnFg: css(pick('.ik-hero a.ik-btn--primary'), 'color'), btnBg: css(pick('.ik-hero a.ik-btn--primary'), 'backgroundColor'),
-      heroBg: css(pick('.chx-hero__half--purple'), 'backgroundColor'), finalBtnBg: css(pick('#start a.ik-btn--primary'), 'backgroundColor'), finalBtnFg: css(pick('#start a.ik-btn--primary'), 'color'),
+      heroBg: css(pick('.chx-hero2'), 'backgroundColor'), finalBtnBg: css(pick('#start a.ik-btn--primary'), 'backgroundColor'), finalBtnFg: css(pick('#start a.ik-btn--primary'), 'color'),
       ghostBorder: css(pick('.ik-hero a.ik-btn--ghost'), 'borderTopColor'), flux: getComputedStyle(pick('.ik')).getPropertyValue('--flux'),
     };
   });
   const B = rgb(pairs.bg);
-  const HB = rgb(pairs.heroBg); // the hero copy sits on the purple half
+  const HB = rgb(pairs.heroBg); // the hero copy sits on the light hero ground
   const cr = { h1: contrast(rgb(pairs.h1), HB), lead: contrast(rgb(pairs.lead), HB), note: contrast(rgb(pairs.note), B), meta: contrast(rgb(pairs.meta), B), button: contrast(rgb(pairs.btnFg), rgb(pairs.btnBg)), ghostBorder: contrast(rgb(pairs.ghostBorder), HB) };
-  check('contrast: headline, body and notes ≥ 4.5:1; primary button text ≥ 4.5:1; control border ≥ 3:1', cr.h1 >= 4.5 && cr.lead >= 4.5 && cr.note >= 4.5 && cr.meta >= 4.5 && cr.button >= 4.5 && cr.ghostBorder >= 3, Object.fromEntries(Object.entries(cr).map(([k, v]) => [k, +v.toFixed(2)])));
-  check('CHAMO purple carries the actions: white button with purple text on the purple hero, purple button in the final call to action', pairs.btnBg === 'rgb(255, 255, 255)' && pairs.btnFg === 'rgb(112, 65, 200)' && pairs.finalBtnBg === 'rgb(112, 65, 200)' && contrast(rgb(pairs.finalBtnFg), rgb(pairs.finalBtnBg)) >= 4.5, pairs);
+  check('contrast: headline, body and notes ≥ 4.5:1; primary button text ≥ 4.5:1; control border ≥ 3:1', cr.h1 >= 7 && cr.lead >= 4.5 && cr.note >= 4.5 && cr.meta >= 4.5 && cr.button >= 4.5 && cr.ghostBorder >= 3, Object.fromEntries(Object.entries(cr).map(([k, v]) => [k, +v.toFixed(2)])));
+  check('CHAMO purple carries the actions: purple primary button in the hero and in the final call to action', pairs.btnBg === 'rgb(112, 65, 200)' && pairs.finalBtnBg === 'rgb(112, 65, 200)' && contrast(rgb(pairs.finalBtnFg), rgb(pairs.finalBtnBg)) >= 4.5, pairs);
   await page.goto(BASE + '/pricing', { waitUntil: 'load' }); await page.waitForTimeout(900);
   check('pricing page unchanged: still renders its plan cards', (await page.evaluate(() => document.querySelectorAll('#lpPricingGrid > *').length)) >= 4);
   await ctx.close();

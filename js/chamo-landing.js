@@ -9,16 +9,15 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
-  // ── Hero: the entrance runs once; afterwards the hero stays in its final state
+  // ── Hero: the entrance (message + connected-work visual) runs once; afterwards it stays put
   // (also when the homepage view is shown again).
   var hero = $('[data-chx-hero]');
   if (hero) {
     var finish = function () { hero.classList.add('chx-done'); };
     if (reduce.matches) finish();
     else {
-      var tag = $('.chx-hero__tag', hero), art = $('.chx-hero__art', hero);
-      var last = (tag && getComputedStyle(tag).animationName !== 'none') ? tag : art;
-      if (last) last.addEventListener('animationend', finish, { once: true });
+      var last = $('.chx-flow', hero);
+      if (last) last.addEventListener('animationend', function (e) { if (e.target === last) finish(); });
       setTimeout(finish, 2600); // safety net
     }
   }

@@ -31,7 +31,7 @@
     var a = st.audience, r = st.results, mode = st.info.mode;
     var canSend = !!(a && c && (mode === 'test' || (mode === 'live' && c.approved)));
     root.innerHTML =
-      '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/chamo/chamo-mascot.svg" alt="">CHAMO <small>Email campaigns</small></a>' +
+      '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/chamo/chamo-symbol.svg" alt="">CHAMO <small>Email campaigns</small></a>' +
       '<span class="cp-badge' + (mode === 'live' ? ' live' : '') + '">EMAIL_MODE: ' + esc(mode) + '</span></div>' +
       '<div class="cp-grid"><div class="cp-col">' +
         '<div class="ad-card"><h3>Campaign</h3><p style="margin:0 0 4px;font-weight:600">' + esc(c ? c.name : st.id) + '</p><p class="cp-note">' + esc(st.id) + ' · real send ' + (c && c.approved ? 'approved on the server' : 'not approved on the server (MARKETING_CAMPAIGN_APPROVED)') + '</p></div>' +
