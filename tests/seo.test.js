@@ -30,14 +30,16 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   const titles = new Set(), descs = new Set();
   for (const p of pages) {
     const html = read(outFile(p));
-    const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+    const tab = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+    // the browser tab reads just CAMO (2026-12); the page's own title lives on in og:title / twitter:title
+    const t = (html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1];
     const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
     const canon = all(/<link rel="canonical" href="([^"]*)"/, html).map((m) => m[1]);
     const h1s = all(/<h1[\s>]/, html).length;
     const ld = jsonLd(html);
     const types = ld.map((x) => x['@type']);
     titles.add(t); descs.add(d);
-    const ok = t && d && t.length <= 90 && d.length >= 90 && d.length <= 200 && canon.length === 1 && canon[0] === ORIGIN + p.path && h1s === 1
+    const ok = tab === 'CAMO' && t && t !== 'CAMO' && d && t.length <= 90 && d.length >= 90 && d.length <= 200 && canon.length === 1 && canon[0] === ORIGIN + p.path && h1s === 1
       && /<meta name="robots" content="index, follow">/.test(html) && html.includes(`<meta property="og:url" content="${ORIGIN + p.path}">`)
       && html.includes('og:image" content="https://joincamo.com/assets/og/camo-og.png"') && html.includes('twitter:card" content="summary_large_image"');
     check(`${p.path}: title, description, one self-canonical, one h1, robots, OG/Twitter`, ok, { t, tl: t && t.length, dl: d && d.length, canon, h1s });
@@ -59,9 +61,9 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
     check(`${p.path}: no fabricated trust signals`, !/(\d[\d,.]*\s*\+?\s*(customers|users|businesses|reviews))|btestimonials?b|★|bratings?b/i.test(text(html)), (text(html).match(/(\d[\d,.]*\s*\+?\s*(customers|users|businesses|reviews))|btestimonials?b|★|bratings?b/i) || [])[0]);
     check(`${p.path}: images have alt attributes`, all(/<img(?![^>]*\balt=)[^>]*>/, html).length === 0);
   }
-  check('titles unique', titles.size === pages.length);
-  const genOut = pages.map((p) => { const t = text((read(outFile(p)).match(/<title>([^<]*)<\/title>/) || [])[1] || ''); return [p.path, [...t].length, t]; }).filter((x) => x[1] < 30 || x[1] > 60);
-  check('every generated page has a 30–60 character title, as rendered (c_title)', genOut.length === 0, genOut);
+  check('tab title CAMO everywhere; preview titles (og:title) unique', titles.size === pages.length);
+  const genOut = pages.map((p) => { const t = text((read(outFile(p)).match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || ''); return [p.path, [...t].length, t]; }).filter((x) => x[1] < 30 || x[1] > 60);
+  check('every generated page has a 30–60 character preview title (og:title, c_title)', genOut.length === 0, genOut);
   check('descriptions unique', descs.size === pages.length);
 
   console.log('\nB. Internal links resolve');
@@ -89,14 +91,14 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
 
   console.log('\nC. index.html head, structured data, homepage');
   const headTitle = (idx.match(/<title>([^<]*)<\/title>/) || [])[1];
-  check('static <head> title/description = PAGE_SEO.landing (no raw vs rendered conflict on /)', headTitle === pageSeo.landing.title && idx.includes(`<meta name="description" content="${pageSeo.landing.desc}">`));
+  check('static <head>: tab title CAMO; preview title/description = PAGE_SEO.landing (no raw vs rendered conflict on /)', headTitle === 'CAMO' && idx.includes(`content="${pageSeo.landing.title}" id="ovOgTitle"`) && idx.includes(`<meta name="description" content="${pageSeo.landing.desc}">`));
   check('one canonical tag, homepage self-reference', all(/rel="canonical"/, idx).length === 1 && idx.includes('<link rel="canonical" href="https://joincamo.com/" id="ovCanonical">'));
   const idxLd = jsonLd(idx);
   const org = idxLd.find((x) => x['@type'] === 'Organization'), app = idxLd.find((x) => x['@type'] === 'SoftwareApplication');
   check('index.html JSON-LD parses; Organization "CAMO" with the former names as alternates', idxLd.length === 3 && org.name === 'CAMO' && org.alternateName.includes('OrivenAI'));
   check('PAGE_SEO titles unique and branded CAMO', new Set(Object.values(pageSeo).map((s) => s.title)).size === Object.keys(pageSeo).length && Object.values(pageSeo).every((s) => /CAMO/.test(s.title)));
   check('Google/Meta product pages target their commercial intent', /Google Ads Campaign Builder/.test(pageSeo['product-google-ads'].title) && /Facebook & Instagram Ads/.test(pageSeo['product-meta-ads'].title));
-  check('homepage: the workspace headline (2026-12 conversion spec), no eyebrow above it (CAMO final pass); the category is stated in the title', /<h1 class="ik-h1" id="ik-h1"><span>All your advertising\.<\/span> <span>One workspace\.<\/span><\/h1>/.test(idx) && !/ik-hero__eyebrow/.test(idx) && !/ik-eyebrow">AI marketing platform/.test(idx) && /<title>AI Advertising Platform for Small Businesses \| CAMO<\/title>/.test(idx));
+  check('homepage: the workspace headline (2026-12 conversion spec), no eyebrow above it (CAMO final pass); the category is stated in the title', /<h1 class="ik-h1" id="ik-h1"><span>All your advertising\.<\/span> <span>One workspace\.<\/span><\/h1>/.test(idx) && !/ik-hero__eyebrow/.test(idx) && !/ik-eyebrow">AI marketing platform/.test(idx) && /content="AI Advertising Platform for Small Businesses \| CAMO" id="ovOgTitle"/.test(idx));
   // c_title: every indexed page's title, as rendered (suffix included), is 30–60
   // characters — long enough to say what the page is, short enough not to be cut.
   const tLen = (t) => [...String(t).replace(/&amp;/g, '&')].length;
@@ -143,7 +145,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   for (const r of routes) {
     const out = E.rewriteHead(idx, r); const s = E.ROUTES[r];
     const e = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const ok = out.includes(`<title>${e(s.title)}</title>`) && out.includes(`<meta name="description" content="${e(s.desc)}">`)
+    const ok = out.includes('<title>CAMO</title>') && out.includes(`<meta name="description" content="${e(s.desc)}">`)
       && out.includes(`<link rel="canonical" href="${ORIGIN + r}" id="ovCanonical">`) && out.includes(`content="${ORIGIN + r}" id="ovOgUrl"`)
       && out.includes(`content="${e(s.title)}" id="ovOgTitle"`) && out.includes(`content="${e(s.desc)}" id="ovTwDesc"`)
       && out.includes(`content="${s.noindex ? 'noindex, follow' : 'index, follow'}" id="ovRobotsMeta"`);

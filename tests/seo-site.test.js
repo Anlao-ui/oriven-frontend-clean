@@ -67,7 +67,9 @@ async function run() {
       const p = loc.replace(ORIGIN, '') || '/';
       const r = await get(p);
       const h = r.body;
-      const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
+      // the tab reads just CAMO (2026-12); each page's own title is its preview title (og:title)
+      const tab = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
+      const t = (h.match(/<meta property="og:title" content="([^"]*)"/) || [])[1];
       const d = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
       const canon = all(/<link rel="canonical" href="([^"]*)"/, h).map((m) => m[1]);
       const robots = (h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
@@ -76,6 +78,7 @@ async function run() {
       const h1 = all(/<h1[\s>]/, body).length;
       const words = textOf(body).split(' ').length;
       const problems = [];
+      if (tab !== 'CAMO') problems.push('tab title is not CAMO');
       if (r.status !== 200) problems.push('status ' + r.status);
       const tDec = (t || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
       if (!t || tDec.length > 80) problems.push('title ' + tDec.length);

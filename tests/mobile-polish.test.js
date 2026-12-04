@@ -1,83 +1,161 @@
-// ════════════════════════════════════════════════════════════════
-// Public site on phones (2026-11-20): the mobile menu opens on every
-// public page (it used to work on the homepage only), the workspace's
-// lone last block is centred, the tutorial tabs scroll sideways, the
-// "one loop" ring bar sticks flush under the navbar, and the footer is
-// compact. Local static server only, fenced (tests/_fence.js).
-// RUN: node tests/mobile-polish.test.js
-// ════════════════════════════════════════════════════════════════
-const path = require('path');
-const fs = require('fs');
-const http = require('http');
+/* ════════════════════════════════════════════════════════════════
+   Mobile polish (css/camo-polish.css, 2026-12) and the CAMO tab title.
+
+   Phones 320 / 360 / 375 / 390 / 414 / 430 px, a tablet (768) and a
+   desktop (1440):
+   • no horizontal overflow on the main public pages;
+   • homepage hero: the headline is the first thing under the navbar, and
+     the main action is above the fold; the mobile flow (platforms → CAMO)
+     shows its own wires, the desktop one keeps its own;
+   • the six sections: on phones and tablets a slim sticky bar (≤ 90 px),
+     never the old half-screen block; the logo's purple/green swap follows
+     the steps (01 original, 02 swapped, 03 original);
+   • problem visual: tidy two-column tools and one connected CAMO row;
+   • the mobile menu starts under the header and its actions span the list;
+   • every page's browser tab reads just "CAMO", while link previews
+     (og:title) keep the page's own descriptive title.
+   Own static server + tests/_fence.js (nothing leaves the browser).
+   RUN: node tests/mobile-polish.test.js
+   ════════════════════════════════════════════════════════════════ */
 const { chromium } = require('playwright');
-const { fenceBrowser } = require('./_fence');
-const ROOT = path.resolve(__dirname, '..');
-const PORT = 8985, BASE = 'http://127.0.0.1:' + PORT;
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..'), PORT = 8899, BASE = 'http://127.0.0.1:' + PORT;
+const CHROME_PATH = process.env.TEST_CHROME_PATH || 'C:/Users/Aleck/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe';
 let pass = 0, fail = 0;
-const check = (n, ok, info) => { ok ? pass++ : fail++; console.log((ok ? 'PASS — ' : 'FAIL — ') + n + (ok || info === undefined ? '' : ' :: ' + JSON.stringify(info).slice(0, 400))); };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.vtt': 'text/vtt' };
-const rules = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
-const slash = (x) => (x.length > 1 ? x.replace(/\/+$/, '') : x);
-const srv = http.createServer((q, r) => {
-  let p = decodeURIComponent(new URL(q.url, BASE).pathname);
-  const m = rules.find((x) => slash(x[0]) === slash(p) && /^200/.test(x[2] || '')); if (m) p = m[1].split('?')[0];
+function check(name, cond, detail) { if (cond) { pass++; console.log('PASS — ' + name); } else { fail++; console.log('FAIL — ' + name + (detail !== undefined ? ' | ' + JSON.stringify(detail).slice(0, 500) : '')); } }
+
+const rules = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.webm': 'video/webm', '.json': 'application/json', '.vtt': 'text/vtt', '.ico': 'image/x-icon' };
+const server = http.createServer((q, s) => {
+  let p = decodeURIComponent(q.url.split('?')[0]);
+  const r = rules.find((x) => x[0] === p && /^200/.test(x[2])); if (r) p = r[1];
   let f = path.join(ROOT, p);
   try { if (fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); } catch (_) { if (fs.existsSync(f + '.html')) f += '.html'; }
-  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+  fs.readFile(f, (e, b) => { s.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); s.end(e ? 'not found' : b); });
 });
 
-(async () => {
-  await new Promise((ok) => srv.listen(PORT, '127.0.0.1', ok));
-  const browser = await chromium.launch();
-  fenceBrowser(browser, BASE);
-  const errors = [];
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+const PHONES = [320, 360, 375, 390, 414, 430];
+const PAGES = ['/', '/pricing', '/product', '/product/google-ads', '/create', '/about', '/faq', '/solutions', '/demo', '/learn/', '/learn/what-is-ppc-automation/', '/solutions/connected-workflow', '/blog', '/contact', '/login', '/signup'];
+const REJECT = { v: 1, ads: false, stats: false, at: '2026-12-04T00:00:00.000Z' };
 
-  // 1. The mobile menu opens and closes on every public page with a hamburger
-  const opened = [];
-  for (const pg of ['/', '/demo', '/pricing', '/faq', '/product', '/solutions', '/about', '/blog', '/create', '/case-studies', '/product/google-ads']) {
-    const p = await phone.newPage(); p.on('pageerror', (e) => errors.push(pg + ': ' + e.message));
-    await p.goto(BASE + pg, { waitUntil: 'load' }); await p.waitForTimeout(1200);
-    await p.evaluate(() => { const c = document.querySelector('.orv-cc'); if (c) c.remove(); });
-    await p.tap('#lpHamburger'); await p.waitForTimeout(400);
-    const open = await p.evaluate(() => { const m = document.getElementById('lpMobileMenu'); return m.classList.contains('open') && getComputedStyle(m).visibility !== 'hidden'; });
-    await p.evaluate(() => window.closeMobile && window.closeMobile()); await p.waitForTimeout(300);
-    const closed = await p.evaluate(() => !document.getElementById('lpMobileMenu').classList.contains('open'));
-    opened.push(pg + '=' + (open && closed ? 'ok' : 'NO'));
-    await p.close();
+async function main() {
+  await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+  const browser = await chromium.launch({ executablePath: CHROME_PATH });
+  require('./_fence').fenceBrowser(browser, BASE);
+  async function open(width, p, height = 800) {
+    const ctx = await browser.newContext({ viewport: { width, height }, isMobile: width < 800, hasTouch: width < 800 });
+    const page = await ctx.newPage();
+    await page.addInitScript((c) => { try { localStorage.setItem('orv_consent_v1', JSON.stringify(c)); } catch (_) {} }, REJECT);
+    await page.goto(BASE + p, { waitUntil: 'load' });
+    await page.waitForTimeout(700);
+    return { ctx, page };
   }
-  check('the mobile menu (☰) opens and closes on every public page, not just the homepage', opened.every((x) => /=ok$/.test(x)), opened);
+  // the page's own scroller (the public views scroll inside #view-*)
+  const scroller = `(() => [...document.querySelectorAll('[id^="view-"]')].find((e) => e.offsetParent !== null && e.scrollHeight > e.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(e).overflowY)) || document.scrollingElement)()`;
 
-  // 2. Homepage on a phone
-  const p = await phone.newPage(); p.on('pageerror', (e) => errors.push('home: ' + e.message));
-  await p.goto(BASE + '/', { waitUntil: 'load' }); await p.waitForTimeout(1500);
-  await p.evaluate(() => { const c = document.querySelector('.orv-cc'); if (c) c.remove(); });
-  const tabs = await p.evaluate(() => { const t = document.querySelector('.ik-tabs'); const before = t.scrollLeft; t.scrollLeft = 400; const after = t.scrollLeft; const fade = getComputedStyle(t).webkitMaskImage || getComputedStyle(t).maskImage; t.scrollLeft = 0; return { sw: t.scrollWidth, cw: t.clientWidth, ox: getComputedStyle(t).overflowX, moved: after > before, fade: /gradient/.test(fade || ''), pageOverflow: document.documentElement.scrollWidth - innerWidth }; });
-  check('tutorial tabs: more tabs than fit, and the row scrolls sideways (with an edge fade), no page overflow', tabs.sw > tabs.cw && tabs.ox === 'auto' && tabs.moved && tabs.fade && tabs.pageOverflow <= 0, tabs);
-  const base = await p.evaluate(() => document.querySelector('[data-ik-loop]').getBoundingClientRect().top + document.getElementById('view-landing').scrollTop);
-  const states = [];
-  for (let i = 1; i <= 3; i++) {
-    await p.evaluate((y) => { document.getElementById('view-landing').scrollTop = y; }, base - 90 + i * 330); await p.waitForTimeout(400);
-    states.push(await p.evaluate(() => { const v = document.querySelector('.ik-loop__visual').getBoundingClientRect(), nav = document.getElementById('lpNav').getBoundingClientRect(), bg = getComputedStyle(document.querySelector('.ik-loop__visual')).backgroundColor; return { top: Math.round(v.top), navB: Math.round(nav.bottom), w: Math.round(v.width), solid: !/rgba\(0, 0, 0, 0\)|transparent/.test(bg) }; }));
+  // ── A. No horizontal overflow anywhere (top to bottom) ──
+  console.log('\nA. No horizontal overflow');
+  for (const width of [320, 375, 430, 768]) {
+    const bad = [];
+    for (const p of PAGES) {
+      const { ctx, page } = await open(width, p);
+      const o = await page.evaluate(async (sc) => {
+        const s = eval(sc), out = new Set();
+        for (let y = 0; y <= s.scrollHeight; y += 700) {
+          s.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40));
+          if (document.documentElement.scrollWidth > innerWidth + 1) out.add('page ' + document.documentElement.scrollWidth);
+          if (s.scrollWidth > s.clientWidth + 1) out.add('scroller ' + s.scrollWidth);
+        }
+        return [...out];
+      }, scroller);
+      if (o.length) bad.push([p, o]);
+      await ctx.close();
+    }
+    check(width + ' px: no horizontal scrolling on ' + PAGES.length + ' pages', bad.length === 0, bad);
   }
-  check('one loop: the ring bar sticks flush under the navbar, full width, solid (the sections scroll underneath it)', states.every((s) => s.top === s.navB && s.w >= 388 && s.solid), states);
-  const foot = await p.evaluate(() => { const c = document.querySelector('.site-foot__col[aria-label="Company"]'); const cs = getComputedStyle(c); const links = Array.from(c.querySelectorAll('a')).map((a) => Math.round(a.getBoundingClientRect().top)); return { display: cs.display, rows: new Set(links).size, n: links.length, overflow: document.documentElement.scrollWidth - innerWidth }; });
-  check('footer: company and legal links as a compact wrapping row (fewer rows than links)', foot.display === 'flex' && foot.rows < foot.n && foot.overflow <= 0, foot);
-  await p.close();
 
-  // 3. Tablet width (600 px): stacked sections
-  const mid = await browser.newContext({ viewport: { width: 600, height: 900 }, isMobile: true, hasTouch: true });
-  const q = await mid.newPage();
-  await q.goto(BASE + '/', { waitUntil: 'load' }); await q.waitForTimeout(1200);
-  // 2026-12: the seven-block workspace was replaced by the six-section loop; at this width the AI stages
-  // and the comparison stack into one column without overflow.
-  const st = await q.evaluate(() => { const ai = [...document.querySelectorAll('.ik-ai3 > li')].map((l) => Math.round(l.getBoundingClientRect().left)); const vs = getComputedStyle(document.querySelector('.ik-vs')).gridTemplateColumns.split(' ').length; return { aiLefts: [...new Set(ai)].length, n: ai.length, vs, ov: document.documentElement.scrollWidth - innerWidth }; });
-  check('600 px: the three AI stages stack in one column, the comparison stacks, nothing overflows', st.n === 3 && st.aiLefts === 1 && st.vs === 1 && st.ov <= 0, st);
-  await mid.close(); await phone.close();
+  // ── B. Homepage hero on every phone width ──
+  console.log('\nB. Homepage hero');
+  for (const width of PHONES) {
+    const { ctx, page } = await open(width, '/', width <= 360 ? 640 : 800);
+    const h = await page.evaluate(() => {
+      const nav = document.getElementById('lpNav').getBoundingClientRect();
+      const h1 = document.getElementById('ik-h1'), lines = Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight));
+      const cta = document.querySelector('.chx-hero2 [data-ik-cta="hero"]').getBoundingClientRect();
+      const wm = document.querySelector('.chx-flow__wires-m'), wd = document.querySelector('.chx-flow__wires');
+      const plats = [...document.querySelectorAll('.chx-flow__plats li')].map((l) => Math.round(l.getBoundingClientRect().top));
+      return { gap: Math.round(h1.getBoundingClientRect().top - nav.bottom), lines, ctaBottom: Math.round(cta.bottom), ctaW: Math.round(cta.width), vw: innerWidth, vh: innerHeight,
+        wm: getComputedStyle(wm).display, wd: getComputedStyle(wd).display, oneRow: new Set(plats).size === 1 };
+    });
+    check(width + ' px: headline right under the navbar (≤ 48 px), on two lines', h.gap >= 0 && h.gap <= 48 && h.lines === 2, h);
+    check(width + ' px: "Get started" full width and above the fold', h.ctaBottom < h.vh && h.ctaW >= h.vw - 2 * 24 - 2, h);
+    check(width + ' px: the five platforms in one row, mobile wires to CAMO (desktop wires hidden)', h.oneRow && h.wm === 'block' && h.wd === 'none', h);
+    await ctx.close();
+  }
 
-  await browser.close(); srv.close();
-  check('no page errors', errors.length === 0, errors.slice(0, 5));
+  // ── C. Problem visual and the six sections (375) ──
+  console.log('\nC. Problem visual, six sections, logo swap');
+  {
+    const { ctx, page } = await open(375, '/');
+    await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.chx-connect').getBoundingClientRect().top - 200; });
+    await page.waitForTimeout(1400); // the tools settle into place
+    const pr = await page.evaluate(() => {
+      const chips = [...document.querySelectorAll('.chx-connect__loose .chx-chip')].map((c) => c.getBoundingClientRect());
+      const lis = [...document.querySelectorAll('.chx-connect__hub li')].map((c) => Math.round(c.getBoundingClientRect().top));
+      return { cols: new Set(chips.map((c) => Math.round(c.left))).size, rows: new Set(chips.map((c) => Math.round(c.top))).size, curvedLines: getComputedStyle(document.querySelector('.chx-connect__lines')).display, stepRow: new Set(lis).size === 1 };
+    });
+    check('problem: the four loose tools in a tidy 2 × 2 grid, no curved lines; CAMO\'s four steps in one row', pr.cols === 2 && pr.rows === 2 && pr.curvedLines === 'none' && pr.stepRow, pr);
+    const step = async (i) => { await page.evaluate((i) => { const v = document.getElementById('view-landing'), s = document.querySelectorAll('.ik-step')[i]; v.scrollTop += s.getBoundingClientRect().top - innerHeight * 0.4; }, i); await page.waitForTimeout(450); };
+    const states = [];
+    for (const i of [0, 1, 2]) {
+      await step(i);
+      states.push(await page.evaluate(() => {
+        const vis = document.querySelector('.ik-loop__visual'), logo = document.querySelector('#how .chx-logo');
+        const tag = [...document.querySelectorAll('.ik-loop__tag')].find((t) => getComputedStyle(t).display !== 'none');
+        return { h: Math.round(vis.getBoundingClientRect().height), top: Math.round(vis.getBoundingClientRect().top), alt: logo.classList.contains('is-alt'), count: document.querySelector('[data-ik-loop-count]').textContent, tag: tag && tag.textContent };
+      }));
+    }
+    check('six sections: a slim sticky bar (≤ 90 px) at the top of the screen while reading', states.every((s) => s.h <= 90) && states.slice(1).every((s) => s.top >= 0 && s.top <= 80), states);
+    check('six sections: the bar names the active section with its counter', states.map((s) => s.count + ' ' + s.tag).join() === '01 / 06 Overview,02 / 06 Campaigns,03 / 06 Creative Studio', states);
+    check('logo colours: 01 original → 02 swapped → 03 original', states.map((s) => s.alt).join() === 'false,true,false', states);
+    const imgs = await page.evaluate(() => [...document.querySelectorAll('#how .chx-logo img')].map((i) => [i.getAttribute('src'), i.naturalWidth]));
+    check('the swap uses the official logo and its colour-swapped twin (both load)', JSON.stringify(imgs.map((i) => i[0])) === JSON.stringify(['/assets/camo/camo-symbol-large.png', '/assets/camo/camo-symbol-large-swap.png']) && imgs.every((i) => i[1] === 528), imgs);
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await open(1440, '/', 900);
+    const d = await page.evaluate(() => ({ ring: Math.round(document.querySelector('.ik-loop__ringbox').getBoundingClientRect().width), sticky: getComputedStyle(document.querySelector('.ik-loop__visual')).position, wm: getComputedStyle(document.querySelector('.chx-flow__wires-m')).display, tags: [...document.querySelectorAll('.ik-loop__tag')].filter((t) => getComputedStyle(t).display !== 'none').length }));
+    check('desktop keeps its layout: the ring with six tags, the desktop flow wires', d.ring >= 300 && d.sticky === 'sticky' && d.wm === 'none' && d.tags === 6, d);
+    await ctx.close();
+  }
+
+  // ── D. Mobile menu ──
+  console.log('\nD. Mobile menu');
+  {
+    const { ctx, page } = await open(375, '/');
+    await page.click('#lpNav .lp-hamburger'); await page.waitForTimeout(700);
+    const m = await page.evaluate(() => { const first = document.querySelector('#lpMobileMenu .lp-mm-nav > *').getBoundingClientRect(), nav = document.querySelector('#lpMobileMenu .lp-mm-nav').getBoundingClientRect(), btn = document.querySelector('#lpMobileMenu .lp-mm-cta').getBoundingClientRect(); return { first: Math.round(first.top), navW: Math.round(nav.width), btnW: Math.round(btn.width), btnH: Math.round(btn.height) }; });
+    check('menu: first item right under the header (≤ 120 px), actions as wide as the list, ≥ 48 px tall', m.first <= 120 && Math.abs(m.navW - 2 * 24 - m.btnW) <= 2 && m.btnH >= 48, m);
+    await ctx.close();
+  }
+
+  // ── E. Browser tab: just CAMO; previews keep their own titles ──
+  console.log('\nE. Tab title');
+  const files = [];
+  (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', '.git', 'tests', 'assets'].includes(e.name) || e.name.startsWith('.')) continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) files.push(p); } })(ROOT);
+  const notCamo = files.filter((f) => !/<title>CAMO<\/title>/.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(ROOT, f));
+  check('every HTML page (' + files.length + '): <title>CAMO</title>', files.length >= 55 && notCamo.length === 0, notCamo);
+  const og = files.filter((f) => /id="ovOgTitle"|property="og:title"/.test(fs.readFileSync(f, 'utf8'))).map((f) => (fs.readFileSync(f, 'utf8').match(/property="og:title" content="([^"]*)"/) || [])[1]);
+  check('link previews keep descriptive titles (og:title is not just "CAMO")', og.length >= 50 && og.every((t) => t && t !== 'CAMO' && t.length > 10), og.filter((t) => !t || t === 'CAMO').length);
+  for (const p of ['/', '/pricing', '/login', '/learn/']) {
+    const { ctx, page } = await open(375, p);
+    const t = await page.evaluate(() => [document.title, (document.querySelector('meta[property="og:title"]') || {}).content]);
+    check(p + ': tab reads "CAMO" after scripts ran; preview title stays descriptive', t[0] === 'CAMO' && t[1] && t[1] !== 'CAMO', t);
+    await ctx.close();
+  }
+
+  await browser.close(); server.close();
   console.log(`\n${pass + fail} checks run, ${pass} passed, ${fail} failed.`);
-  process.exitCode = fail ? 1 : 0;
-})().catch((e) => { console.error(e); process.exit(1); });
+  process.exit(fail ? 1 : 0);
+}
+main().catch((e) => { console.error(e); process.exit(1); });

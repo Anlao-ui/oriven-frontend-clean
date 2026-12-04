@@ -1,0 +1,178 @@
+/* ════════════════════════════════════════════════════════════════
+   CAMO final polish (2026-12). Loaded after css/camo-landing.css.
+
+   1. The workspace logo: purple/green swap, with a soft sweep between them.
+   2. Phones (≤ 760 px) and tablets (≤ 900 px): a layout made for the screen,
+      not the desktop page shrunk: a short hero with the headline first, a
+      vertical platform → CAMO flow, a tidy problem → answer visual, a slim
+      sticky bar for the six sections, and a calmer section rhythm.
+   3. Motion: small, purposeful refinements. Everything that moves is inside
+      prefers-reduced-motion: no-preference; nothing animates layout.
+   Desktop layouts stay as approved; desktop only gains the motion details.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Workspace logo: 01 original, 02 swapped, 03 original … ──────
+   Two layers of the official logo (camo-symbol-large.png and its colour-
+   swapped twin camo-symbol-large-swap.png). js/camo-landing.js sets .is-alt
+   on every second step; the swapped layer sweeps in from the left. */
+#ik-home .chx-logo { display: block; aspect-ratio: 528 / 480; }
+#ik-home .chx-logo__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; user-select: none; }
+#ik-home .chx-logo__swap {
+  -webkit-mask-image: linear-gradient(90deg, #000 38%, transparent 62%); mask-image: linear-gradient(90deg, #000 38%, transparent 62%);
+  -webkit-mask-size: 280% 100%; mask-size: 280% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+#ik-home .chx-logo.is-alt .chx-logo__swap { -webkit-mask-position: 0 0; mask-position: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #ik-home .chx-logo__swap { transition: -webkit-mask-position 1.15s cubic-bezier(.65, 0, .35, 1), mask-position 1.15s cubic-bezier(.65, 0, .35, 1); }
+  #ik-home .chx-logo { transition: scale .9s cubic-bezier(.34, 1.36, .64, 1); }
+  #ik-home .chx-logo.is-alt { scale: 1.035; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* no sweep: the colours simply change */
+  #ik-home .chx-logo__swap { -webkit-mask-image: none; mask-image: none; opacity: 0; }
+  #ik-home .chx-logo.is-alt .chx-logo__swap { opacity: 1; }
+}
+
+/* the mobile-only wires of the hero flow (shown below 761 px) */
+.chx-flow__wires-m { display: none; }
+
+/* ── 3. Motion details (all screens) ─────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* primary buttons: a light passes over on hover, the arrow leads */
+  #ik-home .ik-btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+  #ik-home .ik-btn--primary::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .22) 48%, transparent 66%); transform: translateX(-110%); }
+  @media (hover: hover) and (pointer: fine) {
+    #ik-home .ik-btn--primary:hover::after { transform: translateX(110%); transition: transform .85s cubic-bezier(.22, .61, .36, 1); }
+  }
+  /* hero hub: a slow, quiet breath, so the centre of the flow reads as alive */
+  .ik-js .chx-flow__hub { animation: chx-hub 4.8s ease-in-out 1.4s infinite; }
+  /* problem → answer: the four steps in the CAMO card light up one after the other */
+  #ik-home .chx-connect__hub li::before { transition: background-color .4s, box-shadow .4s, transform .5s cubic-bezier(.34, 1.36, .64, 1); }
+  #ik-home.ik-motion .chx-connect:not(.is-in) .chx-connect__hub li::before { background: var(--line-strong); box-shadow: 0 0 0 3px transparent; transform: scale(.6); }
+  #ik-home .chx-connect.is-in .chx-connect__hub li:nth-child(2)::before { transition-delay: .25s; }
+  #ik-home .chx-connect.is-in .chx-connect__hub li:nth-child(3)::before { transition-delay: .5s; }
+  #ik-home .chx-connect.is-in .chx-connect__hub li:nth-child(4)::before { transition-delay: .75s; }
+  /* step chips and pricing cards answer the pointer */
+  @media (hover: hover) and (pointer: fine) {
+    #ik-home .ik-step__pages li { transition: border-color .3s, color .3s, background-color .3s, transform .3s cubic-bezier(.16, 1, .3, 1); }
+    #ik-home .ik-step__pages li:hover { transform: translateY(-2px); border-color: rgba(112, 65, 200, .45); }
+    #ik-home .ik-price__c:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(23, 23, 37, .35); }
+  }
+}
+@keyframes chx-hub {
+  0%, 100% { box-shadow: 0 0 0 10px rgba(112, 65, 200, .06), 0 16px 36px -18px rgba(112, 65, 200, .6); }
+  50% { box-shadow: 0 0 0 16px rgba(38, 155, 98, .07), 0 16px 36px -18px rgba(112, 65, 200, .6); }
+}
+
+/* ── 2a. Tablets and phones (≤ 900 px): the six sections ───────────
+   A slim bar sticks at the top while the sections scroll under it: the
+   logo (with its colour swap), the counter and the active section's name.
+   Replaces the 300 px sticky block that covered half the screen. */
+@media (max-width: 900px) {
+  #ik-home .ik-loop { gap: 4px; }
+  #ik-home .ik-loop__visual { position: sticky; top: 0; z-index: 3; display: block; margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter);
+    background: rgba(252, 251, 254, .94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px -22px rgba(23, 23, 37, .4); }
+  #ik-home .ik-loop__ringbox { width: auto; height: 52px; aspect-ratio: auto; margin: 0; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  #ik-home .ik-loop__ringbox::before { display: none; }
+  #ik-home .ik-loop__ringbox .chx-logo { position: relative; left: auto; top: auto; transform: none; width: 54px; flex: none; }
+  #ik-home .ik-loop__ringbox .ik-loop__center { display: block !important; position: static; inset: auto; order: 1; padding: 5px 9px; border-radius: 99px;
+    background: var(--chx-purple-soft); color: var(--chx-purple); font: 600 11.5px/1 var(--mono); letter-spacing: .08em; }
+  #ik-home .ik-loop__ringbox .ik-loop__tag { display: none; position: static; order: 2; left: auto !important; top: auto !important; transform: none !important;
+    font: 600 16px/1.2 var(--font); letter-spacing: -.01em; text-transform: none; color: var(--chx-ink); }
+  #ik-home .ik-loop__ringbox .ik-loop__tag.is-active, #ik-home .ik-loop:not(.has-active) .ik-loop__tag[data-i="0"] { display: block; }
+  #ik-home .ik-step { scroll-margin-top: 90px; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  /* no translate(-50%) here: the logo sits in the bar's flow */
+  #ik-home [data-chx-anim].chx-in .ik-loop__ringbox .chx-logo { animation: chx-pop-in .8s cubic-bezier(.16, 1, .3, 1) both; }
+  #ik-home [data-chx-anim].chx-in .ik-loop__tag { animation: none; }
+  #ik-home .ik-loop__ringbox .ik-loop__tag.is-active { animation: chx-rise .45s cubic-bezier(.16, 1, .3, 1) both; }
+}
+@keyframes chx-pop-in { from { opacity: 0; transform: scale(.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
+
+/* ── 2b. Phones (≤ 760 px) ───────────────────────────────────────── */
+@media (max-width: 760px) {
+  /* calmer rhythm: less dead space between sections */
+  #ik-home { --sec: 72px; }
+  #ik-home .ik-head { gap: 12px; }
+  #ik-home .ik-h2 { font-size: clamp(30px, 8.6vw, 36px); line-height: 1.08; }
+  #ik-home .ik-lead { font-size: 16px; line-height: 1.55; }
+
+  /* Hero: the headline first, one clear action, then a compact flow */
+  #ik-home .chx-hero2 { padding: 26px 0 40px; }
+  #ik-home .chx-hero2__in { gap: 30px; }
+  #ik-home .chx-hero2__copy { width: 100%; gap: 0; }
+  #ik-home .chx-hero2 .ik-h1 { margin-top: 0; font-size: clamp(30px, 9.6vw, 44px); line-height: 1.05; letter-spacing: -.035em; }
+  #ik-home .chx-hero2 .ik-hero__sub { margin-top: 16px; max-width: 32ch; font-size: 16px; line-height: 1.55; color: var(--text-2); }
+  #ik-home .chx-hero2 .ik-actions { margin: 26px auto 0; width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  #ik-home .chx-hero2 .ik-btn, #ik-home .ik-final .ik-btn { width: 100%; min-height: 52px; font-size: 16px; }
+  /* the second action is quieter on a phone: outlined, same green */
+  #ik-home .ik-btn.chx-btn--green { background: var(--chx-white); color: #1F7F50; border: 1px solid rgba(31, 127, 80, .4); box-shadow: none; }
+  #ik-home .ik-btn.chx-btn--green:hover, #ik-home .ik-btn.chx-btn--green:active { background: var(--chx-green-soft); color: #196B43; border-color: #1F7F50; }
+
+  /* platforms (one row) → wires → CAMO → the app's sections */
+  .chx-flow { width: 100%; max-width: 420px; grid-template-columns: 1fr; gap: 0; padding: 18px 14px 18px; border-radius: 20px;
+    background: var(--chx-white); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 20px 44px -34px rgba(23, 23, 37, .4); }
+  .chx-flow__plats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; justify-items: center; }
+  .chx-flow__plats li { width: 42px; height: 42px; padding: 0; justify-content: center; border-radius: 12px; box-shadow: 0 6px 14px -10px rgba(23, 23, 37, .35); }
+  .chx-flow__ico { width: 20px; height: 20px; }
+  .chx-flow__wires-m { display: block; width: 100%; height: 30px; overflow: visible; }
+  .chx-flow__wires-m path { fill: none; stroke: var(--chx-purple); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 3 4; opacity: .5; }
+  .chx-flow__hub { width: 64px; height: 64px; margin-top: 2px; box-shadow: 0 0 0 8px rgba(112, 65, 200, .06), 0 14px 30px -16px rgba(112, 65, 200, .6); }
+  .chx-flow__hub img { width: 40px; }
+  .chx-flow__steps { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .chx-flow__steps li { height: 28px; padding: 0 10px; gap: 7px; font-size: 12.5px; border-radius: 8px; }
+  .chx-flow__steps li::before { width: 6px; height: 6px; }
+
+  /* Problem: shorter lines, then loose tools → one connected CAMO, top to bottom */
+  #ik-home .ik-problem { padding-block: 64px 68px; }
+  #ik-home .ik-problem__lines { font-size: 17px; line-height: 1.45; gap: 2px; }
+  #ik-home .ik-problem__punch { margin-top: 14px; font-size: clamp(31px, 9vw, 40px); }
+  .ik-motion .ik-problem__line[data-reveal="left"] { transform: translate3d(-16px, 0, 0); }
+  .ik-motion .ik-problem__line[data-reveal="right"] { transform: translate3d(16px, 0, 0); }
+  .chx-connect { width: 100%; max-width: 380px; margin: 32px auto 0; display: grid; grid-template-columns: 1fr; justify-items: stretch; gap: 0; }
+  .chx-connect__loose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; justify-items: stretch; }
+  .chx-chip { width: 100%; min-height: 40px; height: auto; padding: 8px 12px; line-height: 1.25; font-size: 13.5px; transform: none; justify-content: flex-start; text-align: left; }
+  .chx-chip i { flex: none; }
+  .chx-connect__lines { display: none; }
+  .chx-connect__hub { position: relative; justify-self: stretch; min-width: 0; margin-top: 40px; padding: 16px 16px 18px; }
+  .chx-connect__hub::before { content: ""; position: absolute; left: 50%; top: -34px; height: 26px; border-left: 2px dashed rgba(112, 65, 200, .55); }
+  .chx-connect__hub::after { content: ""; position: absolute; left: 50%; top: -12px; width: 7px; height: 7px; margin-left: -3px; border-right: 2px solid rgba(112, 65, 200, .7); border-bottom: 2px solid rgba(112, 65, 200, .7); transform: rotate(45deg); }
+  .chx-connect__brand { justify-content: center; margin-bottom: 16px; }
+  /* the four steps as one connected row */
+  .chx-connect__hub ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; }
+  .chx-connect__hub ol::before { left: 12.5%; right: 12.5%; top: 4px; bottom: auto; width: auto; height: 2px; }
+  .chx-connect__hub li { padding: 20px 0 0; text-align: center; font-size: 13px; }
+  .chx-connect__hub li::before { left: 50%; top: 0; margin: 0 0 0 -4px; }
+
+  /* Final call to action: same quiet second action as the hero */
+  #ik-home .ik-final .ik-actions { width: 100%; max-width: 420px; margin-inline: auto; display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+  /* Pricing: a lone last plan (Annual) spans the row instead of sitting half-empty */
+  #ik-home .ik-price__cards > .ik-price__c:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ik-js .chx-flow__wires-m path { animation: chx-flow 1.8s linear infinite; }
+  /* the loose tools arrive scattered and settle into order */
+  .ik-motion .chx-connect .chx-chip { transition: transform .9s cubic-bezier(.34, 1.36, .64, 1), opacity .6s ease; }
+  .ik-motion .chx-connect:not(.is-in) .chx-chip { transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); opacity: .4; }
+  .ik-motion .chx-connect .chx-chip:nth-child(2) { transition-delay: .06s; }
+  .ik-motion .chx-connect .chx-chip:nth-child(3) { transition-delay: .12s; }
+  .ik-motion .chx-connect .chx-chip:nth-child(4) { transition-delay: .18s; }
+  /* the hero rises without a long travel on a small screen */
+  .ik-js .chx-hero2:not(.chx-done) .chx-flow { animation-delay: .22s; }
+}
+
+/* ── 2c. Small phones (≤ 380 px) ─────────────────────────────────── */
+@media (max-width: 380px) {
+  #ik-home { --sec: 60px; --gutter: 16px; }
+  #ik-home .chx-hero2 { padding-top: 20px; }
+  #ik-home .chx-hero2 .ik-hero__sub { font-size: 15.5px; }
+  .chx-flow__plats li { width: 38px; height: 38px; }
+  .chx-flow__steps li { font-size: 12px; padding: 0 9px; }
+  .chx-chip { font-size: 13px; padding: 8px 10px; }
+  .chx-connect__hub li { font-size: 12px; }
+}

@@ -372,7 +372,7 @@
   // ── After the app has started ─────────────────────────────────────
   function settle() {
     banner();
-    document.title = 'CAMO demo · sample data';
+    document.title = 'CAMO';
     // No product tour or first-run dialogs over the demo.
     if (window.orvTour) { try { window.orvTour.open = function () {}; window.orvTour.close(); } catch (_) {} }
     document.querySelectorAll('#orvConsentBanner, .orv-cc').forEach(function (e) { e.remove(); });

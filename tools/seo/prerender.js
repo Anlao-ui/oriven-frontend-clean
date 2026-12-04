@@ -116,6 +116,7 @@ async function capture(browser, route) {
     return {
       html: copy.outerHTML,
       title: document.title,
+      ogTitle: meta('#ovOgTitle'),
       description: meta('meta[name="description"]'),
       canonical: meta('link[rel="canonical"]'),
       robots: meta('meta[name="robots"]'),
@@ -131,12 +132,13 @@ async function capture(browser, route) {
 function compose(raw, cap, opts) {
   const route = cap.route;
   const url = opts.is404 ? null : ORIGIN + route;
-  const title = cap.title, desc = cap.description || '';
+  const title = cap.ogTitle || cap.title, desc = cap.description || ''; // descriptive: link previews
+  const TAB_TITLE = 'CAMO'; // the browser tab reads just the brand
   const robots = opts.is404 || NOINDEX.has(route) ? 'noindex, follow' : 'index, follow';
   let h = raw;
   // Head values (tags marked with ids ov* in index.html).
   const setContent = (s, id, v) => s.replace(new RegExp('(<meta[^>]*\\bcontent=")[^"]*("[^>]*\\bid="' + id + '")'), '$1' + esc(v) + '$2');
-  h = h.replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>');
+  h = h.replace(/<title>[^<]*<\/title>/, '<title>' + TAB_TITLE + '</title>');
   h = h.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(desc) + '$2');
   if (url) h = h.replace(/(<link rel="canonical" href=")[^"]*(" id="ovCanonical")/, '$1' + url + '$2');
   else h = h.replace(/\s*<link rel="canonical" href="[^"]*" id="ovCanonical">/, '');

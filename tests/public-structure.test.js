@@ -74,7 +74,7 @@ async function main() {
     return {
       steps: [...document.querySelectorAll('.ik-step')].map((s) => ({ name: s.querySelector('.ik-step__num').textContent.replace(/^\d+\s*·\s*/, '').trim(), num: s.querySelector('.ik-step__num').textContent.trim().slice(0, 2), pages: names(s.querySelector('.ik-step__pages')), dev: [...s.querySelectorAll('.ik-step__pages li.is-dev')].map((l) => l.firstChild.textContent.trim()) })),
       tags: [...document.querySelectorAll('.ik-loop__tag')].sort((a, b) => a.dataset.i - b.dataset.i).map((t) => t.textContent.trim()),
-      logo: !!document.querySelector('#how .ik-loop__ringbox img.chx-logo[src$="camo-symbol-large.png"]'),
+      logo: !!document.querySelector('#how .ik-loop__ringbox .chx-logo img[src$="camo-symbol-large.png"]') && !!document.querySelector('#how .ik-loop__ringbox .chx-logo img[src$="camo-symbol-large-swap.png"]'),
       note: !!document.querySelector('.ik-pages-note'),
     };
   }, pageNames.toString());
@@ -249,7 +249,7 @@ async function main() {
     const read = () => page.evaluate(() => {
       const links = [...document.querySelectorAll('main a, .site-cta a')].map((a) => a.getAttribute('href'));
       return {
-        path: location.pathname, h1: document.querySelector('h1').textContent.trim(), h1n: document.querySelectorAll('h1').length, title: document.title,
+        path: location.pathname, h1: document.querySelector('h1').textContent.trim(), h1n: document.querySelectorAll('h1').length, title: document.title, ogTitle: (document.querySelector('meta[property="og:title"]') || {}).content,
         desc: (document.querySelector('meta[name="description"]') || {}).content, canonical: (document.querySelector('link[rel="canonical"]') || {}).href,
         crumb: [...document.querySelectorAll('.sp-crumbs a')].map((a) => a.getAttribute('href')),
         product: [...new Set(links.filter((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h)))],
@@ -265,11 +265,11 @@ async function main() {
     const b = await read();
     check(`${url}: loads directly and after a refresh, own H1/title/description, canonical, breadcrumb via /solutions, shared header field, CTA and footer, links to product sections and the other solutions`,
       a.path === url && b.path === url && a.h1n === 1 && a.h1 === b.h1 && a.canonical === 'https://joincamo.com' + url && a.crumb.includes('/solutions') && a.foot && a.cta && a.header && a.product.length >= 2 && a.others.length >= 3 && a.words > 400 && !a.claimsAssistant && errors.length === 0, a);
-    seen.h1.add(a.h1); seen.title.add(a.title); seen.desc.add(a.desc);
+    seen.h1.add(a.h1); seen.title.add(a.ogTitle); seen.desc.add(a.desc);
     if (url.endsWith('connected-workflow') || url.endsWith('plan-to-content')) check(`${url}: unfinished pages are named as in development (Progress / My Content)`, a.devPages, a);
     await ctx.close();
   }
-  check('the five solution pages are distinct: different H1s, titles and descriptions', seen.h1.size === 5 && seen.title.size === 5 && seen.desc.size === 5, [...seen.h1]);
+  check('the five solution pages are distinct: different H1s, share titles (og:title; the tab says CAMO) and descriptions', seen.h1.size === 5 && seen.title.size === 5 && seen.desc.size === 5, [...seen.h1]);
 
   // ── G. Restored routes: direct load and refresh ──
   console.log('── G. Restored routes ──');

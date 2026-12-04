@@ -57,7 +57,7 @@
        further down this file) since this is a single static HTML
        document serving every URL (see vercel.json / _redirects). -->
   <meta name="description" content="Prepare TikTok video ads with AI: hook, ad text, vertical video, countries and budget, created on TikTok paused for traffic and awareness campaigns.">
-  <title>TikTok Ads Tool: Create Video Ads with AI | CAMO</title>
+  <title>CAMO</title>
   <link rel="canonical" href="https://joincamo.com/product/tiktok-ads" id="ovCanonical">
   <meta name="robots" content="index, follow" id="ovRobotsMeta">
 
@@ -1427,7 +1427,9 @@
   window._applyPageSeo = function(seoKey){
     var seo = PAGE_SEO[seoKey];
     if(!seo) return;
-    if(seo.title) document.title = seo.title;
+    // The browser tab always reads just CAMO; seo.title stays the descriptive
+    // title for link previews (Open Graph / Twitter) below.
+    document.title = 'CAMO';
     var descTag = document.querySelector('meta[name="description"]');
     if(descTag && seo.desc) descTag.setAttribute('content', seo.desc);
     var canonicalHref = 'https://joincamo.com' + (seo.path || '/');
