@@ -30,7 +30,7 @@ const http = require('http');
 const F = require('./facts');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const ORIGIN = 'https://orivenai.com';
+const ORIGIN = 'https://joincamo.com';
 const CHECK = process.argv.includes('--check');
 const PORT = 8897;
 

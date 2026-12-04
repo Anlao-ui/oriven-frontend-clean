@@ -66,7 +66,7 @@ module.exports = {
     ['Can CAMO create image and video ads?', `<p>Yes. Create generates image ads and video ads in each platform’s formats. A complete image ad uses ${F.costs.imageAd} credits and a video ad ${F.costs.videoAd} credits.</p>`],
     ['Which ad platforms does CAMO support?', '<p>Google Ads (Search, Performance Max and Demand Gen), Meta Ads (Facebook and Instagram), TikTok Ads and Pinterest Ads. Campaigns are created and published through each platform’s official API. Automations work with campaigns in your connected ad accounts; what they can change depends on the platform and how the campaign is set up.</p>'],
     ['Does CAMO have a free plan?', '<p>No. CAMO is paid-only. ' + F.planLine.replace('Every plan includes the full product: ', 'Every plan includes the full product (') .replace('CAMO Chat. ', 'CAMO Chat). ') + ' The shortest plan, Flex, is ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],
-    ['Is CAMO the same product as OrivenAI?', '<p>Yes. CAMO is the new name of the AI advertising platform previously called OrivenAI, at orivenai.com, operated from the Netherlands (KVK 42039993). It isn’t affiliated with other businesses that use the name Oriven.</p>'],
+    ['Is CAMO the same product as OrivenAI?', '<p>Yes. CAMO is the new name of the AI advertising platform previously called OrivenAI, now at joincamo.com, operated from the Netherlands (KVK 42039993). It isn’t affiliated with other businesses that use the name Oriven.</p>'],
   ],
   related: [],
   cta: { title: 'Try what you’ve read about', text: 'Build your first campaign with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },

@@ -8,7 +8,7 @@ var SUPABASE_ANON_KEY = "sb_publishable_O7XoiC1YmV94lhwV5o8YBA_7zJ2HA7K";
 // ── Dev mode flag ─────────────────────────────────────────────
 // Detected once here — consumed by auth.js and usage.js to bypass
 // all subscription and usage restrictions during local development.
-// Never true on production (orivenai.com, Render, any non-localhost host).
+// Never true on production (joincamo.com, Render, any non-localhost host).
 var ORIVEN_DEV = (
   location.hostname === "localhost" ||
   location.hostname === "127.0.0.1"
@@ -17,7 +17,7 @@ if (ORIVEN_DEV) console.log("[CAMO] Dev mode active — subscription and usage l
 
 // ── Backend base URL ──────────────────────────────────────────
 // Single definition — every API fetch across all scripts uses this.
-// Frontend (orivenai.com) and Express backend (Render) are separately hosted,
+// Frontend (joincamo.com) and Express backend (Render) are separately hosted,
 // so we cannot use window.location.origin — it would point to the static host.
 //   Local:      http://localhost:5500
 //   Production: https://oriven-backand-clean.onrender.com

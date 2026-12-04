@@ -372,7 +372,7 @@ const server = app.listen(PORT, async () => {
     check('no page errors', !real.length, real);
     const cmpCalls = calls.filter((c) => /^\/api\/((google|meta|tiktok|pinterest)\/status|ads\/overview|meta\/(campaigns|adsets|ads)|tiktok\/overview|pinterest\/(overview|ad-groups|ads)|intelligence\/(kpi-series|events)|campaigns\/sync)/.test(c.p) && !/\/status$/.test(c.p));
     check('every Campaigns API call carried the user token (server-side auth enforced in the mock)', cmpCalls.length > 20 && cmpCalls.every((c) => c.auth === 'Bearer mock-token'), cmpCalls.filter((c) => c.auth !== 'Bearer mock-token').slice(0, 3));
-    check('network fence held: nothing reached localhost:5500 or any other host', !blocked.some((u) => !/supabase\.co/.test(u)) || blocked.every((u) => !/localhost:5500|onrender|orivenai\.com/.test(u)), Array.from(new Set(blocked)).slice(0, 6));
+    check('network fence held: nothing reached localhost:5500 or any other host', !blocked.some((u) => !/supabase\.co/.test(u)) || blocked.every((u) => !/localhost:5500|onrender|joincamo\.com/.test(u)), Array.from(new Set(blocked)).slice(0, 6));
     await ctx.close();
   } catch (e) { fail++; console.log('FAIL — test crashed | ' + (e && e.stack || e)); }
   await browser.close(); server.close();

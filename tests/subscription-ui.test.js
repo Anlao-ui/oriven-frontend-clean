@@ -120,7 +120,7 @@ const server = app.listen(PORT, async () => {
     await page.click('#planCancelBtn'); await page.waitForTimeout(300);
     const dlg = await page.evaluate(() => { const d = document.getElementById('planCancelConfirm'); if (!d) return null; const a = d.querySelector('#planRefundReq'); return { t: d.innerText, href: a ? a.getAttribute('href') : '', focus: document.activeElement && document.activeElement.id, policy: !!d.querySelector('a[href="/refund-policy"]') }; });
     check('A8 the dialog explains it honestly: one-time payment, no subscription to stop, not charged again, access until the end date', dlg && /one-time payment/.test(dlg.t) && /won’t be charged again/.test(dlg.t) && /no subscription to stop/.test(dlg.t) && /May 26, 2027|26 May 2027|26 mei 2027/.test(dlg.t), dlg && dlg.t);
-    check('A9 …offers the refund request the refund policy describes (prefilled email) and links the policy; "Keep my plan" has focus', dlg && /^mailto:contact@orivenai\.com\?subject=Refund%20request/.test(dlg.href) && dlg.policy && dlg.focus === 'planCancelKeep', dlg);
+    check('A9 …offers the refund request the refund policy describes (prefilled email) and links the policy; "Keep my plan" has focus', dlg && /^mailto:support@joincamo\.com\?subject=Refund%20request/.test(dlg.href) && dlg.policy && dlg.focus === 'planCancelKeep', dlg);
     await page.screenshot({ path: path.join(SHOTS, 'annual-cancel.png') });
     check('A10 opening it changed nothing (no cancellation request)', !M.calls.some((c) => c.p === '/api/schedule-plan-change'));
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);

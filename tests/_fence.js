@@ -1,7 +1,7 @@
 // Network fence for browser suites: a page may reach only the test's own
 // static server (and data:/blob:/static CDN GETs). Everything else —
 // localhost:5500 (the real backend often runs there), Supabase, Render,
-// orivenai.com, provider APIs — is aborted before it leaves the browser.
+// joincamo.com, provider APIs — is aborted before it leaves the browser.
 //
 // Use right after launching the browser:
 //   const browser = await chromium.launch(...);

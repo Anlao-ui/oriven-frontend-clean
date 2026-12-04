@@ -264,7 +264,7 @@ async function main() {
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(800);
     const b = await read();
     check(`${url}: loads directly and after a refresh, own H1/title/description, canonical, breadcrumb via /solutions, shared header field, CTA and footer, links to product sections and the other solutions`,
-      a.path === url && b.path === url && a.h1n === 1 && a.h1 === b.h1 && a.canonical === 'https://orivenai.com' + url && a.crumb.includes('/solutions') && a.foot && a.cta && a.header && a.product.length >= 2 && a.others.length >= 3 && a.words > 400 && !a.claimsAssistant && errors.length === 0, a);
+      a.path === url && b.path === url && a.h1n === 1 && a.h1 === b.h1 && a.canonical === 'https://joincamo.com' + url && a.crumb.includes('/solutions') && a.foot && a.cta && a.header && a.product.length >= 2 && a.others.length >= 3 && a.words > 400 && !a.claimsAssistant && errors.length === 0, a);
     seen.h1.add(a.h1); seen.title.add(a.title); seen.desc.add(a.desc);
     if (url.endsWith('connected-workflow') || url.endsWith('plan-to-content')) check(`${url}: unfinished pages are named as in development (Progress / My Content)`, a.devPages, a);
     await ctx.close();

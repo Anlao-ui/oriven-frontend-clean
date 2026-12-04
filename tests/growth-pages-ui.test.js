@@ -233,7 +233,7 @@ const server = app.listen(PORT, async () => {
     await ph.close();
 
     check('9.1 no page errors', !errors.length, errors);
-    check('9.3 no real backend contacted (only the mock on 127.0.0.1)', !blocked.some((u) => /onrender\.com|orivenai\.com\/api/.test(u)), blocked.filter((u) => /onrender|orivenai/.test(u)));
+    check('9.3 no real backend contacted (only the mock on 127.0.0.1)', !blocked.some((u) => /onrender\.com|joincamo\.com\/api/.test(u)), blocked.filter((u) => /onrender|orivenai/.test(u)));
   } catch (e) {
     fail++; console.log('CRASH ' + (e && e.stack || e));
   } finally {

@@ -90,7 +90,7 @@ ${F.plans.map((p) => '    <tr><th scope="row">' + p.name + '</th><td>' + F.euro(
 </ul>
 
 <h2>What comes next</h2>
-<p>We’ll keep improving CAMO based on how people use it, and we’ll share product updates here on the blog. Questions or feedback are always welcome at <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</p>`,
+<p>We’ll keep improving CAMO based on how people use it, and we’ll share product updates here on the blog. Questions or feedback are always welcome at <a href="mailto:support@joincamo.com">support@joincamo.com</a>.</p>`,
   faq: [],
   related: ['/blog/what-you-can-do-with-oriven', '/blog/why-we-built-oriven', '/learn/what-is-an-ai-advertising-platform/'],
   relatedTitle: 'Read next',

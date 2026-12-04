@@ -3373,7 +3373,7 @@ async function renderPlanPanel(){
     html += '<button class="btn btn-g btn-sm" id="manageSubBtn" onclick="openBillingPortal(this)">Billing and receipts</button>';
   }
   html += '</div>';
-  html += '<div class="smd-field-help" style="margin-top:12px">Questions about billing or your plan? Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</div>';
+  html += '<div class="smd-field-help" style="margin-top:12px">Questions about billing or your plan? Email <a href="mailto:support@joincamo.com">support@joincamo.com</a>.</div>';
   html += '</div>';
 
   // ── Purchase history ───────────────────────────────────────────────
@@ -3421,7 +3421,7 @@ async function renderPlanPanel(){
     html += '<textarea id="supportMsgInput" rows="2" placeholder="Message the CAMO team..." style="flex:1;resize:vertical;border-radius:8px;padding:8px 10px;font-family:inherit"></textarea>';
     html += '<button class="btn btn-p btn-sm" onclick="sendSupportMessage()">Send</button>';
     html += '</div>';
-    html += '<div class="smd-field-help" style="margin-top:10px">Replies from the CAMO team appear here. You can also email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</div>';
+    html += '<div class="smd-field-help" style="margin-top:10px">Replies from the CAMO team appear here. You can also email <a href="mailto:support@joincamo.com">support@joincamo.com</a>.</div>';
     html += '</div>';
   }
   if(_hasPrioritySupport && typeof loadSupportThread === 'function') setTimeout(loadSupportThread, 0);
@@ -3452,7 +3452,7 @@ function _showPeriodCancelInfo(){
   var name = period ? period.name : "CAMO";
   var end = info.access_expires_at ? _formatPlanDate(info.access_expires_at) : null;
   var email = (typeof _currentUser !== "undefined" && _currentUser && _currentUser.email) || "";
-  var mail = "mailto:contact@orivenai.com?subject=" + encodeURIComponent("Refund request — " + name + " plan") + "&body=" + encodeURIComponent("Account email: " + email + "\nPlan: " + name + "\nReason: ");
+  var mail = "mailto:support@joincamo.com?subject=" + encodeURIComponent("Refund request — " + name + " plan") + "&body=" + encodeURIComponent("Account email: " + email + "\nPlan: " + name + "\nReason: ");
   _orvCancelReturnFocus = document.activeElement;
   var wrap = document.createElement("div");
   wrap.className = "orv-cancel-modal";

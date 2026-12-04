@@ -600,7 +600,7 @@ const server = app.listen(PORT, async () => {
 
     const real = errors.filter((e) => !/supabase|Failed to fetch/i.test(e));
     check('no page errors', !real.length, real);
-    check('network fence held: no request reached any host but this test server', !blocked.some((u) => /localhost:5500|onrender|orivenai\.com\/api/.test(u)), Array.from(new Set(blocked)).slice(0, 8));
+    check('network fence held: no request reached any host but this test server', !blocked.some((u) => /localhost:5500|onrender|joincamo\.com\/api/.test(u)), Array.from(new Set(blocked)).slice(0, 8));
     await ctx.close();
   } catch (e) { fail++; console.log('FAIL — test crashed | ' + (e && e.stack || e)); }
   await browser.close(); server.close();

@@ -409,7 +409,7 @@
   function formatReply(text) {
     var blocks = String(text == null ? '' : text).replace(/\r/g, '').split(/\n{2,}/);
     var bullet = /^\s*(?:[-•*])\s+/, num = /^\s*\d+[.)]\s+/, head = /^\s{0,3}#{1,4}\s+/;
-    var inline = function (s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/contact@orivenai\.com/g, '<a href="mailto:contact@orivenai.com">contact@orivenai.com</a>'); };
+    var inline = function (s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/support@joincamo\.com/g, '<a href="mailto:support@joincamo.com">support@joincamo.com</a>'); };
     return blocks.map(function (b) {
       var lines = b.split('\n').filter(function (l) { return l.trim().length; });
       var out = '', run = null, items = [], para = [];

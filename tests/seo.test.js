@@ -11,7 +11,7 @@ const vm = require('vm');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const ORIGIN = 'https://orivenai.com';
+const ORIGIN = 'https://joincamo.com';
 let pass = 0, fail = 0;
 const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? 'PASS — ' : 'FAIL — ') + name + (ok || info === undefined ? '' : ' :: ' + JSON.stringify(info).slice(0, 400))); };
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -39,7 +39,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
     titles.add(t); descs.add(d);
     const ok = t && d && t.length <= 90 && d.length >= 90 && d.length <= 200 && canon.length === 1 && canon[0] === ORIGIN + p.path && h1s === 1
       && /<meta name="robots" content="index, follow">/.test(html) && html.includes(`<meta property="og:url" content="${ORIGIN + p.path}">`)
-      && html.includes('og:image" content="https://orivenai.com/assets/og/camo-og.png"') && html.includes('twitter:card" content="summary_large_image"');
+      && html.includes('og:image" content="https://joincamo.com/assets/og/camo-og.png"') && html.includes('twitter:card" content="summary_large_image"');
     check(`${p.path}: title, description, one self-canonical, one h1, robots, OG/Twitter`, ok, { t, tl: t && t.length, dl: d && d.length, canon, h1s });
     const need = ['Organization', 'BreadcrumbList'].concat(p.kind === 'article' ? ['Article'] : p.kind === 'hub' ? ['CollectionPage'] : ['WebPage', 'SoftwareApplication']);
     check(`${p.path}: JSON-LD valid and fits the page (${need.join(', ')})`, need.every((n) => types.includes(n)) && !types.includes('Review') && !types.includes('AggregateRating'), types);
@@ -90,7 +90,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   console.log('\nC. index.html head, structured data, homepage');
   const headTitle = (idx.match(/<title>([^<]*)<\/title>/) || [])[1];
   check('static <head> title/description = PAGE_SEO.landing (no raw vs rendered conflict on /)', headTitle === pageSeo.landing.title && idx.includes(`<meta name="description" content="${pageSeo.landing.desc}">`));
-  check('one canonical tag, homepage self-reference', all(/rel="canonical"/, idx).length === 1 && idx.includes('<link rel="canonical" href="https://orivenai.com/" id="ovCanonical">'));
+  check('one canonical tag, homepage self-reference', all(/rel="canonical"/, idx).length === 1 && idx.includes('<link rel="canonical" href="https://joincamo.com/" id="ovCanonical">'));
   const idxLd = jsonLd(idx);
   const org = idxLd.find((x) => x['@type'] === 'Organization'), app = idxLd.find((x) => x['@type'] === 'SoftwareApplication');
   check('index.html JSON-LD parses; Organization "CAMO" with the former names as alternates', idxLd.length === 3 && org.name === 'CAMO' && org.alternateName.includes('OrivenAI'));
@@ -122,13 +122,13 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   const sm = read('sitemap.xml');
   const locs = all(/<loc>([^<]+)<\/loc>/, sm).map((m) => m[1]);
   check('sitemap well-formed (urlset, one <loc> per <url>)', /^<\?xml version="1.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(sm) && sm.trim().endsWith('</urlset>') && all(/<url>/, sm).length === locs.length && all(/<url>/, sm).length === all(/<\/url>/, sm).length);
-  check('sitemap URLs unique, absolute, https://orivenai.com', new Set(locs).size === locs.length && locs.every((l) => l.startsWith(ORIGIN + '/')));
+  check('sitemap URLs unique, absolute, https://joincamo.com', new Set(locs).size === locs.length && locs.every((l) => l.startsWith(ORIGIN + '/')));
   check('sitemap includes every generated page', pages.every((p) => locs.includes(ORIGIN + p.path)));
   check('sitemap has no private, auth or noindex URLs', !locs.some((l) => /\/(app|login|signup|onboarding|plan)(\/|$)/.test(l.replace(ORIGIN, ''))));
   check('every sitemap URL is a real route', locs.every((l) => { const u = l.replace(ORIGIN, ''); return u === '/' || gen.has(u) || spa.has(u); }), locs.filter((l) => { const u = l.replace(ORIGIN, ''); return !(u === '/' || gen.has(u) || spa.has(u)); }));
   check('every sitemap URL has a real lastmod date', all(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/, sm).length === all(/<loc>/, sm).length);
   const rb = read('robots.txt');
-  check('robots.txt: allows the site, blocks /app, points to the sitemap', /User-agent: \*/.test(rb) && /Disallow: \/app\b/.test(rb) && /Sitemap: https:\/\/orivenai\.com\/sitemap\.xml/.test(rb) && !/Disallow: \/(learn|ppc|cross)/.test(rb) && !/Disallow: \/\s*$/m.test(rb));
+  check('robots.txt: allows the site, blocks /app, points to the sitemap', /User-agent: \*/.test(rb) && /Disallow: \/app\b/.test(rb) && /Sitemap: https:\/\/joincamo\.com\/sitemap\.xml/.test(rb) && !/Disallow: \/(learn|ppc|cross)/.test(rb) && !/Disallow: \/\s*$/m.test(rb));
 
   console.log('\nF. Edge function (crawler-visible metadata for SPA routes)');
   const edgeSrc = read('netlify/edge-functions/seo-meta.js');
@@ -151,14 +151,14 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
     if (!ok || changed > 9 || out.length < idx.length - 2000) { allOk = false; bad.push([r, ok, changed]); }
   }
   check('every SPA route: own title, description, canonical, OG/Twitter, robots in the HTML; nothing else changed', allOk, bad);
-  check('/pricing is a prerendered file with its own canonical (not handled by the edge function)', !E.ROUTES['/pricing'] && read('pricing.html').includes('href="https://orivenai.com/pricing" id="ovCanonical"'));
+  check('/pricing is a prerendered file with its own canonical (not handled by the edge function)', !E.ROUTES['/pricing'] && read('pricing.html').includes('href="https://joincamo.com/pricing" id="ovCanonical"'));
   check('/login and /signup are noindex in the HTML itself', /content="noindex, follow" id="ovRobotsMeta"/.test(E.rewriteHead(idx, '/login')) && /content="noindex, follow" id="ovRobotsMeta"/.test(E.rewriteHead(idx, '/signup')));
   check('unknown path / homepage untouched', E.rewriteHead(idx, '/') === idx && E.rewriteHead(idx, '/nope') === idx);
   const mkRes = (body, type, status) => new Response(body, { status: status || 200, headers: { 'content-type': type, 'content-length': String(body.length), etag: 'x' } });
   const call = async (p, res) => E.default(new Request(ORIGIN + p), { next: async () => res });
   let r = await call('/login', mkRes(idx, 'text/html; charset=UTF-8'));
   const body = await r.text();
-  check('handler: HTML 200 rewritten, stale content-length/etag dropped', body.includes('href="https://orivenai.com/login" id="ovCanonical"') && !r.headers.get('content-length') && !r.headers.get('etag') && r.status === 200);
+  check('handler: HTML 200 rewritten, stale content-length/etag dropped', body.includes('href="https://joincamo.com/login" id="ovCanonical"') && !r.headers.get('content-length') && !r.headers.get('etag') && r.status === 200);
   r = await call('/login', mkRes('{}', 'application/json'));
   check('handler: non-HTML passes through unchanged', (await r.text()) === '{}');
   r = await call('/learn/', mkRes(idx, 'text/html'));

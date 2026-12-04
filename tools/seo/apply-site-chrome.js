@@ -25,7 +25,7 @@ const CTA = {
   solutions: { eyebrow: 'Solutions', secondary: ['/product', 'See the six sections'] },
   about: { eyebrow: 'About', secondary: ['/blog/why-we-built-oriven', 'Why we built CAMO'] },
   'case-studies': { eyebrow: 'Case studies', secondary: ['/product', 'Explore the product'] },
-  faq: { eyebrow: 'FAQ', primary: ['mailto:contact@orivenai.com', 'Contact us'], secondary: ['/learn/', 'Read the guides'] },
+  faq: { eyebrow: 'FAQ', primary: ['mailto:support@joincamo.com', 'Contact us'], secondary: ['/learn/', 'Read the guides'] },
   blog: { eyebrow: 'Blog', title: 'Read about it,<br>then try it.', text: 'See the plans, from 14 days to a year, or keep reading in the guides.', secondary: ['/learn/', 'Continue learning'] },
   pricing: { eyebrow: 'Pricing', secondary: ['/faq', 'Read the FAQ'] },
   'product-google-ads': { eyebrow: 'Google Ads', secondary: ['/product', 'All platforms and sections'] },

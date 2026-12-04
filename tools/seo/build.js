@@ -23,7 +23,7 @@ const path = require('path');
 const F = require('./facts');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const ORIGIN = 'https://orivenai.com';
+const ORIGIN = 'https://joincamo.com';
 const OG_IMAGE = ORIGIN + '/assets/og/camo-og.png';
 const CHECK = process.argv.includes('--check');
 // HeyCatch visitor analytics: the one snippet lives in index.html's <head>
@@ -363,7 +363,7 @@ function edgeFunctionSource() {
 // Netlify serves the unmodified page (onError: 'bypass').
 export const ROUTES = ${JSON.stringify(routes, null, 2)};
 
-const ORIGIN = 'https://orivenai.com';
+const ORIGIN = 'https://joincamo.com';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Rewrites only the tags index.html marks for this purpose (ids ov*), plus

@@ -276,7 +276,7 @@ const server = app.listen(PORT, async () => {
     await page.evaluate(() => window.orvPlanPages.reload()); await page.waitForTimeout(500);
     await page.click('[data-mpl-recover]'); await page.waitForTimeout(500);
     const pu = await page.textContent('#page-marketing-plan');
-    check('4.5 purchased period unknown: explained with the support contact; no form, no plan length invented', /check the length of your plan/.test(pu) && /contact@orivenai\.com/.test(pu) && !(await page.$('.mpl-rec')));
+    check('4.5 purchased period unknown: explained with the support contact; no form, no plan length invented', /check the length of your plan/.test(pu) && /support@joincamo\.com/.test(pu) && !(await page.$('.mpl-rec')));
     await nav(page, 'progress'); await page.waitForTimeout(500);
     check('4.6 Progress points a paying account without a plan to Marketing Plan', /this account doesn’t have one yet/.test(await page.textContent('#page-progress')) && !!(await page.$('#page-progress [data-mpl-go="plan"]')));
     await page.close();

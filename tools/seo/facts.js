@@ -10,7 +10,7 @@
 // When a fact changes, change it here and re-run: node tools/seo/build.js
 // ════════════════════════════════════════════════════════════════
 
-const ORIGIN = 'https://orivenai.com';
+const ORIGIN = 'https://joincamo.com';
 const P = require('../../js/plans.js');
 
 // The five access periods, with their facts written out for static pages.
@@ -44,8 +44,8 @@ module.exports = {
   organizationLd: {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORIGIN + '/#organization',
     name: 'CAMO', alternateName: ['OrivenAI', 'Oriven', 'Oriven AI'], url: ORIGIN + '/',
-    logo: ORIGIN + '/assets/camo/camo-icon-192.png', email: 'contact@orivenai.com',
-    description: 'CAMO (orivenai.com) is an AI advertising platform for researching, creating, launching and automating ad campaigns.',
+    logo: ORIGIN + '/assets/camo/camo-icon-192.png', email: 'support@joincamo.com',
+    description: 'CAMO (joincamo.com) is an AI advertising platform for researching, creating, launching and automating ad campaigns.',
   },
 
   // Prices from js/plans.js. No ratings, reviews or user counts: none exist.

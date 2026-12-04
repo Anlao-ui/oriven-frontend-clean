@@ -10,7 +10,7 @@
 
    The form itself is never submitted: no sign-in, no sign-up, no reset mail.
    SAFE: this test's own static server only; tests/_fence.js aborts every
-   other request (Supabase, localhost:5500, Render, orivenai.com).
+   other request (Supabase, localhost:5500, Render, joincamo.com).
    RUN: node tests/auth-background.test.js
    ════════════════════════════════════════════════════════════════ */
 const path = require('path');

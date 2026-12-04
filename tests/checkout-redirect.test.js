@@ -54,7 +54,7 @@ async function routes(page) {
       if (M.delay) await sleep(M.delay);
       if (mode === 'abort') return route.abort('connectionrefused');
       if (mode === 'hang') { await sleep(4000); return json(200, { url: stripeUrl(body && body.plan) }); }
-      if (mode === '503') return json(503, { error: 'Payments for this plan aren’t available right now. Nothing was charged — please try again later or contact contact@orivenai.com.', code: 'PRICE_NOT_CONFIGURED' });
+      if (mode === '503') return json(503, { error: 'Payments for this plan aren’t available right now. Nothing was charged — please try again later or contact support@joincamo.com.', code: 'PRICE_NOT_CONFIGURED' });
       if (mode === '401') return json(401, { error: 'Sign in to choose a plan.', code: 'AUTH_REQUIRED' });
       if (mode === 'nourl') return json(200, {});
       if (mode === 'evil') return json(200, { url: 'https://checkout.stripe.com.evil.example/pay' });

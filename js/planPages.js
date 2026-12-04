@@ -147,7 +147,7 @@
       return;
     }
     if (d.status === 'none' && (d.missing || []).length && !d.recovery) {
-      root.innerHTML = empty('missing', 'Some onboarding answers are missing', 'Your plan is built from your onboarding answers, and a few are missing. Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a> and we’ll complete it with you.');
+      root.innerHTML = empty('missing', 'Some onboarding answers are missing', 'Your plan is built from your onboarding answers, and a few are missing. Email <a href="mailto:support@joincamo.com">support@joincamo.com</a> and we’ll complete it with you.');
       return;
     }
     if (d.status === 'failed') {
@@ -155,7 +155,7 @@
       root.innerHTML = empty('failed', 'Your marketing plan couldn’t be prepared',
         (d.error === 'busy' ? 'CAMO was very busy. ' : 'Something went wrong while writing your plan. ') + 'Your answers are saved.',
         left > 0 ? '<button type="button" class="onv-btn onv-btn--primary" data-mpl-retry>Try again</button><p class="mpl-fine">' + left + ' attempt' + (left === 1 ? '' : 's') + ' left · no credits are used</p>'
-          : '<p class="mpl-fine">Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a> and we’ll prepare it for you.</p>');
+          : '<p class="mpl-fine">Email <a href="mailto:support@joincamo.com">support@joincamo.com</a> and we’ll prepare it for you.</p>');
       return;
     }
     root.innerHTML = noPlanState();
@@ -189,7 +189,7 @@
       if (!d) { root.innerHTML = empty('error', 'This couldn’t load', 'Check your connection and try again.', '<button type="button" class="onv-btn" data-mpl-recover>Try again</button>'); return; }
       if (d.reason === 'period_unknown') {
         root.innerHTML = empty('period', 'We need to check the length of your plan',
-          'Your marketing plan covers the period of the plan you bought, and we couldn’t find it for this account. Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a> and we’ll set it up — nothing is charged.');
+          'Your marketing plan covers the period of the plan you bought, and we couldn’t find it for this account. Email <a href="mailto:support@joincamo.com">support@joincamo.com</a> and we’ll set it up — nothing is charged.');
         return;
       }
       if (!d.available) { loadPlan(true); return; }

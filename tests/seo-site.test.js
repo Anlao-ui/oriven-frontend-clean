@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const ROOT = path.resolve(__dirname, '..');
-const ORIGIN = 'https://orivenai.com';
+const ORIGIN = 'https://joincamo.com';
 const PORT = 8896, BASE = 'http://127.0.0.1:' + PORT;
 let pass = 0, fail = 0;
 const check = (n, ok, info) => { ok ? pass++ : fail++; console.log((ok ? 'PASS — ' : 'FAIL — ') + n + (ok || info === undefined ? '' : ' :: ' + JSON.stringify(info).slice(0, 400))); };
@@ -113,7 +113,7 @@ async function run() {
     r = await get('/login');
     check('/login: noindex, SPA shell', /noindex/.test(r.body) && /id="view-login"/.test(r.body));
     r = await get('/robots.txt');
-    check('robots.txt allows the site, blocks the app, points to the sitemap', /Allow: \//.test(r.body) && /Disallow: \/app/.test(r.body) && /Sitemap: https:\/\/orivenai\.com\/sitemap\.xml/.test(r.body));
+    check('robots.txt allows the site, blocks the app, points to the sitemap', /Allow: \//.test(r.body) && /Disallow: \/app/.test(r.body) && /Sitemap: https:\/\/joincamo\.com\/sitemap\.xml/.test(r.body));
     r = await get('/case-studies');
     check('/case-studies: noindex (illustrative, no real proof) and not in the sitemap', /noindex/.test(r.body) && !locs.includes(ORIGIN + '/case-studies'));
 

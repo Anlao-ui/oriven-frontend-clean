@@ -395,7 +395,7 @@
           </div>
           <div class="sb-identity-sub">
             <div class="sb-identity-sub-row"><span data-i18n="brandWorkspace">Brand Workspace</span></div>
-            <div class="sb-identity-sub-row"><a href="https://orivenai.com" class="sb-signout" style="text-decoration:none">Website</a> &middot; <span class="sb-signout" onclick="authSignOut()" data-i18n="signOut">Sign out</span></div>
+            <div class="sb-identity-sub-row"><a href="https://joincamo.com" class="sb-signout" style="text-decoration:none">Website</a> &middot; <span class="sb-signout" onclick="authSignOut()" data-i18n="signOut">Sign out</span></div>
           </div>
         </div>
 
@@ -6492,7 +6492,7 @@
           </div>
           <div class="smd-section">
             <div class="smd-field-lbl">Contact CAMO</div>
-            <div class="smd-field-help">Questions about CAMO, your account or billing? Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</div>
+            <div class="smd-field-help">Questions about CAMO, your account or billing? Email <a href="mailto:support@joincamo.com">support@joincamo.com</a>.</div>
           </div>
           <div class="smd-section">
             <div class="smd-field-lbl" data-i18n="smdVersionLabel">Version</div>
@@ -13891,7 +13891,7 @@ window._launchRepaint = function(){
       var objLinks = (window.orvWorkspace && orvWorkspace.chat) ? orvWorkspace.chat.links(text) : '';
       // Escaped text with light structure (paragraphs, lists, bold); the
       // official contact address becomes a mailto link after escaping.
-      var bubble = window.orvAgent ? orvAgent.formatReply(text) : _escHtml(text).replace(/contact@orivenai\.com/g, '<a href="mailto:contact@orivenai.com">contact@orivenai.com</a>');
+      var bubble = window.orvAgent ? orvAgent.formatReply(text) : _escHtml(text).replace(/support@joincamo\.com/g, '<a href="mailto:support@joincamo.com">support@joincamo.com</a>');
       aiDiv.innerHTML = '<div class="orv-ai-msg-bubble' + (window.orvAgent ? ' orv-agent-fmt' : '') + '">' + bubble + '</div>' + usedChip + objLinks;
       feed.appendChild(aiDiv);
       var cards = _renderToolResults(res);

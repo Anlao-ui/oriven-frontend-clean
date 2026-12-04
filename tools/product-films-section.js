@@ -27,7 +27,7 @@ const shot = (t, i) => `        <div class="ik-shot${i === 0 ? ' is-active' : ''
 const stage = `<!-- inside:start (written by tools/product-films-section.js from tools/product-films.js) -->
     <div class="ik-inside__stage" data-ik-inside data-reveal="scale">
       <div class="ik-frame">
-        <div class="ik-frame__bar"><span class="ik-frame__path">orivenai.com/app · <b data-ik-shot-name>${esc(LIST[0].name)}</b></span><span class="ik-frame__right"><span class="ik-mono">Sample workspace</span><button type="button" class="ik-film-toggle" data-ik-film-toggle aria-pressed="false" aria-label="Pause the recording">${PAUSE}${PLAY}<span data-ik-film-label>Pause</span></button></span></div>
+        <div class="ik-frame__bar"><span class="ik-frame__path">joincamo.com/app · <b data-ik-shot-name>${esc(LIST[0].name)}</b></span><span class="ik-frame__right"><span class="ik-mono">Sample workspace</span><button type="button" class="ik-film-toggle" data-ik-film-toggle aria-pressed="false" aria-label="Pause the recording">${PAUSE}${PLAY}<span data-ik-film-label>Pause</span></button></span></div>
 ${LIST.map(shot).join('\n')}
       </div>
       <div class="ik-inside__bar">

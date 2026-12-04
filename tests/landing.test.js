@@ -113,7 +113,7 @@ async function main() {
   check('trust section: founder card removed', !pos.founder);
   check('product films: each caption is only an "Explore …" link; the Oriven Chat line is gone', pos.capsText.length === 6 && pos.capsText.every((c) => /^Explore (Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot)$/.test(c)) && !pos.chatLine, pos.capsText);
   check('consent.js is still the first script in <head>; footer keeps Cookie settings', st.consentFirst === '/js/consent.js' && st.cookieLink, st.consentFirst);
-  check('SEO head kept: title, canonical /, description', /CAMO/.test(st.title) && st.canonical === 'https://orivenai.com/' && st.desc.length > 60, [st.title, st.canonical]);
+  check('SEO head kept: title, canonical /, description', /CAMO/.test(st.title) && st.canonical === 'https://joincamo.com/' && st.desc.length > 60, [st.title, st.canonical]);
   check('new landing styles loaded; previous landing sections gone', st.landingCss && !st.oldLanding);
   check('no JavaScript errors on the homepage', errors.length === 0, errors);
   check('Google tag not loaded with advertising rejected', gtag.length === 0, gtag);

@@ -17,7 +17,7 @@ export const ROUTES = {
   }
 };
 
-const ORIGIN = 'https://orivenai.com';
+const ORIGIN = 'https://joincamo.com';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Rewrites only the tags index.html marks for this purpose (ids ov*), plus
