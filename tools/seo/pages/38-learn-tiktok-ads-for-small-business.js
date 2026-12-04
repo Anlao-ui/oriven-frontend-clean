@@ -1,6 +1,6 @@
 // Guide — intent: "tiktok ads for small business", "how to start tiktok
 // ads", "tiktok ads minimum budget". TikTok facts checked against TikTok
-// Ads Manager help on 2026-10-15 (sources). CHAMO behaviour as
+// Ads Manager help on 2026-10-15 (sources). CAMO behaviour as
 // implemented (services/campaignSpec.js): video ads only, Traffic and
 // Awareness, ad group budget above 20/day, created paused.
 module.exports = {
@@ -9,7 +9,7 @@ module.exports = {
   datePublished: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 9,
-  title: 'TikTok Ads for Small Business: First Campaign | CHAMO',
+  title: 'TikTok Ads for Small Business: First Campaign | CAMO',
   ogTitle: 'TikTok ads for small business: what you need and how to start',
   description: 'What a small business needs to run TikTok ads: minimum budgets, video specs, the TikTok Pixel, Spark Ads, how to plan a first campaign and how to judge results.',
   crumb: 'TikTok ads for small business',
@@ -71,14 +71,14 @@ module.exports = {
 <h2>Judging results</h2>
 <p>In the first weeks, look at the signals TikTok gives you quickly: how long people watch, how many click, and what your cost per click is. Sales take longer and need the Pixel to attribute. Expect to replace videos every few weeks; a drop in watch time on a previously good video is the usual sign of creative fatigue.</p>
 
-<h2>Running a TikTok campaign with CHAMO</h2>
-<p>In <a href="/create">Create</a>, choose TikTok Ads and the Video format. CHAMO writes the hook and ad text (capped at 100 characters), generates a vertical video, and prepares one ad group per your structure. Before publishing, <a href="/launch">Launch</a> checks what TikTok needs: a video, a TikTok identity, your countries and a daily budget above $20 per ad group, which you always set yourself.</p>
-<p>What CHAMO does not do on TikTok yet, so you know before you start:</p>
+<h2>Running a TikTok campaign with CAMO</h2>
+<p>In <a href="/create">Create</a>, choose TikTok Ads and the Video format. CAMO writes the hook and ad text (capped at 100 characters), generates a vertical video, and prepares one ad group per your structure. Before publishing, <a href="/launch">Launch</a> checks what TikTok needs: a video, a TikTok identity, your countries and a daily budget above $20 per ad group, which you always set yourself.</p>
+<p>What CAMO does not do on TikTok yet, so you know before you start:</p>
 <ul>
   <li><strong>Image ads:</strong> not supported, because TikTok’s main feed runs video.</li>
-  <li><strong>Sales and Leads goals:</strong> not yet. They need the TikTok Pixel or TikTok’s lead forms, which CHAMO doesn’t configure. Traffic and Awareness are supported.</li>
+  <li><strong>Sales and Leads goals:</strong> not yet. They need the TikTok Pixel or TikTok’s lead forms, which CAMO doesn’t configure. Traffic and Awareness are supported.</li>
 </ul>
-<p>Campaigns are created on TikTok paused, so you review them in TikTok Ads Manager and switch them on yourself. See <a href="/product/tiktok-ads">CHAMO for TikTok Ads</a>.</p>
+<p>Campaigns are created on TikTok paused, so you review them in TikTok Ads Manager and switch them on yourself. See <a href="/product/tiktok-ads">CAMO for TikTok Ads</a>.</p>
 `,
   faq: [
     ['What is the minimum budget for TikTok ads?', '<p>TikTok’s help lists daily budgets that must exceed $20 per ad group and $50 per campaign. Plan to spend at that level for at least a couple of weeks before judging results.</p>'],

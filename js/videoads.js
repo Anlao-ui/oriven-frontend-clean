@@ -417,7 +417,7 @@ function _vaShowGenerating(mode) {
   if (!statusWrap) return;
 
   var msgs = {
-    ai:     ['Generating your video ad…', 'CHAMO is writing your script and rendering your video. This usually takes 2–5 minutes.'],
+    ai:     ['Generating your video ad…', 'CAMO is writing your script and rendering your video. This usually takes 2–5 minutes.'],
     script: ['Rendering your video…',     'Your video is being generated. This usually takes 2–5 minutes.'],
     image:  ['Animating your image…',     'Your image is being brought to life. This usually takes 2–5 minutes.'],
   };

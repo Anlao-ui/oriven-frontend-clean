@@ -167,7 +167,7 @@
 .mpl-rec__go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 0 8px; }
 .mpl-rec__go .mpl-fine { margin: 0 !important; }
 
-/* ── Action plan tasks (format 2: each task names an CHAMO page) ── */
+/* ── Action plan tasks (format 2: each task names an CAMO page) ── */
 .mpl-road > li[data-state="now"] { border-color: color-mix(in srgb, var(--onv-acc) 55%, transparent); }
 .mpl-road__h em { font: 500 11.5px/1.4 var(--onv-mono); font-style: normal; color: var(--onv-muted); }
 .mpl-road__h span:last-child { flex-basis: 100%; }
@@ -302,7 +302,7 @@
   .prg-main { display: flex; flex-direction: column; gap: 0; }
   .prg-main > .prg-phase:last-child { margin-bottom: 0; }
 }
-/* Who does a task: CHAMO (with a button to hand it over) or the user. */
+/* Who does a task: CAMO (with a button to hand it over) or the user. */
 .prg-who { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--onv-text); }
 .prg-who > span { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font: 600 10.5px/1.6 var(--onv-mono); letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
 .prg-who--ai > span { color: var(--onv-acc); background: var(--onv-acc-bg); }

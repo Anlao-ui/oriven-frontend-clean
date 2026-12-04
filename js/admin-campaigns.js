@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO email campaigns (/admin/campaigns/). Preview, audience counts,
+   CAMO email campaigns (/admin/campaigns/). Preview, audience counts,
    test send, results and the gated real send. The server is the only
    security boundary (ADMIN_USER_IDS, EMAIL_MODE, MARKETING_CAMPAIGN_APPROVED);
    this page renders and asks for explicit confirmation.
@@ -31,7 +31,7 @@
     var a = st.audience, r = st.results, mode = st.info.mode;
     var canSend = !!(a && c && (mode === 'test' || (mode === 'live' && c.approved)));
     root.innerHTML =
-      '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/chamo/chamo-symbol.png" alt="">CHAMO <small>Email campaigns</small></a>' +
+      '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/camo/camo-symbol.png" alt="">CAMO <small>Email campaigns</small></a>' +
       '<span class="cp-badge' + (mode === 'live' ? ' live' : '') + '">EMAIL_MODE: ' + esc(mode) + '</span></div>' +
       '<div class="cp-grid"><div class="cp-col">' +
         '<div class="ad-card"><h3>Campaign</h3><p style="margin:0 0 4px;font-weight:600">' + esc(c ? c.name : st.id) + '</p><p class="cp-note">' + esc(st.id) + ' · real send ' + (c && c.approved ? 'approved on the server' : 'not approved on the server (MARKETING_CAMPAIGN_APPROVED)') + '</p></div>' +
@@ -83,7 +83,7 @@
     if (!st.tok) return gate('Sign in first', 'Sign in with the owner account, then come back to this page.', { href: '/login', label: 'Sign in' });
     var i = await api('/api/admin/campaigns');
     if (i.status === 401) return gate('Sign in first', 'Sign in with the owner account, then come back to this page.', { href: '/login', label: 'Sign in' });
-    if (i.status === 403) return gate('Not authorized', 'This page is only for the CHAMO team.', { href: '/app', label: 'Back to CHAMO' });
+    if (i.status === 403) return gate('Not authorized', 'This page is only for the CAMO team.', { href: '/app', label: 'Back to CAMO' });
     if (i.status !== 200 || !i.body || !(i.body.campaigns || []).length) return gate('Could not load campaigns', (i.body && i.body.error) || 'Try again.');
     st.info = i.body; st.id = i.body.campaigns[0].id;
     root.innerHTML = '<div class="ad-gate"><h1>Loading campaign…</h1></div>';

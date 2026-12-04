@@ -39,7 +39,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
     titles.add(t); descs.add(d);
     const ok = t && d && t.length <= 90 && d.length >= 90 && d.length <= 200 && canon.length === 1 && canon[0] === ORIGIN + p.path && h1s === 1
       && /<meta name="robots" content="index, follow">/.test(html) && html.includes(`<meta property="og:url" content="${ORIGIN + p.path}">`)
-      && html.includes('og:image" content="https://orivenai.com/assets/og/chamo-og.png"') && html.includes('twitter:card" content="summary_large_image"');
+      && html.includes('og:image" content="https://orivenai.com/assets/og/camo-og.png"') && html.includes('twitter:card" content="summary_large_image"');
     check(`${p.path}: title, description, one self-canonical, one h1, robots, OG/Twitter`, ok, { t, tl: t && t.length, dl: d && d.length, canon, h1s });
     const need = ['Organization', 'BreadcrumbList'].concat(p.kind === 'article' ? ['Article'] : p.kind === 'hub' ? ['CollectionPage'] : ['WebPage', 'SoftwareApplication']);
     check(`${p.path}: JSON-LD valid and fits the page (${need.join(', ')})`, need.every((n) => types.includes(n)) && !types.includes('Review') && !types.includes('AggregateRating'), types);
@@ -93,10 +93,10 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   check('one canonical tag, homepage self-reference', all(/rel="canonical"/, idx).length === 1 && idx.includes('<link rel="canonical" href="https://orivenai.com/" id="ovCanonical">'));
   const idxLd = jsonLd(idx);
   const org = idxLd.find((x) => x['@type'] === 'Organization'), app = idxLd.find((x) => x['@type'] === 'SoftwareApplication');
-  check('index.html JSON-LD parses; Organization "CHAMO" with the former names as alternates', idxLd.length === 3 && org.name === 'CHAMO' && org.alternateName.includes('OrivenAI'));
-  check('PAGE_SEO titles unique and branded CHAMO', new Set(Object.values(pageSeo).map((s) => s.title)).size === Object.keys(pageSeo).length && Object.values(pageSeo).every((s) => /CHAMO/.test(s.title)));
+  check('index.html JSON-LD parses; Organization "CAMO" with the former names as alternates', idxLd.length === 3 && org.name === 'CAMO' && org.alternateName.includes('OrivenAI'));
+  check('PAGE_SEO titles unique and branded CAMO', new Set(Object.values(pageSeo).map((s) => s.title)).size === Object.keys(pageSeo).length && Object.values(pageSeo).every((s) => /CAMO/.test(s.title)));
   check('Google/Meta product pages target their commercial intent', /Google Ads Campaign Builder/.test(pageSeo['product-google-ads'].title) && /Facebook & Instagram Ads/.test(pageSeo['product-meta-ads'].title));
-  check('homepage: the workspace headline (2026-12 conversion spec), no eyebrow above it (CHAMO final pass); the category is stated in the title', /<h1 class="ik-h1" id="ik-h1"><span>All your advertising\.<\/span> <span>One workspace\.<\/span><\/h1>/.test(idx) && !/ik-hero__eyebrow/.test(idx) && !/ik-eyebrow">AI marketing platform/.test(idx) && /<title>AI Advertising Platform for Small Businesses \| CHAMO<\/title>/.test(idx));
+  check('homepage: the workspace headline (2026-12 conversion spec), no eyebrow above it (CAMO final pass); the category is stated in the title', /<h1 class="ik-h1" id="ik-h1"><span>All your advertising\.<\/span> <span>One workspace\.<\/span><\/h1>/.test(idx) && !/ik-hero__eyebrow/.test(idx) && !/ik-eyebrow">AI marketing platform/.test(idx) && /<title>AI Advertising Platform for Small Businesses \| CAMO<\/title>/.test(idx));
   // c_title: every indexed page's title, as rendered (suffix included), is 30–60
   // characters — long enough to say what the page is, short enough not to be cut.
   const tLen = (t) => [...String(t).replace(/&amp;/g, '&')].length;
@@ -113,7 +113,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   const F = require(path.join(ROOT, 'tools/seo/facts.js'));
   check('plan prices on public pages = plans.js', F.plans.every((p) => P[p.id] && Number(P[p.id].price) === p.price), F.plans.map((p) => [p.id, P[p.id] && P[p.id].price]));
   check('image/video ad credit costs = plans.js', F.costs.imageAd === C.imageAdComplete && (C.videoAdComplete == null || F.costs.videoAd === C.videoAdComplete), [C.imageAdComplete, C.videoAdComplete]);
-  const byName = (n) => Object.values(P).find((p) => 'CHAMO ' + p.name === n);
+  const byName = (n) => Object.values(P).find((p) => 'CAMO ' + p.name === n);
   check('SoftwareApplication offers in index.html = plans.js (all five, VAT-inclusive price)', app.offers.offers.length === Object.keys(P).length && app.offers.offers.every((o) => byName(o.name) && Number(byName(o.name).price) === Number(o.price)), app.offers.offers.map((o) => [o.name, o.price]));
   const allHtml = pages.map((p) => read(outFile(p))).join('\n');
   check('pages never claim Autopilot on TikTok/Pinterest or team/agency features', !/autopilot[^.]{0,60}(tiktok|pinterest)[^.]{0,30}(yes|support)/i.test(text(allHtml)) && !/multi-client|agency dashboard|team seats|invite (your )?team/i.test(text(allHtml)));

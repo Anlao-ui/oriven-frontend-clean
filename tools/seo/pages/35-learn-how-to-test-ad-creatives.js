@@ -1,7 +1,7 @@
 // Article — intent: "ad creative testing" / "how to A/B test ad creatives"
 // (informational). Platform features named are the platforms' own
 // (Meta A/B tests in Ads Manager, Google Ads experiments and asset
-// reports). CHAMO's role: producing variations (Create), following
+// reports). CAMO's role: producing variations (Create), following
 // results (Campaigns), campaign-level rules (Automations).
 module.exports = {
   path: '/learn/how-to-test-ad-creatives/',
@@ -10,7 +10,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 9,
-  title: 'How to Test Ad Creatives on a Small Budget | CHAMO',
+  title: 'How to Test Ad Creatives on a Small Budget | CAMO',
   ogTitle: 'How to test ad creatives on a small budget',
   description: 'A framework for ad creative testing on small budgets: what to test first, how to structure tests on Meta and Google, and how to spot fatigue.',
   crumb: 'How to test ad creatives',
@@ -63,8 +63,8 @@ module.exports = {
 <h2>Keep a test log</h2>
 <p>A simple table turns tests into knowledge: date, platform, what you tested, the versions, the result, and what you’ll do next. After a few months it tells you which angles and formats work for your audience, which is worth more than any single winning ad.</p>
 
-<h2>Where CHAMO helps</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-campaigns-800.webp" alt="The CHAMO Campaigns screen with performance by platform, campaign and date range" width="800" height="450" loading="lazy" decoding="async"><figcaption>Campaigns in CHAMO: performance pulled from each ad platform, in one place. (Screenshot from the product.)</figcaption></figure>
+<h2>Where CAMO helps</h2>
+<figure class="sp-figure"><img src="/assets/films/posters/film-campaigns-800.webp" alt="The CAMO Campaigns screen with performance by platform, campaign and date range" width="800" height="450" loading="lazy" decoding="async"><figcaption>Campaigns in CAMO: performance pulled from each ad platform, in one place. (Screenshot from the product.)</figcaption></figure>
 <p>Testing needs a steady supply of meaningful variations. In <a href="/create">Create</a>, you can generate a campaign with several ads, each with its own copy and image or video, built from the same brief and brand context, so versions differ where you want them to. <a href="/campaigns">Campaigns</a> shows results per platform and campaign, and <a href="/autopilot">Automations</a> can apply rules you set to your campaigns, such as pausing a campaign whose cost per acquisition (CPA) goes above your limit. If you want ideas for angles to test, see <a href="/learn/how-to-research-competitor-ads/">how to research competitor ads</a>.</p>`,
   faq: [
     ['How many ad creatives should I test at once?', '<p>On a small budget, two to four. More versions split the budget so thinly that none reaches enough results to judge.</p>'],

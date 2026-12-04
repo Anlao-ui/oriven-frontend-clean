@@ -12,7 +12,7 @@ module.exports = {
   path: '/solutions/research-before-creation',
   kind: 'commercial',
   lastmod: '2026-10-29',
-  title: 'Market Research for Advertising | CHAMO Solutions',
+  title: 'Market Research for Advertising | CAMO Solutions',
   ogTitle: 'Research before you create',
   description: 'Market research for advertising: investigate your market, competitors and audience before you spend, with every finding marked by how well it is supported.',
   breadcrumbs: [{ name: 'Solutions', path: '/solutions' }],
@@ -20,7 +20,7 @@ module.exports = {
   teaser: 'Know your market, competitors and audience before you spend.',
   eyebrow: 'Solution 02 · Research first',
   h1: 'Market research before you spend on ads',
-  lede: 'Most ads are written from a hunch. CHAMO Research investigates your market, competitors and audience first, and tells you how well each finding is supported, so your plan and your ads start from evidence rather than guesswork.',
+  lede: 'Most ads are written from a hunch. CAMO Research investigates your market, competitors and audience first, and tells you how well each finding is supported, so your plan and your ads start from evidence rather than guesswork.',
   secondary: { href: '/research', label: 'Explore Research' },
   heroNote: 'Research is included in every plan. A report costs ' + F.costs.researchRun + ' credits.',
   body: `
@@ -30,7 +30,7 @@ module.exports = {
 </div></section>
 
 <section class="sp-section" aria-labelledby="how-h"><div class="sp-wrap">
-  <h2 id="how-h">How CHAMO helps</h2>
+  <h2 id="how-h">How CAMO helps</h2>
   ${path(['Research', 'Insights (in Research)', 'Marketing Plan', 'Create'])}
   <div class="sp-grid">
     <div class="sp-card"><span class="sp-tag">Four kinds</span><h3>Ask the question you actually have</h3><p>Choose market, competitor, audience or opportunity research, and ask in your own words, for example “How do premium coffee roasters advertise in Amsterdam?”.</p></div>
@@ -66,7 +66,7 @@ module.exports = {
   faq: [
     ['Is every research finding verified?', '<p>No, and the report doesn’t pretend it is. Each finding is marked by how well it is supported and comes with the sources read, its limits and its assumptions.</p>'],
     ['Where are my research reports kept?', '<p>In your research library on the Research page, which we call Insights. You can reopen, rename or delete reports there.</p>'],
-    ['Is Research included in every plan?', '<p>Yes. CHAMO has no free plan, and every paid plan includes Research. A report costs ' + F.costs.researchRun + ' credits.</p>'],
+    ['Is Research included in every plan?', '<p>Yes. CAMO has no free plan, and every paid plan includes Research. A report costs ' + F.costs.researchRun + ' credits.</p>'],
   ],
   related: ['/solutions/plan-to-content', '/solutions/connected-workflow', '/solutions/advertising-campaigns', '/solutions/structured-automation', '/research', '/learn/how-to-research-competitor-ads/'],
   relatedTitle: 'Other solutions and guides',

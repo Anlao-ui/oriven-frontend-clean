@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO guided onboarding: the first run of a new account.
+   CAMO guided onboarding: the first run of a new account.
 
      Welcome → 7 topics, one question per screen (Business, Audience, Offer,
      Goals, Current marketing, Budget & capacity, Assistant; two editorial
@@ -137,14 +137,14 @@
       S.pvBusy = false;
       if (r.ok && r.data && r.data.preview) { S.pv = r.data.preview; if (S.session) S.session.preview = S.pv; }
       else if (r.data && r.data.code === 'ANSWERS_INCOMPLETE' && r.data.missing) { missingAnswers(r.data.missing); return; }
-      else S.pvError = (r.data && r.data.error) || 'We couldn’t reach CHAMO. Check your connection and try again.';
+      else S.pvError = (r.data && r.data.error) || 'We couldn’t reach CAMO. Check your connection and try again.';
       if (S.step === 'preview') go('preview', { noSave: true });
     });
   }
   function api(path, method, body) {
     return apiFetch(path, method ? { method: method, body: body ? JSON.stringify(body) : undefined } : undefined)
       .then(function (r) { return r || { ok: false, status: 0, data: null }; })
-      .catch(function () { return { ok: false, status: 0, data: { error: 'We couldn’t reach CHAMO. Check your connection and try again.' } }; });
+      .catch(function () { return { ok: false, status: 0, data: { error: 'We couldn’t reach CAMO. Check your connection and try again.' } }; });
   }
 
   // ── Autosave ────────────────────────────────────────────────────
@@ -188,7 +188,7 @@
     root.innerHTML =
       '<div class="onx-field" aria-hidden="true"><canvas class="onx-field__c"></canvas></div>' +
       '<header class="onx-top">' +
-        '<span class="onx-brand"><img src="assets/chamo/chamo-symbol.png" alt="" width="31" height="28"><span>CHAMO</span></span>' +
+        '<span class="onx-brand"><img src="assets/camo/camo-symbol.png" alt="" width="31" height="28"><span>CAMO</span></span>' +
         '<div class="onx-progress" aria-hidden="true"></div>' +
         '<span class="onx-save" aria-live="polite"></span>' +
       '</header>' +
@@ -328,7 +328,7 @@
       return '<section class="onx-welcome">' +
         '<p class="onx-kicker">About 5 minutes · 7 topics, one question at a time</p>' +
         '<h1 id="onxTitle" class="onx-display">Let’s build your advertising strategy.</h1>' +
-        '<p class="onx-lede onx-lede--lg">First, let’s understand your business. CHAMO uses your answers to write a personalized marketing plan and to recommend the assistant that fits you best.</p>' +
+        '<p class="onx-lede onx-lede--lg">First, let’s understand your business. CAMO uses your answers to write a personalized marketing plan and to recommend the assistant that fits you best.</p>' +
         '<p class="onx-body">You’ll see a first version of your plan before you choose a plan. Optional questions are marked; your answers are saved as you go.</p>' +
         (needsName() ? '<div class="onx-namefield"><label class="onx-label" for="onx-firstname">What should we call you? <span class="onx-opt">Optional</span></label>' +
           '<input class="onx-input" type="text" id="onx-firstname" maxlength="80" autocomplete="given-name" placeholder="Your first name"></div>' : '') +
@@ -450,7 +450,7 @@
         '<li class="' + (p && !busy ? 'is-done' : busy ? 'is-active' : '') + '">' + (busy ? 'Writing a first version of your plan from your answers…' : 'A first version of your plan') + '</li></ol>';
       if (busy || (!p && !err)) {
         return '<section class="onx-pv" aria-busy="' + (busy ? 'true' : 'false') + '">' +
-          head('Your first plan', 'Your business profile is ready. Let’s build your advertising strategy.', 'CHAMO writes a short first version of your plan from your answers. This usually takes 15–40 seconds.') +
+          head('Your first plan', 'Your business profile is ready. Let’s build your advertising strategy.', 'CAMO writes a short first version of your plan from your answers. This usually takes 15–40 seconds.') +
           steps + (busy ? '<p class="onx-pv__wait" role="status"><span class="onx-spin" aria-hidden="true"></span>Writing your plan — this is a real AI call, not an animation.</p>' :
             '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="quote2">Back</button><button type="button" class="onx-btn onx-btn--primary" data-pv-make data-autofocus>Show my first plan<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>') +
         '</section>';
@@ -477,7 +477,7 @@
         '</div>' +
         '<div class="onx-pv__honest">' +
           block('What we assumed', p.assumptions.length ? li(p.assumptions) : '') +
-          block('What’s still missing', p.missing.length ? li(p.missing) + '<p class="onx-pv__fine">CHAMO’s research or you can fill these in later.</p>' : '') +
+          block('What’s still missing', p.missing.length ? li(p.missing) + '<p class="onx-pv__fine">CAMO’s research or you can fill these in later.</p>' : '') +
           '<p class="onx-pv__fine">Based only on the answers you gave — no outside research has been done yet. After you choose a plan, your full marketing plan is written for that period, with priorities and weekly tasks.</p>' +
         '</div>' +
         '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="business">Edit my answers</button>' +
@@ -490,7 +490,7 @@
       if (S.locked && assistant(S.assistant)) {
         var mine = assistant(S.assistant);
         return '<section class="onx-asst onx-asst--locked">' +
-          '<div class="onx-asst__intro">' + head('Your assistant', esc(mine.name) + ' is your personal assistant.', esc(mine.name) + ' writes your strategy and works with you everywhere in CHAMO. You can change your assistant later in Settings.') + '</div>' +
+          '<div class="onx-asst__intro">' + head('Your assistant', esc(mine.name) + ' is your personal assistant.', esc(mine.name) + ' writes your strategy and works with you everywhere in CAMO. You can change your assistant later in Settings.') + '</div>' +
           '<div class="onx-asst__grid"><article class="onx-asst__card" style="--ac:' + mine.color + '">' + previewCard(mine) + '</article></div>' +
           '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="preview">Back</button>' +
             '<button type="button" class="onx-btn onx-btn--primary" data-confirm-agent>Continue with ' + esc(mine.name) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
@@ -498,7 +498,7 @@
       }
       var rec = recommended(), cur = S.preview || S.assistant || (rec && rec.id) || 'vector', a = assistant(cur);
       return '<section class="onx-asst">' +
-        '<div class="onx-asst__intro">' + head('Your assistant', 'Choose your AI assistant.', 'All six can do everything in CHAMO; each has its own focus and voice. Your choice sets the voice of your plan and becomes your personal assistant in the app. You can change it later in Settings.') + '</div>' +
+        '<div class="onx-asst__intro">' + head('Your assistant', 'Choose your AI assistant.', 'All six can do everything in CAMO; each has its own focus and voice. Your choice sets the voice of your plan and becomes your personal assistant in the app. You can change it later in Settings.') + '</div>' +
         (rec && assistant(rec.id) ? '<p class="onx-rec" style="--ac:' + assistant(rec.id).color + '">' + glyph(rec.id) + '<span>' + (rec.answer ? 'Based on your answer “' + esc(rec.answer) + '”, we recommend <b>' + esc(assistant(rec.id).name) + '</b> (' + esc(assistant(rec.id).role) + ').' : 'We recommend <b>' + esc(assistant(rec.id).name) + '</b> to start with.') + ' You’re free to choose another.</span></p>' : '') +
         '<div class="onx-asst__grid">' +
           '<div class="onx-asst__list" role="radiogroup" aria-label="Assistants">' + ASSISTANTS.map(function (x) {
@@ -526,8 +526,8 @@
       var heading = afterFlex
         ? head('Your 2 weeks have ended', 'Choose a plan to keep going.', 'Your campaigns, content and settings are kept. Longer plans cost less per month. You pay once; nothing renews automatically.')
         : S.renewal
-        ? head('Your access has ended', 'Choose a plan to continue with CHAMO.', 'Your campaigns, content and settings are kept. Every plan includes every feature. You pay once; nothing renews automatically.')
-        : head('Choose your plan', 'Pick how long you want CHAMO. Your full marketing plan is written for exactly that period.', 'Every plan includes every feature. Right after payment we turn your first version into your full marketing plan — priorities and weekly tasks for 14 days, 1, 3, 6 or 12 months, matching the plan you choose. You pay once; nothing renews automatically.');
+        ? head('Your access has ended', 'Choose a plan to continue with CAMO.', 'Your campaigns, content and settings are kept. Every plan includes every feature. You pay once; nothing renews automatically.')
+        : head('Choose your plan', 'Pick how long you want CAMO. Your full marketing plan is written for exactly that period.', 'Every plan includes every feature. Right after payment we turn your first version into your full marketing plan — priorities and weekly tasks for 14 days, 1, 3, 6 or 12 months, matching the plan you choose. You pay once; nothing renews automatically.');
       return '<section class="onx-pay">' +
         '<div class="onx-pay__head">' + heading + '</div>' +
         // Only shown when a payment is still being processed after the silent check (no green banners).
@@ -899,7 +899,7 @@
         returningFromCheckout = false;
         // A payment Stripe is still processing (e.g. a bank method): say so
         // once, plainly, so it isn't paid twice. Otherwise: just the plans.
-        if (confirming === 'checkout' && note) { note.hidden = false; note.textContent = 'Your payment is still being processed. You don’t need to pay again — CHAMO opens as soon as Stripe confirms it.'; }
+        if (confirming === 'checkout' && note) { note.hidden = false; note.textContent = 'Your payment is still being processed. You don’t need to pay again — CAMO opens as soon as Stripe confirms it.'; }
       });
     }
     once();

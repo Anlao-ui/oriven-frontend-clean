@@ -1,12 +1,12 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO Continuity / Context Layer
+   CAMO Continuity / Context Layer
 
    Connects the six existing products (Create, Research, Launch,
    Campaigns, Autopilot, Business) without adding a new page. This file
    does NOT own any product's data — it only reads real state that each
    product's own code already computed/fetched, and exposes it through
    window.orvContext (the existing "Global Context Engine" object
-   declared in app.html) so the bottom-right CHAMO panel can be
+   declared in app.html) so the bottom-right CAMO panel can be
    genuinely context-aware instead of a blank generic chat.
 
    Hard rule throughout this file: every function either returns real
@@ -22,7 +22,7 @@
      4. Change detection ("what changed since last visit")
      5. Deterministic current-state engine (answers real questions)
      6. window.orvContext extension (real, live getters)
-     7. CHAMO entry-state signals (feeds the panel greeting)
+     7. CAMO entry-state signals (feeds the panel greeting)
      8. Navigation shortcuts (client-side, zero AI cost)
    ════════════════════════════════════════════════════════════════ */
 (function () {
@@ -68,7 +68,7 @@
   // ── 2. Last-visit tracking ──────────────────────────────────────────
   // Client-authoritative, same tier as campaign storage (Phase 10: don't
   // break existing localStorage-as-source-of-truth behavior). Updated
-  // only when the CHAMO panel is actually opened (app.html's
+  // only when the CAMO panel is actually opened (app.html's
   // orvOpenAi), never silently, so "since last visit" means what a user
   // would expect it to mean.
   function _orvLastVisitKey() {
@@ -313,7 +313,7 @@
     _orvExtendContext();
   }
 
-  // ── 7. CHAMO entry-state signals (Phase 4/6) ────────────────────
+  // ── 7. CAMO entry-state signals (Phase 4/6) ────────────────────
   // Real, prioritized signals for the AI panel's greeting — deterministic,
   // never AI-invented. Consumed by app.html's _orvAiLoadRecs as a higher-
   // priority tier ahead of the existing /api/intelligence/home-driven

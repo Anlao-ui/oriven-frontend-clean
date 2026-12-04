@@ -6,7 +6,7 @@
       audience, then the hierarchy  Campaign → ad sets / ad groups / ad squads
       → ads, each ad with its own copy and media, then a review.
 
-   Manual ads are real CHAMO campaigns: the answers become the campaign
+   Manual ads are real CAMO campaigns: the answers become the campaign
    package (pkg) the server spec reads (services/campaignSpec.js via
    POST /api/campaigns/spec): overrides.adGroups[i] = { name, ageMin, ageMax,
    keywords, ads: [ … each ad's own content … ] }. The server validates it
@@ -55,7 +55,7 @@
   var GTYPE_HELP = {
     SEARCH: 'Text ads on Google Search, triggered by your keywords. Each ad group has its own keywords.',
     DISPLAY: 'Responsive image ads on the Google Display Network: square and landscape images, headlines and a long headline.',
-    DEMAND_GEN_VIDEO: 'Video ads on YouTube, Discover and Gmail from your YouTube videos. Google Video campaigns themselves can’t be created through the Google Ads API, so CHAMO publishes these as a Demand Gen campaign.',
+    DEMAND_GEN_VIDEO: 'Video ads on YouTube, Discover and Gmail from your YouTube videos. Google Video campaigns themselves can’t be created through the Google Ads API, so CAMO publishes these as a Demand Gen campaign.',
     DEMAND_GEN: 'Image ads on YouTube, Discover and Gmail (one ad group).',
     PERFORMANCE_MAX: 'One campaign across Google’s channels from your images, texts and logo (one asset group). Sales and leads only.',
   };
@@ -66,13 +66,13 @@
   // Limits the server enforces too (services/campaignSpec.js G, G_DISPLAY, G_DGV, STRUCTURE_LIMITS, snapchat LIMITS).
   var LIM = { rsaH: 30, rsaD: 90, rsaMinH: 3, rsaMaxH: 15, rsaMinD: 2, rsaMaxD: 4, pmaxLong: 90, dgH: 40, dgMax: 5, dispH: 30, dispMax: 5, dispLong: 90, callout: 25, ttText: 100, pinTitle: 100, pinDesc: 800, snapHead: 34, snapBrand: 32 };
   var STRUCT = {
-    meta: { groups: 20, ads: 50, note: 'Meta allows up to 50 ads per ad set; CHAMO publishes up to 20 ad sets per campaign.' },
-    google: { groups: 20, ads: 3, note: 'Google Ads serves at most 3 responsive search ads per ad group; CHAMO publishes up to 20 ad groups.' },
-    googleDisplay: { groups: 20, ads: 5, note: 'CHAMO publishes up to 20 ad groups with 5 display ads each.' },
-    googleVideo: { groups: 10, ads: 5, note: 'CHAMO publishes up to 10 ad groups with 5 video ads each.' },
-    tiktok: { groups: 20, ads: 20, note: 'TikTok allows up to 20 ads per ad group; CHAMO publishes up to 20 ad groups.' },
-    pinterest: { groups: 20, ads: 10, note: 'CHAMO publishes up to 20 ad groups with 10 Pins each.' },
-    snapchat: { groups: 10, ads: 10, note: 'CHAMO publishes up to 10 ad squads with 10 ads each (Snapchat needs 5 per day for each ad squad).' },
+    meta: { groups: 20, ads: 50, note: 'Meta allows up to 50 ads per ad set; CAMO publishes up to 20 ad sets per campaign.' },
+    google: { groups: 20, ads: 3, note: 'Google Ads serves at most 3 responsive search ads per ad group; CAMO publishes up to 20 ad groups.' },
+    googleDisplay: { groups: 20, ads: 5, note: 'CAMO publishes up to 20 ad groups with 5 display ads each.' },
+    googleVideo: { groups: 10, ads: 5, note: 'CAMO publishes up to 10 ad groups with 5 video ads each.' },
+    tiktok: { groups: 20, ads: 20, note: 'TikTok allows up to 20 ads per ad group; CAMO publishes up to 20 ad groups.' },
+    pinterest: { groups: 20, ads: 10, note: 'CAMO publishes up to 20 ad groups with 10 Pins each.' },
+    snapchat: { groups: 10, ads: 10, note: 'CAMO publishes up to 10 ad squads with 10 ads each (Snapchat needs 5 per day for each ad squad).' },
   };
   var STEPS = ['Platform', 'Campaign', 'Audience & delivery', 'Ads', 'Review'];
 
@@ -174,7 +174,7 @@
   function chooser() {
     var draft = hasWork() && M.d.platform ? '<p class="crm-note">You have a manual draft for ' + esc(PLAT[M.d.platform].name) + ' — it’s kept until you save or discard it.</p>' : '';
     return '<div class="crm-choose" role="group" aria-label="How do you want to create your ad?">' +
-      card('ai', 'Create with AI', 'Let CHAMO help you plan and create your advertisement.', ['You answer a few questions', 'CHAMO writes the copy and can make images or video', 'You review and edit before anything is published'],
+      card('ai', 'Create with AI', 'Let CAMO help you plan and create your advertisement.', ['You answer a few questions', 'CAMO writes the copy and can make images or video', 'You review and edit before anything is published'],
         '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>') +
       card('manual', 'Create manually', 'Build your advertisement yourself using the advertising platform’s required settings and fields.', ['Choose the platform first', 'Build ad sets or ad groups with as many ads as the platform allows', 'Checked against the platform’s rules before you save'],
         '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>') +
@@ -233,12 +233,12 @@
     if (p === 'tiktok') h += '<fieldset class="crm-fs"><legend>Objective type <i>required</i></legend><div class="crm-goals">' +
       [['', 'Standard (traffic or awareness)', 'Website visits or reach, chosen below.'], ['VideoViews', 'Video Views', 'TikTok optimises for video views and charges per view (CPV).']].map(function (o) {
         return '<label class="crm-goal"><input type="radio" name="crmTtObj" data-crm="ttObjective" value="' + o[0] + '"' + (d.ttObjective === o[0] ? ' checked' : '') + '><b>' + esc(o[1]) + '</b><small>' + esc(o[2]) + '</small></label>';
-      }).join('') + '</div><p class="crm-help">Not available in CHAMO: Website conversions (needs a TikTok Pixel event CHAMO can’t select yet), Lead generation (TikTok instant forms), App promotion (needs an app) and Product sales (needs a catalog or TikTok Shop).</p></fieldset>';
+      }).join('') + '</div><p class="crm-help">Not available in CAMO: Website conversions (needs a TikTok Pixel event CAMO can’t select yet), Lead generation (TikTok instant forms), App promotion (needs an app) and Product sales (needs a catalog or TikTok Shop).</p></fieldset>';
     h += '<fieldset class="crm-fs"><legend>Objective <i>required</i></legend><div class="crm-goals">' + goals().map(function (g) {
-      return '<label class="crm-goal' + (g.available ? '' : ' is-off') + '"><input type="radio" name="crmGoal" data-crm="goal" value="' + g.goal + '"' + (d.goal === g.goal ? ' checked' : '') + (g.available ? '' : ' disabled') + '><b>' + esc(g.label || GOAL_LABEL[g.goal]) + '</b>' + (g.available ? '' : '<small>' + esc(g.reason || 'Not available on this platform in CHAMO.') + '</small>') + '</label>';
+      return '<label class="crm-goal' + (g.available ? '' : ' is-off') + '"><input type="radio" name="crmGoal" data-crm="goal" value="' + g.goal + '"' + (d.goal === g.goal ? ' checked' : '') + (g.available ? '' : ' disabled') + '><b>' + esc(g.label || GOAL_LABEL[g.goal]) + '</b>' + (g.available ? '' : '<small>' + esc(g.reason || 'Not available on this platform in CAMO.') + '</small>') + '</label>';
     }).join('') + '</div></fieldset>';
     h += field('Daily budget' + (p === 'snapchat' ? ' (split over the ad squads)' : p === 'google' || p === 'pinterest' ? ' (campaign)' : ' (per ' + PLAT[p].unit + ')'), '<input class="crm-in crm-in--num" data-crm="budget" inputmode="decimal" value="' + esc(d.budget) + '" placeholder="e.g. 25">', true,
-      'In your ad account’s currency. CHAMO never spends more than you set.' + (p === 'tiktok' ? ' TikTok requires more than 20 per day per ad group (USD/EUR/GBP).' : p === 'snapchat' ? ' Snapchat requires at least 5 per day for each ad squad.' : ''));
+      'In your ad account’s currency. CAMO never spends more than you set.' + (p === 'tiktok' ? ' TikTok requires more than 20 per day per ad group (USD/EUR/GBP).' : p === 'snapchat' ? ' Snapchat requires at least 5 per day for each ad squad.' : ''));
     if (p === 'meta') {
       h += '<fieldset class="crm-fs"><legend>Special ad category <i>required</i></legend><p class="crm-help">Meta requires you to say whether the ad is about one of these. Ads in a category have restricted targeting.</p><div class="crm-goals">' +
         META_CATS.map(function (c) { return '<label class="crm-goal"><input type="radio" name="crmCat" data-crm="specialCat" value="' + c[0] + '"' + (d.specialCat === c[0] ? ' checked' : '') + '><b>' + esc(c[1]) + '</b></label>'; }).join('') + '</div></fieldset>';
@@ -261,7 +261,7 @@
     if (p === 'meta') {
       h += field('Placements', '<select class="crm-in" data-crm="placement"><option value="automatic"' + (d.placement === 'automatic' ? ' selected' : '') + '>Facebook and Instagram (automatic)</option><option value="instagram_only"' + (d.placement === 'instagram_only' ? ' selected' : '') + '>Instagram only</option><option value="facebook_only"' + (d.placement === 'facebook_only' ? ' selected' : '') + '>Facebook only</option></select>', true, 'Instagram only needs an Instagram account linked to your Page.');
       h += '<div class="crm-row">' + field('Beneficiary (EU ads)', '<input class="crm-in" data-crm="dsaBeneficiary" maxlength="120" value="' + esc(d.dsaBeneficiary) + '" placeholder="Who benefits from the ad">', false) + field('Payer (EU ads)', '<input class="crm-in" data-crm="dsaPayor" maxlength="120" value="' + esc(d.dsaPayor) + '" placeholder="Who pays for the ad">', false, 'Required by Meta when you target an EU country. Your business name is used when empty.') + '</div>';
-    } else if (p === 'tiktok') h += '<p class="crm-help">Placement: the TikTok feed. (TikTok image ads only run on other placements, which CHAMO doesn’t publish to.)</p>';
+    } else if (p === 'tiktok') h += '<p class="crm-help">Placement: the TikTok feed. (TikTok image ads only run on other placements, which CAMO doesn’t publish to.)</p>';
     else if (p === 'snapchat') h += '<p class="crm-help">Placement: Snapchat (automatic placements).</p>';
     return h;
   }
@@ -270,9 +270,9 @@
   function stepAds() {
     var d = M.d, p = d.platform, k = kind(), P = PLAT[p], L = structLimits();
     var h = '<h2 id="crmH">' + (hasGroups() ? cap(P.units) + ' and ads' : 'Ad') + '</h2><p class="crm-sub">' + (hasGroups() ? 'Campaign → ' + esc(P.units) + ' → ads. Add as many as you need; each ad has its own copy and ' + (k === 'gsearch' ? 'text' : k === 'gvideo' ? 'YouTube video' : 'media') + '. ' + esc(L.note) : 'Performance Max and Demand Gen image campaigns use one set of assets.') + '</p>';
-    h += field('Destination URL', '<input class="crm-in" data-crm="url" type="url" value="' + esc(d.url) + '" placeholder="https://yourshop.com/page">', true, 'The page people land on. CHAMO adds UTM parameters so you can see the visits in your analytics.');
+    h += field('Destination URL', '<input class="crm-in" data-crm="url" type="url" value="' + esc(d.url) + '" placeholder="https://yourshop.com/page">', true, 'The page people land on. CAMO adds UTM parameters so you can see the visits in your analytics.');
     if (p === 'meta' || p === 'pinterest' || p === 'snapchat') h += field('Format', select('creative', [['image', p === 'pinterest' ? 'Image Pins' : 'Image ads'], ['video', p === 'pinterest' ? 'Video Pins' : 'Video ads']], d.creative), true,
-      p === 'meta' && d.creative === 'video' ? 'Meta video: MP4 or MOV, 1 second to 240 minutes, aspect ratio between 9:16 and 16:9 (1:1, 4:5 or 9:16 work best). CHAMO uploads it to your ad account, waits for Meta to process it and uses Meta’s thumbnail.' : p === 'snapchat' && d.creative === 'video' ? 'Snapchat video: vertical 9:16 (1080 × 1920), MP4 or MOV, at least 3 seconds.' : '');
+      p === 'meta' && d.creative === 'video' ? 'Meta video: MP4 or MOV, 1 second to 240 minutes, aspect ratio between 9:16 and 16:9 (1:1, 4:5 or 9:16 work best). CAMO uploads it to your ad account, waits for Meta to process it and uses Meta’s thumbnail.' : p === 'snapchat' && d.creative === 'video' ? 'Snapchat video: vertical 9:16 (1080 × 1920), MP4 or MOV, at least 3 seconds.' : '');
     if (p === 'snapchat') h += field('Brand name', '<input class="crm-in" data-crm="brandName" maxlength="32" value="' + esc(d.brandName) + '" placeholder="Your business name">', true, count(d.brandName, LIM.snapBrand, 'Shown on every ad. Up to 32 characters.', true));
     if (k === 'gsearch') h += '<div class="crm-row">' + field('Match type for the keywords', select('matchType', [['PHRASE', 'Phrase match'], ['EXACT', 'Exact match'], ['BROAD', 'Broad match']], d.matchType), true) + field('Negative keywords (one per line)', '<textarea class="crm-in" data-crm="negatives" rows="2" placeholder="Optional — e.g. free, diy">' + esc(d.negatives) + '</textarea>') + '</div>' +
       field('Callouts (one per line)', '<textarea class="crm-in" data-crm="callouts" rows="2" placeholder="Optional — e.g. Free delivery (up to 25 characters)">' + esc(d.callouts) + '</textarea>', false, lines(d.callouts, LIM.callout, 0, 20));
@@ -317,7 +317,7 @@
       body += field('Long headline', inp('longHeadline', 90), true, count(a.longHeadline, LIM.dispLong, 'Up to 90 characters.', true));
       body += field('Descriptions (one per line)', ta('descriptions', 3, '1 to 5 descriptions, up to 90 characters each'), true, lines(a.descriptions, LIM.rsaD, 1, LIM.dispMax));
       body += upload(a, gi, ai, 'image', 'image', 'Square image (1:1)', true, 'At least 300 × 300 px.');
-      body += upload(a, gi, ai, 'landscape', 'image', 'Landscape image (1.91:1)', true, 'At least 600 × 314 px, e.g. 1200 × 628. CHAMO crops it to the exact ratio.');
+      body += upload(a, gi, ai, 'landscape', 'image', 'Landscape image (1.91:1)', true, 'At least 600 × 314 px, e.g. 1200 × 628. CAMO crops it to the exact ratio.');
     } else if (k === 'gvideo') {
       body += field('YouTube video', inp('youtube', 200, 'https://www.youtube.com/watch?v=… or the 11-character id'), true, 'The video must be on YouTube (public or unlisted).' + (a.youtube && !ytId(a.youtube) ? ' <span class="crm-count is-bad">That isn’t a YouTube link or id.</span>' : ''));
       body += field('Headlines (one per line)', ta('headlines', 3, '1 to 5 headlines, up to 40 characters each'), true, lines(a.headlines, LIM.dgH, 1, LIM.dgMax));
@@ -326,12 +326,12 @@
     } else if (p === 'tiktok') {
       body += field('Ad text', ta('adText', 2, '', 100), true, count(a.adText, LIM.ttText, 'Up to 100 characters.', true));
       body += field('Call to action', sel('cta', TIKTOK_CTAS.map(function (c) { return [c, c]; }), a.cta || 'Learn more'), true);
-      body += upload(a, gi, ai, 'video', 'video', 'Video', true, 'Vertical (9:16) MP4, MOV or WEBM, up to 12 MB in CHAMO. TikTok extracts the cover image from the video.');
+      body += upload(a, gi, ai, 'video', 'video', 'Video', true, 'Vertical (9:16) MP4, MOV or WEBM, up to 12 MB in CAMO. TikTok extracts the cover image from the video.');
     } else if (p === 'pinterest') {
       body += field('Pin title', inp('title', 100), true, count(a.title, LIM.pinTitle, 'Up to 100 characters.', true));
       body += field('Pin description', ta('pinDescription', 3, '', 800), false, count(a.pinDescription, LIM.pinDesc, 'Up to 800 characters.', true));
       body += field('Alt text', inp('altText', 500, 'Describe the image for people using screen readers'), false);
-      body += d.creative === 'video' ? upload(a, gi, ai, 'video', 'video', 'Video', true, 'MP4, MOV or WEBM, up to 12 MB in CHAMO. 2:3 or 9:16 works best.') : upload(a, gi, ai, 'image', 'image', 'Image', true, '2:3 (e.g. 1000 × 1500 px) works best.');
+      body += d.creative === 'video' ? upload(a, gi, ai, 'video', 'video', 'Video', true, 'MP4, MOV or WEBM, up to 12 MB in CAMO. 2:3 or 9:16 works best.') : upload(a, gi, ai, 'image', 'image', 'Image', true, '2:3 (e.g. 1000 × 1500 px) works best.');
     } else if (p === 'snapchat') {
       body += field('Headline', inp('headline', 34), true, count(a.headline, LIM.snapHead, 'Up to 34 characters.', true));
       body += field('Call to action', sel('cta', SNAP_CTAS, a.cta || 'MORE'), true);
@@ -366,7 +366,7 @@
 
   function stepReview() {
     var d = M.d, p = d.platform, R = M.review, P = PLAT[p];
-    var h = '<h2 id="crmH">Review</h2><p class="crm-sub">Checked by CHAMO against ' + esc(P.name) + '’s rules, its limits and your connected account. Saving keeps it as a draft in Campaigns; you publish it from Campaign Studio, where you confirm first and it is created paused.</p>';
+    var h = '<h2 id="crmH">Review</h2><p class="crm-sub">Checked by CAMO against ' + esc(P.name) + '’s rules, its limits and your connected account. Saving keeps it as a draft in Campaigns; you publish it from Campaign Studio, where you confirm first and it is created paused.</p>';
     var nAds = d.groups.reduce(function (n, g) { return n + g.ads.length; }, 0);
     h += '<dl class="crm-sum">' + [
       [P.levels[0], d.name + ' · ' + (GOAL_LABEL[d.goal] || d.goal) + (p === 'google' ? ' · ' + GTYPE[d.gtype] : '') + (p === 'tiktok' && d.ttObjective === 'VideoViews' ? ' · Video Views' : '') + ' · ' + d.budget + ' per day'],
@@ -375,7 +375,7 @@
       ['Destination', d.url],
     ].map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>';
     if (hasGroups()) h += '<ul class="crm-tree">' + d.groups.map(function (g, gi) { return '<li><b>' + esc(g.name || cap(P.unit) + ' ' + (gi + 1)) + '</b><ul>' + g.ads.map(function (a, ai) { return '<li>' + esc(adTitle(a, ai)) + '</li>'; }).join('') + '</ul></li>'; }).join('') + '</ul>';
-    if (!R || R.loading) h += '<div class="crm-check" role="status">Checking with CHAMO…</div>';
+    if (!R || R.loading) h += '<div class="crm-check" role="status">Checking with CAMO…</div>';
     else if (R.failed) h += '<div class="crm-check is-warn" role="alert">The check couldn’t run right now (' + esc(R.message || 'no answer') + '). You can still save the draft; Campaign Studio checks it again before publishing.</div>';
     else {
       var errs = (R.issues || []).filter(function (i) { return i.level === 'error'; }), warns = (R.issues || []).filter(function (i) { return i.level !== 'error' && i.code !== 'live_unverified'; });
@@ -582,7 +582,7 @@
       M.saved = existing.id; M.savedUpdated = true;
     } else {
       var id = 'manualad_' + Date.now();
-      // Not `source: 'manual'` — that marks a record of a campaign made outside CHAMO. This one CHAMO publishes.
+      // Not `source: 'manual'` — that marks a record of a campaign made outside CAMO. This one CAMO publishes.
       window._orvStoreCampaign({ id: id, name: pkg.campaignName, goal: d.goal, platform: p, status: 'generated', progress: 100, created: new Date().toISOString(), modules: [modKey], generated: gen, pkg: pkg, prompt: '', createdBy: 'manual', creationMode: 'manual' });
       M.saved = id; M.savedUpdated = false;
     }
@@ -728,7 +728,7 @@
     var f = input.files && input.files[0]; if (!f) return;
     var path = input.getAttribute('data-crm-file'), kindOf = input.getAttribute('data-crm-kind');
     var max = kindOf === 'video' ? 12 : 8;
-    if (f.size > max * 1024 * 1024) { window.alert('That file is larger than ' + max + ' MB, the most CHAMO can upload for ' + (kindOf === 'video' ? 'videos' : 'images') + '. Please use a smaller file.'); input.value = ''; return; }
+    if (f.size > max * 1024 * 1024) { window.alert('That file is larger than ' + max + ' MB, the most CAMO can upload for ' + (kindOf === 'video' ? 'videos' : 'images') + '. Please use a smaller file.'); input.value = ''; return; }
     if (typeof window.apiFetch !== 'function') return;
     var go = function (meta) {
       M.d.uploading = path; render();

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — shared components for Home's summary blocks and Business →
+   CAMO — shared components for Home's summary blocks and Business →
    Planning (orivenOps.js, orivenOpsPages.js, orivenPlan.js), plus the
    optional sidebar workflow steps.
 
@@ -215,7 +215,7 @@ body.dark-mode .op-bar { background: var(--ow-lime-fill); opacity: .8; }
 .op-movers .op-link { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; font-weight: 500; }
 .op-movers .op-link:hover { text-decoration: underline; }
 
-/* ── CHAMO drafts strip ────────────────────────────────────────── */
+/* ── CAMO drafts strip ────────────────────────────────────────── */
 .op-drafts { margin: 0 0 28px; }
 .op-draft-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 .op-draft { display: flex; flex-direction: column; gap: 6px; text-align: left; border: 1px solid var(--ow-line); border-radius: 10px; padding: 12px; background: var(--ow-card); cursor: pointer; font: inherit; color: var(--ow-ink); transition: border-color var(--ow-fast), transform var(--ow-fast); }
@@ -567,7 +567,7 @@ body.dark-mode .op-ch-end { fill: var(--ow-lime-fill); }
 /* ══════════════════════════════════════════════════════════════════
    Block-based surfaces; platform colour used to organise
    (always paired with the platform name); Electric Lime stays the
-   CHAMO signal for "live/on/selected".
+   CAMO signal for "live/on/selected".
    ══════════════════════════════════════════════════════════════════ */
 body {
   --pl-meta: #0866FF;      --pl-meta-ink: #171725;
@@ -1117,7 +1117,7 @@ body.orv-no-notif .smd-ni[data-smd="notifications"], body.orv-no-notif #smdp-not
 body:not(.orv-tour-preview) .page.orv-gated > :not(.orv-gate) { display: none !important; }
 .page.orv-gated { display: none; }
 body:not(.orv-tour-preview) .page.orv-gated.active { display: flex !important; flex-direction: column; justify-content: center; min-height: 100%; }
-/* Discover CHAMO tour (js/tour.js): while the tour is open the page's real
+/* Discover CAMO tour (js/tour.js): while the tour is open the page's real
    interface is shown instead of the upgrade card — a look only. The app is
    inert under the tour (no clicks, no keyboard focus) and the server checks
    the plan on every Research / Autopilot request, so nothing becomes usable.

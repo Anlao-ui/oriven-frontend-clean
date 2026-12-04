@@ -43,7 +43,7 @@ const srv = http.createServer((q, r) => {
   let t = await run('snapchat_connected=1');
   check('1. backend connected → success message, no error', t.length === 1 && /Snapchat Ads connected successfully/.test(t[0][0]) && t[0][1] !== 'err', t);
   t = await run('snapchat_error=token_exchange&snapchat_reason=invalid_client');
-  check('2. invalid_client → says Snapchat didn’t accept CHAMO’s app credentials (error)', t.length === 1 && t[0][1] === 'err' && /didn't accept CHAMO's app credentials \(invalid_client\)/.test(t[0][0]), t);
+  check('2. invalid_client → says Snapchat didn’t accept CAMO’s app credentials (error)', t.length === 1 && t[0][1] === 'err' && /didn't accept CAMO's app credentials \(invalid_client\)/.test(t[0][0]), t);
   t = await run('snapchat_error=token_exchange&snapchat_reason=invalid_grant&snapchat_status=400&snapchat_detail=Authorization%20code%20has%20expired.&snapchat_code_age=42&snapchat_code_len=43');
   check('3. invalid_grant → Snap’s own description, HTTP status and code age are shown', t.length === 1 && t[0][1] === 'err' && /invalid_grant/.test(t[0][0]) && /“Authorization code has expired.”/.test(t[0][0]) && /HTTP 400/.test(t[0][0]) && /code age 42s/.test(t[0][0]), t);
   t = await run('snapchat_error=token_exchange&snapchat_reason=invalid_grant&snapchat_detail=%3Cb%3Ex%3C%2Fb%3E&snapchat_code_reused=1');

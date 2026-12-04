@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-// CHAMO — Central Plan Configuration
+// CAMO — Central Plan Configuration
 //
 // SINGLE SOURCE OF TRUTH (frontend) for plans, prices, credits and the
 // credit cost of every action. Load this before settings.js, paywall.js,
@@ -36,15 +36,15 @@ var ORIVEN_PRICING = {
   creditsExpireWithAccess: true,
   plans: [
     { id: "flex",       name: "Flex",        priceInclVat: 17,  days: 14, months: 0,  credits: 1050,  instalments: 1,
-      description: "Get full access to CHAMO for 14 days. Explore AI-powered research, content creation, advertising and marketing automation." },
+      description: "Get full access to CAMO for 14 days. Explore AI-powered research, content creation, advertising and marketing automation." },
     { id: "monthly",    name: "Monthly",     priceInclVat: 29,  days: 0,  months: 1,  credits: 1750,  instalments: 1,
-      description: "Get full access to CHAMO for one month. Plan, research, create and manage your marketing from one workspace." },
+      description: "Get full access to CAMO for one month. Plan, research, create and manage your marketing from one workspace." },
     { id: "quarterly",  name: "Quarterly",   priceInclVat: 78,  days: 0,  months: 3,  credits: 4800,  instalments: 3,
-      description: "Get full access to CHAMO for three months. Build and improve your marketing strategy with AI-powered research, content creation and campaign tools." },
+      description: "Get full access to CAMO for three months. Build and improve your marketing strategy with AI-powered research, content creation and campaign tools." },
     { id: "semiannual", name: "Semi-Annual", priceInclVat: 143, days: 0,  months: 6,  credits: 8850,  instalments: 6,
-      description: "Get full access to CHAMO for six months. Manage and improve your marketing with AI-powered tools for research, content creation, campaigns and automation." },
+      description: "Get full access to CAMO for six months. Manage and improve your marketing with AI-powered tools for research, content creation, campaigns and automation." },
     { id: "annual",     name: "Annual",      priceInclVat: 245, days: 0,  months: 12, credits: 15000, instalments: 12,
-      description: "Get full access to CHAMO for twelve months. Get a complete year of AI-powered marketing tools to research, plan, create and manage your campaigns." }
+      description: "Get full access to CAMO for twelve months. Get a complete year of AI-powered marketing tools to research, plan, create and manage your campaigns." }
   ],
   // Credit cost of every paid action (server: pricing.FEATURE_COSTS).
   featureCosts: {
@@ -112,7 +112,7 @@ var ORIVEN_CREDIT_ACTIONS = [
   { key: "imageAd",     label: "Image ad (copy + image)",  cost: CREDIT_COSTS.imageAdComplete },
   { key: "videoAd",     label: "Video ad (copy + 5 s video)", cost: CREDIT_COSTS.videoAdComplete },
   { key: "research",    label: "Research",                 cost: CREDIT_COSTS.research },
-  { key: "chat",        label: "CHAMO Chat message",      cost: CREDIT_COSTS.chat },
+  { key: "chat",        label: "CAMO Chat message",      cost: CREDIT_COSTS.chat },
   { key: "business",    label: "Website Intelligence",     cost: CREDIT_COSTS.business },
   { key: "automation",  label: "New automation",           cost: CREDIT_COSTS.automation }
 ];
@@ -121,7 +121,7 @@ var ORIVEN_CREDIT_ACTIONS = [
 var ORIVEN_WORKFLOW_STEPS = ["Control Center", "Research", "Create", "Launch", "Campaigns", "Automations"];
 var ORIVEN_INCLUDED_FEATURES = [
   "Full advertising workflow",
-  "CHAMO Chat",
+  "CAMO Chat",
   "In-app notifications",
   "Priority Support",
   "Weekly AI Performance Report"
@@ -129,7 +129,7 @@ var ORIVEN_INCLUDED_FEATURES = [
 var ORIVEN_ENTITLEMENT_LABELS = {
   research: "Research",
   autopilot: "Automations",
-  orivenChat: "CHAMO Chat",
+  orivenChat: "CAMO Chat",
   notifications: "In-app notifications",
   prioritySupport: "Priority Support",
   weeklyReport: "Weekly AI Performance Report"
@@ -199,8 +199,8 @@ function _orvStatus(id, name, entitlements, extra){
   return o;
 }
 var ORIVEN_PLANS = {
-  free:         _orvStatus("free", "No active plan", _ORV_NONE, { credits: 0, desc: "Choose a plan to use CHAMO." }),
-  paid:         _orvStatus("paid", "CHAMO", _ORV_ALL, { desc: "The full CHAMO advertising workflow." }),
+  free:         _orvStatus("free", "No active plan", _ORV_NONE, { credits: 0, desc: "Choose a plan to use CAMO." }),
+  paid:         _orvStatus("paid", "CAMO", _ORV_ALL, { desc: "The full CAMO advertising workflow." }),
   starter:      _orvStatus("starter", "Starter", _ORV_ALL, { legacy: true, credits: 1000, desc: "Your monthly subscription, honoured until it ends." }),
   creator:      _orvStatus("creator", "Creator", _ORV_ALL, { legacy: true, credits: 2500, desc: "Your monthly subscription, honoured until it ends." }),
   professional: _orvStatus("professional", "Professional", _ORV_ALL, { legacy: true, credits: 4000, teamMembers: 10, desc: "Your monthly subscription, honoured until it ends." })
@@ -381,7 +381,7 @@ var ORIVEN_VAT_LINE = "Excl. VAT — the VAT for your location is added at check
 // Who each period is for (shown on the public cards). Same product in every
 // plan: only the period, the price and the credits differ.
 var ORIVEN_PLAN_FOR = {
-  flex:       "Try CHAMO on a first campaign",
+  flex:       "Try CAMO on a first campaign",
   monthly:    "Work month by month; buy again when you need it",
   quarterly:  "Plan, launch and improve over a quarter",
   semiannual: "A longer-term advertising strategy",

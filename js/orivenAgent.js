@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    The personal assistant — the user's own agent in the app.
 
-   One assistant: the existing CHAMO Chat (app.html #orvAiFab launcher,
+   One assistant: the existing CAMO Chat (app.html #orvAiFab launcher,
    #orvAiPanel popup, orvAiSend → POST /api/ai/chat). This file gives it the
    user's agent identity and the pieces around the conversation:
 
@@ -87,7 +87,7 @@
     if (panel) {
       panel.classList.remove('orv-agent-on'); panel.removeAttribute('data-agent');
       panel.style.removeProperty('--orv-agent'); panel.style.removeProperty('--orv-agent-rgb');
-      panel.setAttribute('aria-label', 'Your CHAMO assistant');
+      panel.setAttribute('aria-label', 'Your CAMO assistant');
       var left = panel.querySelector('.orv-ai-panel-head-left');
       if (left) left.innerHTML = '<div class="orv-agent-id"><div class="orv-agent-id-text"><div class="orv-ai-panel-name">Your assistant</div></div></div>';
       hello(null);
@@ -217,7 +217,7 @@
   // assistant can and can't do (the server's own list, services/agents.js
   // platformGuide), and this device's conversation. Per-assistant usage is
   // not recorded anywhere, so no usage statistics are shown.
-  var CAN = ['Create a campaign draft', 'Write headlines, calls to action, emails and landing pages', 'Start research and read your reports', 'List your campaigns and automations', 'Refresh a campaign’s numbers', 'Pause, resume, rename or change the budget of a live campaign, after you confirm', 'Create an automation, after you confirm', 'Remember a fact about your business', 'Check your credit balance', 'Open any page in CHAMO'];
+  var CAN = ['Create a campaign draft', 'Write headlines, calls to action, emails and landing pages', 'Start research and read your reports', 'List your campaigns and automations', 'Refresh a campaign’s numbers', 'Pause, resume, rename or change the budget of a live campaign, after you confirm', 'Create an automation, after you confirm', 'Remember a fact about your business', 'Check your credit balance', 'Open any page in CAMO'];
   var CANT = [['Connect an ad account', 'Ad Platforms (you sign in with the platform)'], ['Publish a draft', 'Ad Studio'], ['Generate a video', 'Create'], ['Buy a plan or change billing', 'Settings'], ['Delete your account', 'Settings']];
   function aboutHtml(a) {
     var mine = read().msgs.filter(function (m) { return m.r === 'u'; }).length;
@@ -232,9 +232,9 @@
       '</dl>' +
       ((a.strengths || []).length ? '<h3 class="orv-about__h">Strongest at</h3><ul class="orv-about__list">' + li(a.strengths) + '</ul>' : '') +
       '<h3 class="orv-about__h">What ' + esc(a.name) + ' can do for you</h3><ul class="orv-about__list">' + li(CAN) + '</ul>' +
-      '<h3 class="orv-about__h">Done by you, elsewhere in CHAMO</h3><ul class="orv-about__list orv-about__list--out">' + CANT.map(function (x) { return '<li>' + esc(x[0]) + ' <span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' +
-      ((a.alsoHelps || []).length ? '<p class="orv-about__note">Strongest in its specialisation, and helps across CHAMO, including ' + esc(a.alsoHelps.join(', ')) + '. Each chat message costs credits; nothing is done without the tools above, and actions on live campaigns wait for your confirmation.</p>' : '') +
-      '<p class="orv-about__note">CHAMO doesn’t record usage statistics per assistant, so none are shown here.</p>';
+      '<h3 class="orv-about__h">Done by you, elsewhere in CAMO</h3><ul class="orv-about__list orv-about__list--out">' + CANT.map(function (x) { return '<li>' + esc(x[0]) + ' <span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' +
+      ((a.alsoHelps || []).length ? '<p class="orv-about__note">Strongest in its specialisation, and helps across CAMO, including ' + esc(a.alsoHelps.join(', ')) + '. Each chat message costs credits; nothing is done without the tools above, and actions on live campaigns wait for your confirmation.</p>' : '') +
+      '<p class="orv-about__note">CAMO doesn’t record usage statistics per assistant, so none are shown here.</p>';
   }
   function ensureAboutUI() {
     var panel = document.getElementById('orvAiPanel'); if (!panel) return;
@@ -295,7 +295,7 @@
     if (panel) {
       panel.classList.remove('orv-agent-on'); panel.removeAttribute('data-agent');
       panel.style.removeProperty('--orv-agent'); panel.style.removeProperty('--orv-agent-rgb');
-      panel.setAttribute('aria-label', 'Choose your CHAMO assistant');
+      panel.setAttribute('aria-label', 'Choose your CAMO assistant');
       var left = panel.querySelector('.orv-ai-panel-head-left');
       if (left) left.innerHTML = '<div class="orv-agent-id"><div class="orv-agent-id-text"><div class="orv-ai-panel-name">Your assistant</div><div class="orv-agent-role">Choose one to start</div></div></div>';
       hello(null);
@@ -345,7 +345,7 @@
     var panel = document.getElementById('orvAiPanel');
     if (panel) {
       vars(panel);
-      panel.setAttribute('aria-label', a.name + ', your CHAMO assistant');
+      panel.setAttribute('aria-label', a.name + ', your CAMO assistant');
       var left = panel.querySelector('.orv-ai-panel-head-left');
       if (left) left.innerHTML = headHtml(a);
       setStatus(status);
@@ -377,7 +377,7 @@
     if (S.assigned || !S.agents.length) return;
     var box = document.createElement('div');
     box.id = 'orvAgentPicker'; box.className = 'orv-agent-picker';
-    box.innerHTML = '<p class="orv-agent-picker-q">Choose your personal assistant. It stays with you everywhere in CHAMO — choose the one that suits you, it can’t be changed later.</p><div class="orv-agent-picker-list" role="list">' +
+    box.innerHTML = '<p class="orv-agent-picker-q">Choose your personal assistant. It stays with you everywhere in CAMO — choose the one that suits you, it can’t be changed later.</p><div class="orv-agent-picker-list" role="list">' +
       S.agents.map(function (x) { return '<button type="button" role="listitem" class="orv-agent-pick" data-agent-pick="' + esc(x.id) + '" style="--orv-agent:' + esc(x.color) + '">' + glyph(x.id, 'orv-agent-pick-glyph') + '<span><b>' + esc(x.name) + '</b><small>' + esc(x.role) + '</small></span></button>'; }).join('') + '</div>';
     box.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-agent-pick]'); if (!b) return;

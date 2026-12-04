@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO workspace design layer (ow-*): one set of tokens and the shared
+   CAMO workspace design layer (ow-*): one set of tokens and the shared
    components for the surfaces redesigned in the 2026-11 workspace pass —
    landing workspace section, pricing cards, assistant profiles, Marketing
    Plan roadmap and section videos. Loaded by index.html (public pages and
@@ -135,7 +135,7 @@
 .ov-pc--ws .ov-pc-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .ov-pc-period { font-size: 14px; font-weight: 500; letter-spacing: 0; color: rgba(23, 23, 37, .75); }
 .ov-pc--ws .ov-pc-duration { font-size: 15px; }
-.ov-pc-save { font-size: 13px; font-weight: 600; color: #1F7F50; /* CHAMO green: savings are a positive value */ min-height: 1.45em; }
+.ov-pc-save { font-size: 13px; font-weight: 600; color: #1F7F50; /* CAMO green: savings are a positive value */ min-height: 1.45em; }
 .ov-pc-pay { margin-top: 6px !important; font-size: 13px; color: rgba(23, 23, 37, .78); }
 .ov-pc--ws .ov-pc-vat { margin-top: 0 !important; }
 @media (max-width: 1180px) and (min-width: 861px) {
@@ -162,5 +162,5 @@
 .ov-watch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: inherit; }
 .ov-watch svg { color: var(--ow-accent); }
 
-/* CHAMO: the recommended-plan badge carries the secondary brand colour (green). */
+/* CAMO: the recommended-plan badge carries the secondary brand colour (green). */
 .ov-pc .ov-pc-badge:not(.ov-pc-badge--quiet) { background: #E7F4EC; color: #1F7F50; }

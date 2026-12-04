@@ -16,7 +16,7 @@
   var HELP = {
     en: {
       dashboard: 'Your advertising at a glance: key results, what needs attention and what to do next.',
-      plan: 'Your AI marketing plan and the tasks that carry it out: what CHAMO does and what is up to you.',
+      plan: 'Your AI marketing plan and the tasks that carry it out: what CAMO does and what is up to you.',
       attention: 'Problems and warnings across your ad accounts, tracking, campaigns and automations, most urgent first.',
       adstudio: 'Manage your campaigns across connected platforms: check them, fix issues and launch them.',
       simulator: 'Try budgets, platforms and assumptions to see possible results before you spend. A simulation, not a forecast.',
@@ -33,12 +33,12 @@
       'auto-rules': 'Rules that watch your campaigns and notify you, ask first, or act within limits you set.',
       'auto-activity': 'Everything your automations did, with the reason and the result.',
       settings: 'Your account, plan, notifications and security, plus tracking settings for each ad platform.',
-      platforms: 'Connect your ad accounts and choose which account CHAMO works with.',
+      platforms: 'Connect your ad accounts and choose which account CAMO works with.',
       _about: 'About {x}'
     },
     nl: {
       dashboard: 'Je advertenties in één oogopslag: de belangrijkste resultaten, wat aandacht vraagt en wat je nu kunt doen.',
-      plan: 'Je AI-marketingplan en de taken die het uitvoeren: wat CHAMO doet en wat aan jou is.',
+      plan: 'Je AI-marketingplan en de taken die het uitvoeren: wat CAMO doet en wat aan jou is.',
       attention: 'Problemen en waarschuwingen in je advertentieaccounts, tracking, campagnes en automatiseringen, de urgentste eerst.',
       adstudio: 'Beheer je campagnes op gekoppelde platforms: controleren, problemen oplossen en lanceren.',
       simulator: 'Probeer budgetten, platforms en aannames om mogelijke resultaten te zien voordat je uitgeeft. Een simulatie, geen voorspelling.',
@@ -55,12 +55,12 @@
       'auto-rules': 'Regels die je campagnes bewaken en je waarschuwen, eerst vragen of handelen binnen grenzen die jij stelt.',
       'auto-activity': 'Alles wat je automatiseringen deden, met de reden en het resultaat.',
       settings: 'Je account, abonnement, meldingen en beveiliging, plus de trackinginstellingen per advertentieplatform.',
-      platforms: 'Koppel je advertentieaccounts en kies met welk account CHAMO werkt.',
+      platforms: 'Koppel je advertentieaccounts en kies met welk account CAMO werkt.',
       _about: 'Over {x}'
     },
     de: {
       dashboard: 'Deine Werbung auf einen Blick: wichtigste Ergebnisse, was Aufmerksamkeit braucht und was als Nächstes zu tun ist.',
-      plan: 'Dein KI-Marketingplan und die Aufgaben, die ihn umsetzen: was CHAMO erledigt und was bei dir liegt.',
+      plan: 'Dein KI-Marketingplan und die Aufgaben, die ihn umsetzen: was CAMO erledigt und was bei dir liegt.',
       attention: 'Probleme und Warnungen in Werbekonten, Tracking, Kampagnen und Automatisierungen, das Dringendste zuerst.',
       adstudio: 'Verwalte deine Kampagnen auf verbundenen Plattformen: prüfen, Probleme beheben und starten.',
       simulator: 'Teste Budgets, Plattformen und Annahmen, um mögliche Ergebnisse zu sehen, bevor du Geld ausgibst. Eine Simulation, keine Prognose.',
@@ -77,12 +77,12 @@
       'auto-rules': 'Regeln, die deine Kampagnen beobachten und dich benachrichtigen, erst fragen oder innerhalb deiner Grenzen handeln.',
       'auto-activity': 'Alles, was deine Automatisierungen getan haben, mit Grund und Ergebnis.',
       settings: 'Dein Konto, Tarif, Benachrichtigungen und Sicherheit sowie die Tracking-Einstellungen je Werbeplattform.',
-      platforms: 'Verbinde deine Werbekonten und wähle, mit welchem Konto CHAMO arbeitet.',
+      platforms: 'Verbinde deine Werbekonten und wähle, mit welchem Konto CAMO arbeitet.',
       _about: 'Über {x}'
     },
     fr: {
       dashboard: 'Votre publicité en un coup d’œil : résultats clés, ce qui demande votre attention et quoi faire ensuite.',
-      plan: 'Votre plan marketing IA et les tâches qui le réalisent : ce que fait CHAMO et ce qui vous revient.',
+      plan: 'Votre plan marketing IA et les tâches qui le réalisent : ce que fait CAMO et ce qui vous revient.',
       attention: 'Problèmes et alertes sur vos comptes publicitaires, le suivi, les campagnes et les automatisations, les plus urgents d’abord.',
       adstudio: 'Gérez vos campagnes sur les plateformes connectées : vérifiez-les, corrigez les problèmes et lancez-les.',
       simulator: 'Testez budgets, plateformes et hypothèses pour voir des résultats possibles avant de dépenser. Une simulation, pas une prévision.',
@@ -99,12 +99,12 @@
       'auto-rules': 'Des règles qui surveillent vos campagnes et vous préviennent, demandent d’abord ou agissent dans vos limites.',
       'auto-activity': 'Tout ce que vos automatisations ont fait, avec la raison et le résultat.',
       settings: 'Votre compte, offre, notifications et sécurité, ainsi que les réglages de suivi pour chaque plateforme.',
-      platforms: 'Connectez vos comptes publicitaires et choisissez celui avec lequel CHAMO travaille.',
+      platforms: 'Connectez vos comptes publicitaires et choisissez celui avec lequel CAMO travaille.',
       _about: 'À propos de {x}'
     },
     es: {
       dashboard: 'Tu publicidad de un vistazo: resultados clave, lo que requiere atención y qué hacer a continuación.',
-      plan: 'Tu plan de marketing con IA y las tareas que lo llevan a cabo: lo que hace CHAMO y lo que te toca a ti.',
+      plan: 'Tu plan de marketing con IA y las tareas que lo llevan a cabo: lo que hace CAMO y lo que te toca a ti.',
       attention: 'Problemas y avisos en tus cuentas publicitarias, seguimiento, campañas y automatizaciones, lo más urgente primero.',
       adstudio: 'Gestiona tus campañas en las plataformas conectadas: revísalas, corrige problemas y lánzalas.',
       simulator: 'Prueba presupuestos, plataformas y supuestos para ver posibles resultados antes de gastar. Una simulación, no una previsión.',
@@ -121,12 +121,12 @@
       'auto-rules': 'Reglas que vigilan tus campañas y te avisan, preguntan antes o actúan dentro de los límites que fijes.',
       'auto-activity': 'Todo lo que hicieron tus automatizaciones, con el motivo y el resultado.',
       settings: 'Tu cuenta, plan, notificaciones y seguridad, más los ajustes de seguimiento de cada plataforma publicitaria.',
-      platforms: 'Conecta tus cuentas publicitarias y elige con qué cuenta trabaja CHAMO.',
+      platforms: 'Conecta tus cuentas publicitarias y elige con qué cuenta trabaja CAMO.',
       _about: 'Acerca de {x}'
     },
     pt: {
       dashboard: 'A sua publicidade num relance: resultados principais, o que precisa de atenção e o que fazer a seguir.',
-      plan: 'O seu plano de marketing com IA e as tarefas que o executam: o que a CHAMO faz e o que fica consigo.',
+      plan: 'O seu plano de marketing com IA e as tarefas que o executam: o que a CAMO faz e o que fica consigo.',
       attention: 'Problemas e avisos nas suas contas de anúncios, acompanhamento, campanhas e automações, os mais urgentes primeiro.',
       adstudio: 'Gira as suas campanhas nas plataformas ligadas: verifique-as, resolva problemas e lance-as.',
       simulator: 'Experimente orçamentos, plataformas e pressupostos para ver resultados possíveis antes de gastar. Uma simulação, não uma previsão.',
@@ -143,7 +143,7 @@
       'auto-rules': 'Regras que vigiam as suas campanhas e o avisam, perguntam primeiro ou agem dentro dos limites que definir.',
       'auto-activity': 'Tudo o que as suas automações fizeram, com o motivo e o resultado.',
       settings: 'A sua conta, plano, notificações e segurança, mais as definições de acompanhamento de cada plataforma.',
-      platforms: 'Ligue as suas contas de anúncios e escolha com que conta a CHAMO trabalha.',
+      platforms: 'Ligue as suas contas de anúncios e escolha com que conta a CAMO trabalha.',
       _about: 'Sobre {x}'
     }
   };

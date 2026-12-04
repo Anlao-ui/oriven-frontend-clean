@@ -17,7 +17,7 @@
     if (!S.data) { el.innerHTML = head + '<p class="orv-ast__m" role="status">' + esc(S.msg || 'Loading your assistant…') + '</p>'; return; }
     var cur = S.data.assigned ? S.data.agent.id : null, pick = S.pick || cur;
     el.innerHTML = head +
-      '<p class="orv-ast__lede">' + (cur ? 'Your personal assistant is <b>' + esc(S.data.agent.name) + '</b>. All six can do everything in CHAMO; they differ in focus and voice. You can switch at any time — your conversations and work stay.' : 'You haven’t chosen an assistant yet. Pick the one that suits you.') + '</p>' +
+      '<p class="orv-ast__lede">' + (cur ? 'Your personal assistant is <b>' + esc(S.data.agent.name) + '</b>. All six can do everything in CAMO; they differ in focus and voice. You can switch at any time — your conversations and work stay.' : 'You haven’t chosen an assistant yet. Pick the one that suits you.') + '</p>' +
       '<div class="orv-ast__list" role="radiogroup" aria-label="Assistants">' + (S.data.agents || []).map(function (a) {
         var on = a.id === pick;
         return '<button type="button" role="radio" aria-checked="' + on + '" class="orv-ast__a' + (on ? ' is-on' : '') + '" data-ast="' + esc(a.id) + '" style="--ac:' + esc(a.color) + '">' +
@@ -35,7 +35,7 @@
       if (r && r.ok && r.data && r.data.agent) { S.data = r.data; S.pick = null; }
       else S.msg = (r && r.data && r.data.error) || 'Couldn’t load your assistant. Please try again.';
       paint();
-    }).catch(function () { S.msg = 'Couldn’t reach CHAMO. Check your connection and try again.'; paint(); });
+    }).catch(function () { S.msg = 'Couldn’t reach CAMO. Check your connection and try again.'; paint(); });
   }
 
   function save() {
@@ -48,7 +48,7 @@
         if (window.orvAgent) window.orvAgent.load(true);
       } else S.msg = (r && r.data && r.data.error) || 'Couldn’t save that. Please try again.';
       paint();
-    }).catch(function () { S.busy = false; S.msg = 'Couldn’t reach CHAMO. Check your connection and try again.'; paint(); });
+    }).catch(function () { S.busy = false; S.msg = 'Couldn’t reach CAMO. Check your connection and try again.'; paint(); });
   }
 
   document.addEventListener('click', function (e) {

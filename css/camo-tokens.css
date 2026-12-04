@@ -1,0 +1,30 @@
+/* CAMO design tokens — the single source for the brand palette.
+   Purple is the primary brand colour, green the secondary brand colour.
+   Fills/marks use the brand values exactly; text that must meet WCAG AA
+   (4.5:1 on #FCFBFE / #F2F2FA) uses the *-text variant of the same hue. */
+:root {
+  /* Brand */
+  --camo-purple: #7041C8;        /* primary: CTAs, links, focus, active nav */
+  --camo-purple-soft: #E9E1F7;   /* selected rows, chips, subtle fills */
+  --camo-green: #269B62;         /* secondary: secondary accents, positive, selected icons */
+  --camo-green-soft: #E7F4EC;    /* positive / selected backgrounds */
+  --camo-green-text: #1F7F50;    /* green as text: 4.8:1 on #FCFBFE */
+  --camo-gradient: linear-gradient(135deg, #7041C8 0%, #7041C8 55%, #269B62 140%);
+  /* Surfaces */
+  --camo-bg: #FCFBFE;
+  --camo-bg-2: #F2F2FA;
+  --camo-border: #E6E5ED;
+  /* Text */
+  --camo-text: #171725;          /* 17.2:1 */
+  --camo-text-2: #6B6B7D;        /* 5.1:1 — AA step of the spec's #777789 (4.3:1) */
+  --camo-text-muted: #777789;    /* spec secondary: large text, icons, placeholders only */
+  /* Status (icon + label, never colour alone) */
+  --camo-success: #269B62;  --camo-success-text: #1F7F50;  --camo-success-soft: #E7F4EC;
+  --camo-warning: #C77716;  --camo-warning-text: #A86210;  --camo-warning-soft: #F9EBCB;
+  --camo-error:   #C43D4D;  --camo-error-text:   #C43D4D;  --camo-error-soft:   #FBE7E9;
+  --camo-info:    #5B5B70;  --camo-info-soft:    #EFEFF4; /* neutral, no blue */
+  /* Type (unchanged families, already self-hosted/preloaded) */
+  --camo-font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --camo-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --camo-font-display: 'Instrument Serif', Georgia, serif;
+}

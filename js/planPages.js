@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — Control Center → Marketing Plan and Progress
+   CAMO — Control Center → Marketing Plan and Progress
 
    Marketing Plan shows the customer's own marketing plan and nothing else:
    the plan generated after payment from their onboarding answers, for the
@@ -27,7 +27,7 @@
     return d.toLocaleDateString(undefined, withYear ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
   }
   var ASSISTANT_NAMES = { scout: 'Scout', vector: 'Vector', nova: 'Nova', momentum: 'Momentum', metric: 'Metric', flux: 'Flux' };
-  // Every task names a CHAMO page (shared keys: server services/pageKeys.js,
+  // Every task names a CAMO page (shared keys: server services/pageKeys.js,
   // client js/pageRegistry.js). Older plans' steps name an area instead.
   var AREA_PAGE = { research: 'research', create: 'create', launch: 'launch', campaigns: 'campaigns', automations: 'automations' };
   function pageLabel(page) { return window.orvPages && window.orvPages.has(page) ? window.orvPages.label(page) : ''; }
@@ -53,8 +53,8 @@
       pg.className = 'page'; pg.id = PAGES[k];
       // AI Plans & Tasks is one destination: the same two tabs on both pages (2026-11-26).
       pg.innerHTML = '<div class="onv-panel pt-wrap"><div class="pt-tabs" role="tablist" aria-label="AI Plans & Tasks">' +
-        '<button type="button" role="tab" class="pt-tab' + (k === 'plan' ? ' is-on' : '') + '" aria-selected="' + (k === 'plan') + '" data-mpl-go="plan"><span>Plans</span><small>What CHAMO recommends and why</small></button>' +
-        '<button type="button" role="tab" class="pt-tab' + (k === 'progress' ? ' is-on' : '') + '" aria-selected="' + (k === 'progress') + '" data-mpl-go="progress"><span>Tasks</span><small>What CHAMO runs, what is done, what is up to you</small></button>' +
+        '<button type="button" role="tab" class="pt-tab' + (k === 'plan' ? ' is-on' : '') + '" aria-selected="' + (k === 'plan') + '" data-mpl-go="plan"><span>Plans</span><small>What CAMO recommends and why</small></button>' +
+        '<button type="button" role="tab" class="pt-tab' + (k === 'progress' ? ' is-on' : '') + '" aria-selected="' + (k === 'progress') + '" data-mpl-go="progress"><span>Tasks</span><small>What CAMO runs, what is done, what is up to you</small></button>' +
         '</div></div><div class="onv-panel ' + (k === 'plan' ? 'mpl' : 'prg') + '" id="' + (k === 'plan' ? 'mplRoot' : 'prgRoot') + '" aria-live="polite"></div>';
       mc.appendChild(pg);
       pg.addEventListener('click', onClick);
@@ -153,7 +153,7 @@
     if (d.status === 'failed') {
       var left = d.attemptsLeft || 0;
       root.innerHTML = empty('failed', 'Your marketing plan couldn’t be prepared',
-        (d.error === 'busy' ? 'CHAMO was very busy. ' : 'Something went wrong while writing your plan. ') + 'Your answers are saved.',
+        (d.error === 'busy' ? 'CAMO was very busy. ' : 'Something went wrong while writing your plan. ') + 'Your answers are saved.',
         left > 0 ? '<button type="button" class="onv-btn onv-btn--primary" data-mpl-retry>Try again</button><p class="mpl-fine">' + left + ' attempt' + (left === 1 ? '' : 's') + ' left · no credits are used</p>'
           : '<p class="mpl-fine">Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a> and we’ll prepare it for you.</p>');
       return;
@@ -172,12 +172,12 @@
   }
 
   // ── Missing plan: paying customers from before the onboarding ──────
-  // GET/POST /api/onboarding/recovery: CHAMO reuses what it knows, asks
+  // GET/POST /api/onboarding/recovery: CAMO reuses what it knows, asks
   // only what's missing, and writes the plan for the purchased period. No
   // purchase, no access time, no credits.
   function recoveryOffer() {
     return empty('recovery', 'Create your marketing plan',
-      'Your CHAMO plan is active, but your account doesn’t have a marketing plan yet — they were introduced after you joined. CHAMO uses what it already knows about your business and only asks what’s missing. No extra charge, no credits.',
+      'Your CAMO plan is active, but your account doesn’t have a marketing plan yet — they were introduced after you joined. CAMO uses what it already knows about your business and only asks what’s missing. No extra charge, no credits.',
       '<button type="button" class="onv-btn onv-btn--primary" data-mpl-recover>Create my marketing plan</button>');
   }
   var REC = null;
@@ -216,11 +216,11 @@
     return '<form class="mpl-rec" data-mpl-form novalidate aria-labelledby="mplRecH">' +
       '<header class="mpl-head"><p class="mpl-eyebrow">Marketing plan · ' + esc(h.label) + '</p><h1 id="mplRecH">Create your marketing plan</h1>' +
         '<p class="mpl-meta">It covers the next ' + esc(h.label) + ' — the length of your current plan. No extra charge and no credits used.</p></header>' +
-      (d.missing.length ? '<section class="mpl-rec__sec"><h2>' + (d.known.length ? 'A few questions' : 'About your business') + '</h2><p class="mpl-fine">' + (d.known.length ? 'Only what CHAMO doesn’t know yet.' : 'CHAMO doesn’t have saved answers for this account yet, so these are the questions the plan is built from.') + '</p>' +
+      (d.missing.length ? '<section class="mpl-rec__sec"><h2>' + (d.known.length ? 'A few questions' : 'About your business') + '</h2><p class="mpl-fine">' + (d.known.length ? 'Only what CAMO doesn’t know yet.' : 'CAMO doesn’t have saved answers for this account yet, so these are the questions the plan is built from.') + '</p>' +
         d.missing.map(function (f) { return fieldHtml(f, null, 'mplM-'); }).join('') + '</section>' : '') +
-      (!d.assistant ? '<section class="mpl-rec__sec"><h2>Choose your assistant</h2><p class="mpl-fine">The plan is written in its voice, and it’s the assistant you talk to in CHAMO.</p><fieldset class="mpl-f" data-path="assistant"><legend class="rx-sr">Assistant</legend><div class="mpl-chips">' +
+      (!d.assistant ? '<section class="mpl-rec__sec"><h2>Choose your assistant</h2><p class="mpl-fine">The plan is written in its voice, and it’s the assistant you talk to in CAMO.</p><fieldset class="mpl-f" data-path="assistant"><legend class="rx-sr">Assistant</legend><div class="mpl-chips">' +
         d.assistants.map(function (a) { return '<label class="mpl-chip mpl-chip--a"><input type="radio" name="mplAssistant" value="' + esc(a.id) + '"><span><b>' + esc(a.name) + '</b> ' + esc(a.role) + '</span></label>'; }).join('') + '</div><p class="mpl-ferr" hidden></p></fieldset></section>' : '') +
-      (d.known.length ? '<section class="mpl-rec__sec"><h2>What CHAMO already knows</h2><p class="mpl-fine">Check it, and change anything that’s out of date.</p><ul class="mpl-known">' + d.known.map(function (k) {
+      (d.known.length ? '<section class="mpl-rec__sec"><h2>What CAMO already knows</h2><p class="mpl-fine">Check it, and change anything that’s out of date.</p><ul class="mpl-known">' + d.known.map(function (k) {
         return '<li data-path="' + esc(k.path) + '"><div class="mpl-known__b"><span class="mpl-known__l">' + esc(k.label) + '</span><span class="mpl-known__v">' + esc(k.display) + '</span><span class="mpl-known__s">' + esc(SOURCE[k.source] || '') + '</span></div>' +
           '<button type="button" class="prg-go" data-mpl-edit="' + esc(k.path) + '">Change</button><div class="mpl-known__edit" hidden>' + fieldHtml(k, k.value, 'mplK-') + '</div></li>';
       }).join('') + '</ul></section>' : '') +
@@ -316,12 +316,12 @@
       })() +
     '</article>';
   }
-  // The action plan: per period phase, the tasks to do in CHAMO, each
+  // The action plan: per period phase, the tasks to do in CAMO, each
   // with why it matters, what to do and a button to the page it's done on.
   // Older plans (steps without a catalogue action) still show as a list.
   // How each task happens (services/planCatalog.js mode) — the same three
-  // words as the website, so the user always knows what CHAMO does itself.
-  var MODE = { done: ['done', 'In CHAMO'], prepared: ['prepared', 'Prepared for you'], platform: ['platform', 'Through your ad account'] };
+  // words as the website, so the user always knows what CAMO does itself.
+  var MODE = { done: ['done', 'In CAMO'], prepared: ['prepared', 'Prepared for you'], platform: ['platform', 'Through your ad account'] };
   // The workflow stages the catalogue's stages roll up into.
   var FLOW = [['Understand', ['setup']], ['Research', ['research']], ['Strategy', ['audience', 'strategy']], ['Create', ['creative']], ['Launch', ['build', 'launch']], ['Measure & improve', ['analyse', 'optimise']]];
   // Done states come from Progress (GET /api/onboarding/progress: verified
@@ -391,7 +391,7 @@
 
   // ── A new plan on request (POST /api/onboarding/plan/regenerate) ──
   // The owner says what should change; the server writes a new plan from
-  // their onboarding answers, business details, what they saved in CHAMO
+  // their onboarding answers, business details, what they saved in CAMO
   // and these instructions. The current plan stays until the new one is
   // ready; credits are returned when it can't be written.
   var IDEAS = ['Focus on Meta and Instagram only', 'My budget is lower now — keep it lean', 'I’m launching a new product', 'Target a new audience', 'More video ads, fewer images'];
@@ -400,7 +400,7 @@
     var left = (d && d.regen && d.regen.status === 'failed' && d.regen.instructions) || '';
     return '<form class="mpl-regen" data-mpl-regen novalidate>' +
       '<h2 class="mpl-regen__t">Write a new version of your plan</h2>' +
-      '<p class="mpl-fine">Tell ' + esc(ASSISTANT_NAMES[(d.plan && d.plan.assistant) || d.assistant] || 'your assistant') + ' what has changed or what you want differently. The new plan uses your onboarding answers, business details and what you’ve saved in CHAMO — research, audiences, competitors and campaigns.</p>' +
+      '<p class="mpl-fine">Tell ' + esc(ASSISTANT_NAMES[(d.plan && d.plan.assistant) || d.assistant] || 'your assistant') + ' what has changed or what you want differently. The new plan uses your onboarding answers, business details and what you’ve saved in CAMO — research, audiences, competitors and campaigns.</p>' +
       '<label class="mpl-regen__l" for="mplRegenText">What should change?</label>' +
       '<textarea id="mplRegenText" class="mpl-in" rows="3" maxlength="600" placeholder="e.g. We now sell gift boxes too, our budget is €500 a month and we want to focus on Meta.">' + esc(left) + '</textarea>' +
       '<div class="mpl-chips mpl-regen__ideas" aria-label="Ideas">' + IDEAS.map(function (x) { return '<button type="button" class="mpl-chip mpl-chip--btn" data-mpl-idea="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
@@ -417,7 +417,7 @@
     var r = d.regen; if (!r) return '';
     if (r.status === 'generating') return '<div class="mpl-regen-state" role="status" data-state="generating"><span class="mpl-spin" aria-hidden="true"></span><div><b>Writing your new plan…</b><p>This takes a minute or two. Your current plan below stays until the new one is ready — you can keep working.</p></div></div>';
     if (r.status === 'failed') {
-      var why = r.error === 'busy' ? 'CHAMO was very busy.' : r.error === 'timeout' ? 'It took too long.' : 'Something went wrong while writing it.';
+      var why = r.error === 'busy' ? 'CAMO was very busy.' : r.error === 'timeout' ? 'It took too long.' : 'Something went wrong while writing it.';
       return '<div class="mpl-regen-state" role="alert" data-state="failed"><div><b>Your new plan couldn’t be written.</b><p>' + why + ' Your current plan hasn’t changed and the credits were returned. You can try again below.</p></div></div>';
     }
     return '';
@@ -435,7 +435,7 @@
       btn.disabled = false; btn.textContent = 'Write new plan · ' + planCost() + ' credits';
       var dd = r.data || {};
       if ((r.status === 402) && typeof window.orvOpenActionPaywall === 'function') window.orvOpenActionPaywall('create', { status: 402, code: dd.code, balance: dd.balance });
-      err.textContent = dd.error || (r.status === 0 ? 'We couldn’t reach CHAMO. Check your connection and try again.' : 'Your new plan couldn’t be started. Please try again.');
+      err.textContent = dd.error || (r.status === 0 ? 'We couldn’t reach CAMO. Check your connection and try again.' : 'Your new plan couldn’t be started. Please try again.');
       err.hidden = false;
       if (dd.code === 'PLAN_REGENERATING') loadPlan(true);
     });
@@ -455,7 +455,7 @@
         return;
       }
       // Paying, but no plan yet (account from before the onboarding): the steps come once the plan exists.
-      if (!d.locked && (d.onboarding === false || d.status === 'none')) { root.innerHTML = empty('none', 'No progress steps yet', 'Your steps come from your marketing plan, and this account doesn’t have one yet. Create it on the Marketing Plan page — CHAMO reuses what it already knows about your business.', '<button type="button" class="onv-btn onv-btn--primary" data-mpl-go="plan">Open Marketing Plan</button>'); return; }
+      if (!d.locked && (d.onboarding === false || d.status === 'none')) { root.innerHTML = empty('none', 'No progress steps yet', 'Your steps come from your marketing plan, and this account doesn’t have one yet. Create it on the Marketing Plan page — CAMO reuses what it already knows about your business.', '<button type="button" class="onv-btn onv-btn--primary" data-mpl-go="plan">Open Marketing Plan</button>'); return; }
       if (d.locked || d.status === 'locked') { root.innerHTML = noSteps(); return; }
       if (d.status !== 'ready') {
         root.innerHTML = d.status === 'generating' ? working('Your steps are on their way', 'They come from your marketing plan, which is being written right now.')
@@ -493,7 +493,7 @@
       '</header>' +
       // Summary in a rail of cards (beside the phases on wide screens, above them on narrow ones).
       '<div class="prg-layout"><aside class="prg-rail" aria-label="Progress summary">' +
-        // Execution status (2026-11-26): what is done, what CHAMO is working on, what it can
+        // Execution status (2026-11-26): what is done, what CAMO is working on, what it can
         // take over, and what is up to the user — counted from the real task states.
         execStats(d, stat) +
         (next ? '<div class="prg-next"><span>Next up</span><b>' + esc(next.step) + '</b>' + (next.page ? pageBtn(next.page, next.button, true) : '') + '</div>' : '') +
@@ -503,7 +503,7 @@
           var n = p.steps.filter(function (x) { return x.done; }).length, w = p.steps.length ? Math.round(n / p.steps.length * 100) : 0;
           return '<li' + (i === cur ? ' data-state="now"' : '') + ' title="' + esc(p.phase + ': ' + n + ' of ' + p.steps.length + ' done') + '"><span>' + esc(p.phase) + '</span><i><em style="width:' + w + '%"></em></i><span class="prg-months__n">' + n + '/' + p.steps.length + '</span></li>';
         }).join('') + '</ol>' +
-        '<p class="mpl-fine">Tasks marked “CHAMO can do this” can be handed to your assistant, which carries them out with its own tools. Tasks CHAMO can see — research, audiences, creatives, campaigns, automations, connected platforms — tick off by themselves once they’re really done. Opening a page doesn’t count. Only tasks CHAMO can’t check have a box to tick yourself.</p>' +
+        '<p class="mpl-fine">Tasks marked “CAMO can do this” can be handed to your assistant, which carries them out with its own tools. Tasks CAMO can see — research, audiences, creatives, campaigns, automations, connected platforms — tick off by themselves once they’re really done. Opening a page doesn’t count. Only tasks CAMO can’t check have a box to tick yourself.</p>' +
         '</section>' +
       '</aside><div class="prg-main">' +
       d.phases.map(function (p, i) {
@@ -519,13 +519,13 @@
       '</div></div>' +
     '</article>';
   }
-  // ── Tasks CHAMO can carry out (2026-11-25 refinement) ──────────
+  // ── Tasks CAMO can carry out (2026-11-25 refinement) ──────────
   // A task whose page has an assistant tool behind it can be handed to the
   // assistant: it does the work with its real tools (start_research,
   // generate_* / create_campaign_package, create_automation, list_campaigns)
   // and asks before anything that uses credits or changes a live campaign.
   // Handing over is remembered on this device only; the task is never marked
-  // done here — it ticks off when CHAMO's own check (progressFacts) sees
+  // done here — it ticks off when CAMO's own check (progressFacts) sees
   // the result. Tasks without a tool say why they need the user.
   var EXEC = {
     research: 'runs this research and saves the report to Saved Research',
@@ -541,7 +541,7 @@
     launch: 'Publishing is your decision: review it in Campaigns.',
     'ad-platforms': 'Connecting an ad account happens on the platform’s own login.',
     'marketing-plan': 'A decision about your plan.',
-    'audience-builder': 'Choosing who your ads are for is your call — CHAMO suggests audiences there.',
+    'audience-builder': 'Choosing who your ads are for is your call — CAMO suggests audiences there.',
   };
   function execKey() { return S.uid ? 'orv_task_exec_' + S.uid : null; }
   function execGet() { var k = execKey(); if (!k) return {}; try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (_) { return {}; } }
@@ -552,12 +552,12 @@
     var can = EXEC[page], handed = execGet()[x.id];
     if (!can) return NEEDS_YOU[page] ? '<p class="prg-who prg-who--you"><span>Up to you</span>' + esc(NEEDS_YOU[page]) + '</p>' : '';
     if (S.execAsk === x.id) {
-      return '<div class="prg-exec-ask" role="group" aria-label="Hand this task to CHAMO"><p><b>CHAMO ' + esc(can) + '.</b> Your assistant opens and starts on it with its own tools. It asks you before anything that uses credits or changes a live campaign.</p>' +
-        '<p class="prg-exec-fine">This task ticks off once CHAMO sees the result — not when you press Start.</p>' +
+      return '<div class="prg-exec-ask" role="group" aria-label="Hand this task to CAMO"><p><b>CAMO ' + esc(can) + '.</b> Your assistant opens and starts on it with its own tools. It asks you before anything that uses credits or changes a live campaign.</p>' +
+        '<p class="prg-exec-fine">This task ticks off once CAMO sees the result — not when you press Start.</p>' +
         '<div class="prg-exec-acts"><button type="button" class="onv-btn onv-btn--primary" data-prg-exec-go="' + esc(x.id) + '">Start</button><button type="button" class="onv-btn" data-prg-exec-cancel>Cancel</button></div></div>';
     }
-    if (handed) return '<p class="prg-who prg-who--busy"><span>With your assistant</span>Handed over ' + esc(relTime(handed)) + '. It ticks off when CHAMO sees the result. <button type="button" class="prg-link" data-prg-exec-open>Open assistant</button> · <button type="button" class="prg-link" data-prg-exec-ask="' + esc(x.id) + '">Hand over again</button></p>';
-    return '<p class="prg-who prg-who--ai"><span>CHAMO can do this</span>CHAMO ' + esc(can) + '. <button type="button" class="prg-link prg-link--go" data-prg-exec-ask="' + esc(x.id) + '">Let CHAMO do it</button></p>';
+    if (handed) return '<p class="prg-who prg-who--busy"><span>With your assistant</span>Handed over ' + esc(relTime(handed)) + '. It ticks off when CAMO sees the result. <button type="button" class="prg-link" data-prg-exec-open>Open assistant</button> · <button type="button" class="prg-link" data-prg-exec-ask="' + esc(x.id) + '">Hand over again</button></p>';
+    return '<p class="prg-who prg-who--ai"><span>CAMO can do this</span>CAMO ' + esc(can) + '. <button type="button" class="prg-link prg-link--go" data-prg-exec-ask="' + esc(x.id) + '">Let CAMO do it</button></p>';
   }
   function findStep(id) { var d = S.progress; if (!d) return null; for (var i = 0; i < d.phases.length; i++) for (var j = 0; j < d.phases[i].steps.length; j++) if (d.phases[i].steps[j].id === id) return d.phases[i].steps[j]; return null; }
   function rerenderProgress() {
@@ -588,7 +588,7 @@
       if (EXEC[page] && handed[x.id]) c.busy++; else if (EXEC[page]) c.can++; else c.you++;
     }); });
     var tile = function (n, l, tone) { return '<div class="prg-stat' + (tone ? ' ' + tone : '') + '"><b>' + n + '</b><span>' + esc(l) + '</span></div>'; };
-    return '<div class="prg-stats">' + tile(c.done, 'Done', c.done ? 'og-tone-fresh' : '') + tile(c.busy, 'With CHAMO', c.busy ? 'og-tone-rich' : '') + tile(c.can, 'CHAMO can do') + tile(c.you, 'Up to you') + '</div>';
+    return '<div class="prg-stats">' + tile(c.done, 'Done', c.done ? 'og-tone-fresh' : '') + tile(c.busy, 'With CAMO', c.busy ? 'og-tone-rich' : '') + tile(c.can, 'CAMO can do') + tile(c.you, 'Up to you') + '</div>';
   }
   // The next open tasks after "Next up" (up to four), each a jump to the task itself.
   function comingUp(d, next) {
@@ -597,7 +597,7 @@
     list = list.slice(0, 4); if (!list.length) return '';
     return '<section class="prg-card" aria-labelledby="prgComingH"><h2 class="prg-card__h" id="prgComingH">Coming up</h2><ul class="prg-coming">' + list.map(function (it) {
       var page = it.x.page || AREA_PAGE[it.x.area] || null, can = !!EXEC[page];
-      return '<li><button type="button" class="prg-coming__i" data-prg-jump="' + esc(it.x.id) + '"><span class="prg-coming__t">' + esc(it.x.step) + '</span><span class="prg-coming__m">' + esc(it.phase) + ' · ' + (can ? 'CHAMO can do this' : 'Up to you') + '</span></button></li>';
+      return '<li><button type="button" class="prg-coming__i" data-prg-jump="' + esc(it.x.id) + '"><span class="prg-coming__t">' + esc(it.x.step) + '</span><span class="prg-coming__m">' + esc(it.phase) + ' · ' + (can ? 'CAMO can do this' : 'Up to you') + '</span></button></li>';
     }).join('') + '</ul></section>';
   }
   var TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -609,7 +609,7 @@
     var mark = auto
       ? '<span class="prg-check prg-check--auto" role="img" aria-checked="' + (x.done ? 'true' : 'false') + '" aria-label="' + esc((x.done ? 'Done: ' : 'Not done yet: ') + x.step) + '">' + TICK + '</span>'
       : '<button type="button" class="prg-check" role="checkbox" aria-checked="' + (x.done ? 'true' : 'false') + '" data-prg-toggle="' + esc(x.id) + '" aria-label="' + esc((x.done ? 'Done: ' : 'Mark as done: ') + x.step) + '">' + TICK + '</button>';
-    var info = [where, auto ? (x.done ? 'done — checked by CHAMO' : 'ticks off by itself') : (x.done ? 'confirmed by you' + (x.doneAt ? ' ' + day(x.doneAt) : '') : 'confirm it yourself')].filter(Boolean).join(' · ');
+    var info = [where, auto ? (x.done ? 'done — checked by CAMO' : 'ticks off by itself') : (x.done ? 'confirmed by you' + (x.doneAt ? ' ' + day(x.doneAt) : '') : 'confirm it yourself')].filter(Boolean).join(' · ');
     return '<li class="prg-step' + (x.done ? ' is-done' : '') + '" data-step="' + esc(x.id) + '">' + mark +
       '<div class="prg-step__b"><p>' + esc(x.step) + '</p>' +
         (!x.done && x.what ? '<p class="prg-what">' + esc(x.what) + '</p>' : '') +
@@ -681,7 +681,7 @@
       var head = '<div class="ccx-card-hd bps-hd"><h2 class="ccx-h bps-t">Marketing plan</h2><button type="button" class="ccx-link bps-open" data-mpc-open="plan">Open plan →</button></div>';
       var body;
       if (!d || d.status !== 'ready' || !d.total) {
-        body = '<p class="bps-empty">' + (d && d.status === 'generating' ? 'Your marketing plan is being written — it appears here when it’s ready.' : 'Your marketing plan turns your goals into tasks you do in CHAMO, month by month.') + '</p>';
+        body = '<p class="bps-empty">' + (d && d.status === 'generating' ? 'Your marketing plan is being written — it appears here when it’s ready.' : 'Your marketing plan turns your goals into tasks you do in CAMO, month by month.') + '</p>';
       } else {
         var cur = currentPhase(d), p = d.phases[cur], pct = Math.round(d.completed / d.total * 100);
         var pDone = p ? p.steps.filter(function (x) { return x.done; }).length : 0;

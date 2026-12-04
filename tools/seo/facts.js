@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-// CHAMO product facts for the static public pages — ONE place, so every
+// CAMO product facts for the static public pages — ONE place, so every
 // page (and its structured data) describes the product the same way.
 // Every value here is taken from the product code, not from marketing
 // wishes. Keep in sync with:
@@ -22,10 +22,10 @@ const plans = P.ORIVEN_PERIOD_PLANS.map((p) => ({
 const euro = (n) => '€' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
 module.exports = {
-  // The canonical one-line description, used verbatim wherever CHAMO is defined.
-  canonical: 'CHAMO is an AI advertising platform that helps businesses research their market, create image and video ads, launch campaigns on Google Ads, Meta Ads, TikTok Ads and Pinterest Ads, and automate routine campaign decisions with rules they control.',
+  // The canonical one-line description, used verbatim wherever CAMO is defined.
+  canonical: 'CAMO is an AI advertising platform that helps businesses research their market, create image and video ads, launch campaigns on Google Ads, Meta Ads, TikTok Ads and Pinterest Ads, and automate routine campaign decisions with rules they control.',
   tagline: 'The AI advertising platform. Research, create, launch and automate ads from one workspace.',
-  planLine: 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and CHAMO Chat. Plans run from ' + euro(plans[0].price) + ' for ' + plans[0].period + ' to ' + euro(plans[plans.length - 1].price) + ' for a year, paid once, with no automatic renewal.',
+  planLine: 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and CAMO Chat. Plans run from ' + euro(plans[0].price) + ' for ' + plans[0].period + ' to ' + euro(plans[plans.length - 1].price) + ' for a year, paid once, with no automatic renewal.',
   plans,
   euro,
   fromPrice: euro(plans[0].price),
@@ -43,40 +43,40 @@ module.exports = {
 
   organizationLd: {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORIGIN + '/#organization',
-    name: 'CHAMO', alternateName: ['OrivenAI', 'Oriven', 'Oriven AI'], url: ORIGIN + '/',
-    logo: ORIGIN + '/assets/chamo/chamo-icon-192.png', email: 'contact@orivenai.com',
-    description: 'CHAMO (orivenai.com) is an AI advertising platform for researching, creating, launching and automating ad campaigns.',
+    name: 'CAMO', alternateName: ['OrivenAI', 'Oriven', 'Oriven AI'], url: ORIGIN + '/',
+    logo: ORIGIN + '/assets/camo/camo-icon-192.png', email: 'contact@orivenai.com',
+    description: 'CAMO (orivenai.com) is an AI advertising platform for researching, creating, launching and automating ad campaigns.',
   },
 
   // Prices from js/plans.js. No ratings, reviews or user counts: none exist.
   softwareLd: {
-    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CHAMO',
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CAMO',
     applicationCategory: 'BusinessApplication', applicationSubCategory: 'Advertising software', operatingSystem: 'Web browser',
     url: ORIGIN + '/',
     description: 'AI advertising platform for researching markets, creating image and video ads, launching campaigns on Google Ads, Meta Ads, TikTok Ads and Pinterest Ads, and automating campaign rules.',
     offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: plans[0].price.toFixed(2), highPrice: plans[plans.length - 1].price.toFixed(2), offerCount: plans.length,
-      offers: plans.map((p) => ({ '@type': 'Offer', name: 'CHAMO ' + p.name, price: p.price.toFixed(2), priceCurrency: 'EUR', description: p.period + ' of access, ' + p.credits + ', one payment (excl. VAT)', url: ORIGIN + '/pricing' })) },
+      offers: plans.map((p) => ({ '@type': 'Offer', name: 'CAMO ' + p.name, price: p.price.toFixed(2), priceCurrency: 'EUR', description: p.period + ' of access, ' + p.credits + ', one payment (excl. VAT)', url: ORIGIN + '/pricing' })) },
     publisher: { '@id': ORIGIN + '/#organization' },
   },
 
   // Existing (single-page-app) routes that generated pages may link to.
   sitePages: {
-    '/': { name: 'CHAMO home', description: 'The AI advertising platform: research, create, launch and automate ads.' },
+    '/': { name: 'CAMO home', description: 'The AI advertising platform: research, create, launch and automate ads.' },
     '/pricing': { name: 'Pricing', description: 'Five plans from 14 days to a year: the same product, paid once, no automatic renewal.' },
     '/faq': { name: 'FAQ', description: 'Answers about credits, plans and connecting ad accounts.' },
-    '/blog': { name: 'Blog', description: 'Product updates and the story behind CHAMO.' },
+    '/blog': { name: 'Blog', description: 'Product updates and the story behind CAMO.' },
     '/autopilot': { name: 'Automations', description: 'Schedules and rules that switch campaigns on or off, pause, resume or adjust budgets within limits you set.' },
     '/create': { name: 'Create', description: 'Turn a brief into platform-ready image or video ad creative and campaign structure.' },
     '/launch': { name: 'Launch', description: 'Review each draft’s readiness and publish when you choose.' },
     '/research': { name: 'Research', description: 'Investigate a market, competitors and audiences, with sources.' },
     '/campaigns': { name: 'Campaigns', description: 'Follow live performance by platform, campaign and date range.' },
-    '/solutions': { name: 'Solutions', description: 'Five reasons to use CHAMO, each with its own page.' },
+    '/solutions': { name: 'Solutions', description: 'Five reasons to use CAMO, each with its own page.' },
     '/product': { name: 'Supported platforms', description: 'Google Ads, Meta Ads, TikTok Ads and Pinterest Ads in one workspace.' },
-    '/product/google-ads': { name: 'CHAMO for Google Ads', description: 'Search, Performance Max and Demand Gen campaigns, created and launched from CHAMO.' },
-    '/product/meta-ads': { name: 'CHAMO for Meta Ads', description: 'Facebook and Instagram campaigns, created and launched through Meta’s API.' },
-    '/product/tiktok-ads': { name: 'CHAMO for TikTok Ads', description: 'Vertical video ads prepared in CHAMO and created on TikTok paused, ready for review.' },
-    '/product/pinterest-ads': { name: 'CHAMO for Pinterest Ads', description: 'Pins, campaigns and country targeting prepared in CHAMO and created on Pinterest paused.' },
-    '/product/snapchat-ads': { name: 'CHAMO for Snapchat Ads', description: 'Full-screen image and video Snap Ads prepared in CHAMO and created on Snapchat paused, with campaign reporting.' },
+    '/product/google-ads': { name: 'CAMO for Google Ads', description: 'Search, Performance Max and Demand Gen campaigns, created and launched from CAMO.' },
+    '/product/meta-ads': { name: 'CAMO for Meta Ads', description: 'Facebook and Instagram campaigns, created and launched through Meta’s API.' },
+    '/product/tiktok-ads': { name: 'CAMO for TikTok Ads', description: 'Vertical video ads prepared in CAMO and created on TikTok paused, ready for review.' },
+    '/product/pinterest-ads': { name: 'CAMO for Pinterest Ads', description: 'Pins, campaigns and country targeting prepared in CAMO and created on Pinterest paused.' },
+    '/product/snapchat-ads': { name: 'CAMO for Snapchat Ads', description: 'Full-screen image and video Snap Ads prepared in CAMO and created on Snapchat paused, with campaign reporting.' },
     '/business': { name: 'Control Center', description: 'Your dashboard, marketing plan and business context in one place.' },
   },
 };

@@ -1,13 +1,13 @@
 {
-  "name": "CHAMO",
-  "short_name": "CHAMO",
+  "name": "CAMO",
+  "short_name": "CAMO",
   "description": "AI advertising platform for small businesses.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#FCFBFE",
   "theme_color": "#7041C8",
   "icons": [
-    { "src": "/assets/chamo/chamo-icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/chamo/chamo-icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/assets/camo/camo-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/camo/camo-icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

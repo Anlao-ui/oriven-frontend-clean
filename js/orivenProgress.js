@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — generation progress (window.OrivenProgress)
+   CAMO — generation progress (window.OrivenProgress)
 
    One progress pattern for Create (image and video campaigns), the video
    creative cards and Research:

@@ -20,7 +20,7 @@ const PLAY = '<svg class="ik-film-ic ik-film-ic--play" viewBox="0 0 16 16" fill=
 
 const shot = (t, i) => `        <div class="ik-shot${i === 0 ? ' is-active' : ''}" id="shot-${t.key}" role="tabpanel" aria-labelledby="ik-shot-tab-${t.key}">
           <div class="ik-shot__media">
-            <video class="ik-film" muted loop playsinline preload="${i === 0 ? 'metadata' : 'none'}" poster="${B}${t.key}.jpg" width="1920" height="1080" aria-label="${esc('Screen recording of ' + t.name + ' in the CHAMO app (sample workspace): ' + t.pages.join(', '))}"><source src="${B}${t.key}.mp4" type="video/mp4"></video>
+            <video class="ik-film" muted loop playsinline preload="${i === 0 ? 'metadata' : 'none'}" poster="${B}${t.key}.jpg" width="1920" height="1080" aria-label="${esc('Screen recording of ' + t.name + ' in the CAMO app (sample workspace): ' + t.pages.join(', '))}"><source src="${B}${t.key}.mp4" type="video/mp4"></video>
           </div>
         </div>`;
 

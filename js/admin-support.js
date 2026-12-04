@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO Priority Support inbox (/admin/support/). Signed-in session from
+   CAMO Priority Support inbox (/admin/support/). Signed-in session from
    Supabase (js/supabase.js); the server decides who is an admin
    (ADMIN_USER_IDS) and is the only security boundary — this page renders.
    Replies are stored in the customer's thread and the customer is emailed
@@ -48,12 +48,12 @@
       view = '<h2 style="margin:0;font-size:18px">' + esc(th.email || th.userId) + '</h2><p class="sp-note" style="margin:4px 0 0">Plan: ' + esc(th.plan || 'unknown') +
         (th.plan !== 'professional' ? ' — this account is no longer on Professional; it can’t read new replies in the app.' : '') + '</p>' +
         '<div class="sp-thread" id="spThread">' + th.messages.map(function (m) {
-          return '<div class="sp-msg ' + (m.sender === 'admin' ? 'admin' : '') + '">' + esc(m.body) + '<small>' + (m.sender === 'admin' ? 'CHAMO team' : 'Customer') + ' · ' + esc(when(m.created_at)) + '</small></div>';
+          return '<div class="sp-msg ' + (m.sender === 'admin' ? 'admin' : '') + '">' + esc(m.body) + '<small>' + (m.sender === 'admin' ? 'CAMO team' : 'Customer') + ' · ' + esc(when(m.created_at)) + '</small></div>';
         }).join('') + '</div>' +
         '<form class="sp-reply" id="spForm"><label for="spBody" class="sp-note">Reply (the customer reads it in Settings → Subscription → Priority Support)</label>' +
         '<textarea id="spBody" maxlength="4000" required></textarea><button type="submit"' + (state.sending ? ' disabled' : '') + '>' + (state.sending ? 'Sending…' : 'Send reply') + '</button></form>';
     }
-    root.innerHTML = '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/chamo/chamo-symbol.png" alt="">CHAMO <small>Priority Support</small></a>' +
+    root.innerHTML = '<div class="ad-top"><a class="ad-brand" href="/admin/"><img src="/assets/camo/camo-symbol.png" alt="">CAMO <small>Priority Support</small></a>' +
       '<a class="ad-btn" href="/admin/">Analytics</a></div>' +
       '<div class="sp-grid"><div class="sp-list" aria-label="Conversations">' + list + '</div><div class="ad-card">' + view + '</div></div>';
     root.querySelectorAll('.sp-item').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-uid')); }); });
@@ -65,7 +65,7 @@
   async function loadThreads() {
     var r = await api('/api/support/admin/threads');
     if (r.status === 401) return gate('Sign in first', 'Sign in with the owner account, then come back to this page.', { href: '/login', label: 'Sign in' }), false;
-    if (r.status === 403) return gate('Not authorized', 'This page is only for the CHAMO team.', { href: '/app', label: 'Back to CHAMO' }), false;
+    if (r.status === 403) return gate('Not authorized', 'This page is only for the CAMO team.', { href: '/app', label: 'Back to CAMO' }), false;
     if (r.status !== 200 || !r.body) return gate('Could not load conversations', (r.body && r.body.error) || 'Try again.'), false;
     state.threads = r.body.threads || [];
     return true;

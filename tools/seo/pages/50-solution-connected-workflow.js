@@ -10,7 +10,7 @@ module.exports = {
   path: '/solutions/connected-workflow',
   kind: 'commercial',
   lastmod: '2026-10-29',
-  title: 'All-in-One Advertising Workflow for Small Teams | CHAMO',
+  title: 'All-in-One Advertising Workflow for Small Teams | CAMO',
   ogTitle: 'One connected marketing workflow',
   description: 'An all-in-one advertising workflow: research, plan, create, launch, follow and automate ads in six connected sections, not a separate tool for every step.',
   breadcrumbs: [{ name: 'Solutions', path: '/solutions' }],
@@ -18,7 +18,7 @@ module.exports = {
   teaser: 'Six sections that build on each other instead of a tool for every step.',
   eyebrow: 'Solution 01 · Connected workflow',
   h1: 'One advertising workflow instead of a tool for every step',
-  lede: 'Research in one tab, a plan in a document, ads in another tool and results in a fourth: every step starts from scratch. CHAMO keeps the whole advertising workflow in six sections that share the same business context.',
+  lede: 'Research in one tab, a plan in a document, ads in another tool and results in a fourth: every step starts from scratch. CAMO keeps the whole advertising workflow in six sections that share the same business context.',
   secondary: { href: '/product', label: 'See the six sections' },
   heroNote: 'Every plan includes all six sections; plans differ only in period, price and credits.',
   body: `
@@ -28,7 +28,7 @@ module.exports = {
 </div></section>
 
 <section class="sp-section" aria-labelledby="how-h"><div class="sp-wrap">
-  <h2 id="how-h">How CHAMO connects the steps</h2>
+  <h2 id="how-h">How CAMO connects the steps</h2>
   ${path(['Control Center', 'Research', 'Create', 'Launch', 'Campaigns', 'Automations'])}
   <div class="sp-grid">
     <div class="sp-card"><span class="sp-tag">01 · Start</span><h3><a href="/business">Control Center</a></h3><p>The Dashboard shows what is running, what needs you and what to do next. The Marketing Plan holds what you will advertise, when and with what budget. Your business profile and brand live here too.</p></div>
@@ -65,7 +65,7 @@ module.exports = {
 </div></section>`,
   faq: [
     ['Do I have to use all six sections?', '<p>No. Each section works on its own, and every plan includes all six, so you use what you need.</p>'],
-    ['Does CHAMO run my whole workflow automatically?', '<p>No. The sections share context, but you take each step yourself. Campaigns are created paused, and Automations only act on schedules and rules you switch on.</p>'],
+    ['Does CAMO run my whole workflow automatically?', '<p>No. The sections share context, but you take each step yourself. Campaigns are created paused, and Automations only act on schedules and rules you switch on.</p>'],
     ['Which ad platforms are connected?', '<p>Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads, each through its official API over OAuth.</p>'],
   ],
   related: ['/solutions/research-before-creation', '/solutions/plan-to-content', '/solutions/advertising-campaigns', '/solutions/structured-automation', '/product', '/business'],

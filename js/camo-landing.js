@@ -1,4 +1,4 @@
-/* CHAMO homepage refinement: hero entrance bookkeeping, the assistant info
+/* CAMO homepage refinement: hero entrance bookkeeping, the assistant info
  * popover, verified reviews and the pricing timeline. Works with js/landing.js
  * (which owns reveals, the assistant carousel and the product films). */
 (function () {
@@ -48,7 +48,7 @@
 
   // ── Reviews: only verified, consented, approved entries; max three; plain text
   var box = $('[data-chx-reviews]'), list = $('[data-chx-reviews-list]');
-  var all = Array.isArray(window.CHAMO_REVIEWS) ? window.CHAMO_REVIEWS : [];
+  var all = Array.isArray(window.CAMO_REVIEWS) ? window.CAMO_REVIEWS : [];
   var ok = all.filter(function (r) {
     return r && r.verified === true && r.consent === true && r.status === 'approved' && typeof r.text === 'string' && r.text.trim() && /^\d{4}-\d{2}-\d{2}$/.test(r.date || '');
   }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
@@ -73,7 +73,7 @@
   // ── Replaying section animations ──────────────────────────────────
   // One observer for every [data-chx-anim] section: .chx-in when a fifth of it is on screen,
   // removed once it is completely off screen, so its animation plays again on the next visit.
-  // CSS (css/chamo-landing.css) keys every section animation on .chx-in; with reduced motion the
+  // CSS (css/camo-landing.css) keys every section animation on .chx-in; with reduced motion the
   // class is set once and the sections simply show their final state.
   var index = function (sel, prop) { $$(sel).forEach(function (el, i) { el.style.setProperty(prop, i); }); };
   index('.chx-steps .ik-4steps > li', '--ni');

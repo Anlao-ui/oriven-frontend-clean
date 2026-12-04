@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-// CHAMO — Campaign Overview metric definitions ("Customize Metrics")
+// CAMO — Campaign Overview metric definitions ("Customize Metrics")
 //
 // SINGLE SOURCE OF TRUTH for every metric Campaign Overview can show,
 // mirroring plans.js's role for plan data. Load this before app.html's

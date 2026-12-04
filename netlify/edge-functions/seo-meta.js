@@ -6,13 +6,13 @@
 // Netlify serves the unmodified page (onError: 'bypass').
 export const ROUTES = {
   "/login": {
-    "title": "Log In to Your Ad Workspace | CHAMO",
-    "desc": "Log in to your CHAMO account to manage your advertising campaigns.",
+    "title": "Log In to Your Ad Workspace | CAMO",
+    "desc": "Log in to your CAMO account to manage your advertising campaigns.",
     "noindex": true
   },
   "/signup": {
-    "title": "Create Your Account | CHAMO",
-    "desc": "Create your CHAMO account to start creating, launching and managing advertising campaigns.",
+    "title": "Create Your Account | CAMO",
+    "desc": "Create your CAMO account to start creating, launching and managing advertising campaigns.",
     "noindex": true
   }
 };

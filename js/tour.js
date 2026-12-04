@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
-   Discover CHAMO — the first-run product tour.
+   Discover CAMO — the first-run product tour.
 
-   Welcome card over the real app → "Explore CHAMO" → the card becomes
+   Welcome card over the real app → "Explore CAMO" → the card becomes
    a compact dock and the tour walks the six real pages through the real
    router (_orvNav), lighting one piece of the O per page (js/orivenRing.js,
    the landing page's six-part mark) → completion card with the whole O.
@@ -12,7 +12,7 @@
 
    Who sees it and what is saved is onboarding.js's job (server-side state,
    GET/POST /api/onboarding/*). This file only reports back:
-     orvOnboardingTourDone()    — "Start using CHAMO" (→ plan step, then saved)
+     orvOnboardingTourDone()    — "Start using CAMO" (→ plan step, then saved)
      orvOnboardingTourSkipped() — "Skip tour" (saved as skipped)
    Progress (the step) is kept on this device so a refresh resumes where the
    tour was; it is cleared when the tour ends either way.
@@ -51,7 +51,7 @@
       focus: ['#auRoot'] }
   ];
   var WELCOME = {
-    eyebrow: 'Welcome to CHAMO',
+    eyebrow: 'Welcome to CAMO',
     title: 'Your advertising journey starts here.',
     text: 'Discover how research, creativity and campaign management come together in one connected workflow.'
   };
@@ -234,8 +234,8 @@
     T.eyebrow.innerHTML = eyebrowHtml; T.title.textContent = title; T.desc.textContent = text;
   }
   function setButtons(mode, step) {
-    T.next.innerHTML = mode === 'welcome' ? 'Explore CHAMO <span class="ot-arrow" aria-hidden="true">→</span>'
-      : mode === 'done' ? 'Start using CHAMO <span class="ot-arrow" aria-hidden="true">→</span>'
+    T.next.innerHTML = mode === 'welcome' ? 'Explore CAMO <span class="ot-arrow" aria-hidden="true">→</span>'
+      : mode === 'done' ? 'Start using CAMO <span class="ot-arrow" aria-hidden="true">→</span>'
       : step === STEPS.length - 1 ? 'Finish Tour <span class="ot-arrow" aria-hidden="true">→</span>'
       : 'Next Step <span class="ot-arrow" aria-hidden="true">→</span>';
     T.next.setAttribute('aria-label', mode === 'dock' && step < STEPS.length - 1 ? 'Next step: ' + STEPS[step + 1].name : T.next.textContent.replace('→', '').trim());

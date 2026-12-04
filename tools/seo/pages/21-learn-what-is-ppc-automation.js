@@ -8,7 +8,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 8,
-  title: 'What Is PPC Automation? Rule-Based vs AI | CHAMO',
+  title: 'What Is PPC Automation? Rule-Based vs AI | CAMO',
   ogTitle: 'What is PPC automation? Rule-based vs AI, explained',
   description: 'PPC automation applies routine changes to pay-per-click campaigns. The types, how rule-based and AI automation differ, and the risks to manage.',
   crumb: 'What is PPC automation?',
@@ -58,9 +58,9 @@ module.exports = {
 </ul>
 <div class="sp-callout"><p>Automation should save you time without taking away your ability to explain what happened in your account.</p></div>
 
-<h2>PPC automation in CHAMO</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The CHAMO Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in CHAMO: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
-<p>CHAMO’s Automations are rule-based by design, with no AI deciding what happens. You write rules on metrics such as ROAS, CPA, CPC, CTR, conversions and spend, or schedule campaigns to switch on and off at set times; actions can pause or resume a campaign, change its daily budget within limits, notify you, or request approval first. Rules wait for enough data, budget changes are capped, and there’s an activity log of what happened. AI is used where it’s strongest: turning a brief into a full campaign and creative in Create. Read more about <a href="/ppc-automation-software/">CHAMO’s PPC automation</a>.</p>`,
+<h2>PPC automation in CAMO</h2>
+<figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The CAMO Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in CAMO: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
+<p>CAMO’s Automations are rule-based by design, with no AI deciding what happens. You write rules on metrics such as ROAS, CPA, CPC, CTR, conversions and spend, or schedule campaigns to switch on and off at set times; actions can pause or resume a campaign, change its daily budget within limits, notify you, or request approval first. Rules wait for enough data, budget changes are capped, and there’s an activity log of what happened. AI is used where it’s strongest: turning a brief into a full campaign and creative in Create. Read more about <a href="/ppc-automation-software/">CAMO’s PPC automation</a>.</p>`,
   faq: [
     ['Is PPC automation worth it for small businesses?', '<p>Usually yes, starting with alerts and a few simple rules. The time saved is large relative to the risk, as long as conversion tracking works and changes are capped.</p>'],
     ['Will automation replace a PPC manager?', '<p>It replaces repetitive checks, not judgment. Someone still has to set goals, choose thresholds, review creative and decide what the business can afford.</p>'],

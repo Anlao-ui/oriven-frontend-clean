@@ -1,7 +1,7 @@
 // Guide — intent: "pinterest ads for small business", "how to start
 // pinterest ads", "is pinterest advertising worth it". Pinterest facts
 // checked against Pinterest Business help on 2026-10-15 (sources below).
-// CHAMO behaviour described as implemented in services/campaignSpec.js
+// CAMO behaviour described as implemented in services/campaignSpec.js
 // (country targeting, Pinterest Tag required for Sales/Leads, paused).
 module.exports = {
   path: '/learn/pinterest-ads-for-small-business/',
@@ -9,7 +9,7 @@ module.exports = {
   datePublished: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 9,
-  title: 'Pinterest Ads for Small Business: First Campaign | CHAMO',
+  title: 'Pinterest Ads for Small Business: First Campaign | CAMO',
   ogTitle: 'Pinterest ads for small business: a practical first campaign',
   description: 'When Pinterest ads make sense for a small business, what to set up first, which objective to choose, creative specs, budgets and measurement.',
   crumb: 'Pinterest ads for small business',
@@ -78,15 +78,15 @@ module.exports = {
   <li><strong>Keep a simple log</strong> of which images and titles you ran and what happened. That record is worth more than any single campaign.</li>
 </ul>
 
-<h2>Running a Pinterest campaign with CHAMO</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CHAMO Create screen with Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads to choose from, campaign goals, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>The Create screen in CHAMO. Pinterest Ads is one of the five platforms you can choose for a campaign.</figcaption></figure>
-<p>In <a href="/create">Create</a>, choose Pinterest Ads and describe what you’re selling. CHAMO drafts the Pin title, description and alt text, generates a vertical image (or uses one you attach), and prepares the campaign structure. Before anything is published, <a href="/launch">Launch</a> checks what Pinterest will need:</p>
+<h2>Running a Pinterest campaign with CAMO</h2>
+<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CAMO Create screen with Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads to choose from, campaign goals, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>The Create screen in CAMO. Pinterest Ads is one of the five platforms you can choose for a campaign.</figcaption></figure>
+<p>In <a href="/create">Create</a>, choose Pinterest Ads and describe what you’re selling. CAMO drafts the Pin title, description and alt text, generates a vertical image (or uses one you attach), and prepares the campaign structure. Before anything is published, <a href="/launch">Launch</a> checks what Pinterest will need:</p>
 <ul>
-  <li>The country to target. It comes from your business profile or your choice; CHAMO never assumes one.</li>
+  <li>The country to target. It comes from your business profile or your choice; CAMO never assumes one.</li>
   <li>Your daily budget, which you always set yourself.</li>
-  <li>For sales and leads campaigns, a Pinterest tag on your ad account. Without one, CHAMO won’t publish a conversion campaign it can’t measure.</li>
+  <li>For sales and leads campaigns, a Pinterest tag on your ad account. Without one, CAMO won’t publish a conversion campaign it can’t measure.</li>
 </ul>
-<p>The campaign is created on Pinterest paused, so you can review it in Pinterest Ads Manager and switch it on when you’re ready. See <a href="/product/pinterest-ads">CHAMO for Pinterest Ads</a>.</p>
+<p>The campaign is created on Pinterest paused, so you can review it in Pinterest Ads Manager and switch it on when you’re ready. See <a href="/product/pinterest-ads">CAMO for Pinterest Ads</a>.</p>
 `,
   faq: [
     ['Is Pinterest advertising worth it for a small business?', '<p>It can be if your product is visual and people plan the purchase: home, fashion, food, beauty, events and gifts. It is usually weaker for urgent needs or complex B2B products, where search ads tend to work better.</p>'],

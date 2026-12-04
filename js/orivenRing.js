@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO O — the six-part workflow mark, for the authenticated app.
+   CAMO O — the six-part workflow mark, for the authenticated app.
 
    Same geometry as the landing page's O (index.html: hero, "Six parts.
    One workflow." and closing marks — tests/tour.test.js checks the paths

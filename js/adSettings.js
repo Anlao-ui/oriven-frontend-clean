@@ -1,14 +1,14 @@
 /* ════════════════════════════════════════════════════════════════
    Advertising Settings (#page-ad-settings) — the advertising
    configuration centre: per platform and per ad account, the tracking
-   and measurement infrastructure CHAMO can genuinely manage.
+   and measurement infrastructure CAMO can genuinely manage.
 
    One platform at a time (switcher at the top), always with the ad
    account it applies to. What each control does is decided by the
    backend capability registry (oriven-backend services/
    platformCapabilities.js) and its real endpoints (/api/setup/*):
 
-     Native in CHAMO   Meta Pixel (create/reuse, health), Meta
+     Native in CAMO   Meta Pixel (create/reuse, health), Meta
                           Conversions API test (with Meta's own test
                           code), Google conversion action (create/reuse,
                           status) and its real tag snippet, Pinterest
@@ -56,14 +56,14 @@
     snapCapi: { url: 'https://developers.snap.com/marketing-api/Conversions-API/Introduction', label: 'Snap Conversions API documentation' },
   };
   // Where each piece of configuration happens, per platform (from the capability registry).
-  var WHERE = { native: 'In CHAMO', partial: 'In CHAMO + your website', guided: 'Guided — on the platform', none: 'Not available in CHAMO yet' };
+  var WHERE = { native: 'In CAMO', partial: 'In CAMO + your website', guided: 'Guided — on the platform', none: 'Not available in CAMO yet' };
   function whereLabel(p, w) { return T(WHERE[w]) + ((w === 'native' || w === 'partial') && !REAL_ACCOUNT_VERIFIED[p] ? ' · ' + T('not yet verified with a real account') : ''); }
   var MATRIX = {
-    meta: [['Meta Pixel', 'native', 'Create or reuse the pixel on your ad account; CHAMO reads whether it has received events.'], ['Pixel on your website', 'guided', 'Installing the base code is done on your website (or tag manager).'], ['Conversions API', 'native', 'Send a test event with Meta’s own test code; nothing counts as a real event.'], ['Standard & custom events', 'guided', 'Configured in Meta Events Manager.'], ['Domain verification', 'guided', 'Done in Meta’s business settings.'], ['Attribution settings', 'guided', 'Set per ad set in Meta Ads Manager.']],
-    google: [['Conversion action', 'native', 'Create or reuse a conversion action on your Google Ads account and read its status.'], ['Google tag code', 'partial', 'CHAMO shows the real tag code Google generates; installing it is done on your website.'], ['Enhanced conversions', 'guided', 'Turned on in Google Ads (Goals → Conversions).'], ['Attribution & counting', 'guided', 'Set per conversion action in Google Ads.']],
-    tiktok: [['TikTok Pixel', 'guided', 'Created in TikTok Events Manager — TikTok’s API doesn’t offer pixel creation to CHAMO.'], ['Link pixel to ad account', 'native', 'Link an existing pixel (by its code) to your ad account.'], ['Events API', 'native', 'Send one test event to your pixel.'], ['Attribution settings', 'guided', 'Set in TikTok Ads Manager.']],
-    pinterest: [['Pinterest Tag', 'native', 'Create or reuse the Tag on your ad account; CHAMO reads its status.'], ['Tag on your website', 'guided', 'Installing the base code is done on your website.'], ['Conversions API', 'native', 'Validate a test event with Pinterest’s test mode; it isn’t recorded.'], ['Attribution settings', 'guided', 'Set in Pinterest Ads Manager.']],
-    snapchat: [['Snap Pixel', 'guided', 'Created and installed via Snapchat Ads Manager.'], ['Conversions API', 'none', 'Snap offers a Conversions API with a validation mode; CHAMO doesn’t send to it yet.'], ['Attribution settings', 'guided', 'Set in Snapchat Ads Manager.']],
+    meta: [['Meta Pixel', 'native', 'Create or reuse the pixel on your ad account; CAMO reads whether it has received events.'], ['Pixel on your website', 'guided', 'Installing the base code is done on your website (or tag manager).'], ['Conversions API', 'native', 'Send a test event with Meta’s own test code; nothing counts as a real event.'], ['Standard & custom events', 'guided', 'Configured in Meta Events Manager.'], ['Domain verification', 'guided', 'Done in Meta’s business settings.'], ['Attribution settings', 'guided', 'Set per ad set in Meta Ads Manager.']],
+    google: [['Conversion action', 'native', 'Create or reuse a conversion action on your Google Ads account and read its status.'], ['Google tag code', 'partial', 'CAMO shows the real tag code Google generates; installing it is done on your website.'], ['Enhanced conversions', 'guided', 'Turned on in Google Ads (Goals → Conversions).'], ['Attribution & counting', 'guided', 'Set per conversion action in Google Ads.']],
+    tiktok: [['TikTok Pixel', 'guided', 'Created in TikTok Events Manager — TikTok’s API doesn’t offer pixel creation to CAMO.'], ['Link pixel to ad account', 'native', 'Link an existing pixel (by its code) to your ad account.'], ['Events API', 'native', 'Send one test event to your pixel.'], ['Attribution settings', 'guided', 'Set in TikTok Ads Manager.']],
+    pinterest: [['Pinterest Tag', 'native', 'Create or reuse the Tag on your ad account; CAMO reads its status.'], ['Tag on your website', 'guided', 'Installing the base code is done on your website.'], ['Conversions API', 'native', 'Validate a test event with Pinterest’s test mode; it isn’t recorded.'], ['Attribution settings', 'guided', 'Set in Pinterest Ads Manager.']],
+    snapchat: [['Snap Pixel', 'guided', 'Created and installed via Snapchat Ads Manager.'], ['Conversions API', 'none', 'Snap offers a Conversions API with a validation mode; CAMO doesn’t send to it yet.'], ['Attribution settings', 'guided', 'Set in Snapchat Ads Manager.']],
   };
 
   // Copy is English here and translated through js/workspaceI18n.js (keyed by the English text).
@@ -79,7 +79,7 @@
   function unverified(p) {
     if (REAL_ACCOUNT_VERIFIED[p]) return '';
     return '<p class="aset-unverified" data-aset-unverified="' + p + '"><span class="aset-unverified__tag">' + esc(T('Not yet verified with a real ad account')) + '</span> ' +
-      esc(T('These actions use {p}’s official API, but CHAMO has only tested them against simulated responses so far. Check the result in {p} itself.', { p: NAME[p] })) + '</p>';
+      esc(T('These actions use {p}’s official API, but CAMO has only tested them against simulated responses so far. Check the result in {p} itself.', { p: NAME[p] })) + '</p>';
   }
 
   var S = fresh(null);
@@ -149,12 +149,12 @@
       var cx = S.conn[x], dot = !cx || cx.loading ? 'is-unknown' : cx.connected ? 'is-on' : cx.expired ? 'is-warn' : 'is-off';
       return '<button type="button" role="tab" class="aset-plat' + (x === p ? ' is-on' : '') + '" aria-selected="' + (x === p) + '" data-aset-plat="' + x + '"><i class="aset-dot ' + dot + '" aria-hidden="true"></i>' + esc(NAME[x]) + '</button>';
     }).join('') + '</div>';
-    var head = K.head(T('Settings'), T('Advertising Settings'), T('Tracking, conversions and measurement for each advertising platform — set up in CHAMO where the platform allows it, and guided step by step where it doesn’t.'),
+    var head = K.head(T('Settings'), T('Advertising Settings'), T('Tracking, conversions and measurement for each advertising platform — set up in CAMO where the platform allows it, and guided step by step where it doesn’t.'),
       '<div class="aset-headact"><button type="button" class="rx-btn rx-btn-ghost" data-aset-general>' + esc(T('Account, billing & notifications')) + '</button></div>');
     if (EMBED) {
       // Inside Settings the platforms are picked in the Settings navigation: a compact heading instead of the page title and tabs.
       root.innerHTML = '<div class="aset aset--embed"><div class="aset-emb-h"><span class="aset-lbl">' + esc(T('Advertising Settings')) + '</span><h3 class="aset-emb-t">' + esc(NAME[p]) + '</h3>' +
-        '<p class="aset-emb-d">' + esc(T('Tracking, conversions and measurement for each advertising platform — set up in CHAMO where the platform allows it, and guided step by step where it doesn’t.')) + '</p></div>' +
+        '<p class="aset-emb-d">' + esc(T('Tracking, conversions and measurement for each advertising platform — set up in CAMO where the platform allows it, and guided step by step where it doesn’t.')) + '</p></div>' +
         contextBar(p, c) + body(p, c) + '</div>';
       return;
     }
@@ -170,7 +170,7 @@
     if (c.loading) return '<section class="rx-card"><p class="aset-muted">' + esc(T('Checking your {p} connection…', { p: NAME[p] })) + '</p></section>';
     var parts = [];
     if (!c.connected) parts.push('<section class="rx-card aset-empty"><h2 class="aset-h">' + esc(T(c.expired ? '{p} needs to be reconnected' : '{p} isn’t connected', { p: NAME[p] })) + '</h2><p class="aset-sub">' + esc(T('Connect {p} and choose an ad account to manage its tracking here.', { p: NAME[p] }) + (c.expired ? ' ' + T('The connection expired; reconnecting keeps your settings.') : '')) + '</p><button type="button" class="rx-btn rx-btn-primary" data-aset-platforms>' + esc(c.expired ? T('Reconnect') : T('Connect {p}', { p: NAME[p] })) + '</button></section>');
-    else if (!c.account) parts.push('<section class="rx-card aset-empty"><h2 class="aset-h">' + esc(T('Choose an ad account')) + '</h2><p class="aset-sub">' + esc(T('Tracking is set up per ad account. Choose which {p} ad account CHAMO works with.', { p: NAME[p] })) + '</p><button type="button" class="rx-btn rx-btn-primary" data-aset-platforms>' + esc(T('Choose ad account')) + '</button></section>');
+    else if (!c.account) parts.push('<section class="rx-card aset-empty"><h2 class="aset-h">' + esc(T('Choose an ad account')) + '</h2><p class="aset-sub">' + esc(T('Tracking is set up per ad account. Choose which {p} ad account CAMO works with.', { p: NAME[p] })) + '</p><button type="button" class="rx-btn rx-btn-primary" data-aset-platforms>' + esc(T('Choose ad account')) + '</button></section>');
     else parts = parts.concat(SECTIONS[p]());
     parts.push(matrixHtml(p));
     return '<div class="aset-grid">' + parts.join('') + '</div>';
@@ -210,11 +210,11 @@
       var id = v.pixel && v.pixel.id ? '<div class="aset-kv"><span>' + esc(T('Pixel ID')) + '</span><code>' + esc(v.pixel.id) + '</code><button type="button" class="aset-link" data-aset-copy="' + esc(v.pixel.id) + '">' + esc(T('Copy')) + '</button></div>' + (v.pixel.name ? '<div class="aset-kv"><span>' + esc(T('Name')) + '</span><b>' + esc(v.pixel.name) + '</b></div>' : '') : '';
       var create = !d.loading && !d.err && !v.exists ? busyBtn('metaPixel', 'Create Meta Pixel', 'data-aset-ask="metaPixel"', true) : '';
       var steps = v.exists && !v.installed ? '<ol class="aset-steps"><li>' + esc(T('Open Meta Events Manager and choose this pixel.')) + '</li><li>' + esc(T('Install the base code on every page of your website — directly, through Google Tag Manager or your shop platform’s Meta integration.')) + '</li><li>' + esc(T('Come back and press Refresh: the status changes once Meta reports an event.')) + '</li></ol>' : '';
-      var capi = v.exists ? card('asetMetaCapi', 'Conversions API (server-side events)', T('Sends events from a server instead of the browser. CHAMO can send a <b>test</b> event to your pixel with Meta’s own test code, so it shows up only under Test events and never in your results.'),
+      var capi = v.exists ? card('asetMetaCapi', 'Conversions API (server-side events)', T('Sends events from a server instead of the browser. CAMO can send a <b>test</b> event to your pixel with Meta’s own test code, so it shows up only under Test events and never in your results.'),
         unverified('meta') + '<label class="aset-field"><span class="aset-lbl">' + esc(T('Test event code')) + '</span><input class="aset-in" data-aset-in="metaTestCode" placeholder="' + esc(T('e.g. {x}', { x: 'TEST12345' })) + '" value="' + esc(S.metaTestCode) + '" autocomplete="off"><span class="aset-hint">' + esc(T('Find it in Meta Events Manager → your pixel → Test events.')) + '</span></label>' +
         '<div class="aset-acts">' + busyBtn('metaCapi', 'Send test event', 'data-aset-metacapi' + (S.metaTestCode.trim() ? '' : ' disabled')) + '</div>' + msg('metaCapi')) : '';
       return [card('asetMetaPixel', 'Meta Pixel', esc(T('The pixel records what visitors do on your website, so Meta can measure and optimise your ads.')),
-        unverified('meta') + '<div class="aset-row">' + st + (d.loading ? '' : ' <button type="button" class="aset-link" data-aset-refresh>' + esc(T('Refresh')) + '</button>') + '</div>' + id + create + confirmBox('metaPixel', { title: T('Create a Meta Pixel?'), does: T('CHAMO asks Meta to create a pixel named “CHAMO Pixel” on this ad account. If one exists already, it is reused — never duplicated.'), after: T('You install the pixel on your website. Until Meta reports an event, its status stays “installation not verified”.'), go: T('Create pixel') }) + msg('metaPixel') + steps +
+        unverified('meta') + '<div class="aset-row">' + st + (d.loading ? '' : ' <button type="button" class="aset-link" data-aset-refresh>' + esc(T('Refresh')) + '</button>') + '</div>' + id + create + confirmBox('metaPixel', { title: T('Create a Meta Pixel?'), does: T('CAMO asks Meta to create a pixel named “CAMO Pixel” on this ad account. If one exists already, it is reused — never duplicated.'), after: T('You install the pixel on your website. Until Meta reports an event, its status stays “installation not verified”.'), go: T('Create pixel') }) + msg('metaPixel') + steps +
         '<div class="aset-links">' + link('meta') + '</div>'), capi, diagnostics('meta')].filter(Boolean);
     },
     google: function () {
@@ -225,7 +225,7 @@
       var tagHtml = '';
       if (v.exists) {
         var t = tag && tag.v;
-        tagHtml = card('asetGoogleTag', 'Google tag code', esc(T('The real code Google generates for this conversion action. It works once it’s installed on your website; CHAMO can’t install it for you or see whether it is installed.')),
+        tagHtml = card('asetGoogleTag', 'Google tag code', esc(T('The real code Google generates for this conversion action. It works once it’s installed on your website; CAMO can’t install it for you or see whether it is installed.')),
           unverified('google') + (t && t.snippets && t.snippets.length ? t.snippets.slice(0, 2).map(function (sn) { return (sn.globalSiteTag ? '<p class="aset-lbl">' + esc(T('Google tag ({x})', { x: sn.pageFormat || sn.type || 'page' })) + '</p><pre class="aset-code">' + esc(sn.globalSiteTag) + '</pre>' : '') + (sn.eventSnippet ? '<p class="aset-lbl">' + esc(T('Event snippet')) + '</p><pre class="aset-code">' + esc(sn.eventSnippet) + '</pre>' : ''); }).join('') + status('warn', esc(T('Tag code available — installation not verified')))
             : tag && tag.err ? status('warn', esc(tag.err)) : tag && tag.loading ? '<span class="aset-muted">' + esc(T('Reading the tag code from Google…')) + '</span>' : t && !t.exists ? status('off', esc(T('Google returned no tag code for this action'))) : '') +
           '<div class="aset-acts">' + (tag && tag.v ? '' : busyBtn('googleTag', 'Show tag code', 'data-aset-googletag')) + '</div>');
@@ -233,15 +233,15 @@
       var create = !d.loading && !d.err && !v.exists ? busyBtn('googleConv', 'Create conversion action', 'data-aset-ask="googleConv"', true) : '';
       return [card('asetGoogleConv', 'Conversion tracking', esc(T('A conversion action tells Google Ads which result counts — for example a purchase.')),
         unverified('google') + '<label class="aset-field"><span class="aset-lbl">' + esc(T('Conversion action name')) + '</span><span class="aset-pair"><input class="aset-in" data-aset-in="googleName" value="' + esc(S.googleName) + '" maxlength="100"><button type="button" class="rx-btn rx-btn-ghost" data-aset-refresh>' + esc(T('Check')) + '</button></span></label>' +
-        '<div class="aset-row">' + st + '</div>' + create + confirmBox('googleConv', { title: T('Create the conversion action “{name}”?', { name: S.googleName }), does: T('CHAMO asks Google Ads to create a conversion action with this name. If one with the same name exists, it is reused. Existing goals and primary actions are not changed.'), after: T('Install its tag code on your website; Google starts counting once the tag fires.'), go: T('Create conversion action') }) + msg('googleConv') +
+        '<div class="aset-row">' + st + '</div>' + create + confirmBox('googleConv', { title: T('Create the conversion action “{name}”?', { name: S.googleName }), does: T('CAMO asks Google Ads to create a conversion action with this name. If one with the same name exists, it is reused. Existing goals and primary actions are not changed.'), after: T('Install its tag code on your website; Google starts counting once the tag fires.'), go: T('Create conversion action') }) + msg('googleConv') +
         '<div class="aset-links">' + link('google') + '</div>'), tagHtml, diagnostics('google')].filter(Boolean);
     },
     tiktok: function () {
-      return [card('asetTtPixel', 'TikTok Pixel', esc(T('TikTok doesn’t let CHAMO create pixels. Create one in TikTok Events Manager (Tools → Events Manager → Connect Data Source → Web), then paste its pixel code here to link it to your ad account and test it.')),
+      return [card('asetTtPixel', 'TikTok Pixel', esc(T('TikTok doesn’t let CAMO create pixels. Create one in TikTok Events Manager (Tools → Events Manager → Connect Data Source → Web), then paste its pixel code here to link it to your ad account and test it.')),
         '<div class="aset-links">' + link('tiktok') + '</div>' + unverified('tiktok') +
         '<label class="aset-field"><span class="aset-lbl">' + esc(T('Pixel code')) + '</span><input class="aset-in" data-aset-in="tiktokCode" placeholder="' + esc(T('e.g. {x}', { x: 'C1ABCDEF2GHIJK3LMNOP' })) + '" value="' + esc(S.tiktokCode) + '" autocomplete="off"></label>' +
         '<div class="aset-acts">' + busyBtn('ttLink', 'Link to my ad account', 'data-aset-ttlink' + (S.tiktokCode.trim() ? '' : ' disabled')) + busyBtn('ttTest', 'Send test event', 'data-aset-ask="ttTest"' + (S.tiktokCode.trim() ? '' : ' disabled')) + '</div>' +
-        confirmBox('ttTest', { title: T('Send a test event to this pixel?'), does: T('CHAMO sends one ViewContent event to pixel {code} through TikTok’s Events API. TikTok doesn’t offer CHAMO a separate test mode, so it is a real event.', { code: S.tiktokCode.trim() }), after: T('Check TikTok Events Manager to see that it arrived.'), go: T('Send event') }) +
+        confirmBox('ttTest', { title: T('Send a test event to this pixel?'), does: T('CAMO sends one ViewContent event to pixel {code} through TikTok’s Events API. TikTok doesn’t offer CAMO a separate test mode, so it is a real event.', { code: S.tiktokCode.trim() }), after: T('Check TikTok Events Manager to see that it arrived.'), go: T('Send event') }) +
         msg('ttLink') + msg('ttTest')), diagnostics('tiktok')];
     },
     pinterest: function () {
@@ -252,24 +252,24 @@
         status('warn', esc(T('ID available — installation not verified'))) + (v.status ? ' <span class="aset-muted">' + esc(T('Pinterest status: {s}', { s: v.status })) + '</span>' : '');
       var id = v.tag && v.tag.id ? '<div class="aset-kv"><span>' + esc(T('Tag ID')) + '</span><code>' + esc(v.tag.id) + '</code><button type="button" class="aset-link" data-aset-copy="' + esc(v.tag.id) + '">' + esc(T('Copy')) + '</button></div>' : '';
       var create = !d.loading && !d.err && !v.exists ? busyBtn('pinTag', 'Create Pinterest Tag', 'data-aset-ask="pinTag"', true) : '';
-      var capi = v.exists ? card('asetPinCapi', 'Conversions API (server-side events)', esc(T('CHAMO validates a test event with Pinterest’s own test mode — Pinterest checks it but doesn’t record it.')),
+      var capi = v.exists ? card('asetPinCapi', 'Conversions API (server-side events)', esc(T('CAMO validates a test event with Pinterest’s own test mode — Pinterest checks it but doesn’t record it.')),
         unverified('pinterest') + '<div class="aset-acts">' + busyBtn('pinCapi', 'Validate a test event', 'data-aset-pincapi') + '</div>' + msg('pinCapi')) : '';
       return [card('asetPinTag', 'Pinterest Tag', esc(T('The Tag records what visitors do on your website, so Pinterest can measure your ads.')),
         unverified('pinterest') + '<div class="aset-row">' + st + (d.loading ? '' : ' <button type="button" class="aset-link" data-aset-refresh>' + esc(T('Refresh')) + '</button>') + '</div>' + id + create +
-        confirmBox('pinTag', { title: T('Create a Pinterest Tag?'), does: T('CHAMO asks Pinterest to create a Tag on this ad account. If one exists, it is reused. Enhanced match stays off.'), after: T('Install the Tag on your website (Pinterest: Business → Conversions). Until Pinterest reports an event, it stays “installation not verified”.'), go: T('Create Tag') }) + msg('pinTag') +
+        confirmBox('pinTag', { title: T('Create a Pinterest Tag?'), does: T('CAMO asks Pinterest to create a Tag on this ad account. If one exists, it is reused. Enhanced match stays off.'), after: T('Install the Tag on your website (Pinterest: Business → Conversions). Until Pinterest reports an event, it stays “installation not verified”.'), go: T('Create Tag') }) + msg('pinTag') +
         '<div class="aset-links">' + link('pinterest') + '</div>'), capi, diagnostics('pinterest')].filter(Boolean);
     },
     snapchat: function () {
-      return [card('asetSnapPixel', 'Snap Pixel', esc(T('CHAMO can’t create or read Snap Pixels yet: Snapchat’s documentation doesn’t offer this to CHAMO. Create and install the pixel in Snapchat Ads Manager — the official guide walks you through it.')),
+      return [card('asetSnapPixel', 'Snap Pixel', esc(T('CAMO can’t create or read Snap Pixels yet: Snapchat’s documentation doesn’t offer this to CAMO. Create and install the pixel in Snapchat Ads Manager — the official guide walks you through it.')),
         '<div class="aset-links">' + link('snapchat') + '</div>'),
-        card('asetSnapCapi', 'Conversions API', esc(T('Snap’s Conversions API (with a validation mode) exists, but CHAMO doesn’t send events to it yet.')), '<div class="aset-links">' + link('snapCapi') + '</div>')];
+        card('asetSnapCapi', 'Conversions API', esc(T('Snap’s Conversions API (with a validation mode) exists, but CAMO doesn’t send events to it yet.')), '<div class="aset-links">' + link('snapCapi') + '</div>')];
     },
   };
   function matrixHtml(p) {
     return '<section class="rx-card aset-card aset-matrix" aria-labelledby="asetMx"><h2 class="aset-h" id="asetMx">' + esc(T('What you can configure for {p}', { p: NAME[p] })) + '</h2>' +
       '<div class="aset-tablewrap"><table><thead><tr><th scope="col">' + esc(T('Setting')) + '</th><th scope="col">' + esc(T('Where')) + '</th><th scope="col">' + esc(T('What it means')) + '</th></tr></thead><tbody>' +
       MATRIX[p].map(function (r) { return '<tr><th scope="row">' + esc(T(r[0])) + '</th><td><span class="aset-where aset-where--' + r[1] + '">' + esc(whereLabel(p, r[1])) + '</span></td><td>' + esc(T(r[2])) + '</td></tr>'; }).join('') +
-      '</tbody></table></div><p class="aset-muted">' + esc(T('Platforms differ in what they let other tools do; this list follows what each platform’s official API offers CHAMO today.')) + '</p></section>';
+      '</tbody></table></div><p class="aset-muted">' + esc(T('Platforms differ in what they let other tools do; this list follows what each platform’s official API offers CAMO today.')) + '</p></section>';
   }
 
   // ── Actions ────────────────────────────────────────────────────
@@ -294,16 +294,16 @@
     if (b.hasAttribute('data-aset-cancel')) { S.confirm = null; render(); return; }
     if (b.hasAttribute('data-aset-go')) {
       var k = a('data-aset-go');
-      if (k === 'metaPixel') run(k, 'Creating…', api('/api/setup/meta/tracking', 'POST', { name: 'CHAMO Pixel' }), function (d) {
-        S.msg[k] = { kind: 'ok', text: T(d.created ? 'Meta created pixel {id}. Install it on your website next.' : 'This ad account already has pixel {id} — CHAMO is using that one.', { id: d.pixel && d.pixel.id }) };
+      if (k === 'metaPixel') run(k, 'Creating…', api('/api/setup/meta/tracking', 'POST', { name: 'CAMO Pixel' }), function (d) {
+        S.msg[k] = { kind: 'ok', text: T(d.created ? 'Meta created pixel {id}. Install it on your website next.' : 'This ad account already has pixel {id} — CAMO is using that one.', { id: d.pixel && d.pixel.id }) };
         S.data.meta.pixel = { loading: false, v: Object.assign({ pixel: d.pixel }, d.health || { exists: true }) };
       });
       if (k === 'googleConv') run(k, 'Creating…', api('/api/setup/google/conversions', 'POST', { name: S.googleName }), function (d) {
-        S.msg[k] = { kind: 'ok', text: T(d.created ? 'Google Ads created the conversion action “{name}”.' : 'A conversion action named “{name}” already exists — CHAMO is using it.', { name: S.googleName }) };
+        S.msg[k] = { kind: 'ok', text: T(d.created ? 'Google Ads created the conversion action “{name}”.' : 'A conversion action named “{name}” already exists — CAMO is using it.', { name: S.googleName }) };
         get('google', 'conversion', '/api/setup/google/conversions/' + encodeURIComponent(S.googleName) + '/status');
       });
       if (k === 'pinTag') run(k, 'Creating…', api('/api/setup/pinterest/tag', 'POST', {}), function (d) {
-        S.msg[k] = { kind: 'ok', text: T(d.created ? 'Pinterest created Tag {id}. Install it on your website next.' : 'This ad account already has Tag {id} — CHAMO is using that one.', { id: d.tag && d.tag.id }) };
+        S.msg[k] = { kind: 'ok', text: T(d.created ? 'Pinterest created Tag {id}. Install it on your website next.' : 'This ad account already has Tag {id} — CAMO is using that one.', { id: d.tag && d.tag.id }) };
         get('pinterest', 'tag', '/api/setup/pinterest/tag/health');
       });
       if (k === 'ttTest') run(k, 'Sending…', api('/api/setup/tiktok/test-event', 'POST', { pixelCode: S.tiktokCode.trim(), event: 'ViewContent' }), function (d) {

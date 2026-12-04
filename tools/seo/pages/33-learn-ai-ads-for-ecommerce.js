@@ -1,5 +1,5 @@
 // Article — intent: "AI ads for ecommerce" / "AI product ads"
-// (informational, e-commerce owners). States plainly that CHAMO doesn't
+// (informational, e-commerce owners). States plainly that CAMO doesn't
 // run Shopping or catalog ads (no Merchant Center / catalog connection).
 module.exports = {
   path: '/learn/ai-ads-for-ecommerce/',
@@ -8,7 +8,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 9,
-  title: 'AI Ads for E-commerce: Better Product Ads | CHAMO',
+  title: 'AI Ads for E-commerce: Better Product Ads | CAMO',
   ogTitle: 'How AI helps e-commerce brands create better ads',
   description: 'How online stores can use AI for better product ads: imagery and video, copy that sells, catalog and Shopping campaigns, and what to keep human.',
   crumb: 'AI ads for e-commerce',
@@ -63,10 +63,10 @@ module.exports = {
 <h2>Measuring whether it works</h2>
 <p>Judge AI-made ads the same way as any other: cost per purchase, return on ad spend and new customers, measured over enough time to be meaningful. Use your store’s own order data as the reference, because each ad platform reports conversions with its own attribution rules. When you advertise on more than one platform, compare each with its own history; our guide to <a href="/learn/how-to-manage-multiple-ad-platforms/">managing multiple ad platforms</a> explains why.</p>
 
-<h2>How CHAMO fits an online store</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CHAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CHAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
-<p>CHAMO focuses on the creative campaign side. In <a href="/create">Create</a>, you can attach product photos and describe the product and offer; CHAMO uses your store’s profile from Control Center to build a campaign with copy and image or video creative for Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads, which you publish to your own account through <a href="/launch">Launch</a>. <a href="/research">Research</a> helps you look at your market and competitors first.</p>
-<p>To be clear about what it doesn’t do: CHAMO doesn’t manage product feeds and doesn’t create Google Shopping or Meta catalog campaigns, which need Merchant Center and Commerce Manager. Many stores use both: feed-based campaigns for the catalog, and CHAMO for creative campaigns around specific products and promotions.</p>`,
+<h2>How CAMO fits an online store</h2>
+<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
+<p>CAMO focuses on the creative campaign side. In <a href="/create">Create</a>, you can attach product photos and describe the product and offer; CAMO uses your store’s profile from Control Center to build a campaign with copy and image or video creative for Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads, which you publish to your own account through <a href="/launch">Launch</a>. <a href="/research">Research</a> helps you look at your market and competitors first.</p>
+<p>To be clear about what it doesn’t do: CAMO doesn’t manage product feeds and doesn’t create Google Shopping or Meta catalog campaigns, which need Merchant Center and Commerce Manager. Many stores use both: feed-based campaigns for the catalog, and CAMO for creative campaigns around specific products and promotions.</p>`,
   faq: [
     ['Can AI create product photos for ads?', '<p>AI can place your real product in new scenes, extend images to other formats and create variations. Start from real product photos and check that the product looks exactly as it does in reality.</p>'],
     ['Do I still need Google Shopping if I use AI ads?', '<p>For most stores with more than a handful of products, yes. Shopping and feed-based Performance Max campaigns show your catalog automatically and complement creative campaigns built around specific products or offers.</p>'],

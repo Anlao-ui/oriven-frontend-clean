@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — Control Center advertising blocks
+   CAMO — Control Center advertising blocks
 
    Control Center (step 01, the start page) shows the greeting, status line
    and Needs you list (orivenWorkspace.js) plus the blocks this file fills
@@ -41,7 +41,7 @@
   function plats() { return VIEW.platform === 'all' ? OPS.PLATFORMS : [VIEW.platform]; }
   function noConnections(snap) { return !snap || !snap.connected.length; }
   function connectEmpty(what) {
-    return UI.empty('Connect an ad account to ' + what, 'CHAMO reads your campaigns and performance directly from Meta, Google, TikTok, Pinterest and Snapchat. Nothing is shown until real data is available.',
+    return UI.empty('Connect an ad account to ' + what, 'CAMO reads your campaigns and performance directly from Meta, Google, TikTok, Pinterest and Snapchat. Nothing is shown until real data is available.',
       '<button type="button" class="op-btn op-btn-primary" onclick="bizGoTo(\'connections\')">Connect a platform</button>');
   }
   function errorsBlock(snap) {
@@ -55,7 +55,7 @@
   function token(area) { tokens[area] = (tokens[area] || 0) + 1; return tokens[area]; }
   function stale(area, t) { return tokens[area] !== t; }
   function failBlock(area) {
-    return UI.empty('Couldn’t load your advertising data', 'CHAMO couldn’t reach its servers. Check your connection and try again.',
+    return UI.empty('Couldn’t load your advertising data', 'CAMO couldn’t reach its servers. Check your connection and try again.',
       '<button type="button" class="op-btn op-btn-primary" onclick="orvWorkspace.ops.refreshAll(\'' + area + '\')">Try again</button>');
   }
   // Honest about how context reaches the assistant: the numbers are typed
@@ -131,7 +131,7 @@
   };
 
   function historyList(rows) {
-    if (!rows.length) return '<p class="op-muted op-pad">No changes yet. Pauses, resumes and budget changes made through CHAMO are listed here.</p>';
+    if (!rows.length) return '<p class="op-muted op-pad">No changes yet. Pauses, resumes and budget changes made through CAMO are listed here.</p>';
     return '<ul class="op-hist">' + rows.map(function (h) {
       var what = h.kind === 'budget' ? 'Daily budget ' + F.money(h.from, h.currency) + ' → ' + F.money(h.to, h.currency)
         : h.kind === 'pause' ? 'Paused' : h.kind === 'resume' ? 'Resumed' : h.kind === 'rec' ? (h.detail || 'Recommendation') : (h.detail || h.kind);
@@ -274,8 +274,8 @@
       : '<p class="ov-calm"><i aria-hidden="true"></i>Nothing in your ads needs a decision.</p>';
   }
   // Campaigns: three states from their real sources — running (the live
-  // platform read), drafts (CHAMO's own records) and needing attention
-  // (CHAMO records that failed or are blocked). Never one merged number.
+  // platform read), drafts (CAMO's own records) and needing attention
+  // (CAMO records that failed or are blocked). Never one merged number.
   function paintCampaignsMini(snap, ads, failed) {
     var el = document.getElementById('ovCamps'); if (!el) return;
     var drafts = draftRows();

@@ -5,7 +5,7 @@
    same one Control Center shows) and analyses of them, written by the
    Research job (type "competitor": web search + the competitors' own
    websites, quote-checked). Every finding says where it comes from
-   (Verified · Public source · AI analysis · AI suggestion) — CHAMO has
+   (Verified · Public source · AI analysis · AI suggestion) — CAMO has
    no access to anyone's private ad data and never claims to.
    window.orvCompetitors.open()
    ════════════════════════════════════════════════════════════════ */
@@ -40,11 +40,11 @@
     var el = root(); if (!el) return;
     if (S.open) { el.innerHTML = reportView(); return; }
     var c = S.comps;
-    el.innerHTML = K.head('Research', 'Competitor Analysis', 'See how your competitors position themselves and advertise, and where your ads can stand out. CHAMO reads their public websites and public sources — it has no access to anyone’s private advertising data.')
+    el.innerHTML = K.head('Research', 'Competitor Analysis', 'See how your competitors position themselves and advertise, and where your ads can stand out. CAMO reads their public websites and public sources — it has no access to anyone’s private advertising data.')
       + (S.err ? '<p class="rx-err" role="alert">' + esc(S.err) + '</p>' : '')
       + '<div class="gx-cols">'
       + '<section class="rx-card gx-card" aria-labelledby="cpaListH"><div class="gx-card__h"><h2 class="rx-h2" id="cpaListH">Your competitors</h2>' + (c ? '<span class="rx-muted">' + c.length + '</span>' : '') + '</div>'
-      + (c === null ? '<p class="rx-muted gx-loading">Loading…</p>' : c.length ? '<ul class="gx-list">' + c.map(compRow).join('') + '</ul>' : '<p class="rx-muted">No competitors yet. Add the businesses you compete with — their website lets CHAMO read what they say publicly.</p>')
+      + (c === null ? '<p class="rx-muted gx-loading">Loading…</p>' : c.length ? '<ul class="gx-list">' + c.map(compRow).join('') + '</ul>' : '<p class="rx-muted">No competitors yet. Add the businesses you compete with — their website lets CAMO read what they say publicly.</p>')
       + addForm() + '</section>'
       + '<section class="rx-card gx-card" aria-labelledby="cpaRunH"><h2 class="rx-h2" id="cpaRunH">Analyse</h2>' + runBox() + '</section>'
       + '</div>'
@@ -71,7 +71,7 @@
       return '<div class="gx-running" role="status"><span class="gx-spin" aria-hidden="true"></span><div><b>Analysing…</b><p class="rx-muted">' + esc(stageText(S.running.stage)) + ' You can leave this page; the analysis is saved when it’s ready.</p></div></div>';
     }
     var picked = (S.comps || []).filter(function (x) { return S.sel[x.id]; });
-    return '<p class="rx-muted">' + (picked.length ? 'CHAMO reads the websites of the competitors you selected (' + picked.map(function (x) { return esc(x.company); }).join(', ') + ') and public sources about them.' : 'Select up to ' + MAX_SITES + ' competitors with a website, or analyse your market’s competitors from public sources.') + '</p>'
+    return '<p class="rx-muted">' + (picked.length ? 'CAMO reads the websites of the competitors you selected (' + picked.map(function (x) { return esc(x.company); }).join(', ') + ') and public sources about them.' : 'Select up to ' + MAX_SITES + ' competitors with a website, or analyse your market’s competitors from public sources.') + '</p>'
       + '<label class="rx-lbl">What do you want to know? <span class="rx-muted">(optional)</span><input class="rx-input" id="cpaFocus" maxlength="300" placeholder="e.g. how they advertise their workshops"></label>'
       + (S.msg ? '<p class="rx-err" role="alert">' + esc(S.msg) + '</p>' : '')
       + '<div class="gx-row"><button type="button" class="rx-btn rx-btn-primary" data-cpa-run>' + (picked.length ? 'Analyse ' + picked.length + ' competitor' + (picked.length === 1 ? '' : 's') : 'Analyse my competitors') + '</button><span class="rx-cost">' + K.cost('research', 90) + ' credits</span></div>';
@@ -126,7 +126,7 @@
       + items(R.opportunities, 'Opportunities for your ads', function (x) { return x.title; }, function (x) { return [x.angle && ('Angle: ' + x.angle), x.test && ('Test: ' + x.test)].filter(Boolean).join(' · '); })
       + items(R.angles, 'Angles to try', function (x) { return x.angle; }, function (x) { return x.message; })
       + ((R.limitations || []).length ? '<section class="gx-sec"><h2 class="rx-h2">What couldn’t be established</h2><ul class="rx-bul">' + R.limitations.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></section>' : '')
-      + (src.length ? '<section class="gx-sec"><h2 class="rx-h2">Sources</h2><ul class="gx-sources">' + src.map(function (s) { return '<li><a class="rx-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title || s.domain) + '</a> <span class="rx-muted">' + esc(s.domain || '') + (s.fetched ? ' · read by CHAMO' : ' · search result') + '</span></li>'; }).join('') + '</ul></section>' : '')
+      + (src.length ? '<section class="gx-sec"><h2 class="rx-h2">Sources</h2><ul class="gx-sources">' + src.map(function (s) { return '<li><a class="rx-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title || s.domain) + '</a> <span class="rx-muted">' + esc(s.domain || '') + (s.fetched ? ' · read by CAMO' : ' · search result') + '</span></li>'; }).join('') + '</ul></section>' : '')
       + '<section class="rx-card gx-next"><h2 class="rx-h2">Use it in your ads</h2><p class="rx-muted">Turn what stands out into audiences and creatives.</p><div class="gx-row"><button type="button" class="rx-btn" data-cpa-page="audience-builder">Open Audience Builder</button><button type="button" class="rx-btn" data-cpa-page="creative-testing">Open Creative Testing</button></div></section>';
   }
 

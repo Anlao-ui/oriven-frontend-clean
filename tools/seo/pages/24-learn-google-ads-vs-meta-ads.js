@@ -7,7 +7,7 @@ module.exports = {
   dateModified: '2026-11-08',
   reviewed: '2026-11-08',
   readMinutes: 11,
-  title: 'Google Ads vs Meta Ads: Key Differences | CHAMO',
+  title: 'Google Ads vs Meta Ads: Key Differences | CAMO',
   ogTitle: 'Google Ads vs Meta Ads: key differences',
   description: 'Google Ads reaches people searching; Meta Ads reaches people by who they are and what they engage with. How they differ and when to use each.',
   crumb: 'Google Ads vs Meta Ads',
@@ -91,8 +91,8 @@ module.exports = {
 <p>The platforms often work as two halves of one funnel: Meta introduces the product, and Google captures people when they later search for it or for your brand. Running both does make measurement harder. Each platform attributes conversions with its own rules, so the same sale can appear in both reports: Google Ads uses <a href="https://support.google.com/google-ads/answer/6259715" rel="noopener">data-driven attribution</a> by default for most conversion actions, while Meta counts actions that happen <a href="https://www.facebook.com/business/help/458681590974355" rel="noopener">within a set number of days</a> after someone viewed or clicked an ad. Compare each platform’s results against its own history and your actual sales, rather than adding their conversion numbers together.</p>
 
 <h2>Running both without doubling the work</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CHAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CHAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
-<p>The work that doesn’t have to be duplicated is the thinking: your offer, audience and brand. In CHAMO you describe your business once, create a campaign for each platform in its own structure (Search, Performance Max or Demand Gen on Google; Facebook and Instagram placements on Meta), launch each when it’s ready, and follow both side by side in Campaigns. See <a href="/cross-platform-ad-management/">cross-platform ad management in CHAMO</a>.</p>`,
+<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
+<p>The work that doesn’t have to be duplicated is the thinking: your offer, audience and brand. In CAMO you describe your business once, create a campaign for each platform in its own structure (Search, Performance Max or Demand Gen on Google; Facebook and Instagram placements on Meta), launch each when it’s ready, and follow both side by side in Campaigns. See <a href="/cross-platform-ad-management/">cross-platform ad management in CAMO</a>.</p>`,
   faq: [
     ['Is Google Ads or Meta Ads cheaper?', '<p>Neither is cheaper in general. Costs depend on your industry, competition, targeting and how well your ads and landing pages convert. Compare cost per acquisition for your own business, not average click prices.</p>'],
     ['Should a small business run Google Ads and Meta Ads at the same time?', '<p>With a small budget, starting with one platform that fits your demand (search or discovery) and adding the second later is often clearer. Running both from the start works when you can fund enough spend on each to learn.</p>'],

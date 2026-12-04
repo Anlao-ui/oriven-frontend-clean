@@ -89,19 +89,19 @@ function _pwActionCopy(ctx){
     return {
       title: "You’re ready to research your market.",
       sub: noAccess
-        ? "Research is part of every CHAMO plan. Each investigation uses " + C.research + " credits. Your question is saved."
+        ? "Research is part of every CAMO plan. Each investigation uses " + C.research + " credits. Your question is saved."
         : "Each investigation uses " + C.research + " credits" + have + ". Your question is saved."
     };
   }
   if(ctx.action === "image"){
     return { title: "You’re ready to create your ad.",
       sub: noAccess
-        ? "Ad images are part of every CHAMO plan; each uses " + C.imageAd + " credits. Your campaign and brief are saved."
+        ? "Ad images are part of every CAMO plan; each uses " + C.imageAd + " credits. Your campaign and brief are saved."
         : "Rendering an ad image uses " + C.imageAd + " credits" + have + ". Your campaign and brief are saved." };
   }
   if(noAccess){
     return { title: "You’re ready to create your ad.",
-      sub: "Creating ads is part of every CHAMO plan. Choose how long you want access; nothing renews automatically. Your brief is saved." };
+      sub: "Creating ads is part of every CAMO plan. Choose how long you want access; nothing renews automatically. Your brief is saved." };
   }
   return { title: "You’re ready to create your ad.",
     sub: "Building a campaign uses " + C.campaign + " credits" + have + ". Your brief is saved." };
@@ -165,9 +165,9 @@ window.openActionPaywall = openActionPaywall;
 //   first ad; it is kept so an old saved stage still opens the plans.)
 // ════════════════════════════════════════════════════════════════
 var _PW_ONBOARDING_COPY = {
-  create:   { eyebrow: "Your first ad",   title: "Choose how long you want CHAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
-  explore:  { eyebrow: "Your workspace",  title: "Choose how long you want CHAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
-  first_ad: { eyebrow: "Your first ad",   title: "Choose how long you want CHAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." }
+  create:   { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
+  explore:  { eyebrow: "Your workspace",  title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
+  first_ad: { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." }
 };
 
 function openOnboardingPlans(goal){

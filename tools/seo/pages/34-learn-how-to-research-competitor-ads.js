@@ -1,6 +1,6 @@
 // Article — intent: "competitor ad research" / "how to see competitors'
 // ads" (informational). Uses only official, public transparency tools.
-// CHAMO Research is described exactly as built: AI analysis of the
+// CAMO Research is described exactly as built: AI analysis of the
 // market with sources, plus links to the official libraries — it does NOT
 // pull ads from them (server.js RESEARCH_SOURCE_LINKS).
 const F = require('../facts');
@@ -11,7 +11,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 8,
-  title: 'How to Research Competitor Ads for Free | CHAMO',
+  title: 'How to Research Competitor Ads for Free | CAMO',
   ogTitle: 'How to research your competitors’ ads',
   description: 'Research competitor ads with free official tools like the Meta Ad Library and Google Ads Transparency Center: what to look for, without copying.',
   crumb: 'How to research competitor ads',
@@ -65,9 +65,9 @@ module.exports = {
   <li><strong>Don’t over-index on one competitor.</strong> Look across the market.</li>
 </ul>
 
-<h2>How CHAMO Research helps</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-research-v2-800.webp" alt="The CHAMO Research screen with a research question, investigation starters and the business profile used as context" width="800" height="450" loading="lazy" decoding="async"><figcaption>Research in CHAMO: ask a question about your market; your business profile is used as context. (Screenshot from the product.)</figcaption></figure>
-<p>CHAMO’s <a href="/research">Research</a> does the first pass for you. You ask a question, for example “Who are my main competitors in the Netherlands and what do they advertise?”, and it runs targeted web searches using your industry and country, reads the most relevant pages, your own website and any competitor pages you attach. A competitor research report shows each competitor’s offering, positioning, public pricing and messaging side by side, plus differentiation opportunities to test. A finding is only marked <strong>Source-checked</strong> when the passage it quotes was found in a page it read; others are marked <strong>Cited</strong>, <strong>Analysis</strong> or <strong>Idea to test</strong>. It doesn’t pull ads from the Meta Ad Library, the Google Ads Transparency Center or TikTok’s tools, and it has no data on how competitors’ ads perform, so it links to those libraries for you to check the real ads. Reports are saved to your account, and you can send chosen findings to <a href="/create">Create</a>.</p>`,
+<h2>How CAMO Research helps</h2>
+<figure class="sp-figure"><img src="/assets/films/posters/film-research-v2-800.webp" alt="The CAMO Research screen with a research question, investigation starters and the business profile used as context" width="800" height="450" loading="lazy" decoding="async"><figcaption>Research in CAMO: ask a question about your market; your business profile is used as context. (Screenshot from the product.)</figcaption></figure>
+<p>CAMO’s <a href="/research">Research</a> does the first pass for you. You ask a question, for example “Who are my main competitors in the Netherlands and what do they advertise?”, and it runs targeted web searches using your industry and country, reads the most relevant pages, your own website and any competitor pages you attach. A competitor research report shows each competitor’s offering, positioning, public pricing and messaging side by side, plus differentiation opportunities to test. A finding is only marked <strong>Source-checked</strong> when the passage it quotes was found in a page it read; others are marked <strong>Cited</strong>, <strong>Analysis</strong> or <strong>Idea to test</strong>. It doesn’t pull ads from the Meta Ad Library, the Google Ads Transparency Center or TikTok’s tools, and it has no data on how competitors’ ads perform, so it links to those libraries for you to check the real ads. Reports are saved to your account, and you can send chosen findings to <a href="/create">Create</a>.</p>`,
   faq: [
     ['Is it legal to look at competitors’ ads?', '<p>Yes. The Meta Ad Library, Google Ads Transparency Center and TikTok’s creative tools are public tools published by the platforms themselves. Copying another brand’s creative is a different matter and can infringe their rights.</p>'],
     ['Can I see how much competitors spend on ads?', '<p>Generally not. Spending is shown mainly for ads about social issues, elections or politics in the Meta Ad Library. For other ads you can see what runs and for how long, not the budget.</p>'],

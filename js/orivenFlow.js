@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO Flow — the Create → Launch interaction layer.
+   CAMO Flow — the Create → Launch interaction layer.
 
    Everything here reads and writes the ONE campaign package that is
    stored locally, mirrored to /api/campaigns and sent to
@@ -143,7 +143,7 @@
   // Destination. Every route reads strategy.landingPageUrl first, then a
   // platform field, then pkg.websiteUrl / strategy.websiteUrl. Google
   // rejects a missing URL; Meta/TikTok/Pinterest would fall back to a
-  // placeholder domain, so CHAMO treats a missing URL as a blocker.
+  // placeholder domain, so CAMO treats a missing URL as a blocker.
   var URL_FIELD = { google: 'finalUrl', meta: 'finalUrl', tiktok: 'finalUrl', pinterest: 'destinationUrl', snapchat: 'finalUrl' };
   P.url = function (pkg, p) {
     pkg = pkg || {};
@@ -303,7 +303,7 @@
     return { sent: parts.join(' · '), note: TX('ofl_targetingNote') };
   };
 
-  // Mirrors the route's hard rejections plus CHAMO's own blockers.
+  // Mirrors the route's hard rejections plus CAMO's own blockers.
   P.issues = function (pkg, p) {
     var list = [];
     if (!P.url(pkg, p) || P.validateUrl(P.url(pkg, p))) list.push({ key: 'destination', label: TX('ofl_destUrl'), blocker: true });
@@ -402,7 +402,7 @@
         message: TX(phase === 'creative' ? 'ofl_eServiceImage' : 'ofl_eServiceCampaign'),
         detail: (b.creditsRefunded || b.refunded) ? TX('ofl_creditsReturned') : '', retry: true, edit: true };
     }
-    // An ad platform's expired / revoked connection is not a CHAMO
+    // An ad platform's expired / revoked connection is not a CAMO
     // session problem: provider routes answer it with a code (or, older
     // routes, a 401 whose message says to reconnect). Signing in again
     // wouldn't help — reconnecting the platform does.
@@ -1188,13 +1188,13 @@
   // 5e. LIFECYCLE CONFIRMATIONS — wording matches what really happens
   // ════════════════════════════════════════════════════════════════
   //   pause/resume  → real provider call (POST /api/{p}/campaign/:id/…)
-  //   remove        → CHAMO's record only; the provider campaign is untouched
-  //   archive       → CHAMO's list only; the provider campaign is untouched
-  //   disconnect    → removes CHAMO's access; provider campaigns keep running
+  //   remove        → CAMO's record only; the provider campaign is untouched
+  //   archive       → CAMO's list only; the provider campaign is untouched
+  //   disconnect    → removes CAMO's access; provider campaigns keep running
   F.confirmProviderToggle = function (o) {
     var p = o.platform, toPause = o.action === 'pause';
     var name = PLAT[p] || p;
-    // o.first: the campaign has never run (published paused by CHAMO).
+    // o.first: the campaign has never run (published paused by CAMO).
     var verb = toPause ? 'Pause' : o.first ? 'Activate' : 'Resume';
     var nm = trunc(o.name || TX('ofl_thisCampaign'), 60), prov = PROVIDER[p] || p;
     return F.confirm({

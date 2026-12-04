@@ -5,7 +5,7 @@
    The app's own dark/light surfaces stay; the agent colour is an accent:
    launcher border and mark, the popup's identity, your messages, the send
    button, focus rings and result cards. Everything here is scoped to
-   .orv-agent-on, so without an agent the existing CHAMO Chat look is kept.
+   .orv-agent-on, so without an agent the existing CAMO Chat look is kept.
    ════════════════════════════════════════════════════════════════ */
 
 /* ── Launcher: [mark] Name ─────────────────────────────────────── */

@@ -1,16 +1,16 @@
 /* ════════════════════════════════════════════════════════════════
-   /demo-app: the real CHAMO app with sample data, read-only.
+   /demo-app: the real CAMO app with sample data, read-only.
 
    Shown inside the large modal on the marketing page /demo (index.html
    #view-demo, a sandboxed iframe), and on its own at /demo-app. Loaded by
    app.html's first script, only on /demo-app, BEFORE every other script:
 
    1. Network: fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon and
-      window.open are replaced. Every CHAMO API call and every Supabase
+      window.open are replaced. Every CAMO API call and every Supabase
       call is answered here from js/demo-data.js (static sample data); every
       other request is refused, except GETs of this site's own files and of
       the static script/font CDNs the app already uses. A demo visit reaches
-      no CHAMO server, no AI provider, no ad platform and no Stripe: it
+      no CAMO server, no AI provider, no ad platform and no Stripe: it
       costs nothing per visitor.
    2. Storage: localStorage and sessionStorage are in-memory copies for this
       page, so the demo never reads or changes a real signed-in visitor's
@@ -60,7 +60,7 @@
     Object.defineProperty(window, 'sessionStorage', { configurable: true, get: function () { return SS; } });
   } catch (e) {
     // Never fall back to the real storage: without isolation there is no demo.
-    document.documentElement.innerHTML = '<body style="background:#FCFBFE;color:#171725;font:16px system-ui;padding:40px">The demo can’t run in this browser. <a style="color:#7041C8" href="/">Back to CHAMO</a></body>';
+    document.documentElement.innerHTML = '<body style="background:#FCFBFE;color:#171725;font:16px system-ui;padding:40px">The demo can’t run in this browser. <a style="color:#7041C8" href="/">Back to CAMO</a></body>';
     throw e;
   }
   if (window.localStorage !== LS) throw new Error('demo storage not isolated');
@@ -372,7 +372,7 @@
   // ── After the app has started ─────────────────────────────────────
   function settle() {
     banner();
-    document.title = 'CHAMO demo · sample data';
+    document.title = 'CAMO demo · sample data';
     // No product tour or first-run dialogs over the demo.
     if (window.orvTour) { try { window.orvTour.open = function () {}; window.orvTour.close(); } catch (_) {} }
     document.querySelectorAll('#orvConsentBanner, .orv-cc').forEach(function (e) { e.remove(); });

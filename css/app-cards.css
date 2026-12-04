@@ -127,7 +127,7 @@ body.dark-mode #orvHubTabsCampaigns { --app-card-bg: rgba(23, 23, 37, .028); --a
 #page-progress .prg-next { border: 1px solid color-mix(in srgb, var(--onv-acc, #7041C8) 30%, transparent); border-radius: 12px; }
 /* Insights: the counts line inside the title card. */
 .ins-head .ins-facts { margin: 8px 0 0; }
-/* Audience Builder: the "Prepared in CHAMO" note is a card. */
+/* Audience Builder: the "Prepared in CAMO" note is a card. */
 .gx .gx-status-note { padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--app-card-r); background: var(--surface); }
 /* Marketing Plan: the section index card sits one card-gap from the plan, not 56px away. */
 @media (min-width: 1181px) { #page-marketing-plan .mpl-doc { column-gap: 16px; grid-template-columns: minmax(0, 1fr) 230px; } }
@@ -445,7 +445,7 @@ body.dark-mode .cmx-list .camp-hub-empty-ico { color: var(--og-fresh, #7041C8); 
 #smdp-assistant .orv-ast__m { color: rgba(23, 23, 37, .78); font-size: 13px; }
 @media (max-width: 640px) { #smdp-assistant .orv-ast__list { grid-template-columns: 1fr; } }
 
-/* ── Dashboard: Complete your CHAMO setup (js/dashboardV2.js) ──
+/* ── Dashboard: Complete your CAMO setup (js/dashboardV2.js) ──
    A compact strip inside the greeting card, so the Dashboard still fits one screen. */
 #dshRoot .dsh-head { flex-wrap: wrap; }
 #dshRoot .dsh-head:has(.dsh-setup) { flex-wrap: nowrap; padding-block: 14px; }

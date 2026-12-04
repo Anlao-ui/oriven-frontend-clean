@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — Research → Insights (#page-insights)
+   CAMO — Research → Insights (#page-insights)
 
    Research is where you investigate; Insights is where you review and use
    what was learned. Everything here comes from the account's own saved

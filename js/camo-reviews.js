@@ -1,6 +1,6 @@
-/* CHAMO customer reviews — the ONLY source for reviews on the homepage.
+/* CAMO customer reviews — the ONLY source for reviews on the homepage.
  *
- * Empty on purpose: CHAMO has no verified customer reviews yet. While this
+ * Empty on purpose: CAMO has no verified customer reviews yet. While this
  * list has no approved entry, the #reviews section stays hidden.
  *
  * Add a review only when ALL of this is true:
@@ -27,4 +27,4 @@
  *   verified: true, consent: true, status: 'approved'
  * }
  */
-window.CHAMO_REVIEWS = [];
+window.CAMO_REVIEWS = [];

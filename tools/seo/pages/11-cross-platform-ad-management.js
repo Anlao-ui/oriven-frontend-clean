@@ -9,7 +9,7 @@ module.exports = {
   path: '/cross-platform-ad-management/',
   kind: 'commercial',
   lastmod: '2026-10-09',
-  title: 'Cross-Platform Ad Management Software | CHAMO',
+  title: 'Cross-Platform Ad Management Software | CAMO',
   ogTitle: 'Manage Google, Meta, TikTok, Pinterest and Snapchat ads in one workspace',
   // Keyword map 2026-11: primary "cross-platform ad management software";
   // secondary "advertising management software", "ad management software for
@@ -20,21 +20,21 @@ module.exports = {
   teaser: 'One brief, adapted per platform, launched and followed from one workspace.',
   eyebrow: 'Cross-platform advertising',
   h1: 'Manage Google, Meta, TikTok, Pinterest and Snapchat ads from one workspace',
-  lede: 'Write one brief and CHAMO adapts it to each platform’s formats and campaign structures. Launch when each draft is ready, then follow every campaign’s results side by side.',
+  lede: 'Write one brief and CAMO adapts it to each platform’s formats and campaign structures. Launch when each draft is ready, then follow every campaign’s results side by side.',
   secondary: { href: '/product', label: 'See supported platforms' },
   heroNote: 'Creating, launching and tracking campaigns are included in every plan.',
   body: `
 <section class="sp-section" aria-labelledby="problem-h"><div class="sp-wrap">
   <h2 id="problem-h">The problem with running ads on several platforms</h2>
   <p>Each ad platform has its own editor, its own campaign structure and its own reporting. Google Ads thinks in campaigns and ad groups around search intent; Meta, TikTok and Pinterest think in audiences and creative formats. Running all of them means rewriting the same offer four times, keeping naming and tracking consistent by hand, and stitching reports together in a spreadsheet.</p>
-  <p>CHAMO keeps the shared parts (your business, your brand, your plan) in one place and lets each platform keep what makes it different.</p>
+  <p>CAMO keeps the shared parts (your business, your brand, your plan) in one place and lets each platform keep what makes it different.</p>
 </div></section>
 
 <section class="sp-section" aria-labelledby="flow-h"><div class="sp-wrap">
   <h2 id="flow-h">One workflow across platforms</h2>
   <div class="sp-grid">
     <div class="sp-card"><span class="sp-tag">Control Center</span><h3>Shared business context</h3><p>Your business, brand, audiences and connected accounts live in one place and inform every campaign you create, on every platform.</p></div>
-    <div class="sp-card"><span class="sp-tag">Create</span><h3>One brief, platform-specific output</h3><p>Describe what you sell and pick a platform. CHAMO builds a campaign in that platform’s structure, with ad copy, targeting and image or video creative.</p></div>
+    <div class="sp-card"><span class="sp-tag">Create</span><h3>One brief, platform-specific output</h3><p>Describe what you sell and pick a platform. CAMO builds a campaign in that platform’s structure, with ad copy, targeting and image or video creative.</p></div>
     <div class="sp-card"><span class="sp-tag">Launch</span><h3>Readiness before you publish</h3><p>Every draft shows whether it’s ready, ready with warnings, or blocked, and why. You publish when you choose, through the platform’s official API.</p></div>
     <div class="sp-card"><span class="sp-tag">Campaigns</span><h3>Performance side by side</h3><p>Follow spend, delivery, traffic and conversion metrics by platform, campaign and date range, using the data each platform reports.</p></div>
     <div class="sp-card"><span class="sp-tag">Planning</span><h3>Consistent naming and tracking</h3><p>Naming and UTM templates keep campaign names and tracking parameters consistent, so cross-platform reporting stays readable.</p></div>
@@ -60,15 +60,15 @@ module.exports = {
   <h2 id="choose-h">What to look for in advertising management software</h2>
   <p>“Advertising management software” covers very different products. Before comparing features, check these five things, and be wary of any tool that can’t answer them plainly:</p>
   <h3>Does it act on your campaigns, or only report on them?</h3>
-  <p>Reporting tools pull data from your ad accounts into one dashboard. Management tools also create, publish or change campaigns through each platform’s API. CHAMO does both for the five platforms above: it creates and publishes campaigns, shows their results in <a href="/campaigns">one ads dashboard</a>, and can pause, resume or adjust them with <a href="/ppc-automation-software/">rules you control</a>.</p>
+  <p>Reporting tools pull data from your ad accounts into one dashboard. Management tools also create, publish or change campaigns through each platform’s API. CAMO does both for the five platforms above: it creates and publishes campaigns, shows their results in <a href="/campaigns">one ads dashboard</a>, and can pause, resume or adjust them with <a href="/ppc-automation-software/">rules you control</a>.</p>
   <h3>Which ad platforms does it cover?</h3>
-  <p>Coverage differs a lot between tools. CHAMO covers Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads. It doesn’t manage Microsoft Advertising, LinkedIn Ads or Amazon Ads; if those are central to your mix, choose a tool that does.</p>
+  <p>Coverage differs a lot between tools. CAMO covers Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads. It doesn’t manage Microsoft Advertising, LinkedIn Ads or Amazon Ads; if those are central to your mix, choose a tool that does.</p>
   <h3>Who is it built for?</h3>
-  <p>Enterprise platforms are usually sold through a sales call and priced for large budgets. Tools for small teams should let you start on your own, explain what they’ll change and show their price. CHAMO is self-serve, with <a href="/pricing">plans from ${F.fromPrice}</a> paid once, without automatic renewal.</p>
+  <p>Enterprise platforms are usually sold through a sales call and priced for large budgets. Tools for small teams should let you start on your own, explain what they’ll change and show their price. CAMO is self-serve, with <a href="/pricing">plans from ${F.fromPrice}</a> paid once, without automatic renewal.</p>
   <h3>How does it handle measurement?</h3>
-  <p>Each platform attributes conversions its own way. Be careful with a tool that adds them up into one “true” number without explaining how. CHAMO shows each platform’s own figures side by side and flags tracking that isn’t verified; it doesn’t merge attribution across platforms.</p>
+  <p>Each platform attributes conversions its own way. Be careful with a tool that adds them up into one “true” number without explaining how. CAMO shows each platform’s own figures side by side and flags tracking that isn’t verified; it doesn’t merge attribution across platforms.</p>
   <h3>How much control do you keep?</h3>
-  <p>Look for clear limits on what software may change, a record of what it did, and the option to approve changes first. In CHAMO, launching is always your decision, and automations can ask before they act.</p>
+  <p>Look for clear limits on what software may change, a record of what it did, and the option to approve changes first. In CAMO, launching is always your decision, and automations can ask before they act.</p>
   <p>If you are still deciding which platforms to run at all, our guide on <a href="/learn/how-to-manage-multiple-ad-platforms/">managing multiple ad platforms</a> covers briefs, naming, tracking and budgets.</p>
 </div></section>
 
@@ -80,10 +80,10 @@ module.exports = {
   </div>
 </div></section>`,
   faq: [
-    ['Can I manage Google Ads and Meta Ads together in CHAMO?', '<p>Yes. Connect both accounts, create campaigns for each from the same workspace, publish them through each platform’s API, and follow their results side by side in Campaigns.</p>'],
-    ['Does CHAMO combine conversions from different platforms into one number?', '<p>No. Google, Meta, TikTok, Pinterest and Snapchat each attribute conversions in their own way, so adding them up would double-count. CHAMO shows each platform’s reported results side by side instead.</p>'],
-    ['Do I need an existing ad account on each platform?', '<p>You connect your own ad accounts through each platform’s sign-in. Campaigns are published to, and billed by, those accounts. CHAMO charges only for its own plan and credits.</p>'],
-    ['Does CHAMO publish campaigns automatically?', '<p>No. Launching is always a manual step. Each draft shows its readiness, and you choose when to publish.</p>'],
+    ['Can I manage Google Ads and Meta Ads together in CAMO?', '<p>Yes. Connect both accounts, create campaigns for each from the same workspace, publish them through each platform’s API, and follow their results side by side in Campaigns.</p>'],
+    ['Does CAMO combine conversions from different platforms into one number?', '<p>No. Google, Meta, TikTok, Pinterest and Snapchat each attribute conversions in their own way, so adding them up would double-count. CAMO shows each platform’s reported results side by side instead.</p>'],
+    ['Do I need an existing ad account on each platform?', '<p>You connect your own ad accounts through each platform’s sign-in. Campaigns are published to, and billed by, those accounts. CAMO charges only for its own plan and credits.</p>'],
+    ['Does CAMO publish campaigns automatically?', '<p>No. Launching is always a manual step. Each draft shows its readiness, and you choose when to publish.</p>'],
     ['Is cross-platform management included in every plan?', '<p>Yes. Every plan includes Control Center, Research, Create, Launch, Campaigns and Automations; plans differ only in period, price and credits.</p>'],
   ],
   related: ['/learn/how-to-manage-multiple-ad-platforms/', '/campaigns', '/ppc-automation-software/', '/learn/smartly-io-alternatives/', '/product/google-ads', '/pricing'],

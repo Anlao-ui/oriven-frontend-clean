@@ -13,7 +13,7 @@ var ORIVEN_DEV = (
   location.hostname === "localhost" ||
   location.hostname === "127.0.0.1"
 );
-if (ORIVEN_DEV) console.log("[CHAMO] Dev mode active — subscription and usage limits bypassed");
+if (ORIVEN_DEV) console.log("[CAMO] Dev mode active — subscription and usage limits bypassed");
 
 // ── Backend base URL ──────────────────────────────────────────
 // Single definition — every API fetch across all scripts uses this.
@@ -119,7 +119,7 @@ async function apiFetch(path, options) {
     resp = await fetch(url, options);
   } catch (netErr) {
     console.error("[API] ✗ Network error on", url, ":", netErr.message);
-    throw new Error("Could not reach CHAMO services. Please check your connection and try again.");
+    throw new Error("Could not reach CAMO services. Please check your connection and try again.");
   }
 
   console.log("[API] ←", resp.status, url, "| ok:", resp.ok);

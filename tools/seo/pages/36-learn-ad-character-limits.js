@@ -39,7 +39,7 @@ module.exports = {
   datePublished: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 6,
-  title: 'Ad Character Limits for Every Ad Platform | CHAMO',
+  title: 'Ad Character Limits for Every Ad Platform | CAMO',
   ogTitle: 'Ad character limits for Google, Meta, TikTok and Pinterest',
   description: 'Character limits for Google Ads, Meta, TikTok and Pinterest ads, checked against each platform’s documentation, with a free counter for your copy.',
   crumb: 'Ad character limits',
@@ -89,7 +89,7 @@ module.exports = {
 <tr><td>Caption</td><td>Shown in up to 4 lines</td><td>TikTok’s spec page states no hard character limit. Non-Spark captions can’t include links, “@” or hashtags.</td></tr>
 <tr><td>Video</td><td>9:16 recommended, at least 540 × 960 px</td><td>Up to 500 MB for non-Spark ads.</td></tr>
 </tbody></table></div>
-<p>Keep TikTok captions to one short sentence: the video does the work, and four lines go fast on a small screen. CHAMO caps TikTok ad text at 100 characters for the same reason.</p>
+<p>Keep TikTok captions to one short sentence: the video does the work, and four lines go fast on a small screen. CAMO caps TikTok ad text at 100 characters for the same reason.</p>
 
 <h2>Pinterest</h2>
 <div class="sp-table-wrap"><table class="sp-table"><thead><tr><th>Field (standard image ad)</th><th>Limit</th><th>Notes</th></tr></thead><tbody>
@@ -107,7 +107,7 @@ module.exports = {
   <li><strong>Keep a longer version</strong> for placements that show more, rather than writing to the shortest limit everywhere.</li>
 </ul>
 
-<h2>How CHAMO handles limits</h2>
+<h2>How CAMO handles limits</h2>
 <p>When <a href="/create">Create</a> drafts a campaign, it writes copy for the platform you chose, and the ad editor shows a live counter on each field so you can see when text runs over. Google Ads headlines and descriptions are checked against the 30 and 90 character limits before <a href="/launch">Launch</a> will publish them. Nothing is published until you review it, and campaigns are created paused.</p>
 `,
   faq: [

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO landing page: "Ink & Signal".
+   CAMO landing page: "Ink & Signal".
    Loaded from inside #view-landing (index.html / home.html), so the other
    public pages never download it. Everything is scoped under .ik; the only
    rules outside it restyle the shared header and the landing scroll
@@ -34,11 +34,11 @@
   --text-3: #6B6B7D;       /* metadata (AA) */
   --silver: #343440;
   /* Brand */
-  --volt: #7041C8;          /* CHAMO purple (css/chamo-tokens.css) */
+  --volt: #7041C8;          /* CAMO purple (css/camo-tokens.css) */
   --on-volt: #FCFBFE;
   --volt-glow: rgba(112, 65, 200, .14);
   --ok: #269B62;
-  --green: #269B62;          /* CHAMO green: secondary brand colour */
+  --green: #269B62;          /* CAMO green: secondary brand colour */
   --green-soft: #E7F4EC;
   --volt-soft: #E9E1F7;
   /* Assistants: identity accents, shown only for the one in focus */
@@ -502,7 +502,7 @@ a.ik-chip:hover .ik-glyph { color: var(--ac, var(--silver)); }
 .ik-motion .ik-doc__meter span { transform: scaleX(0); transition: transform 1s var(--ease-out) .2s; }
 .ik-motion .ik-doc.is-in .ik-doc__meter span { transform: none; }
 
-/* ── 6. Inside CHAMO ──────────────────────────────────────────── */
+/* ── 6. Inside CAMO ──────────────────────────────────────────── */
 .ik-inside__stage { position: relative; isolation: isolate; padding: clamp(12px, 2.4vw, 36px); }
 .ik-inside__stage::before {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 24px;
@@ -921,7 +921,7 @@ a.ik-chip:hover .ik-glyph { color: var(--ac, var(--silver)); }
 .ik-caps h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
 .ik-caps p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.55; }
 
-/* ── Why CHAMO: a compact comparison ── */
+/* ── Why CAMO: a compact comparison ── */
 .ik-why__t { border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
 .ik-why__r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .ik-why__r + .ik-why__r { border-top: 1px solid var(--line); }
@@ -967,7 +967,7 @@ a.ik-chip:hover .ik-glyph { color: var(--ac, var(--silver)); }
   .ik-why__r > span + span { border-left: 0; border-top: 1px dashed var(--line); }
   .ik-why__r--h { display: none; }
   .ik-why__r > span:first-child::before { content: "Usually: "; color: var(--text-3); }
-  .ik-why__r > span + span::before { content: "With CHAMO: "; color: var(--volt); }
+  .ik-why__r > span + span::before { content: "With CAMO: "; color: var(--volt); }
   .ik-price__cards { grid-template-columns: 1fr 1fr; }
   .ik-price__foot { flex-direction: column; align-items: flex-start; }
 }
@@ -981,7 +981,7 @@ a.ik-chip:hover .ik-glyph { color: var(--ac, var(--silver)); }
 /* ── Hero: from advertising chaos (top left) to clarity (bottom right) ──
    A full-viewport split along the diagonal from the top-right to the
    bottom-left corner. Chaos: illustrative fragments of separate ad tools
-   (no figures). Clarity: the real Dashboard, calm, in CHAMO's dark and
+   (no figures). Clarity: the real Dashboard, calm, in CAMO's dark and
    Volt. The copy sits on a soft scrim so it reads on both sides. */
 .ik-hero.ik-hero--split {
   --split-chaos: #F2F2FA; --split-calm: #FCFBFE;

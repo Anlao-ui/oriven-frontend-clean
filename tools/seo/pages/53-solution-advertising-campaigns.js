@@ -13,7 +13,7 @@ module.exports = {
   path: '/solutions/advertising-campaigns',
   kind: 'commercial',
   lastmod: '2026-10-29',
-  title: 'Create, Launch and Follow Ad Campaigns | CHAMO Solutions',
+  title: 'Create, Launch and Follow Ad Campaigns | CAMO Solutions',
   ogTitle: 'Advertising and campaign workflows',
   description: 'Create image and video ads, check them against what each platform needs, publish them paused, and follow every campaign in one place.',
   breadcrumbs: [{ name: 'Solutions', path: '/solutions' }],
@@ -21,7 +21,7 @@ module.exports = {
   teaser: 'Create, check and publish ads, then follow every campaign.',
   eyebrow: 'Solution 04 · Ads and campaigns',
   h1: 'From a finished ad to a campaign you can follow',
-  lede: 'Making an ad is half the job. It still has to meet each platform’s requirements, get published to the right account, and be followed once it runs. CHAMO splits that into two clear steps: Launch gets ads out, Campaigns follows what is running.',
+  lede: 'Making an ad is half the job. It still has to meet each platform’s requirements, get published to the right account, and be followed once it runs. CAMO splits that into two clear steps: Launch gets ads out, Campaigns follows what is running.',
   secondary: { href: '/launch', label: 'Explore Launch' },
   heroNote: 'Create, Launch and Campaigns are included in every plan. An image ad costs ' + F.costs.imageAd + ' credits, a video ad ' + F.costs.videoAd + '.',
   body: `
@@ -31,7 +31,7 @@ module.exports = {
 </div></section>
 
 <section class="sp-section" aria-labelledby="how-h"><div class="sp-wrap">
-  <h2 id="how-h">How CHAMO handles it</h2>
+  <h2 id="how-h">How CAMO handles it</h2>
   ${path(['Create', 'Launch · Ad Studio', 'Campaigns'])}
   <div class="sp-grid">
     <div class="sp-card"><span class="sp-tag">Create</span><h3>Ads made for the platform</h3><p>Image and video ads for Google, Meta, TikTok, Pinterest and Snapchat. Options a platform doesn’t support are shown disabled, with the reason, before anything is generated.</p></div>
@@ -66,7 +66,7 @@ module.exports = {
 
 <section class="sp-section" aria-labelledby="scope-h"><div class="sp-wrap">
   <h2 id="scope-h">What it doesn’t do</h2>
-  <p>CHAMO doesn’t switch campaigns on for you, and publishing needs a connected ad account. Some platform-side steps, like a platform’s own account verification, still happen on that platform. Campaigns shows the figures each platform reports; it doesn’t edit every platform-level setting, and bidding and delivery stay with each platform.</p>
+  <p>CAMO doesn’t switch campaigns on for you, and publishing needs a connected ad account. Some platform-side steps, like a platform’s own account verification, still happen on that platform. Campaigns shows the figures each platform reports; it doesn’t edit every platform-level setting, and bidding and delivery stay with each platform.</p>
 </div></section>`,
   faq: [
     ['Are campaigns started automatically after publishing?', '<p>No. Campaigns published from Launch are created paused. You switch them on when you’re ready.</p>'],

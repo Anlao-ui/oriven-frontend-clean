@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — one map from page keys to the app's navigation.
+   CAMO — one map from page keys to the app's navigation.
 
    The server names pages by neutral keys (oriven-backend
    services/pageKeys.js): the Marketing Plan's task buttons, Progress and the

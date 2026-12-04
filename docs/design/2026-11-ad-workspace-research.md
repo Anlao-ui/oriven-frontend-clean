@@ -1,4 +1,4 @@
-# CHAMO (formerly OrivenAI) as an ad workspace — design research and restructuring proposal
+# CAMO (formerly OrivenAI) as an ad workspace — design research and restructuring proposal
 
 Date: 2026-11-10. Worktree: `C:\files\oriven-frontend-ws` (branch `workspace/ad-workspace`, based on GitHub `main` ec72620). Nothing committed.
 

@@ -82,7 +82,7 @@ const server = app.listen(PORT, async () => {
     let p = await page();
     await p.goto(BASE + '/index.html', { waitUntil: 'load' }); await p.evaluate(() => lpNavigate('/signup')); await p.waitForTimeout(500);
     const fillPub = async (o) => { for (const [id, val] of Object.entries(o)) await p.fill('#' + id, val); await p.click('#auSubmitSignup'); await p.waitForTimeout(600); return { msg: await p.textContent('#auErrorSignup'), marked: await p.evaluate(() => [...document.querySelectorAll('.au-err')].map((e) => e.id)) }; };
-    // CHAMO final pass: sign-up asks Name, Email, Password (in that order); the name is sent as firstName.
+    // CAMO final pass: sign-up asks Name, Email, Password (in that order); the name is sent as firstName.
     check('the public sign-up form asks Name, Email, Password in that order (no last name, no repeat-password field)', await p.evaluate(() => { const ids = [...document.querySelectorAll('#view-signup .au-input')].map((e) => e.id); return ids.join() === 'auNameSignup,auEmailSignup,auPassSignup' && !document.getElementById('auLastNameSignup') && !document.getElementById('auPassConfirmSignup'); }));
     let r = await fillPub({ auNameSignup: '', auEmailSignup: 'jane@example.com', auPassSignup: 'secret123' });
     check('no name → "Enter your first name.", Name field marked, no request', r.msg === 'Enter your first name.' && r.marked.includes('auNameSignup') && M.bodies.length === 0, r);

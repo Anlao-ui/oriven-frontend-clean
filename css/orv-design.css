@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   CHAMO design system — charcoal workspace, green used with intent
+   CAMO design system — charcoal workspace, green used with intent
    (2026-11-26, second pass). Loaded last. The app is dark-only.
 
    Surfaces are neutral; green is the brand accent, not a surface.
@@ -10,7 +10,7 @@
      --orv-card-soft   a block inside a card
      --orv-line(-2)    hairline borders
    Accents (small areas only):
-     --orv-green       the CHAMO green: primary buttons, selection, brand marks
+     --orv-green       the CAMO green: primary buttons, selection, brand marks
      --orv-green-ui    a calmer green for positive values, lines and status dots
      --orv-amber       warnings and Needs Attention
      --orv-red         real errors and failures

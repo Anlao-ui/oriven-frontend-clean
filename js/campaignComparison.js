@@ -27,7 +27,7 @@
   var CHART_METRICS = ['spend', 'impressions', 'clicks', 'ctr', 'conversions', 'cpc', 'cpa', 'roas'];
   var MAX_CAMPAIGNS = 3;
   // A metric is compared only for platforms that report it (js/metrics.js ORIVEN_METRICS[id].platforms):
-  // e.g. Snapchat Ads doesn't send conversions to CHAMO, so it shows "Not reported", never a 0.
+  // e.g. Snapchat Ads doesn't send conversions to CAMO, so it shows "Not reported", never a 0.
   function reports(p, k) { var id = k === 'returnPerEuro' ? 'roas' : k, m = (window.ORIVEN_METRICS || {})[id]; return !m || !m.platforms || m.platforms.indexOf(p) !== -1; }
   function convCols(cols) { return cols.filter(function (c) { return reports(c.platform, 'conversions'); }); }
   var S = fresh();
@@ -170,7 +170,7 @@
     var live = S.mode === 'platforms' ? convCols(all) : all, left = all.filter(function (c) { return live.indexOf(c) === -1; });
     var spend = live.reduce(function (s, c) { return s + c.tot.spend; }, 0), conv = live.reduce(function (s, c) { return s + (reports(c.platform, 'conversions') ? c.tot.conversions : 0); }, 0);
     var lines = [];
-    if (left.length) lines.push(left.map(function (c) { return c.name; }).join(' and ') + (left.length > 1 ? ' don’t' : ' doesn’t') + ' report conversions to CHAMO, so ' + (left.length > 1 ? 'they’re' : 'it’s') + ' left out of the conversion comparison.');
+    if (left.length) lines.push(left.map(function (c) { return c.name; }).join(' and ') + (left.length > 1 ? ' don’t' : ' doesn’t') + ' report conversions to CAMO, so ' + (left.length > 1 ? 'they’re' : 'it’s') + ' left out of the conversion comparison.');
     if (!live.length) lines.push('None of these platforms report conversions, so spend can’t be weighed against results.');
     else if (live.length < 2 && all.length < 2) lines.push('Only ' + live[0].name + ' has figures in this period, so there is nothing to compare it with yet.');
     else if (spend > 0 && conv > 0) {

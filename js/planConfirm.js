@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — confirm the chosen plan before Stripe Checkout
+   CAMO — confirm the chosen plan before Stripe Checkout
 
    Every way to buy (the onboarding plans step, the in-app plan picker,
    Settings) goes through selectPlan() in js/auth.js, which opens this

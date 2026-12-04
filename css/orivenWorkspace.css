@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO Workspace — product layer styles (orivenWorkspace.js).
+   CAMO Workspace — product layer styles (orivenWorkspace.js).
 
    Principle: quiet when nothing is happening, responsive when the user
    acts. The app reads as black / off-white / lime; secondary colours
@@ -127,7 +127,7 @@ body.dark-mode {
 @keyframes owPageIn { from { opacity: 0; transform: scale(.994); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .page.active { animation: none; } }
 
-/* ══ HOME — the CHAMO dashboard ═════════════════════════════════ */
+/* ══ HOME — the CAMO dashboard ═════════════════════════════════ */
 /* Proportioned to the canvas: a wider working width and height-aware
    vertical rhythm, so the dashboard holds the viewport with presence
    instead of floating small in it — without forcing a scroll. */

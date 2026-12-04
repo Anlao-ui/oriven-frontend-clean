@@ -624,7 +624,7 @@ function startBrandCheck(force){
   })
   .catch(function(err){
     console.error("[BrandCheck]",err);
-    _bcApiData = { error:"Could not connect to CHAMO services. Please try again." };
+    _bcApiData = { error:"Could not connect to CAMO services. Please try again." };
     _onBcBothDone();
   });
 }
@@ -814,7 +814,7 @@ function renderCampaignDetail(camp){
   html+='<div class="camp-preview-grid">';
   var bc=S.brandCore;
   var col=bc?bc.colors[0].hex:"#7041C8";
-  var bn=bc?bc.name:"CHAMO";
+  var bn=bc?bc.name:"CAMO";
   [
     {label:"Square Post",w:1,h:1,tag:"1080 × 1080"},
     {label:"Landscape Banner",w:1.78,h:1,tag:"1920 × 1080"},

@@ -64,7 +64,7 @@ console.log('\n2. The referenced files exist and are right');
 const hrefs = Array.from(new Set(BLOCK.map((t) => t.match(/href="([^"]+)"/)[1])));
 const missing = hrefs.filter((h) => !fs.existsSync(path.join(ROOT, h)));
 check('every referenced file exists: ' + hrefs.join(', '), missing.length === 0, missing);
-for (const [file, size] of [['assets/favicon-32.png', 32], ['assets/favicon-48.png', 48], ['assets/apple-touch-icon.png', 180], ['assets/chamo/chamo-icon-192.png', 192], ['assets/chamo/chamo-icon-512.png', 512]]) {
+for (const [file, size] of [['assets/favicon-32.png', 32], ['assets/favicon-48.png', 48], ['assets/apple-touch-icon.png', 180], ['assets/camo/camo-icon-192.png', 192], ['assets/camo/camo-icon-512.png', 512]]) {
   const s = fs.existsSync(path.join(ROOT, file)) ? pngSize(fs.readFileSync(path.join(ROOT, file))) : null;
   check(file + ' is a ' + size + '×' + size + ' PNG', !!s && s[0] === size && s[1] === size, s);
 }
@@ -73,7 +73,7 @@ const n = ico.readUInt16LE(4), sizes = [];
 for (let i = 0; i < n; i++) { const e = 6 + i * 16; const w = ico.readUInt8(e) || 256, len = ico.readUInt32LE(e + 8), off = ico.readUInt32LE(e + 12); const s = pngSize(ico.slice(off, off + len)); sizes.push(s && s[0] === w ? w : 'bad'); }
 check('favicon.ico is a valid icon with 16, 32 and 48 px images', ico.readUInt16LE(0) === 0 && ico.readUInt16LE(2) === 1 && JSON.stringify(sizes) === '[16,32,48]', sizes);
 let man = null; try { man = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.webmanifest'), 'utf8')); } catch (_) { /* reported below */ }
-check('site.webmanifest is valid JSON named CHAMO, with 192 and 512 px icons that exist', !!man && man.name === 'CHAMO' && Array.isArray(man.icons) && ['192x192', '512x512'].every((s) => man.icons.some((i) => i.sizes === s && fs.existsSync(path.join(ROOT, i.src)))), man);
+check('site.webmanifest is valid JSON named CAMO, with 192 and 512 px icons that exist', !!man && man.name === 'CAMO' && Array.isArray(man.icons) && ['192x192', '512x512'].every((s) => man.icons.some((i) => i.sizes === s && fs.existsSync(path.join(ROOT, i.src)))), man);
 
 const hdr = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8').replace(/\r\n/g, '\n');
 check('_headers serves site.webmanifest as application/manifest+json (Netlify’s default is octet-stream, and pages send nosniff)', /^\/site\.webmanifest\n\s+Content-Type: application\/manifest\+json/m.test(hdr));

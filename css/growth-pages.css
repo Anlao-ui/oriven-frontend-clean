@@ -75,7 +75,7 @@
 .gx-running .gx-spin { width: 18px; height: 18px; margin-top: 2px; color: var(--green); }
 @keyframes gx-spin { to { transform: rotate(360deg); } }
 
-/* Status pills — "prepared in CHAMO" is never shown as live */
+/* Status pills — "prepared in CAMO" is never shown as live */
 .gx-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; background: var(--rx-soft); color: var(--charcoal); white-space: nowrap; }
 .gx-pill--new { background: color-mix(in srgb, var(--green) 16%, transparent); }
 .gx-status-note { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }

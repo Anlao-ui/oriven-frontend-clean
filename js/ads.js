@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// CHAMO ADS DASHBOARD
+// CAMO ADS DASHBOARD
 // Platform-agnostic advertising performance hub.
 // Currently: Google Ads. Future: Meta, TikTok, LinkedIn.
 //
@@ -308,7 +308,7 @@
     }).join('');
   }
 
-  // ── CHAMO Score ─────────────────────────────────────────────
+  // ── CAMO Score ─────────────────────────────────────────────
   function _renderOrivenScore(ov, camps) {
     if(!ov) return;
 
@@ -674,7 +674,7 @@
       }
 
     } else if(isDisplay) {
-      html += '<div style="font-size:13px;color:var(--muted);font-style:italic">Display Ad — visual preview unavailable in CHAMO.</div>';
+      html += '<div style="font-size:13px;color:var(--muted);font-style:italic">Display Ad — visual preview unavailable in CAMO.</div>';
       if(ad.business_name) html += '<div style="margin-top:10px;font-size:13px"><span style="color:var(--muted)">Business:</span> <strong>' + h(ad.business_name) + '</strong></div>';
       if(ad.long_headline) html += '<div style="margin-top:6px;font-size:13px"><span style="color:var(--muted)">Long Headline:</span> ' + h(ad.long_headline) + '</div>';
       if(ad.marketing_images && ad.marketing_images.length > 0) {

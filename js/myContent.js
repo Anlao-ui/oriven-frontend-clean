@@ -1,9 +1,9 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO — Create → My Content (#page-my-content)
+   CAMO — Create → My Content (#page-my-content)
 
    The account's own library of what Create made. Reads the existing asset
    library: every generator route records its result in creative_assets
-   (server.js _recordCreativeAsset — images are copied into CHAMO's own
+   (server.js _recordCreativeAsset — images are copied into CAMO's own
    storage, videos once they finish), served per account by
    GET /api/creative/assets (owner only, saved research excluded).
 
@@ -39,7 +39,7 @@
     if (k === 'email' || c.text || c.result || c.variations) return 'copy';
     return 'other';
   }
-  // Where it came from: uploaded by you (manual upload route) or made by CHAMO's AI (every other generator).
+  // Where it came from: uploaded by you (manual upload route) or made by CAMO's AI (every other generator).
   // Copies keep their original's origin unknown, so they say nothing rather than guess.
   function originOf(a) {
     var k = a.kind || '', src = a.source_route || '';

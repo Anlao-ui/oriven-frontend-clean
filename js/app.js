@@ -463,7 +463,7 @@ function navigate(page){
 
   // "soon" → coming soon toast
   if(page==="soon"){
-    if(typeof toast==="function") toast("Coming in CHAMO 2.0 — stay tuned","info");
+    if(typeof toast==="function") toast("Coming in CAMO 2.0 — stay tuned","info");
     return;
   }
   // "intelligence" → alias for competitor page
@@ -481,13 +481,13 @@ function navigate(page){
       if(typeof openPaywall==="function") openPaywall();
       return;
     }
-    // The assistant is CHAMO Chat (every paid plan; the server enforces
+    // The assistant is CAMO Chat (every paid plan; the server enforces
     // the same: /api/generate-text type 'assistant').
     if(typeof window.orvEntitled === "function" && window.orvEntitled("orivenChat") === false){
       if(typeof openLimitReached === "function") openLimitReached("chat");
       return;
     }
-    // One assistant: "Ask CHAMO" buttons and the mobile nav item open the
+    // One assistant: "Ask CAMO" buttons and the mobile nav item open the
     // user's personal assistant (app.html #orvAiPanel) instead of the old
     // separate chat page.
     if(typeof window.orvOpenAi === "function"){ window.orvOpenAi(); return; }
@@ -1613,7 +1613,7 @@ function _refreshBrainActions(bc, intel){
   if(!bc || !bc.name){
     actions.push({
       title: "Generate your Brand Identity",
-      desc:  "Answer a few questions and CHAMO builds your complete brand identity in minutes.",
+      desc:  "Answer a few questions and CAMO builds your complete brand identity in minutes.",
       icon:  '<path d="M8 1l1.5 4H14l-3.8 2.8 1.4 4.3L8 9.8l-3.6 2.3 1.4-4.3L2 5h4.5z"/>',
       fn:    "openBCWizard()"
     });
@@ -1709,7 +1709,7 @@ function _dashComputeIntel(){
   var bc = S.brandCore;
   if(!bc) return {
     pct:0, level:1, score:0,
-    msg:"Set up your Brand Identity to activate CHAMO Intelligence.",
+    msg:"Set up your Brand Identity to activate CAMO Intelligence.",
     attrs:[]
   };
 
@@ -1759,7 +1759,7 @@ function _dashComputeIntel(){
   var level = Math.max(1, Math.min(10, Math.ceil(score / 10)));
 
   var msg;
-  if(score === 0)     msg = "Set up your Brand Identity to activate CHAMO Intelligence.";
+  if(score === 0)     msg = "Set up your Brand Identity to activate CAMO Intelligence.";
   else if(score < 30) msg = "Your Brand Identity is getting started.";
   else if(score < 60) msg = "Your brand identity is taking shape.";
   else if(score < 85) msg = "Strong Brand Identity. AI outputs are increasingly on-brand.";
@@ -1777,7 +1777,7 @@ function _dashComputeIntel(){
 // ── Brand reader ──────────────────────────────────────────────
 function getBrandContext(){
   var bc=S.brandCore;
-  if(!bc) return {name:"CHAMO",color:"#FCFBFE",accent:"#7041C8",tone:["Strategic"],wordsUse:["clarity","impact"],promise:"",industry:"",audience:""};
+  if(!bc) return {name:"CAMO",color:"#FCFBFE",accent:"#7041C8",tone:["Strategic"],wordsUse:["clarity","impact"],promise:"",industry:"",audience:""};
   return {
     name:bc.name,
     color:bc.colors&&bc.colors[0]?bc.colors[0].hex:"#FCFBFE",
@@ -2148,7 +2148,7 @@ function sendChat(){
 
   function _showError(errText){
     var el=document.getElementById(typingId); if(el) el.remove();
-    var response={type:'text',label:'CHAMO',text:errText};
+    var response={type:'text',label:'CAMO',text:errText};
     appendAIMessage(response, feed);
     feed.scrollTop=feed.scrollHeight;
   }
@@ -2177,7 +2177,7 @@ function sendChat(){
     }
     var text = d.result.trim();
     console.log('[Assistant] Response received, length:', text.length);
-    var response={type:'text',label:'CHAMO',text:text};
+    var response={type:'text',label:'CAMO',text:text};
     S.chatHistory.push({role:"ai",text:prompt,response:response});
     var el=document.getElementById(typingId); if(el) el.remove();
     appendAIMessage(response, feed);
@@ -2513,8 +2513,8 @@ async function generateAILogo(){
         +'</div></div>';
     }
   } catch(e){
-    toast("Could not connect to CHAMO services. Please try again.","warn");
-    if(resultArea) resultArea.innerHTML='<div class="builder-error">Could not connect to CHAMO services. Please try again.</div>';
+    toast("Could not connect to CAMO services. Please try again.","warn");
+    if(resultArea) resultArea.innerHTML='<div class="builder-error">Could not connect to CAMO services. Please try again.</div>';
   } finally {
     if(btn){btn.disabled=false;btn.textContent="Generate Logo";}
   }
@@ -2888,7 +2888,7 @@ function runGenBrand(){
     clearInterval(iv);
     if(glov) glov.classList.remove("open");
     console.error("[BrandIdentity] Error:", err);
-    toast("Could not connect to CHAMO services. Please try again.","warn");
+    toast("Could not connect to CAMO services. Please try again.","warn");
   });
 }
 function saveBCManual(){

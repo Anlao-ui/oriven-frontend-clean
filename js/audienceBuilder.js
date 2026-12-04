@@ -1,12 +1,12 @@
 /* ════════════════════════════════════════════════════════════════
    Launch → Audience Builder (#page-audience-builder)
 
-   Audience suggestions from what CHAMO knows about the business (the
+   Audience suggestions from what CAMO knows about the business (the
    onboarding answers, business details, saved research), saved audiences
    you can edit, targeting recommendations per ad platform, and a way to use
    an audience in Campaign Builder. Saved audiences are the business's own
    list (/api/audiences → business_audiences, also in Control Center).
-   An audience here is PREPARED IN CHAMO: nothing is created in Meta,
+   An audience here is PREPARED IN CAMO: nothing is created in Meta,
    Google, TikTok or Pinterest from this page, and it never says otherwise.
    window.orvAudienceBuilder.open()
    ════════════════════════════════════════════════════════════════ */
@@ -35,8 +35,8 @@
 
   function render() {
     var el = document.getElementById(ROOT); if (!el) return;
-    el.innerHTML = K.head('Research', 'Audiences', 'Define who your ads are for. CHAMO suggests audiences from your onboarding answers, business details and research; you decide what to keep.')
-      + '<p class="gx-status-note"><span class="gx-pill">Prepared in CHAMO</span> Audiences here are prepared for your campaigns. They are not created in Meta, Google, TikTok or Pinterest until a campaign using them is published there.</p>'
+    el.innerHTML = K.head('Research', 'Audiences', 'Define who your ads are for. CAMO suggests audiences from your onboarding answers, business details and research; you decide what to keep.')
+      + '<p class="gx-status-note"><span class="gx-pill">Prepared in CAMO</span> Audiences here are prepared for your campaigns. They are not created in Meta, Google, TikTok or Pinterest until a campaign using them is published there.</p>'
       + '<section class="rx-card gx-card" aria-labelledby="aubSugH"><h2 class="rx-h2" id="aubSugH">Suggest audiences</h2>'
       + '<label class="rx-lbl">Anything to focus on? <span class="rx-muted">(optional)</span><input class="rx-input" id="aubFocus" maxlength="300" placeholder="e.g. people buying gifts for Mother’s Day"></label>'
       + (S.msg ? '<p class="rx-err" role="alert">' + S.msg + '</p>' : '')
@@ -73,7 +73,7 @@
   }
   function audCard(a, o) {
     var facts = [a.age_range, a.location, a.language].filter(Boolean).join(' · ');
-    return '<article class="rx-card gx-aud"><div class="gx-comp__h"><h3 class="rx-h3">' + esc(a.name) + '</h3>' + (o.saved ? '<span class="gx-pill">Prepared in CHAMO</span>' : '<span class="gx-pill gx-pill--new">Suggestion</span>') + '</div>'
+    return '<article class="rx-card gx-aud"><div class="gx-comp__h"><h3 class="rx-h3">' + esc(a.name) + '</h3>' + (o.saved ? '<span class="gx-pill">Prepared in CAMO</span>' : '<span class="gx-pill gx-pill--new">Suggestion</span>') + '</div>'
       + (facts ? '<p class="gx-facts">' + esc(facts) + '</p>' : '')
       + (a.description ? '<p>' + esc(a.description) + '</p>' : '')
       + ((a.interests || []).length ? '<p class="gx-sub">Interests</p>' + chips(a.interests) : '')

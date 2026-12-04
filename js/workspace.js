@@ -2,7 +2,7 @@
 // Creative Workspace (V8 Phase 2) — three-column creative suite:
 // Business Brain/Product/Platform/History (left), creative canvas +
 // versions (center), Live Preview/Score/Director (right), persistent
-// Ask CHAMO dock (bottom). Consumes the Creative Engine routes built
+// Ask CAMO dock (bottom). Consumes the Creative Engine routes built
 // in V8 Phase 1/2 — no generation logic lives here, only presentation.
 // ════════════════════════════════════════════════════════════════
 
@@ -405,8 +405,8 @@ window.crwsSearchPick = function(type, id) {
   }
 };
 
-// ── Persistent Ask CHAMO dock (bottom) — same message-bubble classes and
-// /api/ai/chat call as the floating CHAMO panel, just docked inline. ──
+// ── Persistent Ask CAMO dock (bottom) — same message-bubble classes and
+// /api/ai/chat call as the floating CAMO panel, just docked inline. ──
 window.crwsChatSend = function() {
   var inp = document.getElementById('crwsChatInput');
   var feed = document.getElementById('crwsChatFeed');
@@ -426,7 +426,7 @@ window.crwsChatSend = function() {
   feed.appendChild(typingDiv);
   feed.scrollTop = feed.scrollHeight;
 
-  // CHAMO 1.0 Global Context Engine (Epic 1) — read from the shared
+  // CAMO 1.0 Global Context Engine (Epic 1) — read from the shared
   // window.orvContext instead of building an isolated ctx object here.
   if (window.orvContext) window.orvContext.asset = CRWS.currentAsset || null;
   var oc = window.orvContext || {};

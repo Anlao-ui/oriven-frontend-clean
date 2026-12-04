@@ -351,7 +351,7 @@
   function handoffHtml(s) {
     var plats = s.channels.map(function (c) { return c.platform; });
     return '<h2 id="asimHoH" class="asim-h">' + esc(T('Turn a scenario into a campaign')) + '</h2>' +
-      '<p class="asim-sub">' + esc(T('Create makes one campaign per platform. Choose a platform; CHAMO opens Create with that platform and the objective “{o}” filled in. Nothing is published — you review everything before it goes live.', { o: T(OBJ[s.objective]) })) + '</p>' +
+      '<p class="asim-sub">' + esc(T('Create makes one campaign per platform. Choose a platform; CAMO opens Create with that platform and the objective “{o}” filled in. Nothing is published — you review everything before it goes live.', { o: T(OBJ[s.objective]) })) + '</p>' +
       '<ul class="asim-xfer"><li>' + T('<b>Transferred:</b> platform, objective, and a note with the planned budget ({m} a day for {n} days)', { m: esc(money(s.budget / s.days)), n: s.days }) + '</li>' +
       '<li>' + T('<b>Not transferred:</b> the simulated prices and rates (they’re assumptions, not settings) — you set the daily budget yourself when you review the campaign') + '</li></ul>' +
       '<div class="asim-chips">' + plats.map(function (p) { return '<button type="button" class="rx-btn rx-btn-ghost" data-asim-create="' + p + '">' + esc(T('Prepare for {p}', { p: NAME[p] })) + '</button>'; }).join('') + '</div>';
@@ -364,7 +364,7 @@
       ['Not modelled', T('The platforms’ auctions, learning phases, audience saturation and seasonality. The model assumes your whole budget is delivered at the prices you entered.')]];
     return '<h2 id="asimMethodH" class="asim-h">' + esc(T('How these numbers are made')) + '</h2>' +
       '<dl class="asim-dl">' + dl.map(function (x) { return '<dt>' + esc(T(x[0])) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
-      (ai ? '<div class="asim-ai"><button type="button" class="rx-btn rx-btn-ghost" data-asim-ai>' + esc(T('Ask the assistant to explain')) + '</button><span class="asim-note">' + esc(T('Optional. Sends this scenario’s assumptions and results to your assistant; assistant messages use credits like elsewhere in CHAMO.')) + '</span></div>' : '');
+      (ai ? '<div class="asim-ai"><button type="button" class="rx-btn rx-btn-ghost" data-asim-ai>' + esc(T('Ask the assistant to explain')) + '</button><span class="asim-note">' + esc(T('Optional. Sends this scenario’s assumptions and results to your assistant; assistant messages use credits like elsewhere in CAMO.')) + '</span></div>' : '');
   }
 
   // ── My Simulations ─────────────────────────────────────────────
@@ -434,7 +434,7 @@
       touch(); render();
     }, function (e) {
       S.filling[p] = false;
-      S.fillMsg[p] = e && e.kind === 'not_connected' ? T('{p} isn’t connected, so CHAMO can’t read its figures.', { p: NAME[p] }) : T('Your {p} figures couldn’t be read right now. Your assumptions stay as they are.', { p: NAME[p] });
+      S.fillMsg[p] = e && e.kind === 'not_connected' ? T('{p} isn’t connected, so CAMO can’t read its figures.', { p: NAME[p] }) : T('Your {p} figures couldn’t be read right now. Your assumptions stay as they are.', { p: NAME[p] });
       render();
     });
   }

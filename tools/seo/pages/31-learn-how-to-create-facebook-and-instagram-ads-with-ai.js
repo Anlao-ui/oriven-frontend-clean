@@ -1,5 +1,5 @@
 // Article — intent: "how to create Facebook ads with AI" / "Instagram ads
-// with AI" (informational how-to). CHAMO steps match the product: goals
+// with AI" (informational how-to). CAMO steps match the product: goals
 // Sales/Leads/Traffic/Awareness, placements Facebook + Instagram or
 // Instagram only, publish through Meta's API, created paused.
 const F = require('../facts');
@@ -10,7 +10,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 9,
-  title: 'How to Create Facebook & Instagram Ads With AI | CHAMO',
+  title: 'How to Create Facebook & Instagram Ads With AI | CAMO',
   ogTitle: 'How to create Facebook and Instagram ads with AI',
   description: 'How to create Facebook and Instagram ads with AI, step by step: a useful brief, the right objective, formats and placements, and a safe launch.',
   crumb: 'Create Facebook and Instagram ads with AI',
@@ -86,22 +86,22 @@ module.exports = {
 <h2>Step 7: Launch small, then learn</h2>
 <p>Start with a budget you can afford to learn with, run two or three different angles, and give them enough time to deliver before judging. Then keep the angle that works and test new variations against it; our guide to <a href="/learn/how-to-test-ad-creatives/">testing ad creatives</a> explains how.</p>
 
-<h2>How the same steps work in CHAMO</h2>
-<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CHAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CHAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
-<p>CHAMO follows this process with less manual setup:</p>
+<h2>How the same steps work in CAMO</h2>
+<figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
+<p>CAMO follows this process with less manual setup:</p>
 <ol>
   <li>Describe your business once in Control Center: offer, audience, brand voice and visual identity.</li>
   <li>In <a href="/create">Create</a>, write a short brief, choose Meta and a goal (Sales, Leads, Traffic or Awareness), and pick image or video. You can attach product photos and choose placements: Facebook and Instagram, or Instagram only.</li>
-  <li>CHAMO builds the campaign in Meta’s structure (campaign, ad sets and ads), with primary text, headlines, calls to action and image or video creative for each ad.</li>
+  <li>CAMO builds the campaign in Meta’s structure (campaign, ad sets and ads), with primary text, headlines, calls to action and image or video creative for each ad.</li>
   <li><a href="/launch">Launch</a> shows whether the draft is ready, for example whether your Meta ad account is connected, and publishes it to your own account through Meta’s API.</li>
   <li>The campaign is created paused, so you can review it in Ads Manager and switch it on when you’re ready. Results then appear in <a href="/campaigns">Campaigns</a>.</li>
 </ol>
-<p>See <a href="/product/meta-ads">CHAMO for Meta Ads</a> for details.</p>`,
+<p>See <a href="/product/meta-ads">CAMO for Meta Ads</a> for details.</p>`,
   faq: [
-    ['Can AI create Facebook ads for free?', '<p>Meta includes some generative features in Ads Manager at no extra cost. Separate tools vary; CHAMO is paid-only, from ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],
+    ['Can AI create Facebook ads for free?', '<p>Meta includes some generative features in Ads Manager at no extra cost. Separate tools vary; CAMO is paid-only, from ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],
     ['Do Facebook and Instagram need separate ads?', '<p>No. One Meta campaign can run on both. You do need creative in the right shapes: square or 4:5 for feeds, 9:16 for Stories and Reels.</p>'],
     ['Is it allowed to use AI-generated images in Meta ads?', '<p>Yes, as long as the ad follows Meta’s advertising standards. Meta may label some AI-generated or AI-edited content, and ads about social issues, elections or politics have additional disclosure rules.</p>'],
   ],
   related: ['/learn/meta-pixel-vs-conversions-api/', '/learn/how-to-test-ad-creatives/', '/learn/ai-ads-for-ecommerce/'],
-  cta: { title: 'Build a Facebook and Instagram campaign from one brief', text: 'Create it in CHAMO and publish to your own Meta ad account when you’re ready.', label: 'Get started' },
+  cta: { title: 'Build a Facebook and Instagram campaign from one brief', text: 'Create it in CAMO and publish to your own Meta ad account when you’re ready.', label: 'Get started' },
 };

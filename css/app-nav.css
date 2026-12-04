@@ -327,7 +327,7 @@ body:not(.dark-mode) .orv-related b { color: #F2F2FA; }
 /* ════════════════════════════════════════════════════════════════
    Workspace redesign (2026-11): one green family for the whole sidebar.
    Every group carries a continuous vertical line through its icons —
-   fresh green at the top, CHAMO green in the middle, deep green at
+   fresh green at the top, CAMO green in the middle, deep green at
    the bottom. Quiet in other groups, full strength in the open one.
    ════════════════════════════════════════════════════════════════ */
 :root {

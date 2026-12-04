@@ -18,17 +18,17 @@
 <script src="js/site-analytics.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- CHAMO is dark-only: dark form controls/scrollbars and no light flash before CSS loads. -->
+<!-- CAMO is dark-only: dark form controls/scrollbars and no light flash before CSS loads. -->
 <meta name="color-scheme" content="dark">
 <style>html{background:#FCFBFE;color-scheme:dark}</style>
-<title>CHAMO</title>
+<title>CAMO</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/chamo-tokens.css">
+<link rel="stylesheet" href="css/camo-tokens.css">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/orivenWorkspace.css">
 <link rel="stylesheet" href="css/orivenFlow.css">
@@ -61,7 +61,7 @@
 <link rel="stylesheet" href="css/analytics.css">
 <link rel="stylesheet" href="css/ad-simulator.css">
 <link rel="stylesheet" href="css/ad-settings.css">
-<!-- CHAMO design system: colour roles, card hierarchy, type scale, sidebar control area and the assistant workspace. Last on purpose. -->
+<!-- CAMO design system: colour roles, card hierarchy, type scale, sidebar control area and the assistant workspace. Last on purpose. -->
 <link rel="stylesheet" href="css/orv-design.css">
 
 
@@ -72,13 +72,13 @@
 </head>
 <body>
 <!-- Apply saved theme instantly to prevent flash of wrong mode -->
-<script>document.body.classList.add("dark-mode"); /* CHAMO is dark-only */</script>
+<script>document.body.classList.add("dark-mode"); /* CAMO is dark-only */</script>
 
 <!-- AUTH OVERLAY — visible until user is signed in -->
 <div id="authOverlay" style="position:fixed;inset:0;z-index:9999;background:#FCFBFE;display:flex;flex-direction:column">
   <!-- Nav header: logo left-aligned, matches index.html au-nav layout -->
   <div style="height:68px;display:flex;align-items:center;padding:0 32px;flex-shrink:0">
-    <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" style="height:56px;width:auto;display:block">
+    <img src="assets/camo/camo-symbol.png" alt="CAMO" style="height:56px;width:auto;display:block">
   </div>
   <!-- Centered form area -->
   <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:24px">
@@ -115,7 +115,7 @@
 <!-- AI Corner Orb — appears at step 4 of intro, reused by guide tour -->
 <div id="obCornerOrb">
   <div style="width:30px;height:30px;background:#E9E1F7;border-radius:7px;display:flex;align-items:center;justify-content:center;padding:3px">
-    <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" style="width:100%;height:100%;object-fit:contain;display:block">
+    <img src="assets/camo/camo-symbol.png" alt="CAMO" style="width:100%;height:100%;object-fit:contain;display:block">
   </div>
 </div>
 
@@ -140,7 +140,7 @@
 <div id="orvPwRecoveryOverlay" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(252, 251, 254, .94);align-items:center;justify-content:center;">
   <div style="max-width:380px;width:92%;background:#F2F2FA;border:1px solid rgba(23, 23, 37, .08);border-radius:16px;padding:32px 28px;box-shadow:0 20px 60px rgba(23, 23, 37, .275);">
     <div style="font-size:20px;font-weight:700;color:#171725;margin-bottom:6px;">Set a new password</div>
-    <div style="font-size:13px;color:rgba(23, 23, 37, .78);margin-bottom:22px;line-height:1.5;">Choose a new password for your CHAMO account.</div>
+    <div style="font-size:13px;color:rgba(23, 23, 37, .78);margin-bottom:22px;line-height:1.5;">Choose a new password for your CAMO account.</div>
     <input type="password" id="orvPwRecNew" placeholder="New password (min 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;background:rgba(23, 23, 37, .05);border:1px solid rgba(23, 23, 37, .12);border-radius:9px;padding:11px 13px;color:#171725;font-size:14px;margin-bottom:10px;outline:none;">
     <input type="password" id="orvPwRecConfirm" placeholder="Confirm new password" autocomplete="new-password" style="width:100%;box-sizing:border-box;background:rgba(23, 23, 37, .05);border:1px solid rgba(23, 23, 37, .12);border-radius:9px;padding:11px 13px;color:#171725;font-size:14px;margin-bottom:6px;outline:none;">
     <div id="orvPwRecErr" style="display:none;color:#C43D4D;font-size:12.5px;line-height:1.4;margin:8px 0;"></div>
@@ -158,7 +158,7 @@
   <div class="ap-nav-inner">
     <!-- Logo -->
     <a href="#" class="ap-logo" onclick="event.preventDefault();navigate('brain')">
-      <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" class="ap-logo-img">
+      <img src="assets/camo/camo-symbol.png" alt="CAMO" class="ap-logo-img">
     </a>
 
     <!-- Center nav links — .ni class keeps navigate() compat -->
@@ -215,7 +215,7 @@
   <button id="sbToggle" onclick="toggleSidebar()" aria-label="Menu"></button>
 </div>
 
-<!-- CHAMO 1.0 (V11) — the fixed header + Workspace Switcher dropdown
+<!-- CAMO 1.0 (V11) — the fixed header + Workspace Switcher dropdown
      (V8/V9) are retired: "desktop applications should not feel like
      mobile navigation." The permanent sidebar below (revived from V1,
      never deleted, just hidden) is the only persistent navigation again.
@@ -228,16 +228,16 @@
 
 <div class="app">
 
-  <!-- ══ SIDEBAR V2 (CHAMO 1.0 V5 — retired, see .orv-sb { display:none }
+  <!-- ══ SIDEBAR V2 (CAMO 1.0 V5 — retired, see .orv-sb { display:none }
        in styles.css; kept in the DOM rather than deleted, same discipline
        as the legacy .sb/.ap-nav retirements earlier this project) ═══ -->
   <aside class="orv-sb" id="orvSidebar">
 
     <div class="orv-sb-logo">
-      <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" class="orv-sb-logo-img" width="48" height="44">
+      <img src="assets/camo/camo-symbol.png" alt="CAMO" class="orv-sb-logo-img" width="48" height="44">
     </div>
 
-    <nav class="orv-sb-nav" aria-label="CHAMO">
+    <nav class="orv-sb-nav" aria-label="CAMO">
       <!-- Six sections, fifteen pages: rendered by js/appNav.js (css/app-nav.css). -->
     </nav>
 
@@ -259,12 +259,12 @@
   <div class="orv-mob-drawer-overlay" id="orvDrawerOverlay" onclick="_orvDrawerClose()"></div>
   <aside class="orv-mob-drawer" id="orvMobDrawer" aria-hidden="true">
     <div class="orv-mob-drawer-hd">
-      <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" class="orv-mob-drawer-logo">
+      <img src="assets/camo/camo-symbol.png" alt="CAMO" class="orv-mob-drawer-logo">
       <button class="orv-mob-drawer-close" aria-label="Close menu" onclick="_orvDrawerClose()">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
       </button>
     </div>
-    <nav class="orv-mob-drawer-nav" aria-label="CHAMO">
+    <nav class="orv-mob-drawer-nav" aria-label="CAMO">
       <!-- Rendered by js/appNav.js (same list as the sidebar). -->
     </nav>
     <!-- Same footer as the sidebar: js/appNav.js. -->
@@ -279,7 +279,7 @@
       <div class="sb-logo">
         <div class="logo">
           <div class="logo-mk">
-            <img src="assets/chamo/chamo-symbol.png" alt="CHAMO logo">
+            <img src="assets/camo/camo-symbol.png" alt="CAMO logo">
           </div>
           <span class="logo-name"> <span></span></span>
         </div>
@@ -401,7 +401,7 @@
 
         <!-- Guest / unauthenticated state — shown by default -->
         <div class="sb-identity" id="sbIdentityGuest">
-          <div class="sb-identity-name">CHAMO</div>
+          <div class="sb-identity-name">CAMO</div>
           <div class="sb-identity-sub"><span class="sb-signout" onclick="if(typeof _showGuestGate==='function'){_showGuestGate();setTimeout(function(){_ggShow('login')},30)}">Sign in</span></div>
         </div>
       </div>
@@ -414,7 +414,7 @@
   <div class="mc">
 
     <!-- ══ HUB TAB STRIPS — shown above the active member page when a merged
-         sidebar hub (Campaigns/Studio/Business) is open. CHAMO 1.0 nav
+         sidebar hub (Campaigns/Studio/Business) is open. CAMO 1.0 nav
          redesign: these 3 hubs each fold several formerly-separate pages
          into one sidebar entry; the member pages themselves are untouched,
          this strip is the only new UI. ═══════════════════════════════ -->
@@ -427,7 +427,7 @@
            see prfSwitchPlatform). Insights is intentionally no longer a
            primary Campaigns destination (spec: "REMOVE INSIGHTS AS A
            PRIMARY CAMPAIGNS DESTINATION" / "do not create a replacement
-           card that does exactly the same thing" — the broader CHAMO
+           card that does exactly the same thing" — the broader CAMO
            Context layer is responsible for contextual guidance instead).
            Nothing underneath was deleted: #page-ads-manager and
            #page-intelligence still exist and still work (compatibility —
@@ -444,7 +444,7 @@
          Library duplicated assets already stored elsewhere, and a tab
          strip with exactly one remaining, permanently-active tab isn't
          useful navigation. Studio now goes straight to its one page. -->
-    <!-- Business Consolidation (CHAMO 1.0) — the Business hub-tabs strip
+    <!-- Business Consolidation (CAMO 1.0) — the Business hub-tabs strip
          (Business Brain / Brand / Connect) is gone: those were three
          separate pages/destinations, which is exactly the fragmentation
          this pass removes. Business now opens straight into one workspace;
@@ -453,7 +453,7 @@
          longer has a hub-tabs strip to show. -->
 
     <!-- ══ OVERVIEW ════════════════════════════════════════════ -->
-    <!-- CHAMO 1.0 (V8) — Home retired: "remove the concept of Home,
+    <!-- CAMO 1.0 (V8) — Home retired: "remove the concept of Home,
          Home becomes Launch" per the spec. This page is no longer a
          navigation target anywhere (confirmed — 0 remaining _orvNav/
          navigate call sites reference 'overview'/page-overview). Left in
@@ -654,7 +654,7 @@
                 </div>
                 <div class="cr2-ayb-panel" id="ov3AybPanel" style="display:none">
                   <div class="cr2-ayb-intro" id="ov3AybIntro">
-                    <p class="cr2-ayb-desc">Turn a reference ad into an original concept for your brand. CHAMO analyzes the strategy, structure, hook and creative direction behind it, then rebuilds those principles around your brand, audience and offer.</p>
+                    <p class="cr2-ayb-desc">Turn a reference ad into an original concept for your brand. CAMO analyzes the strategy, structure, hook and creative direction behind it, then rebuilds those principles around your brand, audience and offer.</p>
                     <div class="cr2-ayb-method" role="group" aria-label="Reference input method">
                       <button type="button" class="cr2-ayb-method-btn active" id="ov3AybMethodUrlBtn" onclick="_ov3AybSetMethod('url')" aria-pressed="true">URL</button>
                       <button type="button" class="cr2-ayb-method-btn" id="ov3AybMethodImageBtn" onclick="_ov3AybSetMethod('image')" aria-pressed="false">Upload image</button>
@@ -684,7 +684,7 @@
                       <div class="cr2-ayb-adapt-grid" id="ov3AybAdaptGrid"></div>
                     </div>
                     <div class="cr2-ayb-notes-wrap">
-                      <label class="cr2-ayb-notes-label" for="ov3AybNotes">What should CHAMO keep or change?</label>
+                      <label class="cr2-ayb-notes-label" for="ov3AybNotes">What should CAMO keep or change?</label>
                       <textarea id="ov3AybNotes" class="cr2-ayb-notes" maxlength="600" placeholder="Keep the direct hook, make it more premium, and focus on our free trial."></textarea>
                     </div>
                     <div class="cr2-ayb-actions">
@@ -864,13 +864,13 @@
       </div>
     </div><!-- /#page-performance -->
 
-    <!-- ══ INTELLIGENCE (CHAMO 1.0 — "One AI Briefing" redesign) ═════════
+    <!-- ══ INTELLIGENCE (CAMO 1.0 — "One AI Briefing" redesign) ═════════
          Was a small dashboard of disconnected widgets (Executive Briefing
          hero + a separate Watchlist grid + a separate Monitored Campaigns
          sidebar + a separate Recent Signals section + a separate modal for
          picking campaigns). Now ONE primary panel (#intelPanel) that always
          reads as a single living AI briefing: AI Active -> what am I
-         monitoring? -> what does CHAMO see? -> what should I do?. The real
+         monitoring? -> what does CAMO see? -> what should I do?. The real
          data pipeline underneath (intelLoadBrief/_intelRenderAll/
          _intelObservationCard/_intelWatchCard/_intelLoadSignals/the
          window._intelMonitored localStorage layer/_intelFetchPlatform) is
@@ -906,7 +906,7 @@
                (the exact same /api/{platform}/status + /campaigns calls the
                old modal used) — only the container/markup is new. -->
           <div class="intel-picker" id="intelPickerView" style="display:none">
-            <p class="intel-picker-lead" id="intelPickerLead" data-i18n="intelPickerLead">Choose what you want CHAMO to watch.</p>
+            <p class="intel-picker-lead" id="intelPickerLead" data-i18n="intelPickerLead">Choose what you want CAMO to watch.</p>
             <div class="intel-picker-plats" id="intelPickerPlats"></div>
             <div class="intel-picker-body" id="intelPickerBody"></div>
             <div class="intel-picker-err" id="intelPickerErr" style="display:none">Save monitored campaigns failed. Your selection is unchanged — try again.</div>
@@ -949,7 +949,7 @@
       <div class="rx-wrap" id="rsRoot"></div>
     </div><!-- /#page-research -->
 
-    <!-- ══ BUSINESS (CHAMO 1.0 — Business Consolidation) ══════════════
+    <!-- ══ BUSINESS (CAMO 1.0 — Business Consolidation) ══════════════
          One workspace, not three products stitched together. Business
          Brain, Brand and Connect used to be separate pages reached
          through a hub-tabs layer; they are now sections of this single
@@ -960,7 +960,7 @@
     <div class="page active" id="page-business-brain">
       <div class="orv-page-wrap orv-page-wrap-biz">
 
-        <!-- Business Redesign v2 (CHAMO 1.0) — no page header ("Business" /
+        <!-- Business Redesign v2 (CAMO 1.0) — no page header ("Business" /
              "Your business intelligence layer" removed entirely per explicit
              direction); the central composition below now communicates what
              this page is. No large bordered container either: everything
@@ -968,7 +968,7 @@
              / reached via the tab key 'overview' internally so bizGoTo()/
              bizSwitchTab() didn't need touching. Six concepts now live here
              as equal floating navigation surfaces around the central icon:
-             the four primary "teach CHAMO" modules (Your Brand / Brand
+             the four primary "teach CAMO" modules (Your Brand / Brand
              Identity / Market / Competitors) plus Connections and Memory,
              which used to be a small pill row and are now full modules in
              the same visual system — still real, separate concepts (external
@@ -1067,7 +1067,7 @@
                 </div>
                 <aside class="ccx-rail" aria-label="Setup and business context">
                   <!-- Setup — real completion from the business profile, the
-                       connection status and CHAMO's campaign records. Hidden
+                       connection status and CAMO's campaign records. Hidden
                        once every step is done. -->
                   <!-- One-time email opt-in (product updates, tips and special offers):
                        only when GET /api/email/preferences says offersInvite. Nothing
@@ -1090,7 +1090,7 @@
                         <span class="bic-identity-name" id="bizHeroName">Your business</span>
                       </div>
                     </div>
-                    <p class="ccx-sub" data-cc="ctxSub">What CHAMO uses for every plan and ad.</p>
+                    <p class="ccx-sub" data-cc="ctxSub">What CAMO uses for every plan and ad.</p>
                     <div class="ccx-mods" id="bicGrid" role="list" aria-label="Business context"></div>
                   </section>
                 </aside>
@@ -1126,7 +1126,7 @@
              company/goals/website cards, so nothing was removed. -->
         <div class="intel-tab-panel" id="bizPanelBusiness" style="display:none">
           <div class="biz-module-hd">
-            <h2 class="biz-module-title" data-i18n="bizModYourBrandTitle">Tell CHAMO about your brand.</h2>
+            <h2 class="biz-module-title" data-i18n="bizModYourBrandTitle">Tell CAMO about your brand.</h2>
           </div>
           <div id="bizProfileBody"></div>
           <div class="biz-ov-section biz-ov-section-last" style="margin-top:24px">
@@ -1142,7 +1142,7 @@
              just no longer sharing a panel with Competitors. -->
         <div class="intel-tab-panel" id="bizPanelMarket" style="display:none">
           <div class="biz-module-hd">
-            <h2 class="biz-module-title" data-i18n="bizModMarketTitle">Help CHAMO understand your market.</h2>
+            <h2 class="biz-module-title" data-i18n="bizModMarketTitle">Help CAMO understand your market.</h2>
           </div>
           <div id="bizAudiencesBody"></div>
         </div>
@@ -1165,7 +1165,7 @@
              was added above it. -->
         <div class="intel-tab-panel" id="bizPanelBrand" style="display:none">
           <div class="biz-module-hd">
-            <h2 class="biz-module-title" data-i18n="bizModBrandIdentityTitle">Shape how CHAMO sees your brand.</h2>
+            <h2 class="biz-module-title" data-i18n="bizModBrandIdentityTitle">Shape how CAMO sees your brand.</h2>
           </div>
           <div class="biz-ai-feedback" id="bizFeedbackBrand" style="display:none;margin-bottom:16px"></div>
 
@@ -1288,7 +1288,7 @@
           <div class="bb-pane" id="bb-pane-voice">
             <div class="biz-kcard" style="margin-bottom:20px">
               <div class="biz-kcard-hd"><div class="biz-kcard-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M2 10.5V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6l-3 2.5v-1z"/></svg></div><div class="biz-kcard-title" data-i18n="bizVoiceCardTitle">Brand Voice</div></div>
-              <div class="biz-kcard-sub" data-i18n="bizVoiceCardSub">Pick the traits that describe how your brand sounds. CHAMO uses these in every headline and script it writes.</div>
+              <div class="biz-kcard-sub" data-i18n="bizVoiceCardSub">Pick the traits that describe how your brand sounds. CAMO uses these in every headline and script it writes.</div>
               <div class="biz-chip-row" id="bizVoiceChips"></div>
             </div>
             <div class="bb-section">
@@ -1407,7 +1407,7 @@
                 <div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 11h18"/></svg></div>
                 <div class="empty-ttl" data-i18n="noItems">No saved assets yet</div>
                 <div class="empty-sub" data-i18n="createContent">Generate content in AI Chat and save it here.</div>
-                <button class="btn btn-p btn-sm" onclick="navigate('aichat')" data-i18n="openAIChatBtn">Ask CHAMO</button>
+                <button class="btn btn-p btn-sm" onclick="navigate('aichat')" data-i18n="openAIChatBtn">Ask CAMO</button>
               </div>
             </div>
           </div>
@@ -1493,7 +1493,7 @@
 
         <!-- Connections — was its own "Connect" page; now immediately
              visible as part of Business, not hidden behind another tab.
-             A separate concept from the four "teach CHAMO" modules
+             A separate concept from the four "teach CAMO" modules
              (connected external systems, not business knowledge), so it
              keeps a plain back-link rather than an orbit-style heading. -->
         <div class="intel-tab-panel" id="bizPanelConnections" style="display:none">
@@ -1504,7 +1504,7 @@
           <div class="adp-head">
             <div class="adp-head__t">
               <h1 class="biz-conn-title">Ad Platforms</h1>
-              <p class="ov3-ph-sub" data-i18n="bizConnectionsIntro">Your advertising platforms. Connect an account and CHAMO can read and manage campaigns on it directly.</p>
+              <p class="ov3-ph-sub" data-i18n="bizConnectionsIntro">Your advertising platforms. Connect an account and CAMO can read and manage campaigns on it directly.</p>
             </div>
             <div class="adp-head__aside">
               <span class="adp-head__k" data-onv-t="Tracking and conversions">Tracking and conversions</span>
@@ -1704,16 +1704,16 @@
           <div id="bizPlanningBody" class="pl-body"></div>
         </div>
 
-        <!-- Memory — a separate concept (what CHAMO has retained), same
+        <!-- Memory — a separate concept (what CAMO has retained), same
              plain back-link treatment as Connections. -->
         <div class="intel-tab-panel" id="bizPanelMemory" style="display:none">
           <div class="biz-module-hd">
           </div>
           <div class="biz-market-hd" style="margin-bottom:6px">
-            <span class="ov3-sh-label" data-i18n="bizMemoryHeading">CHAMO Memory</span>
+            <span class="ov3-sh-label" data-i18n="bizMemoryHeading">CAMO Memory</span>
             <button class="biz-add-btn biz-add-btn-inline" onclick="bizAddMemory()" data-i18n="bizAddMemoryBtn">+ Add memory</button>
           </div>
-          <p class="ov3-ph-sub" style="margin-bottom:18px" data-i18n="bizMemoryIntro">Context CHAMO has learned about your business — from conversations, and from what's worked.</p>
+          <p class="ov3-ph-sub" style="margin-bottom:18px" data-i18n="bizMemoryIntro">Context CAMO has learned about your business — from conversations, and from what's worked.</p>
           <div id="bizMemoryBody" class="biz-mem-grid2"></div>
         </div>
       </div>
@@ -2062,7 +2062,7 @@
          only now caught because this sprint's tests actually click through
          to Replay from the panel. Moved below to sit outside every .page,
          same as any other real global overlay in this app (modals, the
-         CHAMO panel, etc.) — reachable regardless of which page is
+         CAMO panel, etc.) — reachable regardless of which page is
          active. -->
     <!-- Campaign Details Panel -->
     <div id="admCampPanel" class="adm-camp-panel" style="display:none">
@@ -2126,7 +2126,7 @@
          by re-reading comments a second time. -->
 
     <!-- ════════════════════════════════════════════════════════════
-         CAMPAIGN HUB — primary dashboard (CHAMO 3.0)
+         CAMPAIGN HUB — primary dashboard (CAMO 3.0)
          Moved inside .mc (Final Polish, Drafts shell fix) -- this page
          used to be a direct .app-level flex sibling of .mc instead of
          nested inside it like #page-performance/#page-ads-manager (its
@@ -2151,11 +2151,11 @@
              Fix) — only the real New Campaign action remains, right-aligned. -->
         <div class="camp-mode-hdr camp-mode-hdr-action-only">
           <!-- Secondary path (Add Existing Campaign): manually bring in an ad
-               already running outside CHAMO so it lives in the same
+               already running outside CAMO so it lives in the same
                Campaigns overview. Deliberately styled as the ghost/secondary
-               button (camp-new-btn-ghost) so CHAMO's own Create → Launch
+               button (camp-new-btn-ghost) so CAMO's own Create → Launch
                workflow stays the visually primary action, per spec. -->
-          <button class="camp-new-btn camp-new-btn-ghost" onclick="_mcOpenAdd()" data-tip="Bring in an ad you already run outside CHAMO">
+          <button class="camp-new-btn camp-new-btn-ghost" onclick="_mcOpenAdd()" data-tip="Bring in an ad you already run outside CAMO">
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h8M6 2v8"/></svg>
             <span>Add existing campaign</span>
           </button>
@@ -2185,7 +2185,7 @@
               <span class="prf-ptab-dot prf-ptab-dot-off" id="clibTabDotTikTok"></span>
             </button>
             <!-- Catches manually added campaigns on a platform without its
-                 own real CHAMO integration (LinkedIn, Pinterest, "Other")
+                 own real CAMO integration (LinkedIn, Pinterest, "Other")
                  — only shown when at least one such campaign exists
                  (renderCampaignHub/_clibSyncConnectionDots), so the three
                  real, connected platforms above stay the primary tabs. -->
@@ -2225,9 +2225,9 @@
          ADD / EDIT EXISTING CAMPAIGN — manual campaign import
          ══════════════════════════════════════════════════════════════
          Secondary path alongside Create → Launch: a user brings in an ad
-         they already run outside CHAMO so it lives in the same Campaigns
+         they already run outside CAMO so it lives in the same Campaigns
          overview. Reuses the exact same local campaign storage every
-         CHAMO-generated campaign already uses (_campaigns[]/_loadCamps/
+         CAMO-generated campaign already uses (_campaigns[]/_loadCamps/
          _saveCamps/_orvStoreCampaign, app.html) — this is NOT a second
          campaign system, just a different way to populate the same one.
          No AI call anywhere in this flow, no credit charge: this is a
@@ -2336,7 +2336,7 @@
             Advanced (optional)
           </button>
           <div class="mc-advanced-body" id="mcAdvancedBody" style="display:none">
-            <p class="mc-step-hint">Only fill these in if you already know them — they're not required, and CHAMO never treats a manually entered ID as proof of a live connection.</p>
+            <p class="mc-step-hint">Only fill these in if you already know them — they're not required, and CAMO never treats a manually entered ID as proof of a live connection.</p>
             <div class="mc-field-row">
               <div class="adm-modal-field">
                 <label class="adm-modal-lbl">External campaign ID</label>
@@ -2382,7 +2382,7 @@
         </div>
         <div class="adm-modal-body mc-modal-body" id="mcDetailBody"></div>
         <div class="adm-modal-foot">
-          <button class="adm-modal-cancel" id="mcDetailDeleteBtn">Remove from CHAMO</button>
+          <button class="adm-modal-cancel" id="mcDetailDeleteBtn">Remove from CAMO</button>
           <div style="flex:1"></div>
           <button class="adm-modal-save" id="mcDetailEditBtn">Edit</button>
         </div>
@@ -2403,7 +2403,7 @@
     // window.renderCampaignHub) — never a second copy of the data.
     //
     // Data shape (kept entirely inside c.manual so it can never collide
-    // with any field a CHAMO-generated campaign object uses):
+    // with any field a CAMO-generated campaign object uses):
     //   c = {
     //     id, source:'manual', name, platform, platformLabel, goal, status,
     //     created, updated,
@@ -2421,7 +2421,7 @@
     // instead of the CGR AI-review workspace/live publish machinery —
     // checked BEFORE any c.pkg check everywhere that matters
     // (_renderCampCard's onclick routing above; nothing else in the app
-    // reads c.manual, so an existing CHAMO-generated campaign — which
+    // reads c.manual, so an existing CAMO-generated campaign — which
     // never has this field — is completely unaffected by any of this).
 
     var _MC_PLAT_LABELS = { google:'Google Ads', meta:'Meta Ads', tiktok:'TikTok Ads', linkedin:'LinkedIn Ads', pinterest:'Pinterest Ads', snapchat:'Snapchat Ads' };
@@ -2639,7 +2639,7 @@
         +     '<div class="mc-upload-status" id="mcUploadStatus_'+a.id+'"></div>'
         +   '</div>'
         +   '<div id="mcCreativeVideoWrap_'+a.id+'" style="display:'+(isVideo?'':'none')+'">'
-        +     '<input class="adm-modal-inp" type="url" id="mcAdVideoUrl_'+a.id+'" value="'+_mcEsc(isVideo?a.creativeUrl:'')+'" placeholder="https://… link to the video (CHAMO doesn\'t host manual video uploads yet)">'
+        +     '<input class="adm-modal-inp" type="url" id="mcAdVideoUrl_'+a.id+'" value="'+_mcEsc(isVideo?a.creativeUrl:'')+'" placeholder="https://… link to the video (CAMO doesn\'t host manual video uploads yet)">'
         +   '</div>'
         +   '<input type="hidden" id="mcAdCreativeType_'+a.id+'" value="'+(a.creativeType||'image')+'">'
         +   '<input type="hidden" id="mcAdCreativeUrl_'+a.id+'" value="'+_mcEsc(!isVideo?a.creativeUrl:'')+'">'
@@ -2918,7 +2918,7 @@
         + '</div>'
         + '<div class="mc-detail-perf">'
         +   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" width="15" height="15"><circle cx="8" cy="8" r="6.25"/><path d="M8 5v3.5M8 11h.01"/></svg>'
-        +   '<span>Performance data unavailable — this campaign isn\'t connected to a live advertising platform, so CHAMO has no real metrics to show. Connect a supported ad account to sync live performance.</span>'
+        +   '<span>Performance data unavailable — this campaign isn\'t connected to a live advertising platform, so CAMO has no real metrics to show. Connect a supported ad account to sync live performance.</span>'
         + '</div>'
         + '<div class="mc-detail-groups">'+groupsHtml+'</div>';
     }
@@ -3118,7 +3118,7 @@
       <!-- Ad Library / Full Ad Editor pass — a real three-zone advertising
            workspace, not a two-column dashboard. Campaign identity sits
            as a compact header ABOVE the zones (spec 37 — contextual, not
-           a second competing page title). LEFT: CHAMO interaction, full
+           a second competing page title). LEFT: CAMO interaction, full
            workspace height (a real, honest operator interface — see
            _launchOrivenAsk). CENTER: the actual ad preview (real image +
            real copy, visually dominant — see _launchRenderAdPreview).
@@ -3139,13 +3139,13 @@
         </div>
 
         <div class="lw-grid lw-grid-3">
-          <!-- LEFT — CHAMO, full workspace height -->
+          <!-- LEFT — CAMO, full workspace height -->
           <div class="lw-oriven-col">
             <div class="lw-oriven">
               <div class="lw-oriven-label" data-i18n="lch_askLabel">What would you like to check or change?</div>
               <div class="lw-oriven-thread" id="lcOrivenThread"></div>
               <div class="lw-oriven-input-row">
-                <input type="text" id="lcOrivenInput" class="lw-oriven-input" maxlength="300" placeholder="Ask CHAMO — e.g. “Why can’t I launch this?” or “Set the budget to 30”" data-i18n-placeholder="lch_askPh" aria-label="Ask CHAMO about this campaign" onkeydown="if(event.key==='Enter'){ event.preventDefault(); _launchOrivenAsk(); }">
+                <input type="text" id="lcOrivenInput" class="lw-oriven-input" maxlength="300" placeholder="Ask CAMO — e.g. “Why can’t I launch this?” or “Set the budget to 30”" data-i18n-placeholder="lch_askPh" aria-label="Ask CAMO about this campaign" onkeydown="if(event.key==='Enter'){ event.preventDefault(); _launchOrivenAsk(); }">
                 <button type="button" class="lw-oriven-btn" id="lcOrivenAskBtn" onclick="_launchOrivenAsk()" data-i18n="lch_ask">Ask</button>
               </div>
             </div>
@@ -4032,7 +4032,7 @@
           <div class="chat-welcome-ico">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M16 3c7.2 0 12 5.4 12 10.5S22 25 16 25c-1.8 0-3.5-.4-5-.9L4 28l1.8-6.3C4.7 19.8 4 17.8 4 15.5 4 9.4 8.8 3 16 3z"/><circle cx="10" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.2" fill="currentColor" stroke="none"/><circle cx="22" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
           </div>
-          <h2 class="chat-welcome-title">CHAMO</h2>
+          <h2 class="chat-welcome-title">CAMO</h2>
           <p class="chat-welcome-sub">Your AI platform for building and launching marketing campaigns.<br>Ask me anything — or choose a starting point below.</p>
           <div class="chat-prompts-grid">
             <button class="chat-prompt-chip" onclick="sendSuggestedPrompt('Write a Meta ad for my next campaign')">Write a Meta ad for my next campaign</button>
@@ -4050,12 +4050,12 @@
 
         <div class="chat-input-area">
           <div class="chat-input-box">
-            <textarea id="chatInput" rows="1" placeholder="Ask CHAMO anything…"></textarea>
+            <textarea id="chatInput" rows="1" placeholder="Ask CAMO anything…"></textarea>
             <button class="chat-send" onclick="sendChat()">
               <svg viewBox="0 0 16 16" fill="currentColor"><path d="M14 8L2 2l2.5 6L2 14l12-6z"/></svg>
             </button>
           </div>
-          <div class="chat-input-hint">CHAMO knows your brand, campaigns, and assets.</div>
+          <div class="chat-input-hint">CAMO knows your brand, campaigns, and assets.</div>
         </div>
 
       </div>
@@ -4172,10 +4172,10 @@
         <!-- AI Guide -->
         <div class="flow-guide" id="flowGuide">
           <div class="flow-guide-avatar">
-            <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" class="flow-guide-logo">
+            <img src="assets/camo/camo-symbol.png" alt="CAMO" class="flow-guide-logo">
           </div>
           <div class="flow-guide-content">
-            <div class="flow-guide-label">CHAMO</div>
+            <div class="flow-guide-label">CAMO</div>
             <div class="flow-guide-message" id="flowGuideMessage">Let&#39;s create something great.</div>
           </div>
         </div>
@@ -4363,14 +4363,14 @@
             <div id="crwsScoreBody" class="ov3-insight" style="color:var(--muted)">Select a creative to see its score.</div>
           </div>
           <div class="crws-sect">
-            <div class="crws-sect-title">CHAMO Recommendations</div>
+            <div class="crws-sect-title">CAMO Recommendations</div>
             <div id="crwsDirectorBody" style="display:flex;flex-direction:column;gap:8px"></div>
           </div>
         </div>
       </div>
 
       <!-- Intelligence + Studio Refinement sprint: the permanently-visible
-           "Ask CHAMO" dock was a second assistant living side-by-side with
+           "Ask CAMO" dock was a second assistant living side-by-side with
            the global one (#orvAiPanel/#orvAiFab, same endpoint, same bubble
            classes, already available on every page including this one).
            Removed — Studio now uses the one AI experience the rest of the
@@ -4474,7 +4474,7 @@
               <button class="crv-tab"                data-tab="keywords"  onclick="cgrSwitchTab('keywords',this)" id="cgrTabKeywords" style="display:none">Keywords</button>
               <button class="crv-tab"                data-tab="review"    onclick="cgrSwitchTab('review',this)" id="cgrTabReview">
                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" width="10" height="10"><path d="M6 1v1M9.2 2.8l-.7.7M11 6h-1M9.2 9.2l-.7-.7M6 10v1M2.8 9.2l.7-.7M1 6h1M2.8 2.8l.7.7"/></svg>
-                CHAMO Review
+                CAMO Review
               </button>
               <button class="crv-tab"                data-tab="settings"  onclick="cgrSwitchTab('settings',this)">Settings</button>
             </div>
@@ -4500,7 +4500,7 @@
               <div class="crv-recs-card" id="cgrRecsCard" style="display:none">
                 <div class="crv-recs-hd">
                   <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" width="12" height="12"><path d="M7 1v1.5M7 11.5V13M1 7h1.5M11.5 7H13M3.2 3.2l1 1M9.8 9.8l1 1M3.2 10.8l1-1M9.8 4.2l1-1"/></svg>
-                  CHAMO Recommendations
+                  CAMO Recommendations
                 </div>
                 <div class="crv-recs-list" id="cgrRecsList"></div>
               </div>
@@ -4511,14 +4511,14 @@
           </div><!-- /.crv-layout -->
 
           <!-- Meta Ad Preview & Editor — replaces the tab system above for
-               Meta campaigns (Preview / Edit / CHAMO Review). Google/TikTok
+               Meta campaigns (Preview / Edit / CAMO Review). Google/TikTok
                keep .crv-tabbar + .crv-layout untouched; see _renderPackage. -->
           <div id="cgmMetaScreen" style="display:none">
             <div class="cst-stagebar">
               <div class="cst-stage-nav" id="cgmStageNav">
                 <button type="button" class="cst-stage-btn cst-stage-btn-active" onclick="_cstSetStage('preview')" data-stage="preview">Preview</button>
                 <button type="button" class="cst-stage-btn" onclick="_cstSetStage('edit')" data-stage="edit">Edit</button>
-                <button type="button" class="cst-stage-btn" onclick="_cstSetStage('review')" data-stage="review">CHAMO Review</button>
+                <button type="button" class="cst-stage-btn" onclick="_cstSetStage('review')" data-stage="review">CAMO Review</button>
               </div>
               <div class="cst-ad-selector-bar" id="cstAdSelectorBar">
                 <label>Editing</label>
@@ -4556,7 +4556,7 @@
               <div class="cst-stage-nav" id="cggStageNav">
                 <button type="button" class="cst-stage-btn cst-stage-btn-active" onclick="_cggSetStage('preview')" data-stage="preview">Preview</button>
                 <button type="button" class="cst-stage-btn" onclick="_cggSetStage('edit')" data-stage="edit">Edit</button>
-                <button type="button" class="cst-stage-btn" onclick="_cggSetStage('review')" data-stage="review">CHAMO Review</button>
+                <button type="button" class="cst-stage-btn" onclick="_cggSetStage('review')" data-stage="review">CAMO Review</button>
               </div>
               <div class="cst-save-controls">
                 <span class="cst-dirty" id="cggDirtyBadge" style="display:none">Unsaved changes</span>
@@ -4585,7 +4585,7 @@
               <div class="cst-stage-nav" id="cgtStageNav">
                 <button type="button" class="cst-stage-btn cst-stage-btn-active" onclick="_cgtSetStage('preview')" data-stage="preview">Preview</button>
                 <button type="button" class="cst-stage-btn" onclick="_cgtSetStage('edit')" data-stage="edit">Edit</button>
-                <button type="button" class="cst-stage-btn" onclick="_cgtSetStage('review')" data-stage="review">CHAMO Review</button>
+                <button type="button" class="cst-stage-btn" onclick="_cgtSetStage('review')" data-stage="review">CAMO Review</button>
               </div>
               <div class="cst-save-controls">
                 <span class="cst-dirty" id="cgtDirtyBadge" style="display:none">Unsaved changes</span>
@@ -4613,7 +4613,7 @@
               <div class="cst-stage-nav" id="cgpStageNav">
                 <button type="button" class="cst-stage-btn cst-stage-btn-active" onclick="_cgpSetStage('preview')" data-stage="preview">Preview</button>
                 <button type="button" class="cst-stage-btn" onclick="_cgpSetStage('edit')" data-stage="edit">Edit</button>
-                <button type="button" class="cst-stage-btn" onclick="_cgpSetStage('review')" data-stage="review">CHAMO Review</button>
+                <button type="button" class="cst-stage-btn" onclick="_cgpSetStage('review')" data-stage="review">CAMO Review</button>
               </div>
               <div class="cst-save-controls">
                 <span class="cst-dirty" id="cgpDirtyBadge" style="display:none">Unsaved changes</span>
@@ -4690,12 +4690,12 @@
 
         <div class="aw-col aw-col-chat" data-awpane="chat">
           <div class="aw-chat-head">
-            <div class="aw-chat-title">CHAMO</div>
+            <div class="aw-chat-title">CAMO</div>
             <div class="aw-chat-status" id="awChatStatus">Campaign ready</div>
           </div>
           <div class="aw-chat-feed" id="awChatFeed"></div>
           <div class="aw-chat-inputrow">
-            <input type="text" id="awChatInput" class="aw-chat-input" placeholder="Tell CHAMO what to change…" autocomplete="off">
+            <input type="text" id="awChatInput" class="aw-chat-input" placeholder="Tell CAMO what to change…" autocomplete="off">
             <button class="aw-chat-send" id="awChatSendBtn" onclick="awSendMessage()" aria-label="Send">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3 L3 9.5 L9 11.5 L11 17 Z"/></svg>
             </button>
@@ -5673,10 +5673,10 @@
               </table>
             </div>
 
-            <!-- CHAMO Recommendations preview -->
+            <!-- CAMO Recommendations preview -->
             <div class="perf-demo-ai">
               <div class="perf-demo-ai-hdr">
-                <div class="perf-demo-ai-title">CHAMO Recommendations</div>
+                <div class="perf-demo-ai-title">CAMO Recommendations</div>
                 <span class="perf-demo-ai-badge">AI</span>
               </div>
               <div class="perf-demo-ai-placeholder">
@@ -5732,8 +5732,8 @@
               <!-- KPI cards -->
               <div class="ads-kpis" id="ads-kpis"></div>
 
-              <!-- CHAMO 1.0 nav redesign: the CHAMO Score / AI Analysis /
-                   CHAMO Recommendations cards that used to live here were
+              <!-- CAMO 1.0 nav redesign: the CAMO Score / AI Analysis /
+                   CAMO Recommendations cards that used to live here were
                    moved to #page-performance's Overview tab, then merged
                    into one unified AI Analysis card (#prfAiSection,
                    Campaigns Workspace Polish sprint) — this page (#page-ads)
@@ -5868,7 +5868,7 @@
        tagline; the conversation; a welcome with four starting points while
        the conversation is empty; the composer at the bottom. Sending always
        goes through orvAiSend() → POST /api/ai/chat (credits checked there). -->
-  <aside class="orv-ai-panel" id="orvAiPanel" aria-label="Your CHAMO assistant" aria-hidden="true">
+  <aside class="orv-ai-panel" id="orvAiPanel" aria-label="Your CAMO assistant" aria-hidden="true">
     <div class="orv-ai-panel-head">
       <div class="orv-ai-panel-head-left">
         <div class="orv-agent-id"><div class="orv-agent-id-text"><div class="orv-ai-panel-name">Your assistant</div></div></div>
@@ -5888,7 +5888,7 @@
             <span class="orv-ai-ctx-dot" aria-hidden="true"></span>
             <span>Context</span>
           </button>
-          <div class="orv-ai-ctx-popover" id="orvAiCtxPopover" style="display:none" role="dialog" aria-label="What CHAMO knows right now"></div>
+          <div class="orv-ai-ctx-popover" id="orvAiCtxPopover" style="display:none" role="dialog" aria-label="What CAMO knows right now"></div>
         </div>
         <!-- New conversation (clears it on this device); minimise and close
              both keep the conversation — reopen from the launcher. -->
@@ -5946,9 +5946,9 @@
 </div><!-- /app -->
 
 <!-- Smart Notifications (V6 Final Phase, Epic 3) — globally mounted, same
-     pattern as the CHAMO FAB below. Reads the same event log as the
+     pattern as the CAMO FAB below. Reads the same event log as the
      Live Feed / Intelligence Timeline, filtered to high-severity + undismissed. -->
-<!-- Notif bell moved into the new header (CHAMO 1.0 V5), see #orvHeader
+<!-- Notif bell moved into the new header (CAMO 1.0 V5), see #orvHeader
      above — panel stays here since it's position:fixed and unaffected by
      DOM location. -->
 <div class="orv-notif-panel" id="orvNotifPanel" style="display:none">
@@ -6040,7 +6040,7 @@
     <!-- Header -->
     <div class="bcw-header">
       <div class="bcw-logo">
-        <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" style="width:22px;height:22px;object-fit:contain">
+        <img src="assets/camo/camo-symbol.png" alt="CAMO" style="width:22px;height:22px;object-fit:contain">
         <span>Brand Identity AI</span>
       </div>
       <button class="bcw-close" onclick="closeBCWizard()" title="Cancel">
@@ -6094,7 +6094,7 @@
       <div class="bcw-step" id="bcwS4">
         <div class="bcw-step-eyebrow">Target Audience</div>
         <div class="bcw-step-q">Who do you <em>create for?</em></div>
-        <div class="bcw-step-sub">CHAMO will always generate with your audience in mind.</div>
+        <div class="bcw-step-sub">CAMO will always generate with your audience in mind.</div>
         <textarea id="bcwAudience" class="bcw-inp bcw-textarea" rows="2" placeholder="e.g. Health-conscious women aged 25–40 who follow wellness creators and prioritize sustainable living."></textarea>
       </div>
 
@@ -6136,7 +6136,7 @@
       <div class="bcw-step" id="bcwS7">
         <div class="bcw-step-eyebrow">Color Direction</div>
         <div class="bcw-step-q">What <em>color direction</em> feels right?</div>
-        <div class="bcw-step-sub">CHAMO will build a complete 6-color system from this direction.</div>
+        <div class="bcw-step-sub">CAMO will build a complete 6-color system from this direction.</div>
         <div class="bcw-pills" id="bcwColorPills">
           <div class="bcw-pill" onclick="bcwPillSelect(this,'bcwColorPills')">Dark</div>
           <div class="bcw-pill" onclick="bcwPillSelect(this,'bcwColorPills')">Light</div>
@@ -6222,7 +6222,7 @@
 
       <div class="smd-content">
 
-        <!-- ── General (CHAMO 1.0 UX Refinement V4 — merges the former
+        <!-- ── General (CAMO 1.0 UX Refinement V4 — merges the former
              Workspace/Appearance/Language tabs; same fields, same ids,
              same handlers, one tab instead of three) ─────────────────── -->
         <!-- Advertising settings for one platform (js/adSettings.js openIn), switched by the
@@ -6238,7 +6238,7 @@
                saved value stays untouched. -->
           <div class="smd-section" hidden style="display:none">
             <div class="smd-field-lbl" data-i18n="smdWsNameLabel">Workspace Name</div>
-            <div class="smd-field-help" data-i18n="smdWsNameHelp">The name used to identify your CHAMO workspace, shown in the sidebar.</div>
+            <div class="smd-field-help" data-i18n="smdWsNameHelp">The name used to identify your CAMO workspace, shown in the sidebar.</div>
             <div class="smd-input-row">
               <input type="text" class="inp" id="wsNameInp" placeholder="My Workspace" oninput="_wsNameDirtyCheck()">
               <button class="btn btn-p btn-sm" id="wsNameSaveBtn" onclick="saveWsName()" disabled data-i18n="saveBtn">Save</button>
@@ -6259,7 +6259,7 @@
           </div>
           <div class="smd-section">
             <div class="smd-field-lbl" data-i18n="smdLangLabel">Language</div>
-            <div class="smd-field-help" data-i18n="smdLangHelp">The language CHAMO uses for menus, buttons and messages.</div>
+            <div class="smd-field-help" data-i18n="smdLangHelp">The language CAMO uses for menus, buttons and messages.</div>
             <select class="sel" id="langSelect" style="margin-top:12px;max-width:260px" onchange="setLanguage(this.value)">
               <option value="en">English (US)</option>
               <option value="nl">Dutch</option>
@@ -6281,13 +6281,13 @@
 
         <!-- ── Notifications (Settings audit pass) — every toggle here
              genuinely controls whether its real event category appears
-             in the CHAMO bell (see _loadNotifications, app.html). Only
+             in the CAMO bell (see _loadNotifications, app.html). Only
              the in-app channel exists today — no email/SMS/push
-             notification system exists in CHAMO, so no channel column
+             notification system exists in CAMO, so no channel column
              is shown (spec B18: never imply a channel that isn't real). ──── -->
         <div class="smd-panel" id="smdp-notifications">
           <div class="smd-panel-hd"><div class="smd-panel-title" data-i18n="smdNavNotifications">Notifications</div></div>
-          <div class="smd-field-help" style="margin-bottom:16px" data-i18n="smdNotifChannelNote">These control your in-app notification bell. CHAMO does not currently send notification emails.</div>
+          <div class="smd-field-help" style="margin-bottom:16px" data-i18n="smdNotifChannelNote">These control your in-app notification bell. CAMO does not currently send notification emails.</div>
           <div class="smd-section">
             <div class="smd-tgl-row">
               <div>
@@ -6313,7 +6313,7 @@
             <div class="smd-tgl-row">
               <div>
                 <div class="smd-tgl-lbl" data-i18n="smdNotifDeployTitle">Launch &amp; Deployment Failures</div>
-                <div class="smd-tgl-sub" data-i18n="smdNotifDeploySub">Notify me when CHAMO can’t complete a campaign launch.</div>
+                <div class="smd-tgl-sub" data-i18n="smdNotifDeploySub">Notify me when CAMO can’t complete a campaign launch.</div>
               </div>
               <div class="tgl on" id="tglNotifDeployFailures" onclick="toggleNotif(this,'notifDeployFailures')" role="switch" aria-checked="true"></div>
             </div>
@@ -6348,7 +6348,7 @@
           </div>
           <div class="smd-section" id="acctNameSection">
             <div class="smd-field-lbl" data-i18n="smdNameLabel">Name</div>
-            <div class="smd-field-help" data-i18n="smdNameHelp">The name associated with your CHAMO account.</div>
+            <div class="smd-field-help" data-i18n="smdNameHelp">The name associated with your CAMO account.</div>
             <div class="smd-input-row">
               <input type="text" class="inp" id="acctNameInp" placeholder="Your name" autocomplete="given-name" oninput="_acctNameDirtyCheck()">
               <button class="btn btn-p btn-sm" id="acctNameSaveBtn" onclick="saveAccountName()" disabled data-i18n="saveBtn">Save</button>
@@ -6357,7 +6357,7 @@
           </div>
           <div class="smd-section" id="acctEmailSection">
             <div class="smd-field-lbl" data-i18n="smdEmailLabel">Email Address</div>
-            <div class="smd-field-help" data-i18n="smdEmailHelp">The email address used to sign in to CHAMO.</div>
+            <div class="smd-field-help" data-i18n="smdEmailHelp">The email address used to sign in to CAMO.</div>
             <div class="smd-input-row">
               <input type="email" class="inp" id="acctEmailInp" placeholder="you@example.com" autocomplete="email">
               <button class="btn btn-p btn-sm" id="acctEmailSaveBtn" onclick="saveAccountEmail()" data-i18n="saveBtn">Save</button>
@@ -6373,7 +6373,7 @@
             <div class="smd-tgl-row">
               <div>
                 <div class="smd-tgl-lbl" id="tglMarketingEmailLbl">Marketing Emails</div>
-                <div class="smd-tgl-sub">Receive product updates, new features, tips, and special offers from CHAMO. Account, security and billing emails are always sent.</div>
+                <div class="smd-tgl-sub">Receive product updates, new features, tips, and special offers from CAMO. Account, security and billing emails are always sent.</div>
               </div>
               <div class="tgl" id="tglMarketingEmail" onclick="orvToggleMarketingEmail(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();orvToggleMarketingEmail(this);}" role="switch" aria-checked="false" aria-labelledby="tglMarketingEmailLbl" aria-disabled="true" tabindex="0"></div>
             </div>
@@ -6388,7 +6388,7 @@
             <div class="smd-tgl-row" style="margin-top:12px">
               <div>
                 <div class="smd-tgl-lbl" data-i18n="smdCookieTitle">Cookies and advertising</div>
-                <div class="smd-tgl-sub" data-i18n="smdCookieSub">Choose whether CHAMO may use Google Ads cookies to measure its advertising.</div>
+                <div class="smd-tgl-sub" data-i18n="smdCookieSub">Choose whether CAMO may use Google Ads cookies to measure its advertising.</div>
               </div>
               <button type="button" class="btn btn-sm" data-cookie-settings data-i18n="smdCookieBtn">Cookie settings</button>
             </div>
@@ -6402,7 +6402,7 @@
             <div class="smd-danger-row">
               <div>
                 <div class="smd-tgl-lbl" data-i18n="smdSignOutTitle">Sign Out</div>
-                <div class="smd-tgl-sub" data-i18n="smdSignOutSub">Sign out of CHAMO on this device.</div>
+                <div class="smd-tgl-sub" data-i18n="smdSignOutSub">Sign out of CAMO on this device.</div>
               </div>
               <button class="smd-danger-btn" onclick="authSignOut()" data-i18n="smdSignOutBtn">Sign Out</button>
             </div>
@@ -6426,7 +6426,7 @@
           <div class="smd-panel-hd"><div class="smd-panel-title" data-i18n="smdNavSecurity">Security</div></div>
           <div class="smd-section" id="acctPasswordSection">
             <div class="smd-field-lbl" data-i18n="smdChangePwTitle">Password</div>
-            <div class="smd-field-help" data-i18n="smdChangePwHelp">Change the password used to sign in to CHAMO.</div>
+            <div class="smd-field-help" data-i18n="smdChangePwHelp">Change the password used to sign in to CAMO.</div>
             <div class="smd-input-row" style="margin-top:12px">
               <input type="password" class="inp" id="acctPwCurrentInp" placeholder="Current password" data-i18n-placeholder="smdCurrentPwPlaceholder" autocomplete="current-password">
             </div>
@@ -6467,7 +6467,7 @@
           </div>
           <div class="smd-section">
             <div class="smd-field-lbl" data-i18n="smdNavNotifications">Notifications</div>
-            <div class="smd-field-help" data-i18n="smdHelpNotifHelp">Control which events appear in your CHAMO notification bell — automation activity, deployment failures and billing. Automation emails are set in Automations → Settings.</div>
+            <div class="smd-field-help" data-i18n="smdHelpNotifHelp">Control which events appear in your CAMO notification bell — automation activity, deployment failures and billing. Automation emails are set in Automations → Settings.</div>
           </div>
           <div class="smd-section">
             <div class="smd-field-lbl" data-i18n="smdNavAccount">Account</div>
@@ -6487,16 +6487,16 @@
           </div>
           <div class="smd-section">
             <div class="smd-field-lbl" data-i18n="smdRestartObTitle">Product tour</div>
-            <div class="smd-field-help" data-i18n="smdRestartObHelp">Walk through the six parts of CHAMO again: Control Center, Research, Create, Launch, Campaigns and Automations. Nothing in your account changes.</div>
+            <div class="smd-field-help" data-i18n="smdRestartObHelp">Walk through the six parts of CAMO again: Control Center, Research, Create, Launch, Campaigns and Automations. Nothing in your account changes.</div>
             <button class="btn btn-g btn-sm" style="margin-top:12px" onclick="restartOnboarding()" data-i18n="smdRestartObBtn">Take a product tour</button>
           </div>
           <div class="smd-section">
-            <div class="smd-field-lbl">Contact CHAMO</div>
-            <div class="smd-field-help">Questions about CHAMO, your account or billing? Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</div>
+            <div class="smd-field-lbl">Contact CAMO</div>
+            <div class="smd-field-help">Questions about CAMO, your account or billing? Email <a href="mailto:contact@orivenai.com">contact@orivenai.com</a>.</div>
           </div>
           <div class="smd-section">
             <div class="smd-field-lbl" data-i18n="smdVersionLabel">Version</div>
-            <div class="smd-field-help" data-i18n="smdVersionHelp">The CHAMO version currently running.</div>
+            <div class="smd-field-help" data-i18n="smdVersionHelp">The CAMO version currently running.</div>
             <div class="smd-field-val" id="smdVersionVal">—</div>
           </div>
         </div>
@@ -6617,7 +6617,7 @@
     </div>
     <div class="cgo-orb">
       <div class="cgo-orb-ring"></div>
-      <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" class="cgo-orb-img">
+      <img src="assets/camo/camo-symbol.png" alt="CAMO" class="cgo-orb-img">
     </div>
     <div class="cgo-header">
       <div class="cgo-title">Building your campaign</div>
@@ -6712,7 +6712,7 @@
       </div>
       <div class="bcp-regen-choice-body">
         <div class="bcp-regen-choice-title">Generate with AI</div>
-        <div class="bcp-regen-choice-sub">Answer guided questions and let CHAMO build a complete Brand Identity from scratch.</div>
+        <div class="bcp-regen-choice-sub">Answer guided questions and let CAMO build a complete Brand Identity from scratch.</div>
       </div>
     </button>
     <button class="bcp-regen-choice bcp-regen-manual" onclick="closeModal('modal-bc-regen');openModal('modal-bcsetup')">
@@ -6741,7 +6741,7 @@
 
 <div class="mbk" id="modal-logo-ai"><div class="modal" style="width:520px">
   <div class="modal-ttl">Generate Logo with AI</div>
-  <div class="modal-sub">Describe your brand and choose a style. CHAMO will generate a logo concept you can save directly to your Brand Identity.</div>
+  <div class="modal-sub">Describe your brand and choose a style. CAMO will generate a logo concept you can save directly to your Brand Identity.</div>
   <div class="fg"><label class="lbl">Brand name</label><input class="inp" id="logoAIBrand" placeholder="Your brand name"></div>
   <div class="fg">
     <label class="lbl">Logo type</label>
@@ -6865,7 +6865,7 @@
         <div class="pw-eyebrow-dot"></div>
         <span>Choose your plan</span>
       </div>
-      <h2 class="pw-title" id="pwTitle">Choose how long you want <em>CHAMO.</em></h2>
+      <h2 class="pw-title" id="pwTitle">Choose how long you want <em>CAMO.</em></h2>
       <p class="pw-sub">Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically.</p>
     </div>
 
@@ -6934,7 +6934,7 @@
      css/onboarding-flow.css: questions → assistant → strategy → plans), which
      reuses the public site's dot field and assistant creatures (js/dot-field.js,
      js/landing-creatures.js). Without its table the first-run "Discover
-     CHAMO" tour (js/tour.js, css/tour.css) is shown instead. js/onboarding.js
+     CAMO" tour (js/tour.js, css/tour.css) is shown instead. js/onboarding.js
      decides who sees which and saves the outcome. -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -6963,7 +6963,7 @@
 <script src="js/dot-field.js"></script>
 <script src="js/landing-creatures.js"></script>
 <script src="js/onboardingFlow.js"></script>
-<!-- The user's personal assistant (agent identity, result cards, saved conversation) on top of CHAMO Chat. -->
+<!-- The user's personal assistant (agent identity, result cards, saved conversation) on top of CAMO Chat. -->
 <script src="js/pageRegistry.js"></script>
 <script src="js/orivenAgent.js"></script>
 <script src="/js/assistantSettings.js"></script>
@@ -7080,7 +7080,7 @@
           </div>
           <div class="va-mode-body">
             <div class="va-mode-name">Animate an Image</div>
-            <div class="va-mode-desc">Turn an existing image or CHAMO-generated visual into a video ad</div>
+            <div class="va-mode-desc">Turn an existing image or CAMO-generated visual into a video ad</div>
           </div>
           <div class="va-mode-arrow"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></div>
         </div>
@@ -7097,7 +7097,7 @@
         </div>
         <div class="va-form-row">
           <label class="va-label" for="vaAiBrand">Brand name</label>
-          <input id="vaAiBrand" class="va-input" placeholder="e.g. CHAMO">
+          <input id="vaAiBrand" class="va-input" placeholder="e.g. CAMO">
         </div>
         <div class="va-form-row">
           <label class="va-label" for="vaAiAudience">Target audience</label>
@@ -7186,7 +7186,7 @@
         <div class="va-form-row">
           <label class="va-label" for="vaImgUrl1">Start image URL *</label>
           <input id="vaImgUrl1" class="va-input" type="url" placeholder="https://...your-image.jpg or .png">
-          <p class="va-input-hint">Paste a direct image URL — works with CHAMO-generated visuals or any public image link</p>
+          <p class="va-input-hint">Paste a direct image URL — works with CAMO-generated visuals or any public image link</p>
         </div>
         <div class="va-form-row">
           <label class="va-label" for="vaImgUrl2">End image URL <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
@@ -7327,7 +7327,7 @@
   </div>
   <div class="gob-content">
     <div class="gob-logo">
-      <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" class="gob-logo-img">
+      <img src="assets/camo/camo-symbol.png" alt="CAMO" class="gob-logo-img">
     </div>
     <h1 class="gob-headline">The AI Brand<br><em>Operating System.</em></h1>
     <p class="gob-sub">Create, manage and scale your brand from one place.</p>
@@ -7352,7 +7352,7 @@
   <div id="gbeChoose" class="gbc-wrap">
     <div class="gbc-header">
       <h2 class="gbc-title">Create your Brand Identity</h2>
-      <p class="gbc-sub">Your identity that powers everything CHAMO generates for you.</p>
+      <p class="gbc-sub">Your identity that powers everything CAMO generates for you.</p>
     </div>
     <div class="gbc-options">
       <button class="gbc-opt gbc-opt-featured" onclick="_gbeChooseAI()">
@@ -7407,7 +7407,7 @@
       <div class="gbc-orb-ring"></div>
       <div class="gbc-orb-ring gbc-orb-ring-2"></div>
       <div class="gbc-orb-core">
-        <img src="assets/chamo/chamo-symbol.png" alt="CHAMO" style="width:26px;height:26px;object-fit:contain;display:block">
+        <img src="assets/camo/camo-symbol.png" alt="CAMO" style="width:26px;height:26px;object-fit:contain;display:block">
       </div>
     </div>
     <div class="gbc-loading-label" id="gbeLoadingStep">Analyzing your idea…</div>
@@ -7779,8 +7779,8 @@ function _clibSyncConnectionDots(){
 var _PLAT_EMPTY_ICO_GENERIC = '<svg viewBox="0 0 56 56" fill="none"><rect x="6" y="14" width="44" height="28" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M6 23h44M18 14v9M38 14v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="28" cy="37" r="3" stroke="currentColor" stroke-width="1.4"/></svg>';
 var _PLAT_EMPTY_ICO_TIKTOK  = '<svg viewBox="0 0 56 56" fill="none" width="56" height="56"><rect x="6" y="6" width="44" height="44" rx="8" stroke="currentColor" stroke-width="1.5" stroke-opacity=".3"/><path d="M31.5 14h-5v17a3.5 3.5 0 1 1-3.5-3.5v-4.1A7.5 7.5 0 1 0 32.5 31V22c1.4 1 3.1 1.5 4.8 1.5v-4a5 5 0 0 1-5-5.5H31.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".4"/></svg>';
 var _PLAT_EMPTY_COPY = {
-  google: { ico: _PLAT_EMPTY_ICO_GENERIC, title: 'No Google Ads drafts yet', sub: 'Generate your first campaign from Create. Describe your product and CHAMO will build a complete campaign instantly.', subI18n: 'noCampaignsYetSub', cta: true },
-  meta:   { ico: _PLAT_EMPTY_ICO_GENERIC, title: 'No Meta Ads drafts yet',   sub: 'Generate your first campaign from Create. Describe your product and CHAMO will build a complete campaign instantly.', subI18n: 'noCampaignsYetSub', cta: true },
+  google: { ico: _PLAT_EMPTY_ICO_GENERIC, title: 'No Google Ads drafts yet', sub: 'Generate your first campaign from Create. Describe your product and CAMO will build a complete campaign instantly.', subI18n: 'noCampaignsYetSub', cta: true },
+  meta:   { ico: _PLAT_EMPTY_ICO_GENERIC, title: 'No Meta Ads drafts yet',   sub: 'Generate your first campaign from Create. Describe your product and CAMO will build a complete campaign instantly.', subI18n: 'noCampaignsYetSub', cta: true },
   /* No subI18n key — the "tiktokComingSoonSub" dictionary entry (settings.js)
      is stale pre-existing copy ("TikTok integration is coming soon...") left
      over from before TikTok campaign generation went live; a prior session
@@ -7792,9 +7792,9 @@ var _PLAT_EMPTY_COPY = {
      same as the rest of this card component's copy (Continue Editing,
      Delete, etc. are plain strings too). */
   tiktok: { ico: _PLAT_EMPTY_ICO_TIKTOK,  title: 'No TikTok Ads drafts yet', sub: 'Generate a TikTok campaign from Create, and it will appear here.', cta: false },
-  other:  { ico: _PLAT_EMPTY_ICO_GENERIC, title: 'No other campaigns yet',  sub: 'Already running ads on a platform CHAMO doesn\'t generate for yet? Add it manually to keep everything in one place.', cta: false }
+  other:  { ico: _PLAT_EMPTY_ICO_GENERIC, title: 'No other campaigns yet',  sub: 'Already running ads on a platform CAMO doesn\'t generate for yet? Add it manually to keep everything in one place.', cta: false }
 };
-/* Two legitimate paths, kept in clear hierarchy: CHAMO's own Create →
+/* Two legitimate paths, kept in clear hierarchy: CAMO's own Create →
    Launch workflow is the primary CTA (large, filled button, existing
    copy/behavior unchanged); "Add existing campaign" is always offered too,
    but as a smaller secondary text action underneath — never equal visual
@@ -7827,7 +7827,7 @@ window.renderCampaignHub = function(){
   if(!empty) return;
 
   // "Other" catches manually added campaigns on a platform with no real
-  // CHAMO integration (LinkedIn, Pinterest, free-text "Other") — the
+  // CAMO integration (LinkedIn, Pinterest, free-text "Other") — the
   // tab itself only appears once at least one such campaign exists, so
   // the three real connected-platform tabs stay primary the rest of the
   // time. See _renderCampCard/_MC_KNOWN_PLATS for the same known-platform
@@ -7893,7 +7893,7 @@ function _renderCampCard(c){
   var dateStr = d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   var inAdsMgr = (status === 'ready-to-publish' || status === 'published' || status === 'paused' || status === 'archived');
   /* "Send to Ads Manager"/"Ads Manager →" only ever makes sense for a
-     campaign CHAMO itself generated and can publish through a real
+     campaign CAMO itself generated and can publish through a real
      platform connection — a manually added campaign has no such path, so
      this whole action is omitted rather than shown disabled (spec:
      "functionality that requires a live advertising-platform connection
@@ -7906,7 +7906,7 @@ function _renderCampCard(c){
         : ''));
   /* Subtle provenance badge only — never the dominant element on the card
      (spec: "Do not make this visually dominant"). Distinguishes a
-     manually added campaign from one CHAMO actually generated, without
+     manually added campaign from one CAMO actually generated, without
      a second dashboard or a different card layout. */
   var manualBadge = isManual ? '<span class="cc3-manual-badge" title="Added manually — not connected to a live advertising platform">Manual</span>' : '';
   var onclickAction = isManual ? '_mcOpenDetail(\''+c.id+'\')' : 'openCampaignWorkspace(\''+c.id+'\')';
@@ -7936,7 +7936,7 @@ function _renderCampCard(c){
     ? '<button class="cc3-edit-btn" onclick="event.stopPropagation();_mcOpenEdit(\''+c.id+'\')">Edit</button>'
     : '<button class="cc3-edit-btn" onclick="event.stopPropagation();openCampaignWorkspace(\''+c.id+'\')">Continue Editing</button>';
   // "Open Replay" reads real generation/version history that only ever
-  // exists for a campaign CHAMO itself generated — a manual campaign
+  // exists for a campaign CAMO itself generated — a manual campaign
   // has none, so the action is omitted rather than opening an empty page.
   var replayBtnHtml = isManual ? '' : '<button class="cc3-replay-btn" onclick="event.stopPropagation();_crpOpenFromLocal(\''+c.id+'\')">Open Replay →</button>';
   return '<div class="camp-card'+(thumbUrl ? ' camp-card-thumb' : '')+'" data-status="'+status+'" data-name="'+_esc((c.name||'').toLowerCase())+'"'+platAttr+' onclick="'+onclickAction+'">'+
@@ -8282,7 +8282,7 @@ window._launchClearFilters = function(){ _lqFilters.search = ''; _lqFilters.stat
    readiness vocabulary, not a second divergent one at the list level. */
 // One readiness model for every Launch surface (js/launchReadiness.js):
 // the server campaign spec + platform setup + the recorded publish state.
-// Kept under these names because Control Center, CHAMO Chat context and
+// Kept under these names because Control Center, CAMO Chat context and
 // the workspace module read them.
 function _launchListReadiness(c){
   if (!window.orvLaunch) return { state:'unavailable', label:_LT('lch_aggUnavailable') };
@@ -8354,7 +8354,7 @@ function _renderLaunchCard(c){
 // Platform/account readiness comes from the existing, real
 // GET /api/setup/{platform}/status (services/setupStateEngine.js) — the
 // same endpoint _orvCheckSetupReadyBeforePublish already used. Tracking/
-// conversions are honestly reported as not verified by CHAMO (this
+// conversions are honestly reported as not verified by CAMO (this
 // codebase has no real verification for them yet — see
 // setupStateEngine.js's own unverifiedSteps()), never shown as a green
 // check. Deployment reuses the exact existing POST /api/publish/
@@ -8698,7 +8698,7 @@ function _lqFmtDate(iso){
 // destinationAccountName — all written by the real /api/publish/{platform}
 // success handler, never invented here), and the honest LOCAL status label
 // _crpStatusLabel already established for Replay (paused/archived are
-// CHAMO's own recorded actions, not independently re-verified against the
+// CAMO's own recorded actions, not independently re-verified against the
 // live platform — same disclosed-uncertainty convention, reused rather
 // than a second one). The one real action routes to the existing Ads
 // Manager surface where real pause/resume/archive controls already live —
@@ -8725,7 +8725,7 @@ function _lqRenderControlSelectedLive(camp){
   var identity = _lqBuildIdentity(camp, fields);
   var metaLine = [identity.platName, fields.s.goal, _launchFormatLabel(camp, null)].filter(Boolean).join(' · ');
   // Published ≠ running: campaigns are created paused, so the label follows
-  // the provider status CHAMO recorded (js/launchReadiness.js).
+  // the provider status CAMO recorded (js/launchReadiness.js).
   var ps = window.orvLaunch ? orvLaunch.publishedState(camp) : { kind:'unknown', label:'PUBLISHED', text:'' };
   var deployedDate = _lqFmtDate(camp.publishedAt);
   var metaRows = [];
@@ -8738,7 +8738,7 @@ function _lqRenderControlSelectedLive(camp){
   var actionsHtml;
   if (canControl) {
     // Activate when it is paused, Pause when it is running; both when
-    // CHAMO doesn't know (each asks for confirmation first). Same real
+    // CAMO doesn't know (each asks for confirmation first). Same real
     // POST /api/{platform}/campaign/:id/pause|resume routes as before.
     var btns = [];
     if (ps.kind === 'paused' || ps.kind === 'unknown') btns.push('<button type="button" class="lqc-action-btn lqc-action-btn-live" id="lqcLiveActBtn" onclick="_lqLiveToggle(\'' + id + '\',\'resume\')">' + _esc(_LT('lch_activate')) + '</button>');
@@ -8778,7 +8778,7 @@ window._lqLiveToggle = function(campId, action){
   var ps = window.orvLaunch ? orvLaunch.publishedState(camp) : { kind: camp.status === 'paused' ? 'paused' : 'active' };
   action = action || (ps.kind === 'paused' ? 'resume' : 'pause');
   var toPause = action === 'pause';
-  // First activation of a campaign CHAMO published (never switched on
+  // First activation of a campaign CAMO published (never switched on
   // before, or the last activation didn't finish; not a manually added one).
   // Publishing creates the campaign, its ad sets / ad groups and its ads
   // paused; the server switches on the ones it created, ads first and the
@@ -9231,7 +9231,7 @@ function _launchRenderLaunchButton(r){
     '<span class="lw-launch-state-sub">' + _prfEsc(sub) + '</span>';
 }
 
-// ── CHAMO interaction — a real operator interface, not a chatbot ──
+// ── CAMO interaction — a real operator interface, not a chatbot ──
 // CRITICAL: no fake AI (spec 10/24/25). This never calls a language
 // model — every one of the requests in the spec's own examples ("why
 // can't I launch this", "is everything ready", "set the budget to
@@ -9328,7 +9328,7 @@ window._launchOrivenAsk = function(){
     var sf = _lcState.fields;
     var settingsLines = [
       _LT('lch_settingRow', { label: _LT('lch_destination'), value: sf.destination || _LT('lch_notConfigured') }),
-      // The ad account's own currency — CHAMO never assumes one.
+      // The ad account's own currency — CAMO never assumes one.
       _LT('lch_settingRow', { label: _LT('lch_budget'), value: sf.budget ? _LT('lch_perDayAcct', { amount: sf.budget }) : _LT('lch_notSetReq') }),
       _LT('lch_settingRow', { label: _LT('lch_creativeFormat'), value: _launchFormatLabel(_lcState.camp, _lcState.readiness) }),
     ];
@@ -9522,7 +9522,7 @@ window._launchCheckPublishStatus = function(campId, inPanel){
   }).catch(function(){ if (typeof toast === 'function') toast(_LT('lch_tCantCheck'), 'error'); });
 };
 // The platform couldn't settle it automatically: the user checks their ad
-// account and tells CHAMO — the only way an unconfirmed publish is closed
+// account and tells CAMO — the only way an unconfirmed publish is closed
 // without evidence, and it is explicit.
 function _launchRenderManualCheck(camp, reason){
   var panel = _launchDeployOverlay();
@@ -9596,7 +9596,7 @@ var _crpState = { camp: null, liveRow: null, timeline: [], selectedIdx: -1, retu
 
 function _crpEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-// Real provider status vocab -> CHAMO's own precise Replay status label.
+// Real provider status vocab -> CAMO's own precise Replay status label.
 // Never invents a state the platform didn't actually return; "Deployed"
 // is used only for a local record that reached status:'published' but
 // hasn't been re-verified against the live platform yet (spec: never
@@ -9619,13 +9619,13 @@ function _crpStatusLabel(camp, liveRow){
   // reachable FROM 'published' (admPauseCampaign/admResumeCampaign/
   // admArchiveCampaign set local status only, with no real re-confirming
   // provider call — see those functions), so they're disclosed the same
-  // honest way as 'published' itself: CHAMO's own recorded action, not an
+  // honest way as 'published' itself: CAMO's own recorded action, not an
   // independently re-verified live platform read.
   var LOCAL = {
     draft:'Draft', generated:'Generated', 'ready-to-publish':'Ready to publish',
     published:'Deployed — not yet re-verified',
-    paused:'Paused (CHAMO record — not independently re-verified)',
-    archived:'Archived (CHAMO record — not independently re-verified)'
+    paused:'Paused (CAMO record — not independently re-verified)',
+    archived:'Archived (CAMO record — not independently re-verified)'
   };
   // "not re-verified against the platform" only makes sense once something
   // was actually submitted to one — a draft/generated/ready-to-publish
@@ -9665,9 +9665,9 @@ function _crpBuildTimeline(camp, liveRow, matchedEvents){
   var localCreated = camp && camp.created;
   var liveCreated = liveRow && liveRow.created_time;
   if (localCreated) {
-    events.push({ id:'created', type:'campaign.created', timestamp: localCreated, title:'Campaign created', detail:'Created in CHAMO' + (camp.platform ? (' for ' + (LC_PLATFORM_NAMES[camp.platform] || camp.platform)) : '') + '.', source:'local', severity:'low' });
+    events.push({ id:'created', type:'campaign.created', timestamp: localCreated, title:'Campaign created', detail:'Created in CAMO' + (camp.platform ? (' for ' + (LC_PLATFORM_NAMES[camp.platform] || camp.platform)) : '') + '.', source:'local', severity:'low' });
   } else if (liveCreated) {
-    events.push({ id:'created', type:'campaign.created', timestamp: liveCreated, title:'Campaign created', detail:'Created directly on the platform — no CHAMO creation record exists for it.', source:'provider', severity:'low' });
+    events.push({ id:'created', type:'campaign.created', timestamp: liveCreated, title:'Campaign created', detail:'Created directly on the platform — no CAMO creation record exists for it.', source:'provider', severity:'low' });
   }
   if (camp && Array.isArray(camp.versionHistory)) {
     camp.versionHistory.forEach(function(v, i){
@@ -9692,14 +9692,14 @@ function _crpFmtTime(ts){
   try { return new Date(ts).toLocaleString(undefined, { year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }); }
   catch(e){ return ts; }
 }
-var _CRP_SOURCE_LABEL = { local:'CHAMO campaign record (this browser)', oriven_log:'CHAMO activity log — matched by platform + campaign name', provider:'Live platform response' };
+var _CRP_SOURCE_LABEL = { local:'CAMO campaign record (this browser)', oriven_log:'CAMO activity log — matched by platform + campaign name', provider:'Live platform response' };
 
 function _crpRenderTimeline(){
   var el = document.getElementById('crpTimeline');
   var controls = document.getElementById('crpReplayControls');
   if (!_crpState.timeline.length) {
     controls.style.display = 'none';
-    el.innerHTML = '<div class="crp-empty"><div class="crp-empty-title">NO REPLAY DATA YET</div><p>This campaign exists, but CHAMO does not have enough recorded history to reconstruct its journey.</p></div>';
+    el.innerHTML = '<div class="crp-empty"><div class="crp-empty-title">NO REPLAY DATA YET</div><p>This campaign exists, but CAMO does not have enough recorded history to reconstruct its journey.</p></div>';
     return;
   }
   controls.style.display = _crpState.timeline.length > 1 ? '' : 'none';
@@ -9844,7 +9844,7 @@ window._crpOpenFromLocal = function(campId){
 // current status/budget/created_time. Tries to enrich with a matching
 // LOCAL campaign (by platform+name) for its creation/version history; if
 // none matches, Replay honestly shows only what the platform itself can
-// confirm (spec: never claim CHAMO-side history that isn't real).
+// confirm (spec: never claim CAMO-side history that isn't real).
 window._crpOpenFromLive = function(platform, campaignId, campaignName, status, createdTime, summaryStatus){
   var liveRow = { _platform: platform, campaign_id: campaignId, campaign_name: campaignName, status: status, created_time: createdTime, summary_status: summaryStatus };
   _loadCamps();
@@ -10284,7 +10284,7 @@ window.startCampaignGeneration = function(){
   var _readyLabels = { 'meta-ads':'Ad ready ✓','email':'Email ready ✓','landing-page':'Page ready ✓','google-ads':'Ads ready ✓','tiktok-ads':'Video generating ✓','social':'Post ready ✓' };
   var _safetyT = setTimeout(function(){ _cgoShowError('Generation is taking too long. Please try again.'); }, 120000);
 
-  console.log('[CHAMO] Generation started — type:', camp.campaignType, 'formats:', camp.formats);
+  console.log('[CAMO] Generation started — type:', camp.campaignType, 'formats:', camp.formats);
 
   _genPromise.then(function(generatedData){
     camp.generated = generatedData;
@@ -10292,13 +10292,13 @@ window.startCampaignGeneration = function(){
     _campaigns.unshift(camp);
     _saveCamps();
     _activeCampaign = camp;
-    console.log('[CHAMO] Generation complete — type:', camp.campaignType);
+    console.log('[CAMO] Generation complete — type:', camp.campaignType);
 
     /* Reveal the instant the real result arrives — no artificial delay. */
     clearTimeout(_safetyT);
     _cgoFinishUI(_readyLabels[camp.campaignType] || 'Campaign ready ✓');
   }).catch(function(err){
-    console.error('[CHAMO] Generation error:', err);
+    console.error('[CAMO] Generation error:', err);
     clearTimeout(_safetyT);
     _cgoShowError(_cgoFriendlyError(err));
   });
@@ -10377,7 +10377,7 @@ function _buildCampaignPromise(camp){
   function post(endpoint, body){
     var ctrl = new AbortController();
     var t    = setTimeout(function(){ ctrl.abort(); }, 45000);
-    console.log('[CHAMO] API call →', endpoint);
+    console.log('[CAMO] API call →', endpoint);
     return fetch(apiBase + endpoint, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -10388,12 +10388,12 @@ function _buildCampaignPromise(camp){
       if(!r.ok) return r.json().then(function(e){ throw new Error(e.error || ('HTTP '+r.status)); });
       return r.json();
     }).then(function(data){
-      console.log('[CHAMO] API response ←', endpoint, data);
+      console.log('[CAMO] API response ←', endpoint, data);
       return data;
     }).catch(function(err){
       clearTimeout(t);
       var msg = (err && err.name === 'AbortError') ? 'Request timed out — please try again.' : (err && err.message) || 'Unknown error';
-      console.error('[CHAMO] API error on', endpoint, ':', msg);
+      console.error('[CAMO] API error on', endpoint, ':', msg);
       throw new Error(msg);
     });
   }
@@ -11456,7 +11456,7 @@ window.exportModule = function(mod){
   if(!c||!c.generated||!c.generated[mod]) return;
   // Trigger copyModContent first to get text, then download
   var gen = c.generated[mod];
-  var lines = [(_MOD_META[mod]||{label:mod}).label+' — '+c.name,'Generated by CHAMO','',''];
+  var lines = [(_MOD_META[mod]||{label:mod}).label+' — '+c.name,'Generated by CAMO','',''];
   if(gen.sections) gen.sections.forEach(function(s){ if(s.title) lines.push('=== '+s.title+' ==='); lines.push(s.body||s); lines.push(''); });
   if(gen.variants) gen.variants.forEach(function(v){ lines.push('--- '+v.label+' ---'); if(v.headline) lines.push('Headline: '+v.headline); if(v.body) lines.push(v.body); if(v.cta) lines.push('CTA: '+v.cta); lines.push(''); });
   if(gen.scripts) gen.scripts.forEach(function(s){ lines.push('['+s.label+']'); lines.push(s.hook+'\n'+(s.body||'')); lines.push(''); });
@@ -11533,7 +11533,7 @@ window.deleteCampaign = function(id){
     _campaigns = _campaigns.filter(function(c){ return c.id!==id; });
     _saveCamps();
     if (window.orvWorkspace) orvWorkspace.campaigns.removed(id);
-    if (typeof toast === 'function') toast('Removed from CHAMO.', 'ok');
+    if (typeof toast === 'function') toast('Removed from CAMO.', 'ok');
     if (typeof _mcCloseDetail === 'function') _mcCloseDetail();
     if(typeof _orvNav==='function') _orvNav('launch','page-launch');
   });
@@ -11724,7 +11724,7 @@ window.admArchiveCampaign = function(campId) {
     c.updated = new Date().toISOString();
     _saveCamps();
     if (typeof initAdsManager === 'function') initAdsManager();
-    if (typeof toast === 'function') toast('Archived in CHAMO. The campaign on the ad platform is unchanged.', 'ok');
+    if (typeof toast === 'function') toast('Archived in CAMO. The campaign on the ad platform is unchanged.', 'ok');
   });
 };
 
@@ -12369,7 +12369,7 @@ window._launchRepaint = function(){
       return;
     }
 
-    /* ── Connect intercept (Business Consolidation, CHAMO 1.0): Connect
+    /* ── Connect intercept (Business Consolidation, CAMO 1.0): Connect
        is no longer its own page — it's the Connections tab inside
        Business. Route every legacy caller through bizGoTo instead of
        activating a page that no longer exists. ── */
@@ -12422,7 +12422,7 @@ window._launchRepaint = function(){
      a real Sidebar V2 page-key, then reuses the exact same hub-membership
      table _orvNav() uses, so the two entry points can't drift apart. */
   function _syncOrvSidebar(page){
-    /* CHAMO 1.0 (V8) — close the Workspace Switcher on any navigation
+    /* CAMO 1.0 (V8) — close the Workspace Switcher on any navigation
        reached via the legacy navigate() path too (mirrors _orvNav()). */
     if (typeof orvCloseWs === 'function') orvCloseWs();
     var map = {
@@ -12723,7 +12723,7 @@ window._launchRepaint = function(){
      expected impact, an expandable "Why?" (whyNow/platformReason/
      ifIgnored/confidenceBasis — all real fields from the backend, nothing
      invented here), and a primary action that routes through the existing
-     CHAMO Chat confirmation flow. Self-contained escaping so it works
+     CAMO Chat confirmation flow. Self-contained escaping so it works
      from any script block regardless of which page called it. */
   var _oiSeq = 0;
   function _oiEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -12768,7 +12768,7 @@ window._launchRepaint = function(){
     '</div>';
   };
 
-  /* CHAMO 1.0 (V8) — window-scoped (was IIFE-local) since this now needs
+  /* CAMO 1.0 (V8) — window-scoped (was IIFE-local) since this now needs
      to be called from Intelligence's script block after the Home page
      that used to own it was retired. */
   window._loadHomeIntelligence = function(){
@@ -12791,7 +12791,7 @@ window._launchRepaint = function(){
       var d = res.data;
       if(heading) heading.textContent = 'Today\'s Briefing';
 
-      /* CHAMO 1.0 UX Refinement V4 — Business Health hero, split out of
+      /* CAMO 1.0 UX Refinement V4 — Business Health hero, split out of
          the briefing list into its own card, capped to ONE recommendation
          (the highest-ranked of recommendedActions, if any). Same greeting
          also gets a health-status clause appended here since this is the
@@ -12889,7 +12889,7 @@ window._launchRepaint = function(){
     }).catch(function(){ section.style.display = 'none'; });
   }
 
-  /* CHAMO Live Feed (V6 Final Phase, Epic 1) — most recent detected
+  /* CAMO Live Feed (V6 Final Phase, Epic 1) — most recent detected
      conditions and real actions, from the same event log Notifications
      and the Intelligence Timeline both read. */
   window._loadHomeFeed = function(){
@@ -13158,7 +13158,7 @@ window._launchRepaint = function(){
   };
 
   window._loadAdOpportunities = function(){
-    /* CHAMO 1.0 (V4) — same single fetch feeds two possible mount points:
+    /* CAMO 1.0 (V4) — same single fetch feeds two possible mount points:
        the pre-existing #page-opportunities section (legacy Brand Brain
        sub-page, cap unchanged at 8) and Home's new "Recent Intelligence"
        section (#orvHomeOppSection, capped at 3 per the spec). Neither
@@ -13240,7 +13240,7 @@ window._launchRepaint = function(){
   var _orvAiLoading = false;
   var _orvAiHistory = [];
 
-  /* CHAMO 1.0 nav redesign — single source of truth for which sidebar hub
+  /* CAMO 1.0 nav redesign — single source of truth for which sidebar hub
      button (Campaigns/Studio/Business) stays highlighted for a given real
      page key. Shared by _orvNav() and the legacy _syncOrvSidebar() so the
      two navigation entry points can't drift out of sync with each other. */
@@ -13253,7 +13253,7 @@ window._launchRepaint = function(){
     // longer tabs inside this hub, so visiting them no longer highlights
     // the Campaigns sidebar item or shows this tab strip.
     campaigns: ['performance','analytics','adsmanager','ads','intelligence']
-    /* Business Consolidation (CHAMO 1.0) — 'business' used to list
+    /* Business Consolidation (CAMO 1.0) — 'business' used to list
        ['businessbrain','brand','studio','connect','integrations'] because
        Business Brain/Brand/Connect were three separate pages sharing one
        sidebar highlight + hub-tabs strip. They're now sections inside the
@@ -13262,7 +13262,7 @@ window._launchRepaint = function(){
        button's own data-orv-page match already covers highlighting. */
   };
 
-  /* CHAMO 1.0 Global Context Engine (Epic 1) — one shared object every
+  /* CAMO 1.0 Global Context Engine (Epic 1) — one shared object every
      AI-chat entry point reads from, instead of each building its own ctx.
      Fields are only ever set from data a page already fetched for its own
      UI — never a new request made solely to populate this. `campaign` is a
@@ -13274,13 +13274,13 @@ window._launchRepaint = function(){
     get: function(){ return window._orvAiCurrentCampaign || null; },
     enumerable: true
   });
-  /* CHAMO 1.0 (V3) — live getter over Brand/Studio's already-global
+  /* CAMO 1.0 (V3) — live getter over Brand/Studio's already-global
      in-memory brand object (studio.js), not a separate copy. */
   Object.defineProperty(window.orvContext, 'brand', {
     get: function(){ return (typeof S !== 'undefined' && S.brandCore) ? S.brandCore : null; },
     enumerable: true
   });
-  /* CHAMO 1.0 (V4) — live getter over the connection flags settings.js
+  /* CAMO 1.0 (V4) — live getter over the connection flags settings.js
      already keeps current (set in _conFetchStatus-family code).
      Continuity/Context Layer sprint — BUG FIX: this omitted Pinterest
      even though it's a real, fully-supported 4th provider (Launch/
@@ -13381,8 +13381,8 @@ window._launchRepaint = function(){
     var popover = document.getElementById('orvAiCtxPopover');
     if (popover) {
       popover.innerHTML = facts.length
-        ? '<div class="orv-ai-ctx-popover-hd">What CHAMO knows</div>' + facts.map(function(f){ return '<div class="orv-ai-ctx-popover-item">' + _escHtml(f) + '</div>'; }).join('')
-        : '<div class="orv-ai-ctx-popover-hd">What CHAMO knows</div><div class="orv-ai-ctx-popover-empty">Nothing yet — start in any product and CHAMO will pick it up here.</div>';
+        ? '<div class="orv-ai-ctx-popover-hd">What CAMO knows</div>' + facts.map(function(f){ return '<div class="orv-ai-ctx-popover-item">' + _escHtml(f) + '</div>'; }).join('')
+        : '<div class="orv-ai-ctx-popover-hd">What CAMO knows</div><div class="orv-ai-ctx-popover-empty">Nothing yet — start in any product and CAMO will pick it up here.</div>';
     }
   }
   function _orvAiCloseCtxPopover(){
@@ -13547,7 +13547,7 @@ window._launchRepaint = function(){
       if(!data.connected){
         _orvAiRenderRecs([{
           icon: 'warn', label: 'Nothing to analyze yet',
-          desc: 'Connect an advertising account so CHAMO has real data to work with.',
+          desc: 'Connect an advertising account so CAMO has real data to work with.',
           actionLabel: 'Connect →', run: function(){ bizGoTo('connections'); }
         }]);
         return;
@@ -13571,7 +13571,7 @@ window._launchRepaint = function(){
       if(!anyCampaigns){
         _orvAiRenderRecs([{
           icon: 'green', label: 'Ready for your first campaign',
-          desc: 'Your ad account is connected — create a campaign and CHAMO will start analyzing it.',
+          desc: 'Your ad account is connected — create a campaign and CAMO will start analyzing it.',
           actionLabel: 'Create →', run: function(){ _orvNav('create', 'page-create'); }
         }]);
         return;
@@ -13586,7 +13586,7 @@ window._launchRepaint = function(){
     _orvAiOpen ? orvCloseAi() : orvOpenAi();
   };
   window.orvOpenAi = function(){
-    // CHAMO Chat is a Creator/Professional capability (plans.js entitlements).
+    // CAMO Chat is a Creator/Professional capability (plans.js entitlements).
     if (typeof window.orvEntitled === 'function' && window.orvEntitled('orivenChat') === false) {
       if (typeof openLimitReached === 'function') openLimitReached('chat');
       return;
@@ -13623,7 +13623,7 @@ window._launchRepaint = function(){
     if(window.orvAgent){ orvAgent.load(); orvAgent.restore(document.getElementById('orvAiFeed'), _orvAiHistory); }
     var inp = document.getElementById('orvAiInput');
     if(inp) setTimeout(function(){ inp.focus(); }, 260);
-    /* CHAMO 1.0 (V9) — real, confirmed-via-testing bug fix: Escape never
+    /* CAMO 1.0 (V9) — real, confirmed-via-testing bug fix: Escape never
        closed the panel (the FAB stayed hidden, trapping the user). Same
        pattern as the Workspace Switcher's outside-click/Escape handling. */
     document.addEventListener('keydown', _orvAiEscape);
@@ -13725,13 +13725,13 @@ window._launchRepaint = function(){
     userDiv.innerHTML = '<div class="orv-ai-msg-bubble">' + _escHtml(msg) + '</div>';
     feed.appendChild(userDiv);
 
-    /* Build context — CHAMO 1.0 Global Context Engine (Epic 1): read from
+    /* Build context — CAMO 1.0 Global Context Engine (Epic 1): read from
        the one shared window.orvContext instead of assembling a one-off
        object here. Wire field names (currentCampaign, etc.) are unchanged
        so the backend's existing gating logic keeps working. */
     var oc = window.orvContext || {};
 
-    /* Add typing indicator — CHAMO 1.0 (V4): contextual instead of a bare
+    /* Add typing indicator — CAMO 1.0 (V4): contextual instead of a bare
        "…", using whatever orvContext already has, never invented. */
     var _thinker = (window.orvAgent && orvAgent.current() && orvAgent.isChosen()) ? orvAgent.current().name : '';
     var _typingMsg = oc.review ? 'Reviewing your campaign…' : (oc.campaign && oc.campaign.campaignName) ? ('Analysing ' + _escHtml(oc.campaign.campaignName) + '…') : (_thinker ? _escHtml(_thinker) + ' is thinking…' : 'Thinking…');
@@ -13813,7 +13813,7 @@ window._launchRepaint = function(){
     var historyToSend = _orvAiHistory.slice(-20);
     _orvAiHistory.push({ role: 'user', content: msg });
     if(window.orvAgent) orvAgent.record('user', msg);
-    var _agentName = (window.orvAgent && orvAgent.current()) ? orvAgent.current().name : 'CHAMO';
+    var _agentName = (window.orvAgent && orvAgent.current()) ? orvAgent.current().name : 'CAMO';
     /* A failed send offers the same message again (nothing is charged for a
        failed answer: the server refunds it). */
     var _retryRow = function(text){
@@ -14482,7 +14482,7 @@ window._orvNav = function(page, explicitPageId) {
     if (window.orvContext) window.orvContext.review = null;
     if (typeof admCloseCampPanel === 'function') admCloseCampPanel();
   }
-  /* Business Consolidation (CHAMO 1.0) — brand/studio/connect/integrations
+  /* Business Consolidation (CAMO 1.0) — brand/studio/connect/integrations
      used to be real separate pages; they're now tabs inside Business, so
      every one of these keys resolves to page-business-brain and the
      bizSwitchTab() dispatch below (mirrors pageMap, not a page id lookup
@@ -14509,7 +14509,7 @@ window._orvNav = function(page, explicitPageId) {
     research:    'page-research',
     launch:      'page-launch'
   };
-  /* CHAMO 1.0 nav redesign — hub membership: which sidebar hub button
+  /* CAMO 1.0 nav redesign — hub membership: which sidebar hub button
      stays highlighted, and which tab strip shows, for each real page. */
   var HUB_MEMBERS = window._ORV_HUB_MEMBERS || {};
   document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
@@ -14525,7 +14525,7 @@ window._orvNav = function(page, explicitPageId) {
   var el = document.getElementById(pgId);
   if (el) el.classList.add('active');
   if (window.orvContext) window.orvContext.page = page;
-  /* CHAMO 1.0 (V5) — global "Back to Workspace" affordance in the header,
+  /* CAMO 1.0 (V5) — global "Back to Workspace" affordance in the header,
      shown on every workspace except Home itself. 'overview' is the old,
      retired Home page id (kept here only so any stray legacy caller still
      behaves); 'dashboard' is the real one since the Dashboard/Home nav
@@ -14594,7 +14594,7 @@ window._orvNav = function(page, explicitPageId) {
     orvWorkspace.refresh(false);
     if (orvWorkspace.campaigns.settled) orvWorkspace.sidebar.paint();
   }
-  /* CHAMO 1.0 (V8) — the Workspace Switcher should never stay open across
+  /* CAMO 1.0 (V8) — the Workspace Switcher should never stay open across
      a navigation (e.g. selecting an item already closes it, but any other
      nav path — back/forward, a deep link — should too). */
   if (typeof orvCloseWs === 'function') orvCloseWs();
@@ -14645,7 +14645,7 @@ window._orvDrawerToggle = function(){
 };
 function _orvDrawerEscape(e){ if (e.key === 'Escape') window._orvDrawerClose(); }
 
-/* ── Workspace Switcher (CHAMO 1.0 V8) ───────────────────────────── */
+/* ── Workspace Switcher (CAMO 1.0 V8) ───────────────────────────── */
 window.orvToggleWs = function(e){
   if (e) e.stopPropagation();
   var panel = document.getElementById('orvWsPanel');
@@ -15208,7 +15208,7 @@ var CON_STATE_COPY = {
 
 var CON_PLATFORM_LABEL = { google: 'Google', meta: 'Meta', tiktok: 'TikTok', pinterest: 'Pinterest' };
 
-// Which platforms have a real, working "CHAMO can set this up for
+// Which platforms have a real, working "CAMO can set this up for
 // you" tracking action today (see platformCapabilities.js —
 // meta.pixel / google.conversionAction / pinterest.tag). TikTok's
 // Pixel creation is honestly unconfirmed (see registry), so TikTok
@@ -15225,7 +15225,7 @@ var CON_TRACKING_SETUP = {
 // / pinterest.conversionsApi in platformCapabilities.js). Google's
 // equivalent is the read-only tag-snippet viewer below, not a "send
 // an event" action — Google's conversion tracking works via the
-// installed website tag firing, not a server call CHAMO makes.
+// installed website tag firing, not a server call CAMO makes.
 var CON_CONVERSIONS_SETUP = {
   meta:      { endpoint: '/api/setup/meta/conversions',      label: 'Send test event (Conversions API)' },
   pinterest: { endpoint: '/api/setup/pinterest/events',       label: 'Send test event (Conversions API)' },
@@ -15266,13 +15266,13 @@ function _conChecklistHtml(platform, status) {
   return '<div class="con-checklist">' + _conChecklistRows(platform, status).map(function(r) {
     var mark = r.done === true ? '✓' : r.unverified ? '○' : '·';
     var cls = r.done === true ? 'con-check-done' : r.unverified ? 'con-check-unverified' : 'con-check-pending';
-    return '<span class="con-check-item ' + cls + '" title="' + (r.unverified ? 'CHAMO does not verify this automatically yet' : '') + '">' + mark + ' ' + _prfEsc(r.label) + '</span>';
+    return '<span class="con-check-item ' + cls + '" title="' + (r.unverified ? 'CAMO does not verify this automatically yet' : '') + '">' + mark + ' ' + _prfEsc(r.label) + '</span>';
   }).join('') + '</div>';
 }
 
 // UX + Reliability Overhaul — the primary status a user sees must
 // answer "is anything wrong?" in one word, and must NEVER conflate
-// "CHAMO can't verify this yet" (a real platform/API limitation) with
+// "CAMO can't verify this yet" (a real platform/API limitation) with
 // "something is actually broken" (spec: "Do not punish the user for
 // platform API limitations"). Three real states, computed only from
 // signals already on `status`:
@@ -15282,7 +15282,7 @@ function _conChecklistHtml(platform, status) {
 //   'attention' — the local/stored data looks ready, but the last real
 //                 remote recheck (POST /api/setup/:platform/recheck)
 //                 actively found a problem (e.g. the account is no
-//                 longer accessible) — a genuine, CHAMO-detected
+//                 longer accessible) — a genuine, CAMO-detected
 //                 problem, not a platform API limitation.
 //   'setup'     — a real, blocking step remains (account/assets/manual
 //                 action) — the existing action buttons already handle
@@ -15298,7 +15298,7 @@ function _conRenderReadyRow(platform, status) {
   var el = document.getElementById('conReady' + cap);
   if (!el) return;
 
-  // Nothing useful to show for a platform CHAMO has no connection
+  // Nothing useful to show for a platform CAMO has no connection
   // for at all — the existing "Not connected" dot already covers this,
   // no need for a second, redundant row.
   if (status.state === 'not_started') { el.style.display = 'none'; return; }
@@ -15309,15 +15309,15 @@ function _conRenderReadyRow(platform, status) {
     html += '<div class="con-ready-status con-ready-ready">✓ Ready to advertise</div>';
   } else if (primary === 'attention') {
     html += '<div class="con-ready-status con-ready-warn">Needs attention</div>' +
-      '<div class="con-ready-result">CHAMO couldn\'t confirm your ' + _prfEsc(CON_PLATFORM_LABEL[platform] || platform) + ' account is still accessible. ' +
-      '<button type="button" class="con-why-link" onclick="orvShowSetupWhy(' + "'" + _prfEsc(CON_PLATFORM_LABEL[platform] || platform) + "'" + ', ' + "'" + 'CHAMO couldn’t confirm your account is still accessible.' + "'" + ', ' + JSON.stringify(JSON.stringify((status.remoteVerification && status.remoteVerification.detail) || {})) + ')">Why?</button></div>' +
+      '<div class="con-ready-result">CAMO couldn\'t confirm your ' + _prfEsc(CON_PLATFORM_LABEL[platform] || platform) + ' account is still accessible. ' +
+      '<button type="button" class="con-why-link" onclick="orvShowSetupWhy(' + "'" + _prfEsc(CON_PLATFORM_LABEL[platform] || platform) + "'" + ', ' + "'" + 'CAMO couldn’t confirm your account is still accessible.' + "'" + ', ' + JSON.stringify(JSON.stringify((status.remoteVerification && status.remoteVerification.detail) || {})) + ')">Why?</button></div>' +
       '<button type="button" class="con-ready-action" onclick="_conRecheckSetup(\'' + platform + '\')">Recheck</button>';
   } else {
     var copy = CON_STATE_COPY[status.state] || { label: status.state, tone: 'muted' };
     html += '<div class="con-ready-status con-ready-' + copy.tone + '">' + _prfEsc(copy.label) + '</div>';
   }
 
-  // Everything below is the "what CHAMO checked" detail — collapsed by
+  // Everything below is the "what CAMO checked" detail — collapsed by
   // default for a healthy platform (spec: "Hide technical details by
   // default... progressive disclosure"), always visible when setup is
   // genuinely incomplete (the actions below ARE what the user needs to
@@ -15468,7 +15468,7 @@ window._conContinueToPlatform = function(platform, url) {
     return;
   }
   // Best-effort: re-check real state when the user comes back to this
-  // tab, so "Ready to advertise" only ever appears once CHAMO has
+  // tab, so "Ready to advertise" only ever appears once CAMO has
   // actually verified it — never assumed just because time passed.
   var reverify = function() {
     if (document.visibilityState === 'visible') {
@@ -15671,7 +15671,7 @@ window.conDisconnect = function(platform) {
   var names = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads' };
   orvWorkspace.flow.confirmDisconnect(platform, function(){
     return apiFetch('/api/' + platform + '/disconnect', { method: 'POST' }).then(function(r) {
-      if (!r.ok) return { ok: false, title: 'Couldn’t disconnect', message: 'CHAMO still has access to ' + (names[platform] || platform) + '. Try again.' };
+      if (!r.ok) return { ok: false, title: 'Couldn’t disconnect', message: 'CAMO still has access to ' + (names[platform] || platform) + '. Try again.' };
       _conApplyCard(platform, false);
       if (window.orvWorkspace && orvWorkspace._clearApiCache) orvWorkspace._clearApiCache();
       if (typeof toast === 'function') toast((names[platform] || platform) + ' ' + (typeof t==='function'?t('toastDisconnectedSuffix'):'disconnected.'), 'ok');
@@ -16284,7 +16284,7 @@ var _PRF_PARSE = {
     return { rows: rows, kpi: kpi, currency: (d.account && d.account.currency) || null, accountLevel: true };
   },
   // Snapchat: per-campaign totals (Snap's breakdown), clicks = swipe-ups,
-  // conversions not reported (no Snap Pixel in CHAMO yet) — null, never 0.
+  // conversions not reported (no Snap Pixel in CAMO yet) — null, never 0.
   snapchat: function(d) {
     var o = d.overview;
     var rows = (d.campaigns || []).map(function(c) {
@@ -16358,7 +16358,7 @@ function _prfAggregate(rows, opts) {
 function _prfLoadData(platforms, opts) {
   opts = opts || {};
   var owner = _prfState.owner;
-  // Background sync of CHAMO's durable campaign copies: once per session
+  // Background sync of CAMO's durable campaign copies: once per session
   // per account, never on retries or range changes, never awaited.
   if (opts.sync && owner && !_prfState.synced[owner] && typeof apiFetch === 'function') {
     _prfState.synced[owner] = true;
@@ -16530,7 +16530,7 @@ function _prfRenderCampInfo() {
     bits.push('<span class="prf-ci-status prf-ci-st-' + si.key + '"><i aria-hidden="true"></i>' + _prfEsc(si.label) + (si.delivered ? ' · ' + _prfEsc(PRF_T('cmpDeliveredInPeriod', null, 'Delivered in this period')) : '') + '</span>');
     bits.push('<span>' + _prfEsc(PRF_T('cmpCampaignId', null, 'Campaign ID')) + ' <b>' + _prfEsc(sel.id) + '</b></span>');
     var local = window.orvWorkspace && orvWorkspace.campaigns && orvWorkspace.campaigns.findByExternal ? orvWorkspace.campaigns.findByExternal(plat, sel.id, null) : null;
-    if (local && !local.manual) bits.push('<span>' + _prfEsc(PRF_T('cmpMadeInOriven', null, 'Made in CHAMO')) + '</span>');
+    if (local && !local.manual) bits.push('<span>' + _prfEsc(PRF_T('cmpMadeInOriven', null, 'Made in CAMO')) + '</span>');
   }
   if (acct.name || acct.id) bits.push('<span>' + _prfEsc(PRF_T('cmpAdAccount', null, 'Ad account')) + ' <b>' + _prfEsc(acct.name || acct.id) + '</b></span>');
   if ((_prfState.load[plat] || {}).state === 'ok' || cur) bits.push('<span>' + _prfEsc(PRF_T('cmpCurrency', null, 'Currency')) + ' <b>' + _prfEsc(cur || PRF_T('cmpCurrencyUnknownShort', null, 'unknown')) + '</b></span>');
@@ -17127,7 +17127,7 @@ function _prfChartWaitSvg() {
                          this will never resolve by waiting, so it must not
                          imply "check back soon" the way that state does.
      'no-series'      — real metric, real current value shown in the hero,
-                         but CHAMO has no historical daily series for it
+                         but CAMO has no historical daily series for it
                          (e.g. Reach, Frequency, Budget) — also will never
                          resolve by waiting, same reasoning as 'no-backend'. */
 function _prfSetChartEmptyState(key, state, plat, metricId) {
@@ -17413,7 +17413,7 @@ function _prfRenderTrendCharts() {
   // selected. Distinct, honest state — never silently falls back to the
   // Campaigns-level chart.
   if (meta.noLevelData) { _prfSetChartEmptyState(id, 'no-level-data', meta.plat); return; }
-  // Real metric, but CHAMO doesn't track a historical daily series for it
+  // Real metric, but CAMO doesn't track a historical daily series for it
   // yet (e.g. Reach, Frequency, Budget have a real snapshot value -- shown
   // in the Metric Explorer tile -- but no seriesGet). Honest and distinct
   // from 'insufficient': this will never resolve just by waiting for more
@@ -17883,7 +17883,7 @@ function _intelSaveMonitored(){
 }
 function _intelMonitoredCount(){ return (window._intelMonitored.google||[]).length + (window._intelMonitored.meta||[]).length + (window._intelMonitored.tiktok||[]).length; }
 
-/* "This is what CHAMO is watching" — a compact chip row inside the one
+/* "This is what CAMO is watching" — a compact chip row inside the one
    primary panel, real list from the same window._intelMonitored state the
    picker/save flow already maintains, no new fetch. Kept in sync wherever
    that state changes. Replaces the old separate "Monitored Campaigns"
@@ -18403,10 +18403,10 @@ function _intelRenderHeroState(el, kind, platFacts){
     sub = 'Connect Google or Meta Ads to start receiving daily AI-powered advertising insights.';
   } else if(noCampaigns){
     title = 'There’s currently no ads running right now.';
-    sub = 'Your connected accounts don’t currently have any campaigns for CHAMO to monitor.';
+    sub = 'Your connected accounts don’t currently have any campaigns for CAMO to monitor.';
   } else {
     title = 'No campaigns monitored';
-    sub = 'Select the campaigns you want CHAMO to watch and analyze.';
+    sub = 'Select the campaigns you want CAMO to watch and analyze.';
   }
   var btnLabel = notConnected ? 'Connect Accounts →' : 'Select campaigns →';
   var btnAction = notConnected ? "bizGoTo('connections')" : "_intelShowPicker()";
@@ -18662,7 +18662,7 @@ function _intelRenderAll(d){
   var hasAnalyzableMonitored = (window._intelMonitored.google || []).length > 0 || (window._intelMonitored.meta || []).length > 0;
   var calmText = hasAnalyzableMonitored
     ? (typeof t==='function'?t('intelBriefEmpty'):'No significant changes detected today. Everything is performing within expected ranges.')
-    : 'TikTok campaign monitoring is active. CHAMO doesn\'t yet analyze TikTok Ads performance — your selection is saved and will be used automatically once that becomes available.';
+    : 'TikTok campaign monitoring is active. CAMO doesn\'t yet analyze TikTok Ads performance — your selection is saved and will be used automatically once that becomes available.';
   briefBody.innerHTML = briefItems.length
     ? briefItems.map(function(f){ return _intelObservationCard(f, true); }).join('')
     : '<div class="intel-hero-calm"><span class="intel-hero-calm-title">' + _prfEsc(calmText) + '</span></div>';
@@ -18822,8 +18822,8 @@ window.intelLoadBriefing = function(period, btn){
   }).catch(function(){ body.innerHTML = '<span class="ov3-insight" style="color:var(--muted)">Could not load your briefing.</span>'; });
 };
 
-/* ══ Business Experience Redesign (CHAMO 1.0) ═══════════════════
-   Business Brain should feel like teaching CHAMO about the company,
+/* ══ Business Experience Redesign (CAMO 1.0) ═══════════════════
+   Business Brain should feel like teaching CAMO about the company,
    not filling in a form: knowledge grouped into visual cards, live AI
    feedback as fields are filled, and products/audiences/competitors
    as visual cards with a collapsed summary + inline edit rather than
@@ -18843,7 +18843,7 @@ var _bizLoaded = {};
    in its own setTimeout, which runs after this one, so it always wins. */
 window.bizPageInit = function(){ _bizActiveTab = 'overview'; bizSwitchTab('overview'); };
 
-/* Business Redesign (CHAMO 1.0) — Business is no longer a flat Overview |
+/* Business Redesign (CAMO 1.0) — Business is no longer a flat Overview |
    Business | Market | Brand | Connections | Memory tab row. 'overview' is
    now the central hub (one business icon + four modules); Market and
    Competitors were split into their own module views (previously one
@@ -19007,7 +19007,7 @@ function _bmapConsolidateSignals(){
     if(window._bicVerifiedTracking && window._bicVerifiedTracking[p]) return;
     signals.push({
       kind:'leak', severity:'medium', title: 'Conversion tracking is not verified for ' + BMAP_PLATFORM_LABELS[p],
-      detail: BMAP_PLATFORM_LABELS[p] + ' is connected, but CHAMO cannot independently confirm pixel or conversion-event setup — the platform enforces this itself, CHAMO does not verify it.',
+      detail: BMAP_PLATFORM_LABELS[p] + ' is connected, but CAMO cannot independently confirm pixel or conversion-event setup — the platform enforces this itself, CAMO does not verify it.',
       tab: 'connections', message: 'How do I check conversion tracking for ' + BMAP_PLATFORM_LABELS[p] + '?',
       source: BMAP_PLATFORM_LABELS[p] + ' connection status'
     });
@@ -19037,7 +19037,7 @@ function _bmapSignalToInsight(s){
   return {
     title: s.title, detail: s.detail, severity: s.severity, confidence: s.confidence,
     confidenceBasis: s.source, message: s.message || s.detail,
-    ifIgnored: s.kind === 'opportunity' ? null : 'CHAMO cannot fully evaluate this until it\'s addressed.'
+    ifIgnored: s.kind === 'opportunity' ? null : 'CAMO cannot fully evaluate this until it\'s addressed.'
   };
 }
 
@@ -19132,7 +19132,7 @@ function _bizMapModel(){
 
 // Per-node compact content: icon + title (rendered by the caller) +
 // 1-2 real facts + an optional real count/issue badge. Never more than
-// that -- "what does CHAMO currently know about this part of my
+// that -- "what does CAMO currently know about this part of my
 // business?", not a full dashboard crammed into a node.
 function _bmap2NodeContent(kind, model){
   if(kind === 'brand'){
@@ -19302,7 +19302,7 @@ function _bmap2DetailBody(kind, model){
   return '';
 }
 function _bmap2BrandDetail(b){
-  if(!b.hasData) return '<p class="bmap2-detail-empty">CHAMO doesn\'t know your brand identity yet.</p>' + _bmap2ActionBtn('Add brand identity', 'brand');
+  if(!b.hasData) return '<p class="bmap2-detail-empty">CAMO doesn\'t know your brand identity yet.</p>' + _bmap2ActionBtn('Add brand identity', 'brand');
   var swatches = b.colors.map(function(c){ return '<span class="bmap2-swatch" style="background:' + _bizEsc(c.hex) + '" title="' + _bizEsc(c.name || c.role || '') + '"></span>'; }).join('');
   return (swatches ? '<div class="bmap2-swatch-row">' + swatches + '</div>' : '') +
     _bmap2Row('TRAITS', b.traits.length ? _bizEsc(b.traits.join(' · ')) : null) +
@@ -19340,7 +19340,7 @@ function _bmap2KnowledgeDetail(k){
     ? '<div class="bmap2-detail-sub">REMEMBERED</div><div class="bmap2-mem-list">' + k.memoryItems.map(function(m){ return '<div class="bmap2-mem-item">' + _bizEsc(m.content) + '</div>'; }).join('') + '</div>'
     : '<p class="bmap2-detail-empty">Nothing learned yet.</p>';
   var oppHtml = k.opportunities.length ? '<div class="bmap2-detail-sub">OPPORTUNITIES</div>' + _bmap2InsightCards(k.opportunities) : '';
-  return memHtml + oppHtml + _bmap2ActionBtn('Open CHAMO Memory', 'memory');
+  return memHtml + oppHtml + _bmap2ActionBtn('Open CAMO Memory', 'memory');
 }
 function _bmap2CustomersDetail(c){
   if(!c.hasData) return '<p class="bmap2-detail-empty">No customer data connected.</p>' + _bmap2ActionBtn('Add audience context', 'market');
@@ -19424,7 +19424,7 @@ function _bizIntelModel(){
   if(conn.tiktok) sources.push('TikTok Ads');
   if(conn.pinterest) sources.push('Pinterest Ads');
   if(conn.snapchat) sources.push('Snapchat Ads');
-  if((_bmapData.learnings || []).length) sources.push('CHAMO learning');
+  if((_bmapData.learnings || []).length) sources.push('CAMO learning');
 
   return {
     business: { hasData: businessHasData, description: p.description || null, industry: p.industry || null, country: p.country || null, stage: p.business_stage || null },
@@ -19743,7 +19743,7 @@ function _bicCompetitionDetail(c){
 // ── Real issue remediation (UX/Functionality Polish pass) ───────────
 // _renderInsightCard's generic "Apply →" (used by Home/Analytics/
 // Cross-Platform AI recommendations, left completely untouched below)
-// just opens CHAMO Chat with a pre-filled question — that's honest for
+// just opens CAMO Chat with a pre-filled question — that's honest for
 // an open-ended recommendation, but it does NOT genuinely fix a
 // concrete Advertising issue, which is what the user actually clicked.
 // Business Intelligence issues get their own dedicated card + action
@@ -19840,7 +19840,7 @@ window._bicRunVerify = function(id, platform){
     }
   }).catch(function(){
     statusEl.className = 'bic-issue-status bic-issue-status-fail';
-    statusEl.textContent = 'Could not reach CHAMO to verify this right now.';
+    statusEl.textContent = 'Could not reach CAMO to verify this right now.';
     btn.disabled = false; btn.textContent = origLabel;
   });
 };
@@ -19860,7 +19860,7 @@ function _bicKnowledgeDetail(k){
     ? '<div class="bic-detail-sub">REMEMBERED</div><div class="bic-list">' + k.memoryItems.map(function(m){ return '<div class="bic-list-item">' + _bizEsc(m.content) + '</div>'; }).join('') + '</div>'
     : '<p class="bic-detail-empty">Nothing learned yet.</p>';
   var oppHtml = k.opportunities.length ? '<div class="bic-detail-sub">INSIGHTS</div>' + _bicInsightCards(k.opportunities) : '';
-  return memHtml + oppHtml + _bicActionBtn('Open CHAMO Memory', 'memory');
+  return memHtml + oppHtml + _bicActionBtn('Open CAMO Memory', 'memory');
 }
 
 function _bizFieldInput(kind, itemId, fieldKey, label, value, opts){
@@ -19890,7 +19890,7 @@ function _bizCountFilled(obj, keys){
   return keys.filter(function(k){ return obj[k] && String(obj[k]).trim(); }).length;
 }
 
-/* ── The Hub (Business Redesign, CHAMO 1.0) — the central landing view.
+/* ── The Hub (Business Redesign, CAMO 1.0) — the central landing view.
    No percentages, no progress bars: one real business icon, one heading,
    and four modules each showing an honest ✓ Complete / not-yet state,
    computed from the exact same real category scores
@@ -19971,7 +19971,7 @@ function bizLoadOverview(){
       }
     };
     ['google','meta','tiktok','pinterest','snapchat'].forEach(function(p){ if (typeof window._orvSetConn === 'function') window._orvSetConn(p, _bmapData.connections[p]); });
-    /* CHAMO 1.0 Global Context Engine (Epic 1) — cache into the shared
+    /* CAMO 1.0 Global Context Engine (Epic 1) — cache into the shared
        context so the AI chat already knows the business's overall health
        without a second fetch, once this page has loaded it. Unchanged
        from before this sprint. */
@@ -20123,7 +20123,7 @@ window.bizGenerateIconAI = function(){
   }).catch(function(){
     if(iconEl) iconEl.classList.remove('biz-hub-icon-loading');
     _bizRenderCentralIcon();
-    var failMsg = "Couldn't reach CHAMO to generate that icon — please try again.";
+    var failMsg = "Couldn't reach CAMO to generate that icon — please try again.";
     _bizShowIconError(failMsg);
     if(typeof toast === 'function') toast(failMsg, 'err');
   });
@@ -20166,7 +20166,7 @@ function bizLoadDashboard(){
     statsBody.innerHTML = statCards.map(function(s){
       return '<div class="oi-card" style="gap:4px"><div class="oi-card-top"><div class="oi-card-title">' + s[0] + '</div></div><div class="oi-card-title" style="font-size:18px">' + s[1] + '</div></div>';
     }).join('');
-    recentBody.innerHTML = (d.recentLearnings || []).map(_bizLearningCard).join('') || '<span class="ov3-insight" style="color:var(--muted)">No learnings yet — check back once CHAMO has observed some campaign performance.</span>';
+    recentBody.innerHTML = (d.recentLearnings || []).map(_bizLearningCard).join('') || '<span class="ov3-insight" style="color:var(--muted)">No learnings yet — check back once CAMO has observed some campaign performance.</span>';
   }).catch(function(){});
 }
 
@@ -20260,7 +20260,7 @@ function bizLoadBrand(){
 var BIZ_ICON_ABOUT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="8" cy="8" r="6.2"/><path d="M8 5.3v.01M7.3 7.3h.7v3.4h.7"/></svg>';
 var BIZ_ICON_GOALS = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".4" fill="currentColor"/></svg>';
 var BIZ_PROFILE_GROUPS = [
-  { icon:'BIZ_ICON_COMPANY', title:'Company', sub:'The basics CHAMO needs to place your business correctly.', keys:['company_name','website','industry','country','business_stage'] },
+  { icon:'BIZ_ICON_COMPANY', title:'Company', sub:'The basics CAMO needs to place your business correctly.', keys:['company_name','website','industry','country','business_stage'] },
   { icon:'BIZ_ICON_ABOUT',   title:'About the Business', sub:'What does your business do?', keys:['description'] },
   { icon:'BIZ_ICON_GOALS',   title:'Goals & Direction', sub:'What is the business trying to achieve?', keys:['mission','vision','primary_goals'] }
 ];
@@ -20287,7 +20287,7 @@ function _bizRenderProfileCards(){
     '<div class="biz-profile-groups">' + cardsHtml + '</div>' +
     '<div class="biz-kcard" style="margin-top:20px">' +
       '<div class="biz-kcard-hd"><div class="biz-kcard-ico">' + BIZ_ICON_WEBSITE + '</div><div class="biz-kcard-title">Website</div></div>' +
-      '<div class="biz-kcard-sub">What CHAMO has learned by reading your site.</div>' +
+      '<div class="biz-kcard-sub">What CAMO has learned by reading your site.</div>' +
       '<div id="bizWebsiteBody" style="display:flex;flex-direction:column;gap:12px"></div>' +
     '</div>'
   );
@@ -20324,13 +20324,13 @@ window._bizLiveFeedback = function(){
     var companyFilled = _bizCountFilled(p, BIZ_COMPANY_KEYS.concat(['description']));
     var goalsFilled = _bizCountFilled(p, BIZ_GOALS_KEYS);
     var msg = null;
-    if(companyFilled >= 5 && goalsFilled >= 2){ msg = 'CHAMO has a solid picture of your company now.'; }
-    else if(companyFilled >= 2){ msg = 'CHAMO is starting to understand your company.'; }
+    if(companyFilled >= 5 && goalsFilled >= 2){ msg = 'CAMO has a solid picture of your company now.'; }
+    else if(companyFilled >= 2){ msg = 'CAMO is starting to understand your company.'; }
     _bizShowFeedback('bizFeedbackBusiness', msg);
   } else if(_bizActiveTab === 'brand'){
     var voiceMsg = null;
     if(_bizVoiceSelected.length >= 3){ voiceMsg = 'Your brand voice is becoming clear.'; }
-    else if(_bizVoiceSelected.length >= 1){ voiceMsg = 'Pick a couple more brand voice traits so CHAMO can match your tone precisely.'; }
+    else if(_bizVoiceSelected.length >= 1){ voiceMsg = 'Pick a couple more brand voice traits so CAMO can match your tone precisely.'; }
     _bizShowFeedback('bizFeedbackBrand', voiceMsg);
   }
 };
@@ -20397,9 +20397,9 @@ function _bizInitials(name){
 }
 
 var BIZ_EMPTY_STATES = {
-  products:    { title:'Product Intelligence',  sub:"Tell CHAMO what you sell so campaigns, recommendations and creative generation can become more precise.", cta:'Add Product' },
-  audiences:   { title:'Audience Intelligence',  sub:"Describe who you're trying to reach so CHAMO can tailor targeting and messaging.", cta:'Add Audience' },
-  competitors: { title:'Your market map is not built yet.', sub:'Add a competitor so CHAMO understands your competitive landscape.', cta:'Add Competitor' }
+  products:    { title:'Product Intelligence',  sub:"Tell CAMO what you sell so campaigns, recommendations and creative generation can become more precise.", cta:'Add Product' },
+  audiences:   { title:'Audience Intelligence',  sub:"Describe who you're trying to reach so CAMO can tailor targeting and messaging.", cta:'Add Audience' },
+  competitors: { title:'Your market map is not built yet.', sub:'Add a competitor so CAMO understands your competitive landscape.', cta:'Add Competitor' }
 };
 function _bizEmptyState(kind){
   var cfg = BIZ_EMPTY_STATES[kind];
@@ -20422,15 +20422,15 @@ function _bizEmptyState(kind){
 function _bizListFeedback(kind, items){
   if(kind === 'products'){
     if(!items.length) return null;
-    return items.length === 1 ? "You've described one product. Add more so CHAMO can tailor campaigns to each." : "You've described " + items.length + " products.";
+    return items.length === 1 ? "You've described one product. Add more so CAMO can tailor campaigns to each." : "You've described " + items.length + " products.";
   }
   if(kind === 'audiences'){
     if(!items.length) return null;
     var detailed = items.some(function(a){ return _bizCountFilled(a, ['age_range','location','interests','goals','pain_points','buying_triggers']) >= 3; });
-    return detailed ? 'Your audience definition is detailed.' : "Add a few more details so CHAMO really understands who you're targeting.";
+    return detailed ? 'Your audience definition is detailed.' : "Add a few more details so CAMO really understands who you're targeting.";
   }
   if(kind === 'competitors'){
-    return items.length ? ('CHAMO now understands ' + items.length + ' competitor' + (items.length > 1 ? 's' : '') + ' in your space.') : 'Competitive positioning still needs more detail.';
+    return items.length ? ('CAMO now understands ' + items.length + ' competitor' + (items.length > 1 ? 's' : '') + ' in your space.') : 'Competitive positioning still needs more detail.';
   }
   return null;
 }
@@ -20633,7 +20633,7 @@ function bizLoadMemory(){
     var items = (res.ok && res.data && res.data.memory) || [];
     if(!items.length){
       body.innerHTML = '<div class="biz-empty">' +
-        '<div class="biz-empty-title">CHAMO hasn\'t learned anything yet.</div>' +
+        '<div class="biz-empty-title">CAMO hasn\'t learned anything yet.</div>' +
         '<p class="biz-empty-sub">Important business context you save here will influence future recommendations.</p>' +
         '<button type="button" class="biz-empty-cta" onclick="bizAddMemory()">+ Add Memory</button>' +
       '</div>';
@@ -20668,7 +20668,7 @@ window.bizAddMemory = function(){
   var row = document.createElement('div');
   row.className = 'biz-mem-card';
   row.id = 'bizMemoryAddRow';
-  row.innerHTML = '<textarea id="bizMemoryAddInput" class="biz-mem-add-input" placeholder="What should CHAMO remember about your business?"></textarea>' +
+  row.innerHTML = '<textarea id="bizMemoryAddInput" class="biz-mem-add-input" placeholder="What should CAMO remember about your business?"></textarea>' +
     '<div class="biz-kcard-foot"><button class="oi-card-btn oi-card-btn-primary" onclick="_bizSaveNewMemory()">Save</button><button class="oi-card-btn" onclick="document.getElementById(\'bizMemoryAddRow\').remove()">Cancel</button></div>';
   body.insertBefore(row, body.firstChild);
   document.getElementById('bizMemoryAddInput').focus();
@@ -21897,7 +21897,7 @@ window.admOpenCampPanel = function(campOrSafeId) {
   }
   if (!c) return;
   window._admPanelCampaignId = c.campaign_id;
-  /* Campaign memory for CHAMO Chat — "increase the budget" / "pause this
+  /* Campaign memory for CAMO Chat — "increase the budget" / "pause this
      campaign" resolve to whatever's open here. Meta-only: it's the only
      platform with a live single-campaign detail view today. */
   window._orvAiCurrentCampaign = { platform: 'meta', campaignId: c.campaign_id, campaignName: c.campaign_name };
@@ -22073,7 +22073,7 @@ window.admBulkDelete = function() {
   if (!ids.length) return;
   orvWorkspace.flow.confirm({ eyebrow: 'Meta Ads', danger: true, confirmLabel: 'Delete on Meta',
     title: 'Delete ' + ids.length + ' campaign' + (ids.length === 1 ? '' : 's') + ' on Meta Ads?',
-    body: '<p>This deletes the campaign' + (ids.length === 1 ? '' : 's') + ' on Meta itself (Meta archives any that have already spent). It can’t be undone from CHAMO.</p>'
+    body: '<p>This deletes the campaign' + (ids.length === 1 ? '' : 's') + ' on Meta itself (Meta archives any that have already spent). It can’t be undone from CAMO.</p>'
   }).then(function(ok){ if (ok) _admBulkDeleteConfirmed(ids); });
 };
 function _admBulkDeleteConfirmed(ids) {
@@ -23257,7 +23257,7 @@ window.rptExport = function(format) {
 
     /* Build publish section (only relevant for platforms not yet
        redesigned — each redesigned platform publishes from its own inline
-       CHAMO Review stage instead, see _buildPublishSection). */
+       CAMO Review stage instead, see _buildPublishSection). */
     _buildPublishSection(platform, campId);
     if (isMeta)      _cgmInitMetaScreen(pkg, campId);
     if (isGoogle)    _cggInitGoogleScreen(pkg, campId);
@@ -23361,7 +23361,7 @@ window.rptExport = function(format) {
   }
 
   function _renderAiReview(pkg, platform) {
-    /* CHAMO 1.0 (Epic 1) — the AI chat's context object only ever picked up
+    /* CAMO 1.0 (Epic 1) — the AI chat's context object only ever picked up
        "current campaign" from the Meta live-campaign detail panel
        (admOpenCampPanel), so quick actions like "Explain Score" on THIS
        page (reviewing a freshly generated Google/Meta/TikTok package) had
@@ -23433,7 +23433,7 @@ window.rptExport = function(format) {
     if (!weaknesses.length) weaknesses = ['Headlines could include more urgency triggers','Mobile-specific creative variations missing'];
     weaknesses = weaknesses.slice(0, 4);
 
-    /* CHAMO 1.0 Global Context Engine (Epic 2/3) — the AI chat should
+    /* CAMO 1.0 Global Context Engine (Epic 2/3) — the AI chat should
        already know the score/grade/strengths/weaknesses shown on this
        page ("Explain Score" should never have to ask). Same numbers just
        rendered below, not re-derived. */
@@ -23470,7 +23470,7 @@ window.rptExport = function(format) {
     o += '<div class="v4r-hero-grade '+gradeCls+'">Grade '+grade+'</div>';
     o += '<div class="v4r-hero-verdict">'+gradeSub+'</div>';
     o += '<div class="v4r-hero-btns">';
-    o += '<button class="v4r-hero-btn v4r-hero-btn-primary" onclick="oliviaQuickAsk(\'Optimise this campaign — what are the most important changes?\')">Optimise with CHAMO</button>';
+    o += '<button class="v4r-hero-btn v4r-hero-btn-primary" onclick="oliviaQuickAsk(\'Optimise this campaign — what are the most important changes?\')">Optimise with CAMO</button>';
     o += '<button class="v4r-hero-btn" onclick="oliviaQuickAsk(\'Explain my campaign score in detail\')">Explain Score</button>';
     o += '</div>';
     o += '</div>';
@@ -23518,7 +23518,7 @@ window.rptExport = function(format) {
 
     /* One-Click Actions */
     o += '<div class="v4r-actions">';
-    o += '<div class="v4r-sect-title">CHAMO Actions</div>';
+    o += '<div class="v4r-sect-title">CAMO Actions</div>';
     o += '<div class="v4r-action-grid">';
     var acts = [
       {i:'✍️',  l:'Rewrite Headlines',  q:'Rewrite all my headlines to be more compelling and click-worthy'},
@@ -23548,7 +23548,7 @@ window.rptExport = function(format) {
   }
 
   window.oliviaQuickAsk = function(q){
-    /* Route all campaign AI actions through the unified CHAMO floating panel */
+    /* Route all campaign AI actions through the unified CAMO floating panel */
     if(typeof orvOpenAi === 'function') orvOpenAi();
     setTimeout(function(){ if(typeof orvAiSend === 'function') orvAiSend(q); }, 300);
   };
@@ -23558,7 +23558,7 @@ window.rptExport = function(format) {
     var btns    = document.getElementById('cgrPublishBtns');
     if(!section || !btns) return;
     var html = '';
-    /* Meta/Google/TikTok each publish from their own inline CHAMO Review
+    /* Meta/Google/TikTok each publish from their own inline CAMO Review
        stage now (see _cgmInitMetaScreen/_cggInitGoogleScreen/
        _cgtInitTiktokScreen) — no duplicate publish button here for the
        single-platform case, only a "Connect" prompt if not yet connected.
@@ -23601,12 +23601,12 @@ window.rptExport = function(format) {
   // site regardless of the surrounding page's light/dark theme, and
   // touches no other Meta/TikTok/non-policy-Google error path.
   // Every field below the title/status line is Google's own data, verbatim
-  // (topic/type/resource/message) -- CHAMO's own wrapper text
+  // (topic/type/resource/message) -- CAMO's own wrapper text
   // (policy.summary, the sentence built server-side for the plain-text
   // toast fallback elsewhere) is deliberately NEVER shown in this card, so
   // nothing here could be mistaken for something Google itself said. A
   // field Google didn't provide gets its own honest "not provided" line
-  // instead of falling back to CHAMO's summary or being silently omitted.
+  // instead of falling back to CAMO's summary or being silently omitted.
   function _gadsShowPolicyErrorCard(policy){
     function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     var sectionLabelStyle = 'font-size:11px;font-weight:700;letter-spacing:.04em;color:rgba(23, 23, 37, .69);text-transform:uppercase;margin-bottom:5px';
@@ -23655,7 +23655,7 @@ window.rptExport = function(format) {
      Completion Pass — FAIL-CLOSED for setup-critical operations: a
      genuinely-blocking status still blocks publish (unchanged), but
      now so does an inconclusive result (the status call itself
-     failing or timing out) — "if CHAMO cannot verify setup, do not
+     failing or timing out) — "if CAMO cannot verify setup, do not
      silently allow the setup engine to claim readiness." Only a real,
      confirmed non-blocking state (ready_limited_verification, or any
      state not in blockingStates) proceeds. This is still purely a
@@ -23753,7 +23753,7 @@ window.rptExport = function(format) {
 
   /* ══════════════════════════════════════════════════════════════════
      META CAMPAIGN STUDIO
-     Preview-first workspace: three stages (Preview / Edit / CHAMO Review) --
+     Preview-first workspace: three stages (Preview / Edit / CAMO Review) --
      no dashboard-style Copy/Audience/Creatives/Settings tabs, no small
      sidebar preview. Single source of truth: a deep-cloned copy of
      camp.pkg, edited in place, persisted via the existing
@@ -23894,7 +23894,7 @@ window.rptExport = function(format) {
     if (s) { s.style.display = ''; setTimeout(function(){ if(s) s.style.display='none'; }, 2200); }
   };
 
-  /* ── Stage switching: Preview / Edit / CHAMO Review ── */
+  /* ── Stage switching: Preview / Edit / CAMO Review ── */
   window._cstSetStage = function(stage){
     _cst.stage = stage;
     document.querySelectorAll('.cst-stage-btn').forEach(function(b){ b.classList.toggle('cst-stage-btn-active', b.getAttribute('data-stage')===stage); });
@@ -23911,7 +23911,7 @@ window.rptExport = function(format) {
     /* Publish button now lives in the persistent stage-bar (visible on every
        stage), so its enabled/disabled checklist state must stay current
        regardless of which stage tab is active — not just when the user
-       happens to visit CHAMO Review. */
+       happens to visit CAMO Review. */
     if (_cst.stage !== 'review') _cstRenderReviewStage();
   }
 
@@ -24126,7 +24126,7 @@ window.rptExport = function(format) {
       + '<div class="cst-fld"><label>Target Audience</label><textarea class="crv-inp crv-ta" oninput="_cstAudienceTextInput(this)">'+_cstEsc(m.targetAudience||s.targetAudience||'')+'</textarea></div>';
 
     var campaign = '<div class="cst-fld"><label>Campaign Goal</label><div class="cst-goal-pill"><span class="cst-goal-dot"></span>'+_cstEsc(goal)+'</div></div>'
-      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" inputmode="decimal" value="'+_cstEsc((pkg.metaAds && pkg.metaAds.budget) || s.budgetRecommendation || '')+'" placeholder="e.g. 20" aria-describedby="cstBudgetHint" oninput="_cstBudgetInput(this)"><div class="cst-fld-hint" id="cstBudgetHint">Daily amount in your ad account’s currency. Without one, CHAMO publishes at 30 per day.</div></div>'
+      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" inputmode="decimal" value="'+_cstEsc((pkg.metaAds && pkg.metaAds.budget) || s.budgetRecommendation || '')+'" placeholder="e.g. 20" aria-describedby="cstBudgetHint" oninput="_cstBudgetInput(this)"><div class="cst-fld-hint" id="cstBudgetHint">Daily amount in your ad account’s currency. Without one, CAMO publishes at 30 per day.</div></div>'
       + '<div class="cst-fld-row">'
       +   '<div class="cst-fld"><label>Ad Sets</label><select id="cstAdSetsSel" class="cst-sel" onchange="_cstStructureChanged()" style="width:100%"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></div>'
       +   '<div class="cst-fld"><label>Ads per Ad Set</label><select id="cstAdsPerSetSel" class="cst-sel" onchange="_cstStructureChanged()" style="width:100%"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></div>'
@@ -24198,7 +24198,7 @@ window.rptExport = function(format) {
     _cstRenderEditSections();
   };
 
-  /* ── CHAMO REVIEW stage ── */
+  /* ── CAMO REVIEW stage ── */
   function _cstRenderReviewStage(){
     var pkg = _cst.pkg;
     var struct = _cstStructure(pkg);
@@ -24327,7 +24327,7 @@ window.rptExport = function(format) {
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     GOOGLE ADS PREVIEW / EDIT / CHAMO REVIEW
+     GOOGLE ADS PREVIEW / EDIT / CAMO REVIEW
      Independent of the Meta _cst* implementation above (separate state,
      separate functions, own `_cgg` prefix) so the completed, tested Meta
      screen is never touched by this work. Same architecture principle:
@@ -24439,7 +24439,7 @@ window.rptExport = function(format) {
     }).catch(function(){});
 
     // Needed to validate Demand Gen's business-name requirement and
-    // Performance Max's business-name + logo requirements in CHAMO
+    // Performance Max's business-name + logo requirements in CAMO
     // Review below -- Search doesn't use either.
     apiFetch('/api/business/profile').then(function(r){
       if (!r.ok || !r.data || !r.data.profile) return;
@@ -24450,7 +24450,7 @@ window.rptExport = function(format) {
   };
 
   // Shared PMax readiness check -- used by the surface-nav status pill,
-  // the PMax preview body, and CHAMO Review's checklist, so the three
+  // the PMax preview body, and CAMO Review's checklist, so the three
   // never drift out of sync about what "ready" means.
   function _cggPmaxReadiness(pkg){
     var g = pkg.googleAds || {};
@@ -24650,14 +24650,14 @@ window.rptExport = function(format) {
 
     var body = '';
     if (surface === 'search')        body = _cggRenderSearchBody(assets, domain);
-    else if (surface === 'shopping') body = _cggEmptyState('Shopping preview unavailable', 'Shopping ads require product data synced from a Merchant Center feed. This campaign package has no product data, so CHAMO can\'t show a real Shopping result — and won\'t fabricate a price or product.');
+    else if (surface === 'shopping') body = _cggEmptyState('Shopping preview unavailable', 'Shopping ads require product data synced from a Merchant Center feed. This campaign package has no product data, so CAMO can\'t show a real Shopping result — and won\'t fabricate a price or product.');
     else if (surface === 'display')  body = _cggRenderBannerBody(assets, domain, 'cst-mock-display', 'cst-disp');
     else if (surface === 'discover') body = _cggRenderDiscoverBody(assets, domain);
-    else if (surface === 'maps')     body = _cggEmptyState('Maps preview unavailable', 'Maps ads require real business/location information (address, hours, etc). This campaign package has no location data, so CHAMO won\'t invent an address.');
+    else if (surface === 'maps')     body = _cggEmptyState('Maps preview unavailable', 'Maps ads require real business/location information (address, hours, etc). This campaign package has no location data, so CAMO won\'t invent an address.');
     else if (surface === 'gmail')    body = _cggRenderGmailBody(assets, domain);
     else if (surface === 'youtube' && ytMode === 'video')  body = _cggRenderYtVideoBody(assets, domain);
     else if (surface === 'youtube' && ytMode === 'image')  body = _cggRenderYtImageBody(assets, domain);
-    else if (surface === 'youtube' && ytMode === 'shorts') body = _cggEmptyState('No vertical video available', 'Shorts requires a vertical video asset, which doesn\'t exist for this campaign — CHAMO won\'t substitute a static image for a video format.');
+    else if (surface === 'youtube' && ytMode === 'shorts') body = _cggEmptyState('No vertical video available', 'Shorts requires a vertical video asset, which doesn\'t exist for this campaign — CAMO won\'t substitute a static image for a video format.');
     else if (surface === 'pmax')     body = _cggRenderPmaxBody(assets, domain);
 
     var stage = document.getElementById('cggPreviewStage');
@@ -24739,7 +24739,7 @@ window.rptExport = function(format) {
     return '<div class="cst-mock-ytvideo">'
       + '<video class="cst-ytvideo-player" src="'+_cggEsc(assets.video)+'" controls playsinline preload="metadata"></video>'
       + '<div class="cst-yti-tag" style="margin-top:8px">Sponsored</div>'
-      + '<div class="cst-fld-hint" style="margin-top:6px">Preview only — Google publishing in CHAMO is Search-only today, so this video isn\'t sent to Google. Download it from AI Creator to upload manually if you want to run it as a YouTube ad.</div>'
+      + '<div class="cst-fld-hint" style="margin-top:6px">Preview only — Google publishing in CAMO is Search-only today, so this video isn\'t sent to Google. Download it from AI Creator to upload manually if you want to run it as a YouTube ad.</div>'
       + '</div>';
   }
 
@@ -24828,10 +24828,10 @@ window.rptExport = function(format) {
     var typeOptions = [
       { v:'SEARCH',     label:'Search',              enabled:true,  note:'Keyword-targeted text ads — the original, fully working pipeline.' },
       { v:'DEMAND_GEN', label:'Demand Gen',           enabled:true,  note:'Image + headline/description ad shown across Discover, Gmail and YouTube feeds.' },
-      { v:'SHOPPING',   label:'Shopping (blocked)',   enabled:false, note:'Requires a linked Google Merchant Center account — not connected in CHAMO yet.' },
+      { v:'SHOPPING',   label:'Shopping (blocked)',   enabled:false, note:'Requires a linked Google Merchant Center account — not connected in CAMO yet.' },
       { v:'PERFORMANCE_MAX', label:'Performance Max', enabled:true, note:'One campaign across Search, YouTube, Discover, Gmail and Display. Needs a Business Profile logo, a landscape marketing image, and a business name — see the Performance Max Assets section below.' },
       { v:'VIDEO',      label:'YouTube Video (blocked)', enabled:false, note:'Requires the video to already be uploaded to a YouTube channel — no YouTube upload integration exists.' },
-      { v:'MAPS',       label:'Local/Maps (blocked)', enabled:false, note:'Requires a verified Google Business Profile location — CHAMO collects no location data.' },
+      { v:'MAPS',       label:'Local/Maps (blocked)', enabled:false, note:'Requires a verified Google Business Profile location — CAMO collects no location data.' },
     ];
     var typeSelectHtml = '<select class="crv-inp" onchange="_cggCampaignTypeInput(this)">'
       + typeOptions.map(function(t){ return '<option value="'+t.v+'"'+(t.v===campaignType?' selected':'')+(t.enabled?'':' disabled')+'>'+_cggEsc(t.label)+'</option>'; }).join('')
@@ -25026,7 +25026,7 @@ window.rptExport = function(format) {
     }).catch(function(){ if (btn) { btn.disabled = false; btn.textContent = 'Generate Landscape Image'; } if (status) status.textContent = 'Image generation failed.'; });
   };
 
-  /* ── CHAMO REVIEW ── */
+  /* ── CAMO REVIEW ── */
   function _cggRenderReviewStage(){
     var pkg = _cgg.pkg;
     var g = pkg.googleAds || {};
@@ -25171,7 +25171,7 @@ window.rptExport = function(format) {
   };
 
   /* ══════════════════════════════════════════════════════════════════
-     TIKTOK ADS PREVIEW / EDIT / CHAMO REVIEW
+     TIKTOK ADS PREVIEW / EDIT / CAMO REVIEW
      Independent of Meta's _cst* and Google's _cgg* implementations (own
      `_cgt` prefix, own state) -- same single-source-of-truth architecture,
      window._orvUpdateCampPkg on Save.
@@ -25181,7 +25181,7 @@ window.rptExport = function(format) {
      campaign+adgroup budget, targetAudience is NOT mapped -- it's
      freeform AI text with no structured age/gender/location fields to
      read it from, so TikTok's own broad defaults apply instead, disclosed
-     in CHAMO Review below). Publishing requires a TikTok account
+     in CAMO Review below). Publishing requires a TikTok account
      Identity (TikTok phased out Custom/no-account ads starting Jan 2026)
      and a creative image (no video is ever persisted into a campaign
      package -- see app.html's video-asset fix) -- both are hard
@@ -25326,7 +25326,7 @@ window.rptExport = function(format) {
     var s = pkg.strategy || {};
     var goal = s.goal || pkg.goal || 'Sales';
 
-    var adContent = '<div class="cst-fld"><label>Hook</label><input class="crv-inp" type="text" value="'+_cgtEsc(tt.hook||'')+'" oninput="_cgtFieldInput(\'hook\',this)"><div class="cst-fld-hint">Generated by CHAMO — not yet sent to TikTok (see CHAMO Review).</div></div>'
+    var adContent = '<div class="cst-fld"><label>Hook</label><input class="crv-inp" type="text" value="'+_cgtEsc(tt.hook||'')+'" oninput="_cgtFieldInput(\'hook\',this)"><div class="cst-fld-hint">Generated by CAMO — not yet sent to TikTok (see CAMO Review).</div></div>'
       + '<div class="cst-fld"><label>Script</label><textarea class="crv-inp crv-ta" style="min-height:110px" oninput="_cgtFieldInput(\'script\',this)">'+_cgtEsc(tt.script||'')+'</textarea></div>'
       + '<div class="cst-fld"><label>CTA</label><input class="crv-inp" type="text" value="'+_cgtEsc(tt.cta||'')+'" oninput="_cgtFieldInput(\'cta\',this)"></div>';
 
@@ -25368,7 +25368,7 @@ window.rptExport = function(format) {
     _cgtMarkDirty();
   };
 
-  /* ── CHAMO REVIEW — honest about the real backend limitation ── */
+  /* ── CAMO REVIEW — honest about the real backend limitation ── */
   function _cgtRenderReviewStage(){
     var pkg = _cgt.pkg;
     var tt = pkg.tiktokAds || {};
@@ -25408,7 +25408,7 @@ window.rptExport = function(format) {
     rows += '<div class="cst-review-row"><span class="cst-review-lbl">TikTok Identity</span><span class="cst-review-val'+(_cgt.identityName?'':' cst-review-val-warn')+'">'+_cgtEsc(_cgt.identityName||'Not selected')+'</span></div>';
 
     var limitationNotice = '<div class="cst-review-err" style="color:#A86210;background:rgba(199, 119, 22, .08);border-color:rgba(199, 119, 22, .2)">'
-      + '<b>What CHAMO sends to TikTok:</b> a Campaign, '+_cgtStruct.groups+' Ad Group'+(_cgtStruct.groups!==1?'s':'')+', and '+_cgtTotalAds+' Ad'+(_cgtTotalAds!==1?'s':'')+' — every Ad Group and every Ad uses your selected Identity, and your Budget applies at both Campaign and each Ad Group level, all created paused for your review. '
+      + '<b>What CAMO sends to TikTok:</b> a Campaign, '+_cgtStruct.groups+' Ad Group'+(_cgtStruct.groups!==1?'s':'')+', and '+_cgtTotalAds+' Ad'+(_cgtTotalAds!==1?'s':'')+' — every Ad Group and every Ad uses your selected Identity, and your Budget applies at both Campaign and each Ad Group level, all created paused for your review. '
       + (_cgtTotalAds > 1 ? 'Real per-ad variation is drawn from your generated concepts and creative images, cycled across ads — never fabricated. ' : '')
       + '<b>Target Audience</b> is free-form AI text and is not sent — TikTok has no field for unstructured targeting text, so TikTok\'s own broad default targeting applies instead (this is disclosed, not a bug).'
       + '</div>';
@@ -25459,7 +25459,7 @@ window.rptExport = function(format) {
   };
 
   /* ══════════════════════════════════════════════════════════════════
-     PINTEREST CAMPAIGN STUDIO — Preview / Edit / CHAMO Review, same
+     PINTEREST CAMPAIGN STUDIO — Preview / Edit / CAMO Review, same
      architecture as TikTok's _cgt* above (own `_cgp` prefix, own state,
      window._orvUpdateCampPkg on Save). Pinterest's real hierarchy is
      Campaign → Ad Group → Ad (genuinely, per Pinterest's own OpenAPI v5
@@ -25583,7 +25583,7 @@ window.rptExport = function(format) {
     var creativeTypeHtml = '<div class="cst-fld"><label>Creative type</label><select class="crv-inp" onchange="_cgpCreativeTypeInput(this)">'
       + '<option value="image"'+(pin.creativeType!=='video'?' selected':'')+'>Standard Image</option>'
       + '<option value="video"'+(pin.creativeType==='video'?' selected':'')+'>Video</option>'
-      + '</select><div class="cst-fld-hint">Pinterest requires a real Pin backing every ad — CHAMO creates one from your generated creative automatically at publish time.</div></div>';
+      + '</select><div class="cst-fld-hint">Pinterest requires a real Pin backing every ad — CAMO creates one from your generated creative automatically at publish time.</div></div>';
 
     var campaignHtml = '<div class="cst-fld"><label>Campaign Goal</label><div class="cst-goal-pill"><span class="cst-goal-dot"></span>'+_cgpEsc(goal)+'</div></div>'
       + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" value="'+_cgpEsc(pin.budget||'')+'" placeholder="e.g. 10" oninput="_cgpBudgetInput(this)"></div>'
@@ -25636,7 +25636,7 @@ window.rptExport = function(format) {
     _cgpRenderPreview();
   };
 
-  /* ── CHAMO REVIEW ── */
+  /* ── CAMO REVIEW ── */
   function _cgpRenderReviewStage(){
     var pkg = _cgp.pkg;
     var pin = pkg.pinterestAds || {};
@@ -25675,8 +25675,8 @@ window.rptExport = function(format) {
     rows += '<div class="cst-review-row"><span class="cst-review-lbl">Ad Account</span><span class="cst-review-val'+(_cgp.accountName?'':' cst-review-val-warn')+'">'+_cgpEsc(_cgp.accountName||'Not connected')+'</span></div>';
 
     var limitationNotice = '<div class="cst-review-err" style="color:#A86210;background:rgba(199, 119, 22, .08);border-color:rgba(199, 119, 22, .2)">'
-      + '<b>What CHAMO sends to Pinterest:</b> a real Pin (created from your generated '+(useVideo?'video':'image')+', on a dedicated ad-only board), then a Campaign, '+_cgpStruct.groups+' Ad Group'+(_cgpStruct.groups!==1?'s':'')+', and '+_cgpTotalAds+' Ad'+(_cgpTotalAds!==1?'s':'')+' referencing that Pin — all created paused for your review. '
-      + 'Intended promotion type is always Standard Ad (CHAMO has no product catalog integration, so Catalog promotions are never offered). '
+      + '<b>What CAMO sends to Pinterest:</b> a real Pin (created from your generated '+(useVideo?'video':'image')+', on a dedicated ad-only board), then a Campaign, '+_cgpStruct.groups+' Ad Group'+(_cgpStruct.groups!==1?'s':'')+', and '+_cgpTotalAds+' Ad'+(_cgpTotalAds!==1?'s':'')+' referencing that Pin — all created paused for your review. '
+      + 'Intended promotion type is always Standard Ad (CAMO has no product catalog integration, so Catalog promotions are never offered). '
       + '<b>Location targeting</b> defaults to a broad country target (no location picker exists in Launch yet, for any platform) — this is disclosed, not a bug.'
       + '</div>';
 
@@ -25899,11 +25899,11 @@ window.rptExport = function(format) {
       }
       _cgrVideoPill(st);
     }).catch(function(e){
-      // No answer: the request may or may not have reached CHAMO. Retrying
+      // No answer: the request may or may not have reached CAMO. Retrying
       // with the SAME key can't charge twice.
       console.error('[cgr] Video submit network error', i, ':', e && e.message);
       st.settled[i] = true;
-      _cgrVideoErr(i, task.ref, 'The connection dropped before CHAMO confirmed this video started.', function(){ st.settled[i] = false; _cgrSubmitVideo(st, i, key, 0); });
+      _cgrVideoErr(i, task.ref, 'The connection dropped before CAMO confirmed this video started.', function(){ st.settled[i] = false; _cgrSubmitVideo(st, i, key, 0); });
       _cgrVideoPill(st);
     });
   }
@@ -25951,7 +25951,7 @@ window.rptExport = function(format) {
     if(OPg) OPg.startTicker();
     _cgrVideoNotice(idx, opts.notice || '', opts.noticeKind);
   }
-  // Not a failure: the job is still rendering but CHAMO stopped checking
+  // Not a failure: the job is still rendering but CAMO stopped checking
   // (15-minute limit, or repeated connection problems). Neutral styling,
   // elapsed time from the job's real start, and a manual "Check again".
   function _cgrVideoPaused(idx, ref, since, message, onCheck){
@@ -26080,7 +26080,7 @@ window.rptExport = function(format) {
       if(res.status >= 500 || res.status === 0){
         if(errors + 1 >= 6){
           st.settled[idx] = true;
-          _cgrVideoPaused(idx, ref, job.startedAt, 'CHAMO couldn’t reach the server to check this video. It keeps generating — check again when your connection is back.', function(){ st.settled[idx] = false; _cgrVideoPending(idx, ref, 'generating', { since: job.startedAt }); _pollCgrVideo(st, idx, job, deadline, 0); _cgrVideoPill(st); });
+          _cgrVideoPaused(idx, ref, job.startedAt, 'CAMO couldn’t reach the server to check this video. It keeps generating — check again when your connection is back.', function(){ st.settled[idx] = false; _cgrVideoPending(idx, ref, 'generating', { since: job.startedAt }); _pollCgrVideo(st, idx, job, deadline, 0); _cgrVideoPill(st); });
           _cgrVideoPill(st); return;
         }
         _cgrVideoNotice(idx, 'Connection issue — still checking. Your video keeps generating.', 'retry');
@@ -26119,7 +26119,7 @@ window.rptExport = function(format) {
       _cgrVideoNotice(idx, 'Connection issue — still checking. Your video keeps generating.', 'retry');
       if(errors + 1 >= 6){
         st.settled[idx] = true;
-        _cgrVideoPaused(idx, ref, job.startedAt, 'CHAMO couldn’t reach the server to check this video. It keeps generating — check again when your connection is back.', function(){ st.settled[idx] = false; _cgrVideoPending(idx, ref, 'generating', { since: job.startedAt }); _pollCgrVideo(st, idx, job, deadline, 0); _cgrVideoPill(st); });
+        _cgrVideoPaused(idx, ref, job.startedAt, 'CAMO couldn’t reach the server to check this video. It keeps generating — check again when your connection is back.', function(){ st.settled[idx] = false; _cgrVideoPending(idx, ref, 'generating', { since: job.startedAt }); _pollCgrVideo(st, idx, job, deadline, 0); _cgrVideoPill(st); });
         _cgrVideoPill(st); return;
       }
       again(Math.min(30000, 5000 * Math.pow(2, errors)), errors + 1);
@@ -26146,7 +26146,7 @@ window.rptExport = function(format) {
      (1), per explicit instruction not to guess Google asset requirements. */
   /* Create 2.0 — which ad a creative request is for, so the server can
      refuse (before charging) an image a Google Search ad can't use or a
-     video for a platform CHAMO can't publish video to. */
+     video for a platform CAMO can't publish video to. */
   function _cgrAdContext(pkg){
     var p = pkg || (typeof _cgrPkg !== 'undefined' && _cgrPkg) || {};
     var plat = p.platform || window._ov3Platform || null;
@@ -26176,7 +26176,7 @@ window.rptExport = function(format) {
       return Math.max(1, (pkg.campaignStructure.groups||1) * (pkg.campaignStructure.adsPerGroup||1));
     }
     if(platform === 'pinterest' && pkg.campaignStructure && !(pkg.pinterestAds && pkg.pinterestAds.creativeType === 'video')){
-      // Video is excluded here: CHAMO generates one video per campaign
+      // Video is excluded here: CAMO generates one video per campaign
       // generation, not N — /api/publish/pinterest creates one Pin from it
       // and reuses that single Pin across every ad, so generating extra
       // videos that would never be used would waste credits. Image ads DO
@@ -26586,7 +26586,7 @@ window.rptExport = function(format) {
           }
         }).catch(function(err){
           window._cgrCreativeFailKind = window._cgrCreativeFailKind || 'failed';
-          _cgrCreativeErr(i, task.ref, 'Couldn’t reach CHAMO — try regenerating');
+          _cgrCreativeErr(i, task.ref, 'Couldn’t reach CAMO — try regenerating');
           _onOneDone(false);
         });
       }
@@ -26961,7 +26961,7 @@ window.rptExport = function(format) {
       }
       // 402 CREDITS_EXHAUSTED — the server's authoritative balance check
       // refused before spending anything (shows needed vs. balance).
-      // 503 PROVIDER_UNAVAILABLE — CHAMO's generation service is out of
+      // 503 PROVIDER_UNAVAILABLE — CAMO's generation service is out of
       // capacity or credits; reserved credits already refunded server-side.
       // Everything else maps to its own category in flow.error().
       console.warn('[cgr] generation not completed — HTTP ' + res.status + (body && body.code ? ' ' + body.code : ''));
@@ -27065,7 +27065,7 @@ window.aicAutoResize = function(ta){
   ta.style.height = ta.scrollHeight + 'px';
 };
 
-/* CHAMO 1.0 UX Refinement V4 — light progressive-disclosure "review"
+/* CAMO 1.0 UX Refinement V4 — light progressive-disclosure "review"
    moment for Launch, built entirely from the two existing inputs
    (platform pill + prompt text), no new fields. */
 window.aicUpdateReviewSummary = function(){
@@ -27308,7 +27308,7 @@ function _cr2RenderPlatObj(){
     section.style.display = '';
   } else if(plat === 'pinterest'){
     // Pinterest's real, current (non-legacy) objective model maps cleanly
-    // onto CHAMO's universal 4 goals (Sales→SALES, Leads→LEADS,
+    // onto CAMO's universal 4 goals (Sales→SALES, Leads→LEADS,
     // Traffic→CONSIDERATION, Awareness→AWARENESS — see
     // server/services/campaignGoals.js PINTEREST_GOAL_CONFIG), so the
     // standard mapping needs no extra grid at all; Video Completion is the
@@ -27487,7 +27487,7 @@ window._cr2UseEx = function(card) {
 
 var _cr2Tips = [
   'Campaigns with one clear goal usually outperform campaigns trying to achieve multiple objectives.',
-  'Including a specific daily budget in your prompt helps CHAMO generate more accurate bid strategies.',
+  'Including a specific daily budget in your prompt helps CAMO generate more accurate bid strategies.',
   'Mentioning your target audience\'s age range and location leads to much better ad targeting.',
   'Short copy with a single clear call-to-action consistently outperforms long descriptions.',
   'Starting with a test budget of €20–30/day for 7 days gives you enough data to optimize effectively.'
@@ -27852,7 +27852,7 @@ window.cr2Init = function() {
   }).join('');
 };
 
-/* CHAMO 1.0 (V11) — "Current Business" widget on Launch. Two existing
+/* CAMO 1.0 (V11) — "Current Business" widget on Launch. Two existing
    endpoints (the same ones Business Brain's own Business/Audiences tabs
    call), fetched once and cached — not a new route, not a live per-
    keystroke check. Renders nothing fabricated: if the user has no
@@ -27957,7 +27957,7 @@ window.aicGenerate = function(){
     return;
   }
 
-  /* ── Validation: Campaign Goal is required — CHAMO translates it into
+  /* ── Validation: Campaign Goal is required — CAMO translates it into
      the correct platform objective at publish time and steers AI copy
      tone at generation time, so generating without one isn't meaningful. ── */
   var selGoalBtn = document.querySelector('.cr2-goal-card.cr2-goal-card-on');
@@ -28305,7 +28305,7 @@ window.cgrChipAdd = function(wrapId, val){
   // /api/create/analyze-url, pure deterministic fetch+extract via the
   // same hardened SSRF-protected urlContextFetcher.js Research's own
   // "+ Add website" already uses -- no AI call, no credit charge) so the
-  // chip only ever reads "added" once CHAMO genuinely, successfully read
+  // chip only ever reads "added" once CAMO genuinely, successfully read
   // the page -- never an optimistic add, never fabricated analysis.
   // window._ov3PageContext is read by cgrGenerate below and sent as-is
   // inside the existing request payload; _generateAdPackage (server-side)
@@ -28376,11 +28376,11 @@ window.cgrChipAdd = function(wrapId, val){
         if(els.row) els.row.style.display = 'none';
         if(els.btn) els.btn.setAttribute('aria-expanded', 'false');
       } else {
-        var reason = body.reason || body.error || "CHAMO couldn't read that page.";
+        var reason = body.reason || body.error || "CAMO couldn't read that page.";
         if(els.error){ els.error.textContent = reason; els.error.style.display = ''; }
       }
     }).catch(function(){
-      if(els.error){ els.error.textContent = "CHAMO couldn't reach that page right now. Please try again."; els.error.style.display = ''; }
+      if(els.error){ els.error.textContent = "CAMO couldn't reach that page right now. Please try again."; els.error.style.display = ''; }
     }).finally(function(){
       var freshEls = _ov3UrlEls();
       if(freshEls.addBtn){ freshEls.addBtn.disabled = false; freshEls.addBtn.textContent = 'Add'; }
@@ -28597,7 +28597,7 @@ window.cgrChipAdd = function(wrapId, val){
         if(errEl){ errEl.textContent = reason; errEl.style.display = ''; }
       }
     }).catch(function(){
-      if(errEl){ errEl.textContent = "CHAMO couldn't reach the analysis service right now. Please try again."; errEl.style.display = ''; }
+      if(errEl){ errEl.textContent = "CAMO couldn't reach the analysis service right now. Please try again."; errEl.style.display = ''; }
     }).finally(function(){
       var freshUrlBtn = document.getElementById('ov3AybAnalyzeBtn');
       var freshImgBtn = document.getElementById('ov3AybAnalyzeImgBtn');
@@ -28617,7 +28617,7 @@ window.cgrChipAdd = function(wrapId, val){
   }
   window._ov3AybPrincipleToggle = _ov3AybPrincipleToggle;
 
-  // "Adapt for your brand" — read ONLY from real, already-known CHAMO
+  // "Adapt for your brand" — read ONLY from real, already-known CAMO
   // context (the same authoritative resolver the Creative Stage uses for
   // Brand name, plus real S.brandCore fields for audience/USP/tone, plus
   // the real, already-selected Campaign Goal). Never invented: anything

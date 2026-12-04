@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO assistant creatures: six digital beings made of particles.
+   CAMO assistant creatures: six digital beings made of particles.
 
    One engine, six identities. Every creature shares the same particle
    language (a dense core, a silhouette that carries the identity, a sparse

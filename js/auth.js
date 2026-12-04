@@ -47,8 +47,8 @@ var _OAUTH_RETURN_ERROR_MAP = {
 // Why a token exchange failed (?<provider>_reason=, Snap's OAuth error code;
 // sent by the Snapchat callback). Shown instead of the generic message.
 var _OAUTH_RETURN_REASON_MAP = {
-  invalid_client: "connection failed: Snapchat didn't accept CHAMO's app credentials (invalid_client). Please contact CHAMO support.",
-  unauthorized_client: "connection failed: this Snapchat app isn't allowed to use this sign-in (unauthorized_client). Please contact CHAMO support.",
+  invalid_client: "connection failed: Snapchat didn't accept CAMO's app credentials (invalid_client). Please contact CAMO support.",
+  unauthorized_client: "connection failed: this Snapchat app isn't allowed to use this sign-in (unauthorized_client). Please contact CAMO support.",
   invalid_grant: "connection failed: Snapchat refused the sign-in code (invalid_grant).",
   state_already_used: "this sign-in was already processed — the result above it is the one that counts. Check the connection status."
 };
@@ -404,7 +404,7 @@ async function onUserSignedIn(user){
 // the time _loadUserProfile ran). This affected all four platforms
 // identically, not just the Pinterest gap found earlier in this pass —
 // an OAuth failure returning to an already-signed-in session (the
-// common case, since a user must already be signed into CHAMO to
+// common case, since a user must already be signed into CAMO to
 // start a platform-connect flow) silently lost its result. Fixed by
 // extracting this into its own function and calling it BEFORE
 // _setAppRoute() runs (see onUserSignedIn below), while the real query
@@ -721,7 +721,7 @@ async function markOnboardingComplete(){
   }
 }
 
-// â”€â”€ Onboarding: spotlight product tour (CHAMO 1.0) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// â”€â”€ Onboarding: spotlight product tour (CAMO 1.0) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Every frame spotlights a real element on the real, live app — never
 // a full-screen slideshow. Frames are grouped under 10 "major steps"
 // (the number shown to the user); several major steps (Campaigns hub
@@ -1446,7 +1446,7 @@ function openFreePaywall(){
   console.log("[PW-CHAIN] Title element:", titleEl ? "found" : "NOT FOUND");
   console.log("[PW-CHAIN] Sub element:", subEl ? "found" : "NOT FOUND");
   if(titleEl)  titleEl.textContent = "Choose your plan to continue.";
-  if(subEl)    subEl.textContent = "Creating, researching and launching are part of every CHAMO plan. Pay once for the period you choose; nothing renews automatically.";
+  if(subEl)    subEl.textContent = "Creating, researching and launching are part of every CAMO plan. Pay once for the period you choose; nothing renews automatically.";
   if(eyeEl)    eyeEl.textContent = "Choose your plan";
 
   console.log("[PW-CHAIN] Calling openPaywall() | typeof openPaywall:", typeof openPaywall);
@@ -1602,7 +1602,7 @@ async function orvStartCheckout(plan, opts){
       console.error("[Checkout] request failed:", netErr && netErr.message);
       return { ok: false, message: timedOut
         ? "Secure checkout is taking longer than usual to respond. Nothing was charged — please try again."
-        : "We couldn’t reach CHAMO. Check your connection and try again — nothing was charged." };
+        : "We couldn’t reach CAMO. Check your connection and try again — nothing was charged." };
     } finally { clearTimeout(timer); }
 
     if(timedOut || !result) return { ok: false, message: "Secure checkout is taking longer than usual to respond. Nothing was charged — please try again." };
@@ -1699,7 +1699,7 @@ function _orvOfferPlansOnce(){
     if(typeof openLimitReached === "function") openLimitReached(ended ? "access" : "research");
     if(!ended){
       var t = document.querySelector("#modal-paywall .pw-title"), s2 = document.querySelector("#modal-paywall .pw-sub");
-      if(t) t.textContent = "Choose how long you want CHAMO.";
+      if(t) t.textContent = "Choose how long you want CAMO.";
       if(s2) s2.textContent = "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically.";
     }
   }, 900);

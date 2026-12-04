@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO homepage refinement (loaded after css/landing.css).
+   CAMO homepage refinement (loaded after css/landing.css).
    One identity: white grounds, purple #7041C8 leading, green #269B62
    as a real second brand colour, and the pixel-art chameleon as the
    recurring storyteller (hero, problem, how it works, integrations,
@@ -26,7 +26,7 @@
 #ik-home .chx-hero2 .ik-actions { margin-top: 24px; justify-content: center; }
 #ik-home .chx-hero2 .ik-hero__fine { margin: 12px auto 0; font-size: 14px; color: var(--text-2); max-width: 60ch; }
 
-/* the connected-work visual: platforms → CHAMO → the app's sections */
+/* the connected-work visual: platforms → CAMO → the app's sections */
 .chx-flow { margin: 0; width: min(100%, 880px); display: grid; grid-template-columns: minmax(0, 1fr) 96px 120px 96px minmax(0, 1fr); align-items: center;
   padding: 14px 22px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 255, 255, .86); backdrop-filter: blur(6px);
   box-shadow: 0 30px 70px -40px rgba(23, 23, 37, .35); }
@@ -117,7 +117,7 @@
 /* ── Six sections: the ring keeps its role, now as plain segments ─── */
 #ik-home .ik-loop__visual { display: grid; place-items: center; }
 
-/* ── Integrations: CHAMO in the hub ───────────────────────────────── */
+/* ── Integrations: CAMO in the hub ───────────────────────────────── */
 #ik-home .ik-net__hub { fill: var(--chx-white); stroke: var(--chx-purple-soft); stroke-width: 2; }
 
 /* ── AI section: page ground, three white cards with their own outline ── */
@@ -224,7 +224,7 @@
 #ik-home .ik-btn.chx-btn--green svg { color: currentColor; }
 #ik-home .ik-btn.chx-btn--green:focus-visible { outline: 2px solid #1F7F50; outline-offset: 3px; }
 
-/* ── Six modules: the CHAMO head in the centre; its two colour areas swap on every step ── */
+/* ── Six modules: the CAMO head in the centre; its two colour areas swap on every step ── */
 #ik-home .ik-loop__ringbox .chx-logo { position: absolute; left: 50%; top: 50%; width: 42%; height: auto; transform: translate(-50%, -50%); overflow: visible; }
 .chx-logo__back { fill: #7041C8; transition: fill .7s cubic-bezier(.22, .61, .36, 1); }
 .chx-logo__face { fill: #269B62; transition: fill .7s cubic-bezier(.22, .61, .36, 1); }
@@ -292,7 +292,7 @@
   [data-chx-anim].chx-in .ik-head { animation: chx-rise .7s cubic-bezier(.16, 1, .3, 1) both; }
   [data-chx-anim].chx-in .ik-stage { animation: chx-stage 1s cubic-bezier(.16, 1, .3, 1) .15s both; }
   [data-chx-anim].chx-in .ik-sel__nav { animation: chx-rise .6s cubic-bezier(.16, 1, .3, 1) .45s both; }
-  /* Without / With: the loose items drift in from different angles, the arrow travels, the CHAMO side settles */
+  /* Without / With: the loose items drift in from different angles, the arrow travels, the CAMO side settles */
   [data-chx-anim].chx-in .ik-vs__side--without li { animation: chx-loose .8s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.1s + var(--li) * .12s); }
   [data-chx-anim].chx-in .ik-vs__mid svg { animation: chx-arrow 1s cubic-bezier(.16, 1, .3, 1) .55s both; }
   [data-chx-anim].chx-in .ik-vs__side--with { animation: chx-settle .9s cubic-bezier(.16, 1, .3, 1) .7s both; }

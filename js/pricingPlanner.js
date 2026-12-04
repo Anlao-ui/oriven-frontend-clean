@@ -85,14 +85,14 @@
     { key: 'campaigns', label: 'Campaigns', question: 'How many ad campaigns will you create each month?',
       values: [1, 2, 4, 6, 8], start: 1, min: '1 a month', max: '8 a month',
       text: function (v) { return plural(v, 'campaign', 'campaigns') + ' a month'; } },
-    { key: 'automations', label: 'Automation', question: 'How much should CHAMO run your campaigns for you?',
+    { key: 'automations', label: 'Automation', question: 'How much should CAMO run your campaigns for you?',
       values: [1, 2, 5, 8], start: 1, min: 'Occasionally', max: 'Intensively',
       text: function (v, i) { return LEVELS[i] + ' · ' + plural(v, 'new automation', 'new automations') + ' a month'; } },
     { key: 'research', label: 'Research', question: 'How often will you research your market, competitors or audience?',
       values: [1, 2, 3, 5], start: 1, min: 'Occasionally', max: 'Intensively',
       text: function (v, i) { return LEVELS[i] + ' · ' + plural(v, 'report', 'reports') + ' a month'; } },
     // The first stop matches Flex (14 days), so every plan can be the answer.
-    { key: 'days', label: 'Duration', question: 'How long do you plan to use CHAMO?',
+    { key: 'days', label: 'Duration', question: 'How long do you plan to use CAMO?',
       values: [14, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360], start: 3, min: '2 weeks', max: '12 months',
       text: function (v) { return v === 14 ? '2 weeks' : (v === 30 ? '1 month' : (v / DAYS_PER_MONTH) + ' months'); } }
   ];
@@ -325,7 +325,7 @@
         '</div>' +
         '<p class="orv-pp-why">' + esc(why) + '</p>' +
         '<a class="orv-pp-cta" href="/app?plan=' + p.id + '" data-plan="' + p.id + '">Choose This Plan</a>' +
-        '<p class="orv-pp-fine">An estimate from CHAMO\'s real credit costs: a campaign (ad text and image) ' + fmtCredits(fc.campaign_generation + fc.image_generation) + ', a research report ' + fmtCredits(fc.research_report) + ', a new automation ' + fmtCredits(fc.automation) + '; automations then run for free. CHAMO Chat, videos and other tools also use credits. Prices exclude VAT; the VAT for your location is added at checkout.</p>';
+        '<p class="orv-pp-fine">An estimate from CAMO\'s real credit costs: a campaign (ad text and image) ' + fmtCredits(fc.campaign_generation + fc.image_generation) + ', a research report ' + fmtCredits(fc.research_report) + ', a new automation ' + fmtCredits(fc.automation) + '; automations then run for free. CAMO Chat, videos and other tools also use credits. Prices exclude VAT; the VAT for your location is added at checkout.</p>';
       box.querySelector('.orv-pp-cta').addEventListener('click', function (e) {
         // The same path as the plan's own card: remember the id, then sign up.
         if (typeof orvRememberPlanChoice === 'function') orvRememberPlanChoice(p.id);

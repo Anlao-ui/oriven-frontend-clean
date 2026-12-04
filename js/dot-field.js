@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO dot field: the one engine behind every animated dot grid on
+   CAMO dot field: the one engine behind every animated dot grid on
    the public site (the landing page's hero, problem band and final CTA,
    the assistant creatures, and the headers of the other public pages).
 

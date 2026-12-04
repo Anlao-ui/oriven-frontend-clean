@@ -263,9 +263,9 @@ function _apUpdateHeroFacts(results) {
 // States shown, and why each is honest:
 //   OFF                 — no enabled rule exists. Nothing is evaluated.
 //   ARMED                — >=1 enabled rule, none set to auto-execute.
-//                          CHAMO will detect + notify/request approval,
+//                          CAMO will detect + notify/request approval,
 //                          never act unattended.
-//   ARMED · AUTO-EXECUTE — >=1 enabled rule is fully_automatic. CHAMO may
+//   ARMED · AUTO-EXECUTE — >=1 enabled rule is fully_automatic. CAMO may
 //                          execute a real action without asking first.
 // The sub-line always states the real evaluation cadence (the actual
 // node-cron schedule, every 4 hours) instead of implying continuous
@@ -288,17 +288,17 @@ function _apRenderSystemStatus() {
     pillEl.classList.add('ap-sys-off');
     lblEl.textContent = 'OFF';
     var unmonitoredOn = rules.some(function(r) { return r.enabled && !AP_MONITORED_PLATFORMS[r.platform]; });
-    subEl.textContent = window._apNotOnPlan ? 'Automations need an active CHAMO plan — nothing is being evaluated right now.'
+    subEl.textContent = window._apNotOnPlan ? 'Automations need an active CAMO plan — nothing is being evaluated right now.'
       : unmonitoredOn ?'Your active rules are on a platform Autopilot doesn’t monitor yet (only Google Ads and Meta Ads) — nothing is being evaluated.'
-      : (rules.length ? 'All automations are disabled — CHAMO is not evaluating anything.' : 'No automations exist yet — nothing is being evaluated.');
+      : (rules.length ? 'All automations are disabled — CAMO is not evaluating anything.' : 'No automations exist yet — nothing is being evaluated.');
   } else if (hasAuto) {
     pillEl.classList.add('ap-sys-auto');
     lblEl.textContent = 'ARMED · AUTO-EXECUTE';
-    subEl.textContent = 'CHAMO checks your active rules every 4 hours and may execute an action automatically when one matches.';
+    subEl.textContent = 'CAMO checks your active rules every 4 hours and may execute an action automatically when one matches.';
   } else {
     pillEl.classList.add('ap-sys-armed');
     lblEl.textContent = 'ARMED';
-    subEl.textContent = 'CHAMO checks your active rules every 4 hours. It will notify you or request approval — it will not act without you.';
+    subEl.textContent = 'CAMO checks your active rules every 4 hours. It will notify you or request approval — it will not act without you.';
   }
 
   var pendEl = document.getElementById('apHeroPendingFact');
@@ -771,7 +771,7 @@ function apActiveLoad() {
     // The plan doesn't include Autopilot (requireAutopilotAccess → 403): that
     // is a real answer, not a failure — no automation runs on this plan. The
     // page is normally behind its plan card then; this is what the Discover
-    // CHAMO tour shows while it previews the page.
+    // CAMO tour shows while it previews the page.
     var noPlan = !res.ok && res.status === 403 && res.data && res.data.code === 'AUTOPILOT_NOT_AVAILABLE';
     window._apNotOnPlan = noPlan;
     if (!res.ok && !noPlan) { throw new Error((res.data && res.data.error) || 'Request failed'); }
@@ -849,7 +849,7 @@ function _apRuleSentence(rule) {
   var opPhrase = rule.trigger_metric === 'status' ? _apT('apReviewIs','is') : _apOperatorLabel(rule.trigger_operator);
   var actionLabel = _apActionLabel(rule.action_type).toLowerCase();
   var actionPhrase = (rule.action_type === 'increase_budget' || rule.action_type === 'decrease_budget') ? actionLabel + ' ' + _apT('apByLabel','by') + ' ' + (ap.percent || 15) + '%' : actionLabel;
-  return _apT('apRuleSentenceWhen','When') + ' ' + metricLabel + ' (' + campaignPhrase + ') ' + opPhrase + ' ' + rule.trigger_value + _apT('apRuleSentenceOrivenWill',', CHAMO will') + ' ' + actionPhrase + '.';
+  return _apT('apRuleSentenceWhen','When') + ' ' + metricLabel + ' (' + campaignPhrase + ') ' + opPhrase + ' ' + rule.trigger_value + _apT('apRuleSentenceOrivenWill',', CAMO will') + ' ' + actionPhrase + '.';
 }
 
 // Mode badge -- the spec's ALERT ONLY / APPROVAL REQUIRED / AUTO EXECUTE
@@ -1258,7 +1258,7 @@ function _apSimulationBlock(r) {
   }
   return '<div class="ap-sim-block ap-sim-block-none">' +
     '<div class="ap-sim-label">SIMULATION — NOT EXECUTED</div>' +
-    '<div class="ap-sim-note">CHAMO can predict the requested state change, but no automatic action is attached to this recommendation yet — approving it marks it reviewed; you\'ll need to make this change yourself.</div>' +
+    '<div class="ap-sim-note">CAMO can predict the requested state change, but no automatic action is attached to this recommendation yet — approving it marks it reviewed; you\'ll need to make this change yourself.</div>' +
   '</div>';
 }
 // Product Experience Revamp — a pending recommendation reads as one

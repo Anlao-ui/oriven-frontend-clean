@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CHAMO landing page behaviour (markup: #view-landing in index.html,
+   CAMO landing page behaviour (markup: #view-landing in index.html,
    styles: css/landing.css).
 
    • Dot field: <canvas class="ik-field"> in the hero, the problem band and
@@ -68,7 +68,7 @@
   function rel(el, field) { var a = el.getBoundingClientRect(), b = field.c.getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, w: a.width }; }
   function startFields() {
     if (!window.HTMLCanvasElement || !Field) return;
-    // CHAMO hero: purple dots on the left, green on the right; they gather each time the hero comes into view
+    // CAMO hero: purple dots on the left, green on the right; they gather each time the hero comes into view
     // and move aside for a fine pointer (js/dot-field.js).
     var GREEN = DF.GREEN || [38, 155, 98];
     var hero = $('canvas[data-field="hero"]');
@@ -203,7 +203,7 @@
         var cta = document.createElement('div'); cta.className = 'ik-profile__cta';
         cta.innerHTML = '<a class="ik-btn ik-btn--primary" href="/signup">Get started</a>';
         var note = document.createElement('p'); note.className = 'ik-profile__note';
-        note.textContent = 'You choose one assistant during setup; it stays with you everywhere in CHAMO. The backstory and conversation are illustrative.';
+        note.textContent = 'You choose one assistant during setup; it stays with you everywhere in CAMO. The backstory and conversation are illustrative.';
         body.appendChild(cta); body.appendChild(note);
         profile.querySelector('.ow-drawer__panel').setAttribute('data-agent', p.getAttribute('data-agent'));
         profile.querySelector('.ow-drawer__panel').style.setProperty('--ac', getComputedStyle(p).getPropertyValue('--ac'));
@@ -246,7 +246,7 @@
     onScroll(syncSteps); window.addEventListener('resize', syncSteps); syncSteps();
   }
 
-  // ── Inside CHAMO: product films ───────────────────────────────
+  // ── Inside CAMO: product films ───────────────────────────────
   var inside = $('[data-ik-inside]');
   if (inside) {
     var shotTabs = $$('[role="tab"]', $('.ik-tabs', inside)), shots = $$('.ik-shot', inside), caps = $$('.ik-shot__cap', inside);

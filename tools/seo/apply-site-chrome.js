@@ -23,7 +23,7 @@ const NEXT = (k) => { const d = PP.D[k]; return d.next[0] === '/business' ? ['/p
 const CTA = {
   product: { eyebrow: 'Six sections · one workspace', secondary: ['/solutions', 'Explore solutions'] },
   solutions: { eyebrow: 'Solutions', secondary: ['/product', 'See the six sections'] },
-  about: { eyebrow: 'About', secondary: ['/blog/why-we-built-oriven', 'Why we built CHAMO'] },
+  about: { eyebrow: 'About', secondary: ['/blog/why-we-built-oriven', 'Why we built CAMO'] },
   'case-studies': { eyebrow: 'Case studies', secondary: ['/product', 'Explore the product'] },
   faq: { eyebrow: 'FAQ', primary: ['mailto:contact@orivenai.com', 'Contact us'], secondary: ['/learn/', 'Read the guides'] },
   blog: { eyebrow: 'Blog', title: 'Read about it,<br>then try it.', text: 'See the plans, from 14 days to a year, or keep reading in the guides.', secondary: ['/learn/', 'Continue learning'] },
@@ -51,9 +51,9 @@ const FIXES = [
   ['Control Center keeps your business profile and Brand Identity next to your advertising overview and plan, so every campaign, copy and creative starts from the same context and actually sounds like you.',
     'Control Center brings your dashboard, your marketing plan and your business context together: what is happening, what needs you and what comes next, in one place.'],
   ['<h1 class="ov-sp-h1">From idea to live campaign.<br>In minutes.</h1>', '<h1 class="ov-sp-h1">From draft<br>to live campaign.</h1>'],
-  ['<h1 class="ov-sp-h1">Six problems.<br>Six real answers.</h1>', '<h1 class="ov-sp-h1">Five reasons<br>to use CHAMO.</h1>'],
-  ['Every solution below maps to one real CHAMO product. No audience segments, no generic promises, just the actual thing that fixes it.',
-    'Each one maps to sections that exist in CHAMO today: what it helps with, where it happens, and what still needs you.'],
+  ['<h1 class="ov-sp-h1">Six problems.<br>Six real answers.</h1>', '<h1 class="ov-sp-h1">Five reasons<br>to use CAMO.</h1>'],
+  ['Every solution below maps to one real CAMO product. No audience segments, no generic promises, just the actual thing that fixes it.',
+    'Each one maps to sections that exist in CAMO today: what it helps with, where it happens, and what still needs you.'],
 ];
 
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

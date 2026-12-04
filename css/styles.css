@@ -24,7 +24,7 @@
   --shm:0 2px 8px rgba(23, 23, 37, .033),0 4px 16px rgba(23, 23, 37, .022);
   --shl:0 8px 32px rgba(23, 23, 37, .055);
   --t:160ms cubic-bezier(.22,.61,.36,1);
-  /* Global Design System (CHAMO 1.0) — one shared layout system for every
+  /* Global Design System (CAMO 1.0) — one shared layout system for every
      non-Launch workspace (Campaigns/Intelligence/Business/Autopilot).
      Every workspace's content wrapper resolves to these same values
      instead of each page defining its own max-width/padding, so the
@@ -43,7 +43,7 @@
      #page-ads-manager/.camp-hub so their left edges line up exactly. */
   --camp-content-maxw: 1440px;
 
-  /* Premium Motion System (CHAMO 1.0) — one shared timing/easing pair for
+  /* Premium Motion System (CAMO 1.0) — one shared timing/easing pair for
      every interaction in the app. Ease-out, natural deceleration, no
      bounce. Hover/press treatments below read var(--green)/var(--glt)/
      var(--gpale) — the same tokens the Accent Color picker in Settings
@@ -79,7 +79,7 @@
 }
 
 /* ==========================================================================
-   CHAMO RESPONSIVE BREAKPOINTS — canonical tier list (for new rules only)
+   CAMO RESPONSIVE BREAKPOINTS — canonical tier list (for new rules only)
    --------------------------------------------------------------------------
    1600px  xl-desktop   ultra-wide tightening (rare, use sparingly)
    1400px  desktop      wide-desktop density reduction
@@ -230,7 +230,7 @@ textarea.inp{resize:vertical;min-height:80px}
 /* MODAL */
 .mbk{position:fixed;inset:0;background:rgba(23, 23, 37, .22);z-index:900;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
 .mbk.open{opacity:1;pointer-events:all}
-/* The plan modal sits above all app chrome: sidebar (.orv-sb 9200), CHAMO
+/* The plan modal sits above all app chrome: sidebar (.orv-sb 9200), CAMO
    Chat (9250), launcher (9295) and rail tooltips (9310), so its backdrop
    blocks the whole interface. Below the welcome modal (.ob2-overlay 9900)
    and the full-screen guest/landing overlays, which never show with it. */
@@ -415,7 +415,7 @@ textarea.inp{resize:vertical;min-height:80px}
    of the bold, tightly-tracked convention every real app page title uses
    (.cr2-h1/.rsc-page-h1/.lq-hdr-title: font-weight:800, letter-spacing:
    -.02em, line-height:1.22) — that weight/tracking mismatch, not the
-   font family, is what actually read as "not CHAMO's real
+   font family, is what actually read as "not CAMO's real
    typography." Fixed at the source instead of leaving it to the
    downstream override: font-family removed (inherits body's Geist
    directly, no longer needs the global override to correct it), weight/
@@ -5121,7 +5121,7 @@ body.dark-mode .ads-table td{color:var(--text);}
 body.dark-mode .ads-back-btn:hover{color:var(--text);}
 .ads-detail-title{font-size:18px;font-weight:700;color:var(--charcoal);margin:12px 0 20px;letter-spacing:-.01em;}
 body.dark-mode .ads-detail-title{color:var(--text);}
-/* CHAMO Score card */
+/* CAMO Score card */
 .ads-score-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 24px;margin-bottom:10px;}
 .ads-score-wrap{display:flex;align-items:flex-start;gap:28px;flex-wrap:wrap;}
 .ads-score-ring-wrap{position:relative;flex-shrink:0;width:120px;height:120px;}
@@ -6004,7 +6004,7 @@ body.public-page {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   CHAMO — Landing Page
+   CAMO — Landing Page
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
@@ -6742,7 +6742,7 @@ button.lp-cta-btn { cursor:pointer; border:none; }
 .lp-s-ai-pname { font-size: 13px; font-weight: 600; color: var(--lp-white); letter-spacing: -.2px; }
 .lp-s-ai-psub { font-size: 10px; color: var(--lp-muted); margin-top: 1px; }
 
-/* Center CHAMO hub */
+/* Center CAMO hub */
 .lp-s-ai-center {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 0 40px; gap: 16px;
@@ -7797,7 +7797,7 @@ button.lp-cta-btn { cursor:pointer; border:none; }
 .se-profile-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .se-profile-val{font-size:14px;color:var(--charcoal);font-weight:500}
 
-/* Intelligence — CHAMO core card */
+/* Intelligence — CAMO core card */
 .se-card-ai-core{background:var(--glt);border-color:var(--gm)!important}
 .se-ai-core-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
 .tgl-always-active{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--green);background:rgba(23, 23, 37, .033);border-radius:20px;padding:4px 10px;white-space:nowrap;flex-shrink:0;cursor:default}
@@ -9094,7 +9094,7 @@ button.lp-cta-btn { cursor:pointer; border:none; }
 
 /* ══════════════════════════════════════════════════════════════
    VIDEO ADS — Yellow/Gold identity
-   Distinct from all other CHAMO tools (green = brand/visuals/UGC)
+   Distinct from all other CAMO tools (green = brand/visuals/UGC)
    ══════════════════════════════════════════════════════════════ */
 
 /* ── Create card ──────────────────────────────────────────────── */
@@ -10190,7 +10190,7 @@ body { overflow-x: hidden; max-width: 100%; }
 
 
 /* =================================================================
-   CHAMO 2.0 - SIDEBAR RESTRUCTURE
+   CAMO 2.0 - SIDEBAR RESTRUCTURE
    Section labels, sub-items, soon badges, dividers
    ================================================================= */
 
@@ -10211,7 +10211,7 @@ body { overflow-x: hidden; max-width: 100%; }
 .sb-divider{height:1px;background:var(--border);margin:10px 10px;opacity:.6}
 
 /* =================================================================
-   CHAMO 2.0 - BRAND BRAIN HOME
+   CAMO 2.0 - BRAND BRAIN HOME
    ================================================================= */
 
 #page-brain{display:none;padding:0}
@@ -10298,7 +10298,7 @@ body { overflow-x: hidden; max-width: 100%; }
 
 
 /* =================================================================
-   CHAMO 2.0 — BRAND SUB-PAGES (.bsp-*)
+   CAMO 2.0 — BRAND SUB-PAGES (.bsp-*)
    Shared layout for Positioning / Audience / Tov / Identity
    ================================================================= */
 
@@ -10445,7 +10445,7 @@ body { overflow-x: hidden; max-width: 100%; }
 
 
 /* =================================================================
-   CHAMO 2.0 — INTELLIGENCE PAGES (.intel-*)
+   CAMO 2.0 — INTELLIGENCE PAGES (.intel-*)
    Market Research + Opportunities
    ================================================================= */
 
@@ -10668,7 +10668,7 @@ body { overflow-x: hidden; max-width: 100%; }
 
 
 /* =================================================================
-   CHAMO 2.0 — MONITOR PAGES + DAILY BRIEF
+   CAMO 2.0 — MONITOR PAGES + DAILY BRIEF
    ================================================================= */
 
 #page-website,#page-health,#page-alerts{display:none;overflow-y:auto}
@@ -10937,7 +10937,7 @@ body { overflow-x: hidden; max-width: 100%; }
 
 
 /* =================================================================
-   CHAMO 2.0 — COMPETITOR INTELLIGENCE (standalone page)
+   CAMO 2.0 — COMPETITOR INTELLIGENCE (standalone page)
    ================================================================= */
 
 #page-competitor{display:none;overflow-y:auto}
@@ -11688,7 +11688,7 @@ body { overflow-x: hidden; max-width: 100%; }
 }
 
 /* ══════════════════════════════════════════════════════
-   SCENE 2 — WHAT CHAMO CAN DO (FEATURES)
+   SCENE 2 — WHAT CAMO CAN DO (FEATURES)
    ══════════════════════════════════════════════════════ */
 .lp-s-feat{
   display:flex;
@@ -13224,7 +13224,7 @@ body.dark-mode .camp-card.camp-card-thumb { padding: 0 !important; }
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   CHAMO 3.0 — DESIGN SYSTEM, ANIMATIONS & MOBILE
+   CAMO 3.0 — DESIGN SYSTEM, ANIMATIONS & MOBILE
    Part 3/4
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
@@ -13787,7 +13787,7 @@ a:focus-visible,
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   CHAMO 3.0 — PART 4/4 ADDITIONS
+   CAMO 3.0 — PART 4/4 ADDITIONS
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 /* Module header title + version meta */
@@ -13830,7 +13830,7 @@ a:focus-visible,
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   CHAMO 3.0 — LAYOUT & UX REFINEMENT
+   CAMO 3.0 — LAYOUT & UX REFINEMENT
    Landing page: remove snap, convert to normal scroll, center all sections
    App: minimal nav
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -14096,7 +14096,7 @@ body.public-page {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   CHAMO 3.0 — LP REFINEMENT II
+   CAMO 3.0 — LP REFINEMENT II
    Minimal hero, clean sections, reviews grid, simple footer
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -14234,7 +14234,7 @@ body.public-page {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   CHAMO 3.0 — LP ANIMATION & FLOW REFINEMENT
+   CAMO 3.0 — LP ANIMATION & FLOW REFINEMENT
    Connected experience, premium reveals, micro-interactions
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -15949,7 +15949,7 @@ body.public-page {
   .cj-lp-feat    { flex: 0 0 50%; border-bottom: 1px solid rgba(23, 23, 37, .05); }
 }
 /* ═══════════════════════════════════════════════════════════════════
-   CHAMO — CINEMATIC ZOOM EXPERIENCE
+   CAMO — CINEMATIC ZOOM EXPERIENCE
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ── Stage & pin ──────────────────────────────────────────────────── */
@@ -17099,7 +17099,7 @@ body.public-page {
 }
 
 /* ════════════════════════════════════════════════════════════════════
-   CHAMO — CAMPAIGN JOURNEY LANDING PAGE
+   CAMO — CAMPAIGN JOURNEY LANDING PAGE
    ════════════════════════════════════════════════════════════════════ */
 
 /* ── Campaign Generator ─────────────────────────────────────────────── */
@@ -17796,7 +17796,7 @@ body.public-page {
 .ov-pc-list li.ov-pc-feat-excluded::before { content: '✕'; color: rgba(23, 23, 37, .22); }
 /* Final Pricing Cleanup pass — each feature row now stacks its label above
    a small subdued cost line where the row is a costed action (Image/Video
-   Ads, CHAMO Chat, Research, Autopilot); the ✓/✕ before the row stays the
+   Ads, CAMO Chat, Research, Autopilot); the ✓/✕ before the row stays the
    primary, at-a-glance availability signal, the cost is secondary. Empty
    string for uncosted rows (Launch/Campaigns/Business/etc) — no visual
    change there, .ov-pc-feat-cost is simply absent. flex-wrap so a long
@@ -18537,7 +18537,7 @@ body.public-page {
 .ov-pricing-faq-list { max-width: 760px; margin: 32px auto 0; grid-template-columns: 1fr !important; }
 
 /* ══════════════════════════════════════════════════════════════════
-   Final Homepage Polish pass — "Experience CHAMO" is a single, clearly
+   Final Homepage Polish pass — "Experience CAMO" is a single, clearly
    contained visual BLOCK (spec: "large soft-gray block with a strong
    visual center and a simple CTA... not another generic section
    separated by horizontal lines"). .ov-experience-panel is the ONE
@@ -19970,7 +19970,7 @@ body.public-page {
 }
 
 /* ════════════════════════════════════════════════════════════════
-   CHAMO APP — REDESIGN 2026
+   CAMO APP — REDESIGN 2026
    Top navigation, layout shell, home, assets, assistant
    ════════════════════════════════════════════════════════════════ */
 
@@ -20593,7 +20593,7 @@ body.dark-mode { background: var(--ap-bg); }
 }
 
 /* ════════════════════════════════════════════════════════════════
-   CHAMO REFINEMENT PASS — 2026-07-01
+   CAMO REFINEMENT PASS — 2026-07-01
    Logo, Brand insights panel, Assistant welcome, Campaign Studio
    ════════════════════════════════════════════════════════════════ */
 
@@ -24362,7 +24362,7 @@ h1.ov-sp-topic { margin-top: 0; line-height: 1.5; text-wrap: balance; }
 }
 
 /* Visual card rendered via ::before so it sits below the transparent padding.
-   Color matches the real CHAMO app sidebar exactly (body.dark-mode .orv-sb,
+   Color matches the real CAMO app sidebar exactly (body.dark-mode .orv-sb,
    computed live as #FCFBFE / #FCFBFE, border rgba(23, 23, 37, .06)) —
    opaque, no blue undertone, instead of the previous rgba(252, 251, 254, .97). */
 .lp-dropdown::before {
@@ -24835,7 +24835,7 @@ h1.ov-sp-topic { margin-top: 0; line-height: 1.5; text-wrap: balance; }
 
 
 /* ═══════════════════════════════════════════════════════════════
-   CHAMO MARKETING WORKSPACE — COMPLETE REDESIGN
+   CAMO MARKETING WORKSPACE — COMPLETE REDESIGN
    New architecture: Left sidebar + workflow-based navigation
    ═══════════════════════════════════════════════════════════════ */
 
@@ -25271,7 +25271,7 @@ body.dark-mode .orv-empty-title { color: rgba(23, 23, 37, .9); }
 /* prefers-reduced-motion: skip the scroll-driven per-word animation
    entirely (the JS IIFE checks this and never touches word color when
    set) — words render at full brightness immediately, fully readable,
-   no motion. Accent words ("CHAMO", Research/Create/Launch/Improve)
+   no motion. Accent words ("CAMO", Research/Create/Launch/Improve)
    still get their ORIVEN-green treatment, just with no animation. */
 .ov-statement-lead.ov-reduced-motion .ov-word { color: #171725; }
 .ov-statement-lead.ov-reduced-motion .ov-word-accent { color: var(--green); }
@@ -25310,7 +25310,7 @@ body.dark-mode .orv-empty-title { color: rgba(23, 23, 37, .9); }
 /* ══════════════════════════════════════════════════════════════════
    Marketing/Pricing Redesign — "From Idea to Performance" wrapper
    (single-section head above the 3 consolidated workflow steps) and
-   "Everything CHAMO Does" 5-pillar overview, replacing the former
+   "Everything CAMO Does" 5-pillar overview, replacing the former
    standalone Business deep-dive section.
    ══════════════════════════════════════════════════════════════════ */
 .ov-wf-head { text-align: center; max-width: 640px; margin: 0 auto 72px; padding: 0 48px; }
@@ -25318,9 +25318,9 @@ body.dark-mode .orv-empty-title { color: rgba(23, 23, 37, .9); }
 .ov-wf-head .ov-section-sub { margin: 0 auto; }
 
 /* ══════════════════════════════════════════════════════════════════
-   THE SIX CHAMO FRAGMENTS — Final Brand, Visual System & Connected
+   THE SIX CAMO FRAGMENTS — Final Brand, Visual System & Connected
    Advertising Experience Refinement pass. A ring of 6 arc segments
-   (the real CHAMO logo geometry — see the HTML comment above this
+   (the real CAMO logo geometry — see the HTML comment above this
    section) that starts each slightly rotated apart ("fragmented") and
    settles into place once scrolled into view ("connected"), with one
    small Electric-Lime signal continuously traveling the full ring only
@@ -25419,7 +25419,7 @@ body.dark-mode .orv-empty-title { color: rgba(23, 23, 37, .9); }
    containing block's PADDING box, not its content box, so that padding
    was cosmetic as far as this element's own sizing is concerned. At
    desktop's ring size this went unnoticed (even the longest label,
-   "Give CHAMO the context behind your business.", fits on one line
+   "Give CAMO the context behind your business.", fits on one line
    with real margin to spare); at mobile's smaller ring
    (.ov-frag-ring-wrap: 420px/90vw, was 640px/88vw) the same
    unconstrained single-line text is wide enough to sit directly over
@@ -25662,7 +25662,7 @@ button.ov-frag-hit:focus-visible {
   .ov-lf-inner.ov-vis .ov-lf-hub-spoke-3,
   .ov-lf-inner.ov-vis .ov-lf-hub-spoke-4 { transform: translate(0,0) scale(1); }
 
-  /* Reverse (Campaigns phase): platforms settle first, CHAMO's own
+  /* Reverse (Campaigns phase): platforms settle first, CAMO's own
      center node visibly arrives last, receiving them — same geometry,
      the sequence itself is what flips. */
   .ov-lf-reverse .ov-lf-hub-spoke-1 { transition-delay: 0s; }
@@ -25785,7 +25785,7 @@ button.ov-frag-hit:focus-visible {
 /* ══════════════════════════════════════════════════════════════════
    FROM SCATTERED TO IN ORDER — Connected-System pass (builds on the
    earlier Final Create Enhancement + Landing-Page Storytelling pass,
-   which replaced the old "How CHAMO Works" 2x2 grid with this ring +
+   which replaced the old "How CAMO Works" 2x2 grid with this ring +
    caption). Still reuses the six-fragment ring defined just above
    verbatim via the sizing-only modifier .ov-frag-ring-wrap-sm — ring
    geometry itself untouched, not redesigned. What's new: a second SVG
@@ -25868,7 +25868,7 @@ button.ov-frag-hit:focus-visible {
 }
 .ov-order-inner.ov-vis .ov-order-nodes { opacity: 1; }
 
-/* Finale convergence mark — the real CHAMO logo, centered exactly on
+/* Finale convergence mark — the real CAMO logo, centered exactly on
    the ring's hub, appearing right after the hub itself lights up (hub's
    own transition-delay is 1.7s; the mark follows at 1.9s). */
 .ov-order-mark {
@@ -25992,7 +25992,7 @@ button.ov-frag-hit:focus-visible {
 .ov-wf-cell-media svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* Shared "product window" chrome across all four visuals (spec: "The
-   four cards should feel like miniature windows into CHAMO itself") —
+   four cards should feel like miniature windows into CAMO itself") —
    the same thin title-bar treatment on every card is what makes them
    read as one coherent, premium system rather than four separate
    diagrams each doing their own thing. */
@@ -26003,7 +26003,7 @@ button.ov-frag-hit:focus-visible {
 }
 /* Familiar red/yellow/green window-control treatment -- restrained
    opacity/saturation so these read as a tiny nod to "real app window"
-   without competing with the one CHAMO Electric Lime accent used
+   without competing with the one CAMO Electric Lime accent used
    everywhere else. These three colors are scoped to this one decorative
    spot only, never reused elsewhere in the brand system. */
 .ov-wfv-winbar-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(23, 23, 37, .16); }
@@ -26076,7 +26076,7 @@ button.ov-frag-hit:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .ov-wf-cell.ov-vis .ov-wfv-feed-row-active { animation: ovWfFeedPulse 3s ease-in-out .8s infinite; }
   /* The two non-active rows get a brief highlight pass, timed with the
-     scanline below sweeping past them -- together they read as CHAMO
+     scanline below sweeping past them -- together they read as CAMO
      actively checking each signal before settling on the real one. */
   .ov-wf-cell.ov-vis .ov-wfv-feed-row:not(.ov-wfv-feed-row-active):nth-child(1) { animation: ovWfFeedScan 4.5s ease-in-out .3s infinite; }
   .ov-wf-cell.ov-vis .ov-wfv-feed-row:not(.ov-wfv-feed-row-active):nth-child(3) { animation: ovWfFeedScan 4.5s ease-in-out 1.9s infinite; }
@@ -26091,7 +26091,7 @@ button.ov-frag-hit:focus-visible {
 }
 
 /* Soft scanline sweeping through the signal feed once per cycle -- the
-   clearest, most restrained way to say "CHAMO is actively analyzing"
+   clearest, most restrained way to say "CAMO is actively analyzing"
    without a spinner or a loading bar. Purely decorative (aria-hidden,
    pointer-events: none), so it costs nothing functionally under reduced
    motion -- it simply never animates and stays fully transparent. */
@@ -26317,7 +26317,7 @@ button.ov-frag-hit:focus-visible {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   Final Marketing Website Structure pass — "Everything CHAMO Does" as
+   Final Marketing Website Structure pass — "Everything CAMO Does" as
    ONE connected workspace composition: a rail of 5 capability tabs, a
    set of connector lines, and one central preview panel whose content
    swaps on hover/focus/click. Explicitly not a radial wheel/spider
@@ -26329,7 +26329,7 @@ button.ov-frag-hit:focus-visible {
 
 /* Final Visual Polish pass — the whole workspace is now a LARGE LIGHT
    rounded product surface on the dark grid, the same contrast principle
-   as the "Experience CHAMO Yourself" panel (spec: "dark grid background
+   as the "Experience CAMO Yourself" panel (spec: "dark grid background
    + large rounded light content block... use this contrast more
    confidently"). Rail and panel are still ONE integrated frame (kept
    from the previous pass — "the left navigation should feel integrated
@@ -26345,7 +26345,7 @@ button.ov-frag-hit:focus-visible {
   align-items: stretch;
   max-width: 1680px; margin: 0 auto;
   min-height: 460px;
-  background: var(--oriven-accent-dark, #E9E1F7); /* Deep Moss — dark CHAMO accent surface, not Snow */
+  background: var(--oriven-accent-dark, #E9E1F7); /* Deep Moss — dark CAMO accent surface, not Snow */
   border-radius: 32px;
   overflow: hidden;
   opacity: 0; transform: translateY(16px);
@@ -26356,7 +26356,7 @@ button.ov-frag-hit:focus-visible {
 /* Final Brand, Visual System & Connected Advertising Experience
    Refinement pass — the six per-capability accent colors are gone (spec:
    "REMOVE the previous capability-specific color treatment... That
-   system is obsolete... CHAMO should feel like ONE visual system, not
+   system is obsolete... CAMO should feel like ONE visual system, not
    six unrelated products"). Every --cap-color reference below now falls
    back to var(--green) (Electric Lime) for every capability alike;
    capabilities are differentiated by label, icon and state, not hue. */
@@ -26379,7 +26379,7 @@ button.ov-frag-hit:focus-visible {
 /* Deliberately subtle active state — spec: "Avoid excessive glow
    effects... The interaction should feel premium and intentional," not
    a bright highlight. A thin left accent bar + faint tint, nothing
-   more — the ONE CHAMO accent (Electric Lime), the same for every
+   more — the ONE CAMO accent (Electric Lime), the same for every
    capability alike now that the six-color system is gone. */
 .ov-ws-tab-active {
   color: #171725; background: rgba(23, 23, 37, .06); border-color: rgba(23, 23, 37, .1);
@@ -27035,7 +27035,7 @@ button.ov-frag-hit:focus-visible {
    ══════════════════════════════════════════════════════════════════ */
 
 /* ── Build visual — prompt → generating → finished ad, auto-cycling
-   through three stacked panels. A miniature version of the real CHAMO
+   through three stacked panels. A miniature version of the real CAMO
    generation UI's own language (structured field: "value" lines, a
    green active-glow on the field still resolving) rather than a
    generic illustration — see app.html's campaign blueprint, which uses
@@ -27130,7 +27130,7 @@ button.ov-frag-hit:focus-visible {
    connector draws in, sends a traveling pulse, and activates its node —
    one platform fully at a time, not a shared branch that reveals all
    three together. Deliberately slower than a typical UI transition so
-   the sequence itself reads as "CHAMO distributing this ad", not just
+   the sequence itself reads as "CAMO distributing this ad", not just
    decoration. No background glow — removed per design direction. */
 .ov-pub-source {
   position: relative;
@@ -27260,7 +27260,7 @@ button.ov-frag-hit:focus-visible {
 
 
 /* ══════════════════════════════════════════════════════════════
-   CHAMO v2 — PRODUCT REDESIGN CSS
+   CAMO v2 — PRODUCT REDESIGN CSS
    ══════════════════════════════════════════════════════════════ */
 
 /* ── Hide legacy top nav + old sidebar ──────────────────────── */
@@ -27676,7 +27676,7 @@ body.dark-mode .orv-sb-user-name { color: rgba(23, 23, 37, .9); }
 }
 body.dark-mode .mc { background: #FCFBFE; }
 
-/* CHAMO 1.0 (V11) — permanent sidebar is back (the fixed header from
+/* CAMO 1.0 (V11) — permanent sidebar is back (the fixed header from
    V5/V8 that needed .mc's padding-top:56px to clear it is gone), so
    .orv-sb's display:none retirement rule and that padding are both
    removed here. Sidebar's own display:flex (below) is unopposed again. */
@@ -27712,7 +27712,7 @@ body.dark-mode .orv-header { background: #F2F2FA; border-bottom-color: rgba(23, 
 body.dark-mode .orv-header-ic { color: rgba(23, 23, 37, .73); }
 body.dark-mode .orv-header-ic:hover { background: rgba(23, 23, 37, .07); color: #171725; }
 
-/* ── Workspace Switcher panel (CHAMO 1.0 V8) — floating, not a sidebar/
+/* ── Workspace Switcher panel (CAMO 1.0 V8) — floating, not a sidebar/
    dropdown/modal. Fixed under the header's right side, fade+scale in. ── */
 .orv-ws-panel {
   position: fixed;
@@ -27774,10 +27774,10 @@ body.dark-mode .orv-header-user:hover { background: rgba(23, 23, 37, .06); }
 }
 
 /* ── AI panel ────────────────────────────────────────────────── */
-/* ── CHAMO — panel, feed, action cards ────────────────────── */
+/* ── CAMO — panel, feed, action cards ────────────────────── */
 
 /* Panel shell */
-/* CHAMO Chat — Floating Assistant pass. Was a docked flex-row sidebar
+/* CAMO Chat — Floating Assistant pass. Was a docked flex-row sidebar
    member (width 0->320px) that narrowed the main workspace whenever
    opened — "opening a second application" rather than a contextual
    helper. Now position:fixed, anchored just above its own trigger
@@ -27859,7 +27859,7 @@ body.dark-mode .orv-ai-panel-close:hover { background: rgba(23, 23, 37, .07); co
    color alone are backed by real text ("Context" label + popover text),
    never color-only. Popover is a lightweight discovery affordance, not a
    second dashboard — max ~4 real lines, dismissible like any other
-   CHAMO overlay (outside click / Escape, see _orvAiCtxOutsideClick). */
+   CAMO overlay (outside click / Escape, see _orvAiCtxOutsideClick). */
 .orv-ai-ctx-wrap { position: relative; display: flex; align-items: center; }
 .orv-ai-ctx-badge {
   display: flex; align-items: center; gap: 5px;
@@ -28471,7 +28471,7 @@ body.dark-mode .orv-report-tag { background: rgba(23, 23, 37, .06); }
   .orv-ai-panel.orv-ai-open { transform: none; }
   /* Was collapsing to a bare 27px circle with only the 7px pulsing dot
      visible (label:none + uniform 10px padding) — read as an unexplained
-     tiny green dot, not a recognizable CHAMO control. Keeps the same
+     tiny green dot, not a recognizable CAMO control. Keeps the same
      pill/label identity as desktop, just slightly more compact, so it
      stays clearly identifiable and has a proper touch target. */
   .orv-ai-fab { bottom: 16px; right: 16px; padding: 9px 14px 9px 11px; gap: 6px; font-size: 12.5px; }
@@ -30486,8 +30486,8 @@ body.dark-mode .crv-cc-cta-pill { color: #5B5B70; background: rgba(91, 91, 112, 
   position: relative;
 }
 
-/* ── Workspace Grid (CHAMO 1.0 V5) — Home's first viewport ───── */
-/* CHAMO 1.0 (V6) — compact welcome section: header -> this -> grid,
+/* ── Workspace Grid (CAMO 1.0 V5) — Home's first viewport ───── */
+/* CAMO 1.0 (V6) — compact welcome section: header -> this -> grid,
    target ~80-120px total height, not a hero banner. */
 .orv-welcome {
   text-align: center;
@@ -30974,7 +30974,7 @@ body.dark-mode .ov3-empty-title { color: rgba(23, 23, 37, .7); }
   gap: 7px;
   align-items: center;
 }
-/* CHAMO 1.0 (V7 — visually verified) — when this section is just the
+/* CAMO 1.0 (V7 — visually verified) — when this section is just the
    "connect an account" empty state (its only child), give it real
    presence instead of a small pill stranded on the left edge of a
    mostly-empty section (confirmed via screenshot). Populated state
@@ -30993,7 +30993,7 @@ body.dark-mode .ov3-insights:has(> .ov3-ins-connect:only-child) { background: rg
   padding: 4px 8px;
 }
 
-/* CHAMO 1.0 (V7 — visually verified) — same treatment as Home's briefing
+/* CAMO 1.0 (V7 — visually verified) — same treatment as Home's briefing
    empty state, for Intelligence's Executive Mode connect-prompt (confirmed
    via screenshot: a small left-aligned pill stranded in an otherwise-empty
    page). Only applies when the connect-prompt is the sole content. */
@@ -31154,11 +31154,11 @@ body.dark-mode .oi-card-btn-ghost:hover { color: rgba(23, 23, 37, .9); border-co
 body.dark-mode .oi-card-btn-primary { color: #FCFBFE; }
 .oi-card-btn:disabled { opacity: .55; cursor: default; pointer-events: none; }
 
-/* ── Intelligence (CHAMO 1.0 — "One AI Briefing" redesign) ────────────
+/* ── Intelligence (CAMO 1.0 — "One AI Briefing" redesign) ────────────
    Was a small dashboard of separate widgets (hero + Watchlist grid +
    Monitored Campaigns sidebar + Recent Signals section + a modal). Now
    one page mental model — AI Active -> what am I monitoring? -> what
-   does CHAMO see? -> what should I do? — delivered as ONE panel
+   does CAMO see? -> what should I do? — delivered as ONE panel
    (.intel-panel), which keeps the same always-dark premium surface +
    ambient glow the old .intel-hero already had (renamed, same visual
    identity), just now containing everything instead of one hero among
@@ -31512,7 +31512,7 @@ body.dark-mode .intel-hdr2-title { color: rgba(23, 23, 37, .95); }
    domain palette Business Intelligence's own cards use for these exact
    real concepts (see the block comment above .rmap-node-competitor,
    styles.css) so the same category reads as the same color everywhere
-   in CHAMO. */
+   in CAMO. */
 .rsc-rail-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(23, 23, 37, .75); }
 .rsc-rail-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .rsc-rail-pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; display: inline-block; }
@@ -31709,7 +31709,7 @@ body.dark-mode .intel-hdr2-title { color: rgba(23, 23, 37, .95); }
   .rsc-starters { grid-template-columns: 1fr; }
   /* The launchpad's new outcome line pushed real, measured content low
      enough on short mobile viewports (e.g. 390x844) to sit directly
-     behind the persistent floating CHAMO assistant pill (fixed-
+     behind the persistent floating CAMO assistant pill (fixed-
      position, present on every page, untouched here). Since the pill is
      fixed to the viewport, margin/padding AFTER the canvas can't move
      it — the actual fix is tightening the real vertical space ABOVE the
@@ -31746,7 +31746,7 @@ body.dark-mode .rsc-map-question { color: rgba(23, 23, 37, .85); }
 .rsc-map-btn-primary:hover { background: var(--gm, var(--green)); border-color: var(--gm, var(--green)); color: #FCFBFE; }
 
 /* ── Findings panel (Research UX/product pass) — the primary "what did
-   CHAMO discover" surface (spec 17), built from the completed
+   CAMO discover" surface (spec 17), built from the completed
    response's own real entity arrays. Light-surface card (follows the
    page theme, NOT the always-dark canvas identity — Findings is real
    information to read, not the investigation instrument), sitting above
@@ -31843,7 +31843,7 @@ body.dark-mode .rsc-finding-text { color: rgba(23, 23, 37, .85); }
 /* Market Map Analysis pass — Opportunities are one of Research's most
    valuable real outputs; a slightly stronger real information hierarchy
    (thicker border, brighter/bolder label), still the SAME established
-   lime accent already used for this domain everywhere else in CHAMO —
+   lime accent already used for this domain everywhere else in CAMO —
    no invented score/confidence/rank, just clearer visual weight. */
 .rmap-node-opportunity circle { fill: color-mix(in srgb, var(--green) 16%, #F2F2FA); stroke: color-mix(in srgb, var(--green) 60%, transparent); stroke-width: 1.8; }
 .rmap-node-opportunity .rmap-node-label { fill: var(--green); font-weight: 700; }
@@ -31852,7 +31852,7 @@ body.dark-mode .rsc-finding-text { color: rgba(23, 23, 37, .85); }
    established (.bic-card-competition/-audience/-advertising/-knowledge,
    styles.css ~46187) so the same real concept (Competitors, Audience/
    Customer Signals, Advertising, Trends/Knowledge) reads as the same
-   color everywhere in CHAMO, not a map-local invention. Opportunity
+   color everywhere in CAMO, not a map-local invention. Opportunity
    already reused var(--green) before this pass (Business's own domain
    color for itself) — left untouched. Cluster header nodes get the same
    hue as their child items via the new rmap-node-cluster-<key> class
@@ -32007,7 +32007,7 @@ body.dark-mode .rsc-finding-text { color: rgba(23, 23, 37, .85); }
 }
 
 /* ── The one primary panel — always a near-black premium surface
-   regardless of the page's light/dark theme (CHAMO's core visual
+   regardless of the page's light/dark theme (CAMO's core visual
    identity is dark-first, same precedent .ov3-card already set). Ambient
    glow lives on the panel's OWN box-shadow, not a child pseudo-element —
    a spread-0 box-shadow radiates evenly outward from every edge and is
@@ -32120,7 +32120,7 @@ body.dark-mode .rsc-finding-text { color: rgba(23, 23, 37, .85); }
 .intel-hero-empty-plat-name { font-weight: 600; color: rgba(23, 23, 37, .85); flex-shrink: 0; }
 .intel-hero-empty-plat-status { color: rgba(23, 23, 37, .69); margin-left: auto; text-align: right; }
 
-/* ── "This is what CHAMO is watching" — compact chip row, sits right
+/* ── "This is what CAMO is watching" — compact chip row, sits right
    under the AI Active line inside the panel, replaces the old separate
    Monitored Campaigns sidebar card. ── */
 .intel-monitoring { display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; }
@@ -33977,7 +33977,7 @@ body.dark-mode .prf-ai-rec-title { color: var(--text, #171725); }
   padding: 3px;
   flex-shrink: 0;
 }
-/* CHAMO 1.0 (V7 — visually-verified light-mode fix) — this whole
+/* CAMO 1.0 (V7 — visually-verified light-mode fix) — this whole
    Performance/Overview block was built dark-only (confirmed via
    screenshot: near-invisible title/KPIs/charts on the light theme). */
 body.dark-mode .prf-title { color: #171725; }
@@ -33996,7 +33996,7 @@ body.dark-mode .prf-date-pills { background: rgba(23, 23, 37, .04); border-color
 }
 .prf-pill:hover { color: var(--charcoal, #F2F2FA); }
 .prf-pill.active { background: rgba(23, 23, 37, .033); color: var(--charcoal, #F2F2FA); }
-/* CHAMO 1.0 (V6 light-mode fix) — this component was dark-only (no
+/* CAMO 1.0 (V6 light-mode fix) — this component was dark-only (no
    body.dark-mode gate anywhere), invisible against a light background. */
 body.dark-mode .prf-pill { color: rgba(23, 23, 37, .71); }
 body.dark-mode .prf-pill:hover { color: rgba(23, 23, 37, .75); }
@@ -34054,7 +34054,7 @@ body.dark-mode .prf-pill.active { background: rgba(23, 23, 37, .1); color: #1717
 .prf-ptab-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .prf-ptab-dot-on  { background: #269B62; box-shadow: 0 0 0 2px color-mix(in srgb, #269B62 18%, transparent); }
 .prf-ptab-dot-off { background: rgba(23, 23, 37, .099); }
-/* CHAMO 1.0 (V6 light-mode fix) — see .prf-pill above, same defect. */
+/* CAMO 1.0 (V6 light-mode fix) — see .prf-pill above, same defect. */
 body.dark-mode .prf-plat-tabs { background: rgba(23, 23, 37, .03); border-color: rgba(23, 23, 37, .07); }
 body.dark-mode .prf-ptab { color: rgba(23, 23, 37, .71); }
 body.dark-mode .prf-ptab:hover { color: rgba(23, 23, 37, .8); background: rgba(23, 23, 37, .05); }
@@ -34066,7 +34066,7 @@ body.dark-mode .prf-ptab.active, body.dark-mode .prf-ptab.clib-tab-on {
 }
 body.dark-mode .prf-ptab-dot-off { background: rgba(23, 23, 37, .18); }
 
-/* CHAMO 1.0 nav redesign — hub tab strips (Campaigns/Studio/Business).
+/* CAMO 1.0 nav redesign — hub tab strips (Campaigns/Studio/Business).
    Deliberately its own class, not .prf-ptab: prfSwitchPlatform() does an
    unscoped document.querySelectorAll('.prf-ptab') that would otherwise
    clear these buttons' active state whenever the Performance page's
@@ -34142,7 +34142,7 @@ body.dark-mode .prf-ptab-dot-off { background: rgba(23, 23, 37, .18); }
 }
 .orv-hub-tab:hover { color: var(--charcoal, #F2F2FA); border-color: color-mix(in srgb, var(--green) 45%, rgba(23, 23, 37, .066)); background: color-mix(in srgb, var(--green) 6%, transparent); }
 .orv-hub-tab.active { background: rgba(23, 23, 37, .033); color: var(--charcoal, #F2F2FA); border-color: rgba(23, 23, 37, .11); }
-/* CHAMO 1.0 (V6 light-mode fix) — same defect as .prf-ptab (this class
+/* CAMO 1.0 (V6 light-mode fix) — same defect as .prf-ptab (this class
    was copied from it), fixed the same way. */
 body.dark-mode .orv-hub-tab { border-color: rgba(23, 23, 37, .12); color: rgba(23, 23, 37, .71); }
 body.dark-mode .orv-hub-tab:hover { color: rgba(23, 23, 37, .75); border-color: color-mix(in srgb, var(--green) 45%, rgba(23, 23, 37, .22)); background: color-mix(in srgb, var(--green) 8%, transparent); }
@@ -34276,7 +34276,7 @@ body.dark-mode #orvHubTabsCampaigns .orv-hub-tab.active { background: var(--gree
 }
 
 /* KPI ring modules — replaces the old rectangular .prf-kpi cards. Each
-   module is its own circular "CHAMO data visualization", not a fabricated
+   module is its own circular "CAMO data visualization", not a fabricated
    progress spinner: the ring is a pure visual container that always draws
    in fully closed (see .prf-kpi-ring-fill) — it never encodes a percentage,
    fabricated or otherwise. Comparison data only colors the separate
@@ -34372,7 +34372,7 @@ body.dark-mode .prf-kpi-cat + .prf-kpi-cat { border-top-color: rgba(23, 23, 37, 
 /* Always animates to a fully closed 360° ring (dashoffset 0) — no
    stroke-linecap:round, since a round cap at the coincident start/end point
    of a fully-closed dash would show as a tiny seam/notch instead of a
-   clean closed circle. Purely a visual container now: always the CHAMO
+   clean closed circle. Purely a visual container now: always the CAMO
    green accent, never re-colored by comparison data (see _prfLoadKpiTrend,
    which only colors the separate "vs last period" text below it). */
 .prf-kpi-ring-fill {
@@ -35185,7 +35185,7 @@ body.dark-mode .prf-chart-fs-close:hover { background: rgba(23, 23, 37, .14); }
 .adm-pill { padding: 4px 12px; font-size: 12px; font-weight: 600; border-radius: 16px; border: none; background: transparent; color: rgba(23, 23, 37, .248); cursor: pointer; transition: background .15s, color .15s; }
 .adm-pill:hover { color: var(--charcoal, #F2F2FA); }
 .adm-pill.active { background: rgba(23, 23, 37, .033); color: var(--charcoal, #F2F2FA); }
-/* CHAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
+/* CAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
 body.dark-mode .adm-pill { color: rgba(23, 23, 37, .69); }
 body.dark-mode .adm-pill:hover { color: rgba(23, 23, 37, .7); }
 body.dark-mode .adm-pill.active { background: rgba(23, 23, 37, .1); color: #171725; }
@@ -35204,7 +35204,7 @@ body.dark-mode .adm-refresh-btn:hover { background: rgba(23, 23, 37, .1); color:
 .adm-ptab { padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 20px; border: 1px solid rgba(23, 23, 37, .066); background: transparent; color: rgba(23, 23, 37, .275); cursor: pointer; transition: background .15s, color .15s, border-color .15s; letter-spacing: .2px; }
 .adm-ptab:hover { color: var(--charcoal, #F2F2FA); border-color: rgba(23, 23, 37, .121); }
 .adm-ptab.active { background: rgba(23, 23, 37, .033); color: var(--charcoal, #F2F2FA); border-color: rgba(23, 23, 37, .11); }
-/* CHAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
+/* CAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
 body.dark-mode .adm-ptab { border-color: rgba(23, 23, 37, .12); color: rgba(23, 23, 37, .71); }
 body.dark-mode .adm-ptab:hover { color: rgba(23, 23, 37, .75); border-color: rgba(23, 23, 37, .22); }
 body.dark-mode .adm-ptab.active { background: rgba(23, 23, 37, .1); color: #171725; border-color: rgba(23, 23, 37, .2); }
@@ -35248,7 +35248,7 @@ body.dark-mode .adm-ptab.active { background: rgba(23, 23, 37, .1); color: #1717
 
 .adm-view-btn { font-size: 11px; font-weight: 600; color: rgba(23, 23, 37, .275); text-decoration: none; padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(23, 23, 37, .066); transition: color .12s, background .12s; white-space: nowrap; display: inline-block; }
 .adm-view-btn:hover { color: var(--charcoal, #F2F2FA); background: rgba(23, 23, 37, .028); border-color: rgba(23, 23, 37, .11); }
-/* CHAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
+/* CAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
 body.dark-mode .adm-view-btn { color: rgba(23, 23, 37, .71); border-color: rgba(23, 23, 37, .1); }
 body.dark-mode .adm-view-btn:hover { color: #171725; background: rgba(23, 23, 37, .06); border-color: rgba(23, 23, 37, .2); }
 
@@ -35307,7 +35307,7 @@ body:not(.dark-mode) .adm-conn-change, body:not(.dark-mode) .adm-conn-connect { 
 body:not(.dark-mode) .adm-conn-ok-dot { background: #269B62; box-shadow: 0 0 5px rgba(38, 155, 98, .4); }
 body:not(.dark-mode) .adm-conn-no-dot { background: rgba(23, 23, 37, .083); }
 
-/* Ads Manager — CHAMO status pills */
+/* Ads Manager — CAMO status pills */
 .adm-status-ready      { background: rgba(91, 91, 112, .15);  color: #5B5B70; }
 .adm-status-arch       { background: rgba(149, 149, 158, .12); color: rgba(23, 23, 37, .66); }
 .adm-status-publishing { background: rgba(199, 119, 22, .12);  color: #A86210; }
@@ -35433,7 +35433,7 @@ body.dark-mode .adm-act-menu .adm-act-btn:hover { background: rgba(23, 23, 37, .
    supporting styles are removed entirely, not hidden: that whole section
    only ever existed to host the AI trigger + the honest hierarchy-
    unavailable message, and the trigger's only real interaction
-   (#prfAiSection) is removed too — CHAMO's global intelligence entry
+   (#prfAiSection) is removed too — CAMO's global intelligence entry
    point already covers this, Campaigns doesn't need a second one.
    #prfHierarchyUnavailable (the still-real honest message) moved up next
    to the controls it explains and reuses the plain, already-shared
@@ -35657,7 +35657,7 @@ body:not(.dark-mode) .adm-lc-empty { color: rgba(23, 23, 37, .165); }
 }
 .rpt-tab:hover { color: var(--charcoal, #F2F2FA); }
 .rpt-tab.active { color: var(--charcoal, #F2F2FA); border-bottom-color: var(--green); }
-/* CHAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
+/* CAMO 1.0 (V6 light-mode fix) — was dark-only, invisible in light mode. */
 body.dark-mode .rpt-tab { color: rgba(23, 23, 37, .69); }
 body.dark-mode .rpt-tab:hover { color: rgba(23, 23, 37, .75); }
 body.dark-mode .rpt-tab.active { color: #171725; }
@@ -35710,7 +35710,7 @@ body.dark-mode .rpt-tab.active { color: #171725; }
   overflow-x: hidden;
   box-sizing: border-box;
 }
-/* CHAMO 1.0 Business redesign — .page's min-height:100% forces every hub
+/* CAMO 1.0 Business redesign — .page's min-height:100% forces every hub
    sub-page to fill a full viewport even when a hub-tabs strip sits above it
    eating into that same viewport, so short pages (Connect's 3 cards) always
    overflowed by exactly the hub-tabs bar's height. Content-driven height
@@ -37639,7 +37639,7 @@ body:not(.dark-mode) .con-acct-err { color: #C43D4D; background: rgba(196, 61, 7
   border-color: rgba(23, 23, 37, .099);
   transform: translateY(var(--orv-lift-sm));
 }
-/* CHAMO 1.0 (V10 light-mode fix) — was dark-only (no light base, no
+/* CAMO 1.0 (V10 light-mode fix) — was dark-only (no light base, no
    body.dark-mode gate at all), invisible/inconsistent in light mode;
    same defect class fixed in .orv-hub-tab/.prf-ptab etc. two turns ago. */
 body.dark-mode .ov3-tool-btn { background: rgba(23, 23, 37, .05); border-color: rgba(23, 23, 37, .1); color: rgba(23, 23, 37, .7); }
@@ -37781,7 +37781,7 @@ body.dark-mode .cr2-ayb-principle-label { color: rgba(23, 23, 37, .69); }
 .cr2-ayb-principle-val { font-size: 13px; color: var(--charcoal, #F2F2FA); line-height: 1.4; }
 body.dark-mode .cr2-ayb-principle-val { color: rgba(23, 23, 37, .88); }
 
-/* Adapt-for-your-brand mini grid — read-only, real CHAMO context only. */
+/* Adapt-for-your-brand mini grid — read-only, real CAMO context only. */
 .cr2-ayb-adapt { margin-bottom: 14px; padding-top: 12px; border-top: 1px solid rgba(23, 23, 37, .044); }
 body.dark-mode .cr2-ayb-adapt { border-top-color: rgba(23, 23, 37, .09); }
 .cr2-ayb-adapt-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: rgba(23, 23, 37, .22); margin-bottom: 8px; }
@@ -38289,7 +38289,7 @@ body.dark-mode .ov3-assets-strip { border-bottom-color: rgba(23, 23, 37, .07); }
 
 
 /* â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—
-   â•‘  CHAMO V2 — COMPLETE VISUAL REDESIGN                          â•‘
+   â•‘  CAMO V2 — COMPLETE VISUAL REDESIGN                          â•‘
    â•‘  AI Campaign Operating System                                   â•‘
    â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
@@ -40761,7 +40761,7 @@ body.dark-mode .bcp-logo-empty-actions { display: flex !important; gap: 8px !imp
    ══════════════════════════════════════════════════════════ */
 
 /* ── Mode segmented selector ─────────────────────────────── */
-/* CHAMO 1.0 (V10 light-mode fix) — this segmented control had ONLY a
+/* CAMO 1.0 (V10 light-mode fix) — this segmented control had ONLY a
    body.dark-mode rule, zero light-mode base at all (fully unstyled native
    buttons in light mode). Added a real light base; dark-mode block below
    is unchanged from before. */
@@ -42044,7 +42044,7 @@ body:not(.dark-mode) .cr2-stage-shelf { border-top-color: rgba(23, 23, 37, .033)
   .cr2-stage { padding: 16px; }
   .cr2-stage-frame { aspect-ratio: 4 / 3; }
 }
-/* CHAMO 1.0 (V10) — Launch fits one viewport now (headline+prompt only);
+/* CAMO 1.0 (V10) — Launch fits one viewport now (headline+prompt only);
    centering it vertically reads as a deliberately calm, framed
    composition instead of "content ran out, empty space below." */
 /* Scoped to .active — #page-create alone would out-specificity .page{display:none}
@@ -42295,7 +42295,7 @@ body.dark-mode #page-create.active.cr2-ambient-build::before {
 /* Hero */
 .cr2-hero { text-align: center; padding: 8px 0 4px; }
 
-/* CHAMO 1.0 (V11) — "Current Business" widget: real, clickable context
+/* CAMO 1.0 (V11) — "Current Business" widget: real, clickable context
    instead of technical "X enabled" badges. */
 .cr2-biz-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .orv-biz-lbl { font-size: 12.5px; color: var(--muted, rgba(23, 23, 37, .248)); }
@@ -42371,7 +42371,7 @@ body.dark-mode .orv-biz-setup:hover { color: var(--green); }
   color: var(--muted, #6B6B7D);
   margin-right: 4px;
 }
-/* CHAMO 1.0 (V8) — Launch status pills */
+/* CAMO 1.0 (V8) — Launch status pills */
 .cr2-status-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .cr2-status-pill {
   display: inline-flex; align-items: center; gap: 6px;
@@ -42507,7 +42507,7 @@ body.dark-mode .cr2-status-dot { background: var(--green); }
   min-height: 0;
 }
 body.dark-mode .cr2-box-foot { border-top-color: rgba(23, 23, 37, .06); }
-/* CHAMO 1.0 (V10) — Generation Options live inside the prompt footer now,
+/* CAMO 1.0 (V10) — Generation Options live inside the prompt footer now,
    grouped left; Generate stays right, same "one intelligent workspace"
    composition modern AI products use. */
 .cr2-foot-controls {
@@ -42559,7 +42559,7 @@ body.dark-mode .cr2-foot-divider { background: rgba(23, 23, 37, .1); }
 .cr2-gen-btn svg { transition: transform .18s; }
 .cr2-gen-btn:hover { opacity: .92; transform: translateY(-1px); box-shadow: 0 4px 18px color-mix(in srgb, var(--green) 28%, transparent); }
 .cr2-gen-btn:hover svg { transform: translateX(3px); }
-/* CHAMO 1.0 (V9) — tactile pressed state ("like pressing a physical
+/* CAMO 1.0 (V9) — tactile pressed state ("like pressing a physical
    button, not exaggerated"): quick scale-down + shadow collapse on click. */
 .cr2-gen-btn:active { transform: translateY(0) scale(.97); box-shadow: 0 1px 6px color-mix(in srgb, var(--green) 25%, transparent); transition: transform .08s, box-shadow .08s; }
 .cr2-gen-btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
@@ -42850,7 +42850,7 @@ body.dark-mode .cr2-foot-divider { background: rgba(23, 23, 37, .1); }
 }
 
 /* Bottom row */
-/* CHAMO 1.0 (V9) — this only ever has one child (.cr2-recent-wrap); the
+/* CAMO 1.0 (V9) — this only ever has one child (.cr2-recent-wrap); the
    old grid-template-columns: 1fr 280px reserved a whole empty 280px
    column no content ever used, contributing to "large empty voids" the
    spec flags directly. Simplified to a single block. */
@@ -43088,7 +43088,7 @@ body.dark-mode .cr2-stage-brand-name { color: #171725; }
 .crv-rec-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 5px; opacity: .7; }
 
 /* ── Meta Campaign Studio ──────────────────────────────────────────── */
-/* Preview-first workspace: three stages (Preview / Edit / CHAMO Review),
+/* Preview-first workspace: three stages (Preview / Edit / CAMO Review),
    no dashboard-style tabs, no small sidebar preview -- the ad simulation
    is the hero, editing is one continuous page, review is a checklist. */
 /* #cgmMetaScreen is an in-page block (inside the already-centered
@@ -43238,7 +43238,7 @@ body.dark-mode .cr2-stage-brand-name { color: #171725; }
 .cst-creative-thumb { width: 100%; max-width: 220px; aspect-ratio: 1/1; border-radius: 10px; overflow: hidden; background: rgba(23, 23, 37, .04); display: flex; align-items: center; justify-content: center; }
 .cst-creative-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ── CHAMO REVIEW stage ── */
+/* ── CAMO REVIEW stage ── */
 .cst-review-wrap { max-width: 640px; margin: 0 auto; padding: 28px 24px 30px; }
 .cst-review-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(23, 23, 37, .06); }
 .cst-review-row:last-child { border-bottom: none; }
@@ -43280,7 +43280,7 @@ body.dark-mode .cr2-stage-brand-name { color: #171725; }
    independent of the site-wide light/dark toggle -- so no overrides needed
    here; verified not to visually clash when body.dark-mode is toggled. */
 
-/* ── Google Ads Preview / Edit / CHAMO Review ─────────────────────── */
+/* ── Google Ads Preview / Edit / CAMO Review ─────────────────────── */
 /* Search-results simulation -- light chrome (matches how a real search
    page looks, same reasoning as Meta's light feed-card mocks), no format
    switcher needed since Google Search is the one placement this pipeline
@@ -43423,7 +43423,7 @@ body.dark-mode .cr2-stage-brand-name { color: #171725; }
 .cst-list-add:disabled { opacity: .35; cursor: not-allowed; }
 .cst-char-count { font-size: 10.5px; color: rgba(23, 23, 37, .64); text-align: right; }
 
-/* ── TikTok Ads Preview / Edit / CHAMO Review ─────────────────────── */
+/* ── TikTok Ads Preview / Edit / CAMO Review ─────────────────────── */
 .cst-mock-tiktok { width: 300px; max-width: 82vw; aspect-ratio: 9/16; background: #000; border-radius: 26px; overflow: hidden; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.55); border: 8px solid #0a0a0a; margin: 0 auto; }
 .cst-tt-top { position: absolute; top: 20px; left: 0; right: 0; z-index: 3; display: flex; justify-content: center; gap: 18px; font-size: 13px; font-weight: 600; color: rgba(23, 23, 37, .73); }
 .cst-tt-top-active { color: #171725; }
@@ -43873,7 +43873,7 @@ body.dark-mode .ap-hist-icon { color: var(--green); }
 
 /* Empty state — one welcoming AI card, then example automations. */
 /* Motion System — last remaining AI mascot removed; the floating
-   assistant is CHAMO's one AI personality. Plain, calm text only. */
+   assistant is CAMO's one AI personality. Plain, calm text only. */
 .ap-empty-text { font-size: 13px; line-height: 1.6; color: var(--muted); }
 body.dark-mode .ap-empty-text { color: rgba(23, 23, 37, .75); }
 /* Empty automations state (UX Redesign sprint, spec 6) -- clean, centered,
@@ -43896,7 +43896,7 @@ body.dark-mode .ap-suggestion-text { color: var(--text, #171725); }
    AUTOPILOT — UX Redesign (rule list, not a dashboard). A deliberately
    narrower column than Campaigns' wide multi-chart workspace — this page
    is a focused, centered list of rules, so it uses the same standard
-   content width every other single-column CHAMO page uses instead of
+   content width every other single-column CAMO page uses instead of
    Campaigns' wide --camp-content-maxw.
    ════════════════════════════════════════════════════════════════ */
 #page-autopilot .ap-op-outer { max-width: var(--orv-content-maxw); padding-top: 68px; }
@@ -43939,7 +43939,7 @@ body.dark-mode .ap-hero-status-pill { color: var(--green); }
 /* Real System Status variants (_apRenderSystemStatus, autopilot.js) --
    OFF is deliberately muted/neutral (nothing is happening, not an error),
    ARMED reuses the existing green pill exactly as before, AUTO adds an
-   amber accent since it's the state where CHAMO can act unattended and
+   amber accent since it's the state where CAMO can act unattended and
    deserves to read as slightly more consequential, not identical to a
    passive "will just notify" state. */
 .ap-hero-status-pill.ap-sys-off { color: var(--muted); background: var(--border, rgba(23, 23, 37, .033)); border-color: var(--border, rgba(23, 23, 37, .055)); }
@@ -44118,7 +44118,7 @@ body.dark-mode .ap-status-failed { color: #C43D4D; }
 
 /* Mode badge -- ALERT ONLY / APPROVAL REQUIRED / AUTO EXECUTE
    (_apModeBadgeInfo, autopilot.js). Deliberately distinct visual weight:
-   AUTO EXECUTE is the only mode where CHAMO can touch a live campaign
+   AUTO EXECUTE is the only mode where CAMO can touch a live campaign
    unattended, so it gets the same amber accent as the System Status
    AUTO-EXECUTE state -- a consistent "this one can act on its own"
    signal across the whole page, never just a color (the text label is
@@ -44283,8 +44283,8 @@ body.dark-mode .ap-settings-gear-btn:hover { color: rgba(23, 23, 37, .9); }
 }
 
 /* ════════════════════════════════════════════════════════════════
-   BUSINESS EXPERIENCE REDESIGN (CHAMO 1.0) — Business Brain feels
-   like teaching CHAMO about the company, not filling in a form.
+   BUSINESS EXPERIENCE REDESIGN (CAMO 1.0) — Business Brain feels
+   like teaching CAMO about the company, not filling in a form.
    Reuses .oi-card-btn / var(--surface) / var(--border) tokens already
    established elsewhere — no parallel design system.
    ════════════════════════════════════════════════════════════════ */
@@ -44599,7 +44599,7 @@ body.dark-mode #page-business-brain .prf-ptab.active { background: var(--green);
 }
 
 /* ════════════════════════════════════════════════════════════════
-   BUSINESS REDESIGN v10 (CHAMO 1.0) — "Business Wheel / Intelligence
+   BUSINESS REDESIGN v10 (CAMO 1.0) — "Business Wheel / Intelligence
    Core", final spacing/fit refinement pass. Same six-segment radial
    wheel concept as v9 (unchanged: six annular-sector SVG <path> wedges,
    single trig source of truth, tonal one-accent colour system,
@@ -44632,7 +44632,7 @@ body.dark-mode #page-business-brain .prf-ptab.active { background: var(--green);
 /* The whole Business Hub — wheel overview AND all six detail panels — is
    deliberately always-dark regardless of the site's light/dark theme
    setting, painted full-bleed at the page level so it reads as one
-   consistent, proprietary CHAMO experience rather than snapping to the
+   consistent, proprietary CAMO experience rather than snapping to the
    app's normal (often light-by-default) theme the moment a user leaves
    the wheel. Unconditional on #page-business-brain itself (not gated by
    .biz-canvas-active any more, which now only drives overview-specific
@@ -45237,7 +45237,7 @@ body.dark-mode #page-business-brain .prf-ptab.active { background: var(--green);
 }
 .biz-hero-edit:hover, .biz-hero-edit:focus-visible { border-color: color-mix(in srgb, var(--green) 40%, transparent); color: var(--green); }
 
-/* ── Summary card grid — Brand Identity / Business Context / CHAMO
+/* ── Summary card grid — Brand Identity / Business Context / CAMO
    Memory / Advertising Connections. flex:1 + min-height:0 so the grid
    (not fixed-height cards) absorbs whatever vertical space is actually
    left after the heading+hero, at any viewport height; each card's own
@@ -45293,7 +45293,7 @@ body.dark-mode #page-business-brain .prf-ptab.active { background: var(--green);
 .biz-ov2-row-value { flex: 1; min-width: 0; font-size: 12.5px; color: rgba(23, 23, 37, .85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
 .biz-ov2-row-empty { color: rgba(23, 23, 37, .66); font-style: italic; }
 
-/* CHAMO Memory card */
+/* CAMO Memory card */
 .biz-ov2-mem-item {
   font-size: 12.5px; line-height: 1.4; color: rgba(23, 23, 37, .75);
   padding-left: 12px; position: relative;
@@ -45642,7 +45642,7 @@ body.dark-mode #page-autopilot .ov3-section { padding-left: 0 !important; paddin
    outliers found against it, fixed here rather than touched at their
    original definitions (avoids re-litigating every other rule already
    layered around them):
-   - .ap-hero-headline (Autopilot's real title, "Let CHAMO handle...")
+   - .ap-hero-headline (Autopilot's real title, "Let CAMO handle...")
      was 28px/-.02em — 6px larger than every other page's title, the
      single most visible inconsistency in the audit.
    - .ap-hero-sub was 14px/1.55 vs the canonical 13px/1.5.
@@ -45736,7 +45736,7 @@ body.dark-mode .adm-panel-adsets-wrap { border-top-color: rgba(23, 23, 37, .08);
 }
 body.dark-mode .cr2-gen-row { background: rgba(23, 23, 37, .02); }
 /* Layout Fix pass — real, confirmed collision (verified via a live
-   viewport probe scrolled to this row): the global fixed CHAMO Chat
+   viewport probe scrolled to this row): the global fixed CAMO Chat
    launcher (.orv-ai-fab, bottom:16px/right:16px at this width, ~106px
    wide) sits at the exact same bottom-right corner the full-width Build
    Campaign button's right portion renders under at mobile widths. Same
@@ -46591,7 +46591,7 @@ body.dark-mode .cr2-adv-subgroup + .cr2-adv-subgroup { border-top-color: rgba(23
    truth, replacing the previous per-section 900-1400px patchwork so
    every landing section grows/shrinks together. */
 /* ══════════════════════════════════════════════════════════════════
-   CHAMO BRAND SYSTEM — Final Brand, Visual System & Connected
+   CAMO BRAND SYSTEM — Final Brand, Visual System & Connected
    Advertising Experience Refinement pass. Fixed design tokens, exact
    values as specified. Scoped to the marketing/content pages
    (#view-landing plus the other public content views that share the
@@ -46616,7 +46616,7 @@ body.dark-mode .cr2-adv-subgroup + .cr2-adv-subgroup { border-top-color: rgba(23
   --oriven-accent-light: #171725;/* Snow */
 }
 
-/* "Fuuld" (spec's chosen CHAMO display/headline typeface) is not an
+/* "Fuuld" (spec's chosen CAMO display/headline typeface) is not an
    available font anywhere — not in this project, not on any font CDN.
    This @font-face is real and active, pointing at the expected local
    path; until the actual files are dropped in it simply 404s silently
@@ -46636,8 +46636,8 @@ body.dark-mode .cr2-adv-subgroup + .cr2-adv-subgroup { border-top-color: rgba(23
   font-style: normal;
   font-display: swap;
 }
-/* CHAMO typography roles (spec: "FUULD = CHAMO personality, INTER =
-   CHAMO product clarity"). .ov-font-display goes on large marketing
+/* CAMO typography roles (spec: "FUULD = CAMO personality, INTER =
+   CAMO product clarity"). .ov-font-display goes on large marketing
    headlines; body copy already reads Geist (the app-wide base font) via
    inheritance, which is visually close to Inter and left alone rather
    than swapped everywhere — .ov-font-body is available for spots that
@@ -46698,7 +46698,7 @@ body.dark-mode .cr2-adv-subgroup + .cr2-adv-subgroup { border-top-color: rgba(23
 }
 .lp-hero-inner {
   /* Final Landing Page Storytelling pass — a touch wider (was 1200px)
-     so the restored "Advertising is fragmented. CHAMO fixes it." has
+     so the restored "Advertising is fragmented. CAMO fixes it." has
      more horizontal room, per spec: "the hero should feel wider... the
      headline should have enough horizontal room to breathe." */
   width: min(100% - (var(--lp-gutter) * 2), 1280px) !important;
@@ -46811,7 +46811,7 @@ body.dark-mode .cr2-adv-subgroup + .cr2-adv-subgroup { border-top-color: rgba(23
    whole card, not the bare image). Restrained neutral/dark tones,
    Google's real "G" mark used once per card (recognizable, not a
    pixel-perfect clone), no other platform-brand colors introduced into
-   the CHAMO system. */
+   the CAMO system. */
 .ov-adx-gcard {
   display: flex; flex-direction: column;
   background: #FCFBFE; padding: 10px 12px 0;
@@ -47129,8 +47129,8 @@ body.dark-mode .cr2-adv-subgroup + .cr2-adv-subgroup { border-top-color: rgba(23
 .ov-faq-head .ov-section-sub { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
 .ov-faq-list { grid-template-columns: 1fr !important; column-gap: 0 !important; }
 
-/* ── CHAMO BRAND SYSTEM — typography roles (spec: "FUULD = CHAMO
-   personality, INTER = CHAMO product clarity... Headlines should be
+/* ── CAMO BRAND SYSTEM — typography roles (spec: "FUULD = CAMO
+   personality, INTER = CAMO product clarity... Headlines should be
    large, heavy and visually confident"). !important because this file
    has repeatedly needed it for .lp-hero-h1/.ov-section-h specifically —
    several earlier passes documented computed-style fights they only won
@@ -47942,13 +47942,13 @@ body.dark-mode .lq-modal { box-shadow: 0 24px 60px rgba(252, 251, 254, .6); }
 }
 .lw-back-btn:hover { color: var(--charcoal); }
 
-/* Three-zone workspace (Ad Library / Full Ad Editor pass) — LEFT: CHAMO
+/* Three-zone workspace (Ad Library / Full Ad Editor pass) — LEFT: CAMO
    (~25%), CENTER: ad preview (~48%, the dominant visual element), RIGHT:
    readiness/settings/launch (~27%), within spec's 22-28% / 45-55% /
    25-30% target ranges. Source (DOM) order already matches the desired
    desktop visual order left-to-right, so desktop needs no `order`
    overrides — only the mobile stack (further below) reorders the
-   preview ahead of CHAMO. */
+   preview ahead of CAMO. */
 .lw-grid-3 { display: grid; grid-template-columns: 1.05fr 2fr 1.15fr; gap: 24px; align-items: stretch; }
 .lw-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green-text); margin-bottom: 6px; }
 body.dark-mode .lw-eyebrow { color: var(--green); }
@@ -48015,7 +48015,7 @@ body.dark-mode .lw-adp-g-hl { color: #5B5B70; }
 .lw-adp-pin-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
 .lw-adp-pin-cta { font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: 100px; background: var(--border); color: var(--charcoal); border: none; cursor: default; }
 
-/* ── LEFT — CHAMO interaction, full workspace height (spec 25) — a real
+/* ── LEFT — CAMO interaction, full workspace height (spec 25) — a real
    operator interface, not a chatbot (spec 13/14). Same visual language
    as Create's composer: rounded surface, focus ring, primary-green send
    action. ── */
@@ -48143,7 +48143,7 @@ body.dark-mode .lc-platform-row-blocked span:first-child { color: #C43D4D; }
   background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
 /* Real, confirmed collision (spec 31: "no overlapping launch bar") — the
-   global CHAMO chat launcher (.orv-ai-fab) is position:fixed at
+   global CAMO chat launcher (.orv-ai-fab) is position:fixed at
    bottom:24px/right:24px on every page, and this workspace's right
    column can genuinely end up with the launch bar sitting at the same
    bottom-right corner (verified via a live viewport probe, not assumed
@@ -48209,8 +48209,8 @@ body.dark-mode .lc-platform-row-blocked span:first-child { color: #C43D4D; }
 @media (max-width: 900px) {
   .lq-card-grid { grid-template-columns: repeat(2, 1fr); }
   /* Stack to one column, real advertising-workspace order (spec 62):
-     AD PREVIEW -> CHAMO -> READINESS/SETTINGS/LAUNCH. Desktop's visual
-     order (CHAMO left, preview center) comes for free from DOM/source
+     AD PREVIEW -> CAMO -> READINESS/SETTINGS/LAUNCH. Desktop's visual
+     order (CAMO left, preview center) comes for free from DOM/source
      order there, so only the mobile stack needs explicit `order` to put
      the preview first without touching the desktop layout at all. */
   .lw-grid-3 { grid-template-columns: 1fr; }
@@ -48218,7 +48218,7 @@ body.dark-mode .lc-platform-row-blocked span:first-child { color: #C43D4D; }
   .lw-oriven-col { order: 2; position: static; max-height: none; }
   .lw-right { order: 3; position: static; }
   .lw-wrap { padding-left: 16px; padding-right: 16px; padding-bottom: 28px; }
-  /* The CHAMO thread no longer sits in a height-capped sticky column on
+  /* The CAMO thread no longer sits in a height-capped sticky column on
      mobile, so it needs its own reasonable cap again (spec 63: stays
      comfortable to use, never microscopic) instead of growing unbounded
      with every message. The ad preview keeps a real minimum height

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ════════════════════════════════════════════════════════════════
-// CHAMO static public pages — generator
+// CAMO static public pages — generator
 //
 // Writes plain, crawler-ready HTML for every page in tools/seo/pages/*.js
 // (commercial pages, the /learn/ hub and its articles) into the site root
@@ -16,7 +16,7 @@
 // FAQPage when the Q&A is visible on the page, SoftwareApplication on
 // commercial pages), the same nav/footer, and the site's existing Google
 // tag (no new analytics). Product facts live in tools/seo/facts.js so all
-// pages describe CHAMO the same way.
+// pages describe CAMO the same way.
 // ════════════════════════════════════════════════════════════════
 const fs = require('fs');
 const path = require('path');
@@ -24,7 +24,7 @@ const F = require('./facts');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const ORIGIN = 'https://orivenai.com';
-const OG_IMAGE = ORIGIN + '/assets/og/chamo-og.png';
+const OG_IMAGE = ORIGIN + '/assets/og/camo-og.png';
 const CHECK = process.argv.includes('--check');
 // HeyCatch visitor analytics: the one snippet lives in index.html's <head>
 // (comment + module script); these pages get the identical copy.
@@ -208,9 +208,9 @@ function related(page, all) {
 // Closing section of a generated page: the shared CTA over the dot field,
 // with the page's own wording (page.cta) and a link to keep reading.
 function band(page) {
-  const b = Object.assign({ title: 'Choose your CHAMO plan', text: F.planLine, label: 'Get started' }, page.cta || {});
+  const b = Object.assign({ title: 'Choose your CAMO plan', text: F.planLine, label: 'Get started' }, page.cta || {});
   const more = page.ctaSecondary || (page.path === '/learn/' ? ['/product', 'Explore the six sections'] : page.path.startsWith('/blog/') ? ['/blog', 'More from the blog'] : page.path.startsWith('/learn/') ? ['/learn/', 'More guides'] : ['/product', 'Explore the product']);
-  return SC.cta({ eyebrow: page.ctaEyebrow || (page.path.startsWith('/blog/') ? 'Blog' : page.path.startsWith('/learn/') ? 'Learn' : 'CHAMO'), title: esc(b.title), text: esc(b.text), primary: ['/signup', b.label, ' data-cta="band_signup"'], secondary: more });
+  return SC.cta({ eyebrow: page.ctaEyebrow || (page.path.startsWith('/blog/') ? 'Blog' : page.path.startsWith('/learn/') ? 'Learn' : 'CAMO'), title: esc(b.title), text: esc(b.text), primary: ['/signup', b.label, ' data-cta="band_signup"'], secondary: more });
 }
 
 function render(page, all) {
@@ -222,10 +222,10 @@ function render(page, all) {
   if (page.kind === 'article') {
     lds.push({ '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, description: page.description, url,
       mainEntityOfPage: url, datePublished: page.datePublished, dateModified: page.dateModified || page.datePublished, inLanguage: 'en',
-      author: { '@type': 'Organization', name: 'CHAMO', url: ORIGIN + '/' }, publisher: { '@type': 'Organization', name: 'CHAMO', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/chamo/chamo-icon-192.png' } },
+      author: { '@type': 'Organization', name: 'CAMO', url: ORIGIN + '/' }, publisher: { '@type': 'Organization', name: 'CAMO', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/camo/camo-icon-192.png' } },
       image: OG_IMAGE, about: page.about || undefined });
   } else {
-    lds.push({ '@context': 'https://schema.org', '@type': page.kind === 'hub' ? 'CollectionPage' : 'WebPage', name: page.title, description: page.description, url, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'CHAMO', url: ORIGIN + '/' } });
+    lds.push({ '@context': 'https://schema.org', '@type': page.kind === 'hub' ? 'CollectionPage' : 'WebPage', name: page.title, description: page.description, url, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'CAMO', url: ORIGIN + '/' } });
   }
   if (page.kind === 'commercial') lds.push(F.softwareLd);
   lds.push(c.json);
@@ -239,7 +239,7 @@ function render(page, all) {
   const metaTag = answerFirst ? 'div' : 'p';
   const hero = page.kind === 'article'
     ? `<header class="sp-hero sp-wrap"><p class="sp-eyebrow">${esc(page.eyebrow || 'Learn')}</p><h1>${esc(page.h1)}</h1>
-       <${metaTag} class="sp-meta"><span>By the CHAMO team</span><span>Published <time datetime="${page.datePublished}">${F.fmtDate(page.datePublished)}</time></span>${updated}${page.readMinutes ? `<span>${page.readMinutes} min read</span>` : ''}</${metaTag}></header>`
+       <${metaTag} class="sp-meta"><span>By the CAMO team</span><span>Published <time datetime="${page.datePublished}">${F.fmtDate(page.datePublished)}</time></span>${updated}${page.readMinutes ? `<span>${page.readMinutes} min read</span>` : ''}</${metaTag}></header>`
     : `<header class="sp-hero sp-wrap"><p class="sp-eyebrow">${esc(page.eyebrow)}</p><h1>${esc(page.h1)}</h1><p class="sp-lede">${page.lede}</p>
        <div class="sp-cta-row"><a class="sp-btn sp-btn-primary" href="/signup" data-cta="hero_signup">${esc((page.cta && page.cta.label) || 'Get started')} &rarr;</a>${page.secondary ? `<a class="sp-btn sp-btn-ghost" href="${page.secondary.href}">${esc(page.secondary.label)}</a>` : ''}</div>
        ${page.heroNote ? `<p class="sp-note">${page.heroNote}</p>` : ''}</header>`;
@@ -269,14 +269,14 @@ function render(page, all) {
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="${page.kind === 'article' ? 'article' : 'website'}">
-<meta property="og:site_name" content="CHAMO">
+<meta property="og:site_name" content="CAMO">
 <meta property="og:title" content="${esc(page.ogTitle || page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CHAMO, the AI advertising platform">
+<meta property="og:image:alt" content="CAMO, the AI advertising platform">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(page.ogTitle || page.title)}">
 <meta name="twitter:description" content="${esc(page.description)}">
@@ -289,7 +289,7 @@ ${page.kind === 'article' ? `<meta property="article:published_time" content="${
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/chamo-tokens.css">
+<link rel="stylesheet" href="/css/camo-tokens.css">
 <link rel="stylesheet" href="/css/seo.css">
 <link rel="stylesheet" href="/css/site-nav.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
@@ -298,7 +298,7 @@ ${page.kind === 'article' ? `<meta property="article:published_time" content="${
 <script src="/js/site-top.js" defer></script>
 ${lds.map(ld).join('\n')}
 <!-- Consent first (js/consent.js): the Google Ads tag loads only after the visitor
-     accepts advertising. js/site-analytics.js: CHAMO's own cookieless statistics. -->
+     accepts advertising. js/site-analytics.js: CAMO's own cookieless statistics. -->
 <script src="/js/consent.js"></script>
 <script src="/js/site-analytics.js" defer></script>
 ${HEYCATCH_SNIPPET}

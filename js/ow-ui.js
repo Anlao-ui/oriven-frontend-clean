@@ -57,7 +57,7 @@
       '<button type="button" class="ow-drawer__close ow-player__close" data-ow-close aria-label="Close video"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>' +
       '<div class="ow-player__stage"><video controls playsinline preload="metadata"></video>' +
       '<div class="ow-player__status" role="status" aria-live="polite" hidden><span class="ow-player__spin" aria-hidden="true"></span><span class="ow-player__msg">Loading video…</span><button type="button" class="ow-btn ow-player__retry" hidden>Try again</button></div></div>' +
-      '<p class="ow-player__note">Recorded in the real CHAMO app with a sample business. Subtitles are shown in the video.</p></div>';
+      '<p class="ow-player__note">Recorded in the real CAMO app with a sample business. Subtitles are shown in the video.</p></div>';
     document.body.appendChild(player);
     // Loading and error states: a quiet "Loading video…" while the film is
     // fetched or buffering, and a clear message with a retry if it can't load.
@@ -78,11 +78,11 @@
   function playVideo(btn) {
     var p = ensurePlayer(), v = p.querySelector('video');
     p._owState('loading');
-    p.querySelector('.ow-player__title').textContent = btn.getAttribute('data-ow-title') || 'CHAMO';
+    p.querySelector('.ow-player__title').textContent = btn.getAttribute('data-ow-title') || 'CAMO';
     v.setAttribute('poster', btn.getAttribute('data-ow-poster') || '');
     v.src = btn.getAttribute('data-ow-video');
     var cap = btn.getAttribute('data-ow-captions');
-    // The CHAMO films carry their subtitles in the picture (the caption band
+    // The CAMO films carry their subtitles in the picture (the caption band
     // with the green section label). Their .vtt file is attached as metadata
     // only: the timing stays available, but the browser never draws it as a
     // second, larger subtitle layer (and doesn't offer it in the CC menu).

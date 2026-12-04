@@ -7,7 +7,7 @@
    periods — current, previous, difference and % change per metric.
    Ad vs ad: two Meta ads over a chosen period — figures side by side,
    the better value marked, a plain-language verdict and both ads over
-   time. Only Meta Ads reports results per ad to CHAMO; other
+   time. Only Meta Ads reports results per ad to CAMO; other
    platforms say so instead of showing a comparison.
 
    Data: real figures only, GET /api/analytics/series (js/orvAnalytics.js)
@@ -130,7 +130,7 @@
     var head = function (ctrls) { return '<div class="ova-card__hd"><h3 class="ova-h3" id="ovtAdsH">' + esc(T('Ad vs ad')) + '</h3>' + (ctrls || '') + '</div>'; };
     if (p !== 'meta') {
       var metaOn = conn.meta && conn.meta.conn === 'connected';
-      el.innerHTML = head() + empty(esc(T('Results per ad come from Meta Ads. {p} doesn’t report results per ad to CHAMO yet.', { p: A.NAME[p] })) +
+      el.innerHTML = head() + empty(esc(T('Results per ad come from Meta Ads. {p} doesn’t report results per ad to CAMO yet.', { p: A.NAME[p] })) +
         (metaOn ? ' <button type="button" class="ova-link" data-ovc-meta>' + esc(T('Compare Meta ads')) + '</button>' : ''));
       return;
     }
@@ -239,7 +239,7 @@
       root.innerHTML = (K ? K.head('Analytics', 'Ads vs Ads', 'Two individual ads head to head, with the figures the platform reports for each — which one earns its budget.') : '') +
         '<div class="adv-grid"><section class="ova-card adv-card" id="advCard" aria-labelledby="ovtAdsH"></section>' +
         '<aside class="adv-side"><section class="ova-card"><h3 class="ova-h3">How this fits</h3><ul class="adv-list"><li><b>Ads vs Ads</b> compares two single ads: copy, creative and results.</li><li><b>Cross-platform Comparison</b> compares whole platforms or campaigns. <button type="button" class="ova-link" data-ovc-cmp>Open it</button></li><li><b>Performance Overview</b> follows one platform over time.</li></ul></section>' +
-        '<section class="ova-card"><h3 class="ova-h3">Where the figures come from</h3><p class="ova-note">Results per ad come from Meta Ads, as Meta reports them. Other platforms don’t report results per ad to CHAMO yet, so they aren’t listed here. The verdict is calculated from those figures; no AI.</p></section></aside></div>';
+        '<section class="ova-card"><h3 class="ova-h3">Where the figures come from</h3><p class="ova-note">Results per ad come from Meta Ads, as Meta reports them. Other platforms don’t report results per ad to CAMO yet, so they aren’t listed here. The verdict is calculated from those figures; no AI.</p></section></aside></div>';
     }
     var g = ++S.gen;
     A.connections().then(function (conn) { if (g !== S.gen) return; renderAds(g, conn, card('advCard'), true); });

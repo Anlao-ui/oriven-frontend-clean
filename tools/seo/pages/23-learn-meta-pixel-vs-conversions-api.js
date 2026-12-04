@@ -8,7 +8,7 @@ module.exports = {
   dateModified: '2026-10-15',
   reviewed: '2026-10-15',
   readMinutes: 7,
-  title: 'Meta Pixel vs Conversions API: Which to Use | CHAMO',
+  title: 'Meta Pixel vs Conversions API: Which to Use | CAMO',
   ogTitle: 'Meta Pixel vs Conversions API: what’s the difference?',
   description: 'The Meta Pixel tracks events in the browser; the Conversions API sends them from your server. How they differ, and how deduplication works.',
   crumb: 'Meta Pixel vs Conversions API',
@@ -56,7 +56,7 @@ module.exports = {
 <p>Server-side tracking isn’t a way around consent. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">Data-protection rules</a> and Meta’s own terms apply to events sent through either path, so send server events in line with the consent your visitors gave.</p>
 
 <h2>Why this matters before you automate</h2>
-<p>Any automation that uses conversions, such as pausing campaigns above a target CPA, depends on these events being right. In CHAMO, Control Center flags connected ad accounts where conversion tracking can’t be verified, so you can fix tracking before relying on rules. Read more about <a href="/product/meta-ads">CHAMO for Meta Ads</a> and <a href="/learn/how-to-automate-google-ads-safely/">automating campaigns safely</a>.</p>`,
+<p>Any automation that uses conversions, such as pausing campaigns above a target CPA, depends on these events being right. In CAMO, Control Center flags connected ad accounts where conversion tracking can’t be verified, so you can fix tracking before relying on rules. Read more about <a href="/product/meta-ads">CAMO for Meta Ads</a> and <a href="/learn/how-to-automate-google-ads-safely/">automating campaigns safely</a>.</p>`,
   faq: [
     ['Do I still need the Meta Pixel if I use the Conversions API?', '<p>Meta recommends using both. The Pixel captures browser signals the server may not have, and the Conversions API fills gaps when the browser fails. Deduplicate with a shared event ID.</p>'],
     ['What happens if I don’t deduplicate?', '<p>Events received from both the browser and the server may be counted twice, which inflates conversions and misleads optimization and reporting.</p>'],

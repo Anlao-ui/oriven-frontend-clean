@@ -111,8 +111,8 @@ const srv = http.createServer((q, r) => {
     links.push(...d.links); rows[pl] = d.rows;
     check(pl + ': Settings shows only this platform, without leaving Settings (navigation + context agree)', d.still && d.ctx.toLowerCase().startsWith(pl === 'tiktok' ? 'tiktok' : pl) && d.plat.toLowerCase().includes(pl === 'tiktok' ? 'tiktok' : pl), d);
     check(pl + ': never claims "Active" from an id alone', !/\bActive\b/.test(d.text.replace(/Pinterest status: ACTIVE/g, '')), d.text.match(/.{40}\bActive\b.{40}/));
-    check(pl + (pl === 'snapchat' ? ': no CHAMO actions, so no verification notice' : ': its CHAMO actions say they are not yet verified with a real account'),
-      pl === 'snapchat' ? !/not yet verified/i.test(d.text) : /In CHAMO · not yet verified with a real account/.test(d.text), d.text.slice(0, 300));
+    check(pl + (pl === 'snapchat' ? ': no CAMO actions, so no verification notice' : ': its CAMO actions say they are not yet verified with a real account'),
+      pl === 'snapchat' ? !/not yet verified/i.test(d.text) : /In CAMO · not yet verified with a real account/.test(d.text), d.text.slice(0, 300));
   }
   const hosts = links.map((u) => new URL(u).hostname);
   check('every external setup link goes to an official platform domain', links.length >= 5 && hosts.every((h) => /(^|\.)(facebook\.com|google\.com|tiktok\.com|pinterest\.com|snapchat\.com|snap\.com)$/.test(h)), hosts);
@@ -147,9 +147,9 @@ const srv = http.createServer((q, r) => {
   check('Audience Research shows only audience research; Competitive Research only competitive research (Competitive Research highlighted)', aud.h === 'Audience Research' && JSON.stringify(aud.dirs) === '["audience","product","trends"]' && comp.h === 'Competitive Research' && JSON.stringify(comp.dirs) === '["competitor","advertising","market","opportunity"]' && comp.on === 'competitive', { aud, comp });
   await p.evaluate(() => window.orvAppNav.go('progress')); await p.waitForTimeout(1500);
   const tk = await p.evaluate(() => { const r = document.querySelector('#prgRoot .prg-rail'), m = document.querySelector('#prgRoot .prg-main'); return r && m ? { rail: Math.round(r.getBoundingClientRect().bottom), main: Math.round(m.getBoundingClientRect().bottom), ai: document.querySelectorAll('#prgRoot .prg-who--ai').length, you: document.querySelectorAll('#prgRoot .prg-who--you').length } : null; });
-  check('Tasks: the summary column ends level with the phases; tasks say who does them (CHAMO can do this / Up to you)', tk && Math.abs(tk.rail - tk.main) <= 2 && tk.ai > 0 && tk.you > 0, tk);
+  check('Tasks: the summary column ends level with the phases; tasks say who does them (CAMO can do this / Up to you)', tk && Math.abs(tk.rail - tk.main) <= 2 && tk.ai > 0 && tk.you > 0, tk);
   await p.click('#prgRoot [data-prg-exec-ask]'); await p.waitForTimeout(300);
-  check('Tasks: "Let CHAMO do it" asks first and says the task ticks off only when CHAMO sees the result', await p.evaluate(() => { const a = document.querySelector('.prg-exec-ask'); return !!a && /ticks off once CHAMO sees the result/.test(a.textContent) && !!a.querySelector('[data-prg-exec-go]'); }));
+  check('Tasks: "Let CAMO do it" asks first and says the task ticks off only when CAMO sees the result', await p.evaluate(() => { const a = document.querySelector('.prg-exec-ask'); return !!a && /ticks off once CAMO sees the result/.test(a.textContent) && !!a.querySelector('[data-prg-exec-go]'); }));
   await p.click('[data-prg-exec-cancel]'); await p.waitForTimeout(200);
   await p.evaluate(() => window.orvAppNav.go('adstudio')); await p.waitForTimeout(1500);
   const cm = await p.evaluate(() => ({ tiles: document.querySelectorAll('#cmxSum .cmx-tile').length, list: !!document.querySelector('.cmx-list #lqFilters'), side: document.querySelectorAll('#cmxSide > .cmx-card').length, b: [Math.round(document.querySelector('.cmx-list').getBoundingClientRect().bottom), Math.round(document.querySelector('#cmxSide').getBoundingClientRect().bottom)] }));
@@ -228,7 +228,7 @@ const srv = http.createServer((q, r) => {
     window.orvCloseAi(); Object.assign(a, keep); window.orvAgent.apply();
     return out;
   });
-  check('Momentum: “Hey, I am Momentum…”, orange on the assistant’s own elements; the app’s navigation keeps the CHAMO purple', /^Hey, I am Momentum\./.test(mo.hello) && mo.live === 'rgb(216, 102, 2)' && /216, 102, 2/.test(mo.head) && !/216, 102, 2/.test(mo.navOn) && mo.green.toUpperCase() === '#7041C8', mo);
+  check('Momentum: “Hey, I am Momentum…”, orange on the assistant’s own elements; the app’s navigation keeps the CAMO purple', /^Hey, I am Momentum\./.test(mo.hello) && mo.live === 'rgb(216, 102, 2)' && /216, 102, 2/.test(mo.head) && !/216, 102, 2/.test(mo.navOn) && mo.green.toUpperCase() === '#7041C8', mo);
 
   // ── 3f. Refinement round: greeting, spacing, Create modes, metrics, headings ──
   await p.evaluate(() => { if (typeof closeModal === 'function') closeModal('modal-settings'); if (window.orvCloseAi) window.orvCloseAi(); window.orvAppNav.go('dashboard'); }); await p.waitForTimeout(1500);
@@ -262,7 +262,7 @@ const srv = http.createServer((q, r) => {
   check('Create manually asks the platform FIRST (Meta, Google, TikTok, Pinterest, Snapchat); Next is disabled until one is chosen', m1.h === 'Which advertising platform do you want to create an ad for?' && JSON.stringify(m1.plats) === '["meta","google","tiktok","pinterest","snapchat"]' && m1.next && m1.ai === 'none', m1);
   await p.click('[data-crm-plat="tiktok"]'); await p.click('[data-crm-next]'); await p.waitForTimeout(300);
   const tt = await p.evaluate(() => ({ h: document.querySelector('#crmRoot h2').textContent, goals: [...document.querySelectorAll('#crmRoot input[name="crmGoal"]')].map((i) => i.value + (i.disabled ? '-' : '+')) }));
-  check('TikTok manual: campaign step, with only the goals CHAMO can publish on TikTok enabled (Traffic, Awareness)', tt.h === 'Campaign' && JSON.stringify(tt.goals.slice().sort()) === '["Awareness+","Leads-","Sales-","Traffic+"]', tt);
+  check('TikTok manual: campaign step, with only the goals CAMO can publish on TikTok enabled (Traffic, Awareness)', tt.h === 'Campaign' && JSON.stringify(tt.goals.slice().sort()) === '["Awareness+","Leads-","Sales-","Traffic+"]', tt);
   await p.click('[data-crm-next]'); await p.waitForTimeout(300);
   const err = await p.evaluate(() => [...document.querySelectorAll('#crmRoot .crm-errs li')].map((l) => l.textContent));
   check('the form says what is missing before continuing (name, objective, budget)', err.length >= 3 && err.some((x) => /name/.test(x)) && err.some((x) => /budget/.test(x)), err);

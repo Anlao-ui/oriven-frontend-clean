@@ -82,7 +82,7 @@ async function main() {
   });
   check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'problem', 'trust', 'reviews', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
   check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
-  check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if CHAMO isn’t right for me?")', st.faq === 13, st.faq);
+  check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if CAMO isn’t right for me?")', st.faq === 13, st.faq);
   check('exactly one H1: "All your advertising. One workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your advertising. One workspace.', st.h1);
   check('six assistants with their specialisations', st.agents.join('|') === 'Scout:Research & Insights|Vector:Strategy & Direction|Nova:Creative & Content|Momentum:Growth & Execution|Metric:Performance & Optimisation|Flux:Automation & Systems', st.agents);
   check('every Start CTA goes to /signup; Log in goes to /login', st.signup.length >= 2 && st.signup.every((h) => h === '/signup') && st.login.length >= 1 && st.login.every((h) => h === '/login'), st);
@@ -95,7 +95,7 @@ async function main() {
     return {
       banned: (text.match(/one team|your team|team is ready|led by|works with (scout|vector|nova|momentum|metric|flux)|work together|working together|collaborat|hand(s|ing)? (it )?(off|over)|share what they learn|six ai marketers/gi) || []),
       selectorH2: document.getElementById('ik-agents-title').textContent.trim(),
-      one: /One assistant stays with you everywhere in CHAMO/.test(text) && /Every assistant can guide you through all of CHAMO/.test(text),
+      one: /One assistant stays with you everywhere in CAMO/.test(text) && /Every assistant can guide you through all of CAMO/.test(text),
       faqOne: faqQs.includes('Do I use all six assistants at once?'),
       perAgent: [...ik.querySelectorAll('.ik-agent')].map((a) => ({ tone: !!a.querySelector('.ik-agent__facts dt'), facts: [...a.querySelectorAll('.ik-agent__facts dt')].map((d) => d.textContent).join(','), strong: a.querySelectorAll('.ik-agent__skills li').length, helps: [...a.querySelectorAll('.ik-with a.ik-chip')].map((c) => c.getAttribute('href')), chatLabel: /Illustrative example/.test(a.querySelector('.ik-chat').textContent), turns: a.querySelectorAll('.ik-chat__msg').length, character: /^An imagined backstory:/.test(a.querySelectorAll('.ik-agent__facts dd')[1].textContent) })),
       stepsAgent: document.querySelectorAll('.ik-step[data-agent], .ik-loop__tag[style*="--sc"], .ik-ring--loop .ik-seg[style*="--sc"]').length,
@@ -113,7 +113,7 @@ async function main() {
   check('trust section: founder card removed', !pos.founder);
   check('product films: each caption is only an "Explore …" link; the Oriven Chat line is gone', pos.capsText.length === 6 && pos.capsText.every((c) => /^Explore (Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot)$/.test(c)) && !pos.chatLine, pos.capsText);
   check('consent.js is still the first script in <head>; footer keeps Cookie settings', st.consentFirst === '/js/consent.js' && st.cookieLink, st.consentFirst);
-  check('SEO head kept: title, canonical /, description', /CHAMO/.test(st.title) && st.canonical === 'https://orivenai.com/' && st.desc.length > 60, [st.title, st.canonical]);
+  check('SEO head kept: title, canonical /, description', /CAMO/.test(st.title) && st.canonical === 'https://orivenai.com/' && st.desc.length > 60, [st.title, st.canonical]);
   check('new landing styles loaded; previous landing sections gone', st.landingCss && !st.oldLanding);
   check('no JavaScript errors on the homepage', errors.length === 0, errors);
   check('Google tag not loaded with advertising rejected', gtag.length === 0, gtag);
@@ -189,7 +189,7 @@ async function main() {
   await page.mouse.move(20, 880, { steps: 3 }); await page.waitForTimeout(1800);
   const pout = await offs();
   check('creature: particles move away from the pointer (more than 1% of the creature’s width) and return to their shape after it leaves', pin > Math.max(2.5, cbox.width * 0.01) && pout < 0.5, { pin, pout, w: cbox.width });
-  // CHAMO: the problem section's connection visual is the element under test (the trust strip stays in view at the top).
+  // CAMO: the problem section's connection visual is the element under test (the trust strip stays in view at the top).
   const ruleState = () => page.evaluate(() => document.querySelector('.chx-connect').classList.contains('is-in'));
   const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.chx-connect').getBoundingClientRect().top - 200; });
   await toRules(); await page.waitForTimeout(1000); const rv1 = await ruleState();
@@ -201,8 +201,8 @@ async function main() {
   console.log('── C. Loop, films, FAQ ──');
   await page.evaluate(() => { const v = document.getElementById('view-landing'); const st = document.querySelectorAll('.ik-step')[3]; v.scrollTop = st.getBoundingClientRect().top + v.scrollTop - v.getBoundingClientRect().top - v.clientHeight * 0.4; });
   await page.waitForTimeout(1100);
-  const loop = await page.evaluate(() => ({ step: [...document.querySelectorAll('.ik-step')].findIndex((x) => x.classList.contains('is-active')), done: document.querySelectorAll('.ik-step.is-done').length, tag: (document.querySelector('.ik-loop__tag.is-active') || {}).textContent, logo: (() => { const l = document.querySelector('#how .chx-logo'); return !!l && l.tagName === 'IMG' && /chamo-symbol-large\.png$/.test(l.getAttribute('src')) && l.complete && l.naturalWidth > 0; })(), count: (document.querySelector('[data-ik-loop-count]') || {}).textContent }));
-  check('scrolling the loop activates step 4 (Analytics): earlier steps done, the official CHAMO logo sits in the centre (loaded, not recoloured), counter 04 / 06', loop.step === 3 && loop.done === 3 && loop.tag === 'Analytics' && loop.logo === true && loop.count === '04 / 06', loop);
+  const loop = await page.evaluate(() => ({ step: [...document.querySelectorAll('.ik-step')].findIndex((x) => x.classList.contains('is-active')), done: document.querySelectorAll('.ik-step.is-done').length, tag: (document.querySelector('.ik-loop__tag.is-active') || {}).textContent, logo: (() => { const l = document.querySelector('#how .chx-logo'); return !!l && l.tagName === 'IMG' && /camo-symbol-large\.png$/.test(l.getAttribute('src')) && l.complete && l.naturalWidth > 0; })(), count: (document.querySelector('[data-ik-loop-count]') || {}).textContent }));
+  check('scrolling the loop activates step 4 (Analytics): earlier steps done, the official CAMO logo sits in the centre (loaded, not recoloured), counter 04 / 06', loop.step === 3 && loop.done === 3 && loop.tag === 'Analytics' && loop.logo === true && loop.count === '04 / 06', loop);
   const rail = await page.evaluate(() => +getComputedStyle(document.querySelector('.ik-steps')).getPropertyValue('--prog'));
   check('the dotted rail between the steps has filled about halfway at step 4', rail > 0.4 && rail < 0.75, rail);
   await scrollTo(page, 'how', -200); await page.waitForTimeout(300);
@@ -229,7 +229,7 @@ async function main() {
   await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(300);
   const nav = await page.evaluate(() => { const a = document.querySelector('.ik-hero .ik-btn--ghost'); return { text: a && a.textContent.trim(), href: a && a.getAttribute('href') }; });
   check('hero secondary action "See the live demo" links to /demo', nav.text === 'See the live demo' && nav.href === '/demo', nav);
-  // CHAMO: the hero is the purple/green split and the problem band became the connection visual,
+  // CAMO: the hero is the purple/green split and the problem band became the connection visual,
   // so the only dot field left is the one behind the final call to action.
   await scrollTo(page, 'start', 200); await page.waitForTimeout(1200);
   const snap = () => page.evaluate(() => { const c = document.querySelector('canvas[data-field="final"]'); return c.toDataURL().length + ':' + c.toDataURL().slice(-60); });
@@ -307,7 +307,7 @@ async function main() {
   const HB = rgb(pairs.heroBg); // the hero copy sits on the light hero ground
   const cr = { h1: contrast(rgb(pairs.h1), HB), lead: contrast(rgb(pairs.lead), HB), note: contrast(rgb(pairs.note), B), meta: contrast(rgb(pairs.meta), B), button: contrast(rgb(pairs.btnFg), rgb(pairs.btnBg)), ghostBorder: contrast(rgb(pairs.ghostBorder), HB) };
   check('contrast: headline, body and notes ≥ 4.5:1; primary button text ≥ 4.5:1; control border ≥ 3:1', cr.h1 >= 7 && cr.lead >= 4.5 && cr.note >= 4.5 && cr.meta >= 4.5 && cr.button >= 4.5 && cr.ghostBorder >= 3, Object.fromEntries(Object.entries(cr).map(([k, v]) => [k, +v.toFixed(2)])));
-  check('CHAMO purple carries the actions: purple primary button in the hero and in the final call to action', pairs.btnBg === 'rgb(112, 65, 200)' && pairs.finalBtnBg === 'rgb(112, 65, 200)' && contrast(rgb(pairs.finalBtnFg), rgb(pairs.finalBtnBg)) >= 4.5, pairs);
+  check('CAMO purple carries the actions: purple primary button in the hero and in the final call to action', pairs.btnBg === 'rgb(112, 65, 200)' && pairs.finalBtnBg === 'rgb(112, 65, 200)' && contrast(rgb(pairs.finalBtnFg), rgb(pairs.finalBtnBg)) >= 4.5, pairs);
   await page.goto(BASE + '/pricing', { waitUntil: 'load' }); await page.waitForTimeout(900);
   check('pricing page unchanged: still renders its plan cards', (await page.evaluate(() => document.querySelectorAll('#lpPricingGrid > *').length)) >= 4);
   await ctx.close();
