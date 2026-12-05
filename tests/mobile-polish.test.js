@@ -4,8 +4,8 @@
    Phones 320 / 360 / 375 / 390 / 414 / 430 px, a tablet (768) and a
    desktop (1440):
    • no horizontal overflow on the main public pages;
-   • homepage hero: the headline is the first thing under the navbar, and
-     the main action is above the fold; the mobile flow (platforms → CAMO)
+   • homepage hero: fills the screen under the navbar (phones/tablets), copy
+     vertically centred, and the main action is above the fold; the mobile flow (platforms → CAMO)
      shows its own wires, the desktop one keeps its own;
    • the six sections: on phones and tablets a slim sticky bar (≤ 90 px),
      never the old half-screen block; the logo's purple/green swap follows
@@ -86,11 +86,13 @@ async function main() {
       const r = h1.getBoundingClientRect(), wrap = document.querySelector('.chx-hero2 .ik-wrap').getBoundingClientRect();
       return { gap: Math.round(r.top - nav.bottom), lines, align: getComputedStyle(h1).textAlign, centre: Math.round((r.left + r.right) / 2 - (wrap.left + wrap.right) / 2),
         ctaBottom: Math.round(cta.bottom), ctaW: Math.round(cta.width), vw: innerWidth, vh: innerHeight, hero: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().height),
-        flow: shown('.chx-flow'), platforms: shown('.chx-flow__plats li') };
+        flow: shown('.chx-flow'), platforms: shown('.chx-flow__plats li'),
+        heroTop: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().top), above: Math.round(document.querySelector('.chx-hero2__copy').getBoundingClientRect().top - document.querySelector('.chx-hero2').getBoundingClientRect().top), below: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().bottom - document.querySelector('.chx-hero2__copy').getBoundingClientRect().bottom) };
     });
-    check(width + ' px: headline centred with comfortable room under the navbar (40–110 px), on two lines', h.gap >= 40 && h.gap <= 110 && h.lines === 2 && h.align === 'center' && Math.abs(h.centre) <= 1, h);
+    check(width + ' px: headline centred, on two lines', h.lines === 2 && h.align === 'center' && Math.abs(h.centre) <= 1, h);
     check(width + ' px: "Get started" full width and above the fold', h.ctaBottom < h.vh && h.ctaW >= h.vw - 2 * 24 - 2, h);
-    check(width + ' px: no platform row or diagram in the hero ("Works with" removed); hero ≤ 600 px', !h.flow && !h.platforms && h.hero <= 600, h);
+    check(width + ' px: no platform row or diagram in the hero ("Works with" removed)', !h.flow && !h.platforms, h);
+    check(width + ' px: hero fills the screen under the navbar, copy vertically centred', h.heroTop === 64 && Math.abs(h.hero - (h.vh - 64)) <= 1 && Math.abs(h.above - h.below) <= 6, h);
     await ctx.close();
   }
 
