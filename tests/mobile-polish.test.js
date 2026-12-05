@@ -4,7 +4,7 @@
    Phones 320 / 360 / 375 / 390 / 414 / 430 px, a tablet (768) and a
    desktop (1440):
    • no horizontal overflow on the main public pages;
-   • homepage hero: fills the screen under the navbar (phones/tablets), copy
+   • homepage hero: fills the screen under the navbar (every width), copy
      vertically centred, and the main action is above the fold; the mobile flow (platforms → CAMO)
      shows its own wires, the desktop one keeps its own;
    • the six sections: on phones and tablets a slim sticky bar (≤ 90 px),
@@ -143,6 +143,8 @@ async function main() {
     const { ctx, page } = await open(1440, '/', 900);
     const d = await page.evaluate(() => ({ ring: Math.round(document.querySelector('.ik-loop__ringbox').getBoundingClientRect().width), sticky: getComputedStyle(document.querySelector('.ik-loop__visual')).position, wm: getComputedStyle(document.querySelector('.chx-flow__wires-m')).display, flow: getComputedStyle(document.querySelector('.chx-flow')).display, tags: [...document.querySelectorAll('.ik-loop__tag')].filter((t) => getComputedStyle(t).display !== 'none').length }));
     check('desktop keeps its layout: the ring with six tags, the desktop flow wires, the platform flow still shown', d.ring >= 300 && d.sticky === 'sticky' && d.wm === 'none' && d.tags === 6 && d.flow !== 'none', d);
+    const hd = await page.evaluate(() => { const h = document.querySelector('.chx-hero2').getBoundingClientRect(), i = document.querySelector('.chx-hero2__in').getBoundingClientRect(); return { top: Math.round(h.top), h: Math.round(h.height), vh: innerHeight, above: Math.round(i.top - h.top), below: Math.round(h.bottom - i.bottom) }; });
+    check('desktop 1440×900: hero fills the screen under the navbar, content vertically centred', hd.top === 64 && Math.abs(hd.h - (hd.vh - 64)) <= 1 && Math.abs(hd.above - hd.below) <= 6, hd);
     await ctx.close();
   }
 
