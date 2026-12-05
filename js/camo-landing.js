@@ -154,3 +154,109 @@
     stage.addEventListener('transitionend', place);
   }
 })();
+
+/* ── Inside CAMO: watch the product recording large (phones) ───────────
+   An "Expand" button in the recording's bar (shown on phones, see
+   css/camo-polish.css) and a tap on the recording open a full-screen viewer:
+   the same film at its own aspect ratio (never stretched), with the
+   browser's playback controls (including its native full-screen button),
+   a large close button, Escape, and a tap outside the film to close. */
+(function () {
+  var inside = document.querySelector('[data-ik-inside]');
+  if (!inside) return;
+  var bar = inside.querySelector('.ik-frame__right');
+  var media = inside.querySelector('.ik-frame');
+  if (!bar || !media) return;
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'chx-film-expand';
+  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg><span>Expand</span>';
+  btn.setAttribute('aria-label', 'Expand the recording');
+  bar.insertBefore(btn, bar.firstChild);
+
+  var viewer = null, vid = null, closeBtn = null, title = null, lastFocus = null, inlineWasPlaying = false, inlineVid = null, scroller = null;
+
+  // the page's own copy of the film stays paused while the viewer is open
+  function hold() { if (viewer && !viewer.hidden && inlineVid && !inlineVid.paused) inlineVid.pause(); }
+  function activeFilm() { return inside.querySelector('.ik-shot.is-active video.ik-film'); }
+  function filmName() { var b = inside.querySelector('[data-ik-shot-name]'); return b ? b.textContent.trim() : 'CAMO'; }
+
+  function build() {
+    viewer = document.createElement('div');
+    viewer.className = 'chx-viewer';
+    viewer.setAttribute('role', 'dialog');
+    viewer.setAttribute('aria-modal', 'true');
+    viewer.setAttribute('aria-labelledby', 'chxViewerTitle');
+    viewer.hidden = true;
+    viewer.innerHTML =
+      '<div class="chx-viewer__top"><p class="chx-viewer__title" id="chxViewerTitle"></p>' +
+      '<button type="button" class="chx-viewer__close" aria-label="Close the recording"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>' +
+      '<div class="chx-viewer__stage"><video class="chx-viewer__video" controls playsinline muted loop preload="auto"></video></div>' +
+      '<p class="chx-viewer__hint">Turn your phone sideways for a bigger view.</p>';
+    document.body.appendChild(viewer);
+    vid = viewer.querySelector('video');
+    closeBtn = viewer.querySelector('.chx-viewer__close');
+    title = viewer.querySelector('.chx-viewer__title');
+    closeBtn.addEventListener('click', close);
+    // a tap on the dark area around the film closes; taps on the film reach its controls
+    viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('chx-viewer__stage') || e.target.classList.contains('chx-viewer__hint')) close(); });
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { // keep focus inside: close button ↔ film
+        var f = [closeBtn, vid];
+        var i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+
+  function open() {
+    inlineVid = activeFilm();
+    if (!inlineVid) return;
+    if (!viewer) build();
+    lastFocus = document.activeElement;
+    var src = inlineVid.currentSrc || (inlineVid.querySelector('source') || {}).src;
+    if (!src) return;
+    inlineWasPlaying = !inlineVid.paused;
+    try { inlineVid.pause(); } catch (_) {}
+    inlineVid.addEventListener('play', hold);
+    title.textContent = filmName() + ' · sample workspace';
+    vid.poster = inlineVid.poster || '';
+    vid.src = src;
+    var t = inlineVid.currentTime || 0;
+    vid.addEventListener('loadedmetadata', function once() { vid.removeEventListener('loadedmetadata', once); try { vid.currentTime = t; } catch (_) {} }, { once: true });
+    viewer.hidden = false;
+    document.documentElement.classList.add('chx-viewer-open');
+    scroller = document.getElementById('view-landing');
+    if (scroller) scroller.style.overflow = 'hidden';
+    requestAnimationFrame(function () { viewer.classList.add('is-open'); });
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (!viewer || viewer.hidden) return;
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (_) {}
+    try { vid.pause(); } catch (_) {}
+    var t = vid.currentTime || 0;
+    vid.removeAttribute('src'); try { vid.load(); } catch (_) {}
+    viewer.classList.remove('is-open');
+    viewer.hidden = true;
+    document.documentElement.classList.remove('chx-viewer-open');
+    if (scroller) scroller.style.overflow = '';
+    if (inlineVid) inlineVid.removeEventListener('play', hold);
+    if (inlineVid) { try { inlineVid.currentTime = t; } catch (_) {} if (inlineWasPlaying) { var p = inlineVid.play(); if (p && p.catch) p.catch(function () {}); } }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  btn.addEventListener('click', open);
+  // phones: a tap on the recording itself opens it large as well
+  media.addEventListener('click', function (e) {
+    if (!window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1100px)').matches) return;
+    if (e.target.closest('button, a, .ik-frame__bar')) return;
+    open();
+  });
+})();

@@ -3,11 +3,11 @@
 
    1. The workspace logo: purple/green swap, with a soft sweep between them.
    2. Phones (≤ 760 px) and tablets (≤ 900 px): a layout designed for the
-      screen, not the desktop page stacked. One system throughout: one left
-      edge, one type scale, one section rhythm, one quiet card style. The
-      hero is the message and the actions; the platforms are a small
-      "works with" line, not a diagram. Decorative extras (orbit, scattered
-      chips, rails, arrows) are left to the desktop.
+      screen, not the desktop page stacked. One system throughout: one
+      centred axis, one type scale, one section rhythm, one quiet card style.
+      The hero is the message and the actions only. Decorative extras
+      (platform diagram, orbit, scattered chips, rails, arrows) are left to
+      the desktop.
    3. Motion: small, purposeful refinements. Everything that moves is inside
       prefers-reduced-motion: no-preference; nothing animates layout.
    Desktop layouts stay as approved; desktop only gains the motion details.
@@ -110,112 +110,192 @@
 @keyframes chx-pop-in { from { opacity: 0; transform: scale(.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
 
 /* ── 2b. Phones (≤ 760 px) ─────────────────────────────────────────
-   The system: margins 18–24 px, sections 64 px apart, headings left-aligned
-   on one edge (only the closing call to action is centred), h2 28–34 px,
-   body 16 px, cards with a hairline border and almost no shadow. */
+   The system: one centred axis. Headings, short copy, buttons, labels and
+   card contents are centred; lists keep their markers left of the text but
+   sit as one centred block; FAQ questions stay left (they are controls).
+   Margins 18–24 px, sections 52 px apart, h2 28–34 px, body 16 px, cards
+   with a hairline border and almost no shadow. */
 @media (max-width: 760px) {
   #ik-home { --sec: 52px; --gutter: clamp(18px, 5.4vw, 24px); }
 
-  /* section heads: one left edge, one scale */
-  #ik-home .ik-head, #ik-home .ik-head--center, #ik-home #agents .ik-head--center { display: grid; justify-items: start; text-align: left; gap: 12px; margin-bottom: 32px; }
-  #ik-home .ik-head--center .ik-lead, #ik-home #agents .ik-head--center .ik-h2 { margin-inline: 0; }
+  /* section heads: centred, one scale */
+  #ik-home .ik-head, #ik-home .ik-head--center, #ik-home #agents .ik-head--center { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: 32px; }
+  #ik-home .ik-head .ik-lead, #ik-home .ik-head .ik-h2 { margin-inline: auto; }
+  #ik-home .ik-head .ik-lead { max-width: 36ch; }
   #ik-home .ik-h2 { font-size: clamp(28px, 8vw, 34px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
   #ik-home .ik-lead { font-size: 16px; line-height: 1.55; }
 
-  /* ── Hero: the message and the actions, nothing competing ──
-     Equal, generous space above the headline and below the last line; the
-     five platforms are one quiet "works with" line, not a diagram. */
-  #ik-home .chx-hero2 { padding: 0; text-align: left; }
+  /* ── Hero: the message and the actions, nothing else ── */
+  #ik-home .chx-hero2 { padding: 0; text-align: center; }
   #ik-home .chx-hero2__field { opacity: .45; }
-  #ik-home .chx-hero2__in { width: 100%; justify-items: start; gap: 0; padding-block: 64px; }
-  #ik-home .chx-hero2__copy { width: 100%; max-width: 34rem; gap: 0; justify-items: start; }
+  #ik-home .chx-hero2__in { width: 100%; justify-items: center; gap: 0; padding-block: 64px 68px; }
+  #ik-home .chx-hero2__copy { width: 100%; max-width: 34rem; gap: 0; justify-items: center; }
   #ik-home .chx-hero2 .ik-h1 { margin: 0; font-size: clamp(30px, 9vw, 42px); line-height: 1.05; letter-spacing: -.04em; text-wrap: initial; }
-  #ik-home .chx-hero2 .ik-hero__sub { margin: 18px 0 0; max-width: 34ch; font-size: 16.5px; line-height: 1.55; color: var(--text-2); }
-  #ik-home .chx-hero2 .ik-actions { margin: 32px 0 0; width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  #ik-home .chx-hero2 .ik-hero__sub { margin: 18px auto 0; max-width: 34ch; font-size: 16.5px; line-height: 1.55; color: var(--text-2); text-wrap: pretty; }
+  #ik-home .chx-hero2 .ik-actions { margin: 32px auto 0; width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr; gap: 12px; }
   #ik-home .chx-hero2 .ik-btn, #ik-home .ik-final .ik-btn { width: 100%; min-height: 52px; font-size: 16px; }
   /* the second action is quieter on a phone: outlined, same green */
   #ik-home .ik-btn.chx-btn--green { background: var(--chx-white); color: #1F7F50; border: 1px solid rgba(31, 127, 80, .4); box-shadow: none; }
   #ik-home .ik-btn.chx-btn--green:hover, #ik-home .ik-btn.chx-btn--green:active { background: var(--chx-green-soft); color: #196B43; border-color: #1F7F50; }
-  /* "Works with" + five small platform marks; the diagram stays on larger screens */
-  #ik-home .chx-flow { width: 100%; max-width: none; margin: 36px 0 0; padding: 0; display: flex; align-items: center; gap: 16px;
-    border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-  #ik-home .chx-flow::before { content: "Works with"; flex: none; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
-  #ik-home .chx-flow__wires, #ik-home .chx-flow__wires-m, #ik-home .chx-flow__hub, #ik-home .chx-flow__steps { display: none !important; }
-  #ik-home .chx-flow__plats { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; }
-  #ik-home .chx-flow__plats li { width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-  #ik-home .chx-flow__plats li:hover { transform: none; }
-  #ik-home .chx-flow__ico { width: 20px; height: 20px; }
+  /* the platforms diagram / row is a desktop and tablet element only */
+  #ik-home .chx-flow { display: none !important; }
 
-  /* ── Problem: four short lines, the point, the answer, one small picture ── */
-  #ik-home .ik-problem { padding-block: 56px; text-align: left; }
-  #ik-home .ik-problem .ik-wrap { display: flex; flex-direction: column; align-items: stretch; }
-  #ik-home .ik-problem__lines { justify-items: start; gap: 4px; font-size: 17px; line-height: 1.45; }
+  /* ── Problem: four short lines, the point, the answer, the connected steps ── */
+  #ik-home .ik-problem { padding-block: 56px; text-align: center; }
+  #ik-home .ik-problem .ik-wrap { display: flex; flex-direction: column; align-items: center; }
+  #ik-home .ik-problem__lines { justify-items: center; gap: 4px; font-size: 17px; line-height: 1.45; }
   #ik-home .ik-problem__punch { margin-top: 16px; font-size: clamp(30px, 8.6vw, 36px); line-height: 1.05; }
-  #ik-home .ik-problem__punch { transform-origin: 0 50%; } /* it grows in from the left edge it sits on */
-  #ik-home .ik-problem .ik-problem__answer { order: 3; margin: 16px 0 0; max-width: 40ch; text-align: left; }
+  #ik-home .ik-problem .ik-problem__answer { order: 3; margin: 16px auto 0; max-width: 36ch; text-align: center; }
   .ik-motion .ik-problem__line[data-reveal="left"], .ik-motion .ik-problem__line[data-reveal="right"] { transform: translate3d(0, 10px, 0); }
-  #ik-home .chx-connect { order: 4; width: 100%; max-width: none; margin: 28px 0 0; display: block; }
-  #ik-home .chx-connect__loose, #ik-home .chx-connect__lines { display: none; }
-  #ik-home .chx-connect__hub { width: 100%; box-sizing: border-box; justify-self: stretch; min-width: 0; margin: 0; padding: 16px 16px 18px; border: 1px solid var(--line); border-radius: 16px; box-shadow: none; }
-  #ik-home .chx-connect__brand { justify-content: flex-start; margin-bottom: 16px; }
-  #ik-home .chx-connect__hub ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; }
-  #ik-home .chx-connect__hub ol::before { left: 12.5%; right: 12.5%; top: 4px; bottom: auto; width: auto; height: 2px; }
-  #ik-home .chx-connect__hub li { padding: 18px 0 0; text-align: center; font-size: 13px; }
-  #ik-home .chx-connect__hub li::before { left: 50%; top: 0; margin: 0 0 0 -4px; }
+  #ik-home .chx-connect { order: 4; width: 100%; max-width: 420px; margin: 32px auto 0; display: block; }
+  #ik-home .chx-connect__loose, #ik-home .chx-connect__lines, #ik-home .chx-connect__brand { display: none; }
 
-  /* ── Trust strip ── */
+  /* Research → Plan → Ads → Results: one connected stepper in one panel.
+     Numbered nodes on a single purple-to-green line, labels under them. */
+  #ik-home .chx-connect__hub { position: relative; width: 100%; box-sizing: border-box; justify-self: stretch; min-width: 0; margin: 0; padding: 22px 12px 20px;
+    border: 1px solid var(--line); border-radius: 18px; background: var(--chx-white); box-shadow: 0 1px 2px rgba(23, 23, 37, .04), 0 18px 40px -32px rgba(23, 23, 37, .35); }
+  #ik-home .chx-connect__hub::before, #ik-home .chx-connect__hub::after { display: none; }
+  #ik-home .chx-connect__hub ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; counter-reset: chxstep; }
+  #ik-home .chx-connect__hub ol::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 15px; bottom: auto; width: auto; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, #7041C8, #1F7F50); transform-origin: 0 50%; }
+  #ik-home .chx-connect__hub li { position: relative; display: grid; justify-items: center; gap: 10px; padding: 0; text-align: center;
+    font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; color: var(--chx-ink); counter-increment: chxstep; }
+  #ik-home .chx-connect__hub li::before { content: counter(chxstep); position: relative; left: auto; top: auto; z-index: 1; margin: 0; width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; box-sizing: border-box; background: var(--chx-white); border: 2px solid var(--chx-purple); box-shadow: 0 0 0 4px var(--chx-white);
+    font: 600 12.5px/1 var(--mono); color: var(--chx-purple); transform: none; }
+  #ik-home .chx-connect__hub li:nth-child(3)::before, #ik-home .chx-connect__hub li:nth-child(4)::before { border-color: #1F7F50; color: #1F7F50; }
+  #ik-home .chx-connect__hub li:nth-child(4)::before { background: #1F7F50; color: #FFFFFF; }
+
+  /* ── Trust strip: icon above, text below, centred ── */
   #ik-home .ik-trust { padding-block: 48px; }
-  #ik-home .ik-trust__in { gap: 24px; }
+  #ik-home .ik-trust__in { gap: 24px; justify-items: center; text-align: center; }
   #ik-home .ik-trust__h { font-size: 22px; }
+  #ik-home .ik-trust__list { row-gap: 22px; justify-items: center; }
+  #ik-home .ik-trust__list li { grid-template-columns: 1fr; justify-items: center; gap: 10px; padding: 0; max-width: 32ch; }
+  #ik-home .ik-trust__list svg { margin-top: 0; }
 
-  /* ── How it works ── */
-  #ik-home .ik-4steps { gap: 0; }
+  /* ── Six sections: centred steps; the bar shows where you are ── */
+  #ik-home .ik-loop .ik-loop__ringbox { justify-content: center; }
+  #ik-home .ik-step { text-align: center; }
+  #ik-home .ik-step__num { justify-content: center; }
+  #ik-home .ik-step p { margin-inline: auto; max-width: 34ch; }
+  #ik-home .ik-step__pages { justify-content: center; }
 
-  /* ── Integrations: the list says it; the orbit picture stays on desktop ── */
+  /* ── How it works: number above each step, no side rail ── */
+  #ik-home .ik-4steps { gap: 28px; }
+  #ik-home .chx-steps .ik-4steps::before, #ik-home .ik-4steps::before, #ik-home .ik-4steps::after { display: none; }
+  #ik-home .ik-4steps > li { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; padding: 0; }
+  #ik-home .ik-4steps > li > :not(.ik-4steps__n) { grid-column: 1; }
+  #ik-home .ik-4steps__n { grid-row: auto; width: 40px; height: 40px; }
+  #ik-home .ik-4steps h3 { margin-top: 4px; }
+  #ik-home .ik-4steps p { max-width: 32ch; }
+
+  /* ── Integrations: centred rows; the orbit picture stays on desktop ── */
   #ik-home .ik-net-wrap { display: none; }
   #ik-home .ik-ints-grid { display: block; }
   #ik-home .ik-demo-note { font-size: 15px; }
+  #ik-home .ik-int { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 6px; padding: 20px 4px; }
+  #ik-home .ik-int__name { justify-content: center; }
+  #ik-home .ik-int__caps { grid-row: auto; padding-left: 0; max-width: 34ch; }
+  #ik-home .ik-int__more { grid-row: auto; grid-column: auto; margin-top: 2px; }
+  #ik-home .ik-ints__note { text-align: center; }
 
-  /* ── AI: full-width screenshots, no indent, one quiet card style ── */
+  /* ── Inside CAMO: tabs and caption on the centre line ── */
+  #ik-home .ik-inside__bar { text-align: center; justify-items: center; }
+  #ik-home .ik-caps, #ik-home .ik-shot__pagesline { justify-content: center; text-align: center; }
+
+  /* ── AI: centred step labels, full-width screenshots ── */
   #ik-home .ik-ai3 { gap: 36px; }
-  #ik-home .ik-ai3 > li { padding-left: 0; gap: 8px; }
-  #ik-home .ik-ai3__n { margin-left: 0; padding-right: 0; background: none; font-size: 19px; gap: 10px; }
-  #ik-home .ik-ai3__t { margin: 0 0 8px; font-size: 15.5px; max-width: none; }
-  #ik-home .ik-ai3__fig { max-width: none; padding: 8px; border-radius: 14px; border: 1px solid var(--line) !important; background: var(--chx-white);
+  #ik-home .ik-ai3 > li { padding-left: 0; gap: 8px; justify-items: center; text-align: center; }
+  #ik-home .ik-ai3__n { margin: 0 auto; padding-right: 0; background: none; font-size: 19px; gap: 10px; justify-content: center; }
+  #ik-home .ik-ai3__t { margin: 0 auto 8px; font-size: 15.5px; max-width: 34ch; }
+  #ik-home .ik-ai3__fig { width: 100%; max-width: none; padding: 8px; border-radius: 14px; border: 1px solid var(--line) !important; background: var(--chx-white);
     box-shadow: 0 12px 28px -24px rgba(23, 23, 37, .35); }
 
-  /* ── Assistants: heading on the same edge as the rest ── */
+  /* ── Assistants ── */
   #ik-home #agents .ik-head { margin-bottom: 8px; }
   /* only the chosen assistant; the neighbours' half-cut figures were noise at the screen edges */
   #ik-home.ik-js .ik-fig:not(.is-active) .ik-creature { opacity: 0; }
 
-  /* ── Why: two cards, no arrow in between ── */
+  /* ── Why: two centred cards; each list is one centred block ── */
   #ik-home .ik-vs { gap: 12px; }
   #ik-home .ik-vs__mid { display: none; }
+  #ik-home .ik-vs__side { justify-items: center; text-align: center; }
+  #ik-home .ik-vs__side ul { justify-self: center; text-align: left; }
 
-  /* ── Pricing: a lone last plan (Annual) spans the row ── */
+  /* ── Pricing preview: centred cards, the lone last plan (Annual) spans the row ── */
   #ik-home .ik-price__cards > .ik-price__c:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #ik-home .ik-price__c { justify-items: center; text-align: center; }
+  #ik-home .ik-price__badge { justify-self: center; }
+  #ik-home .ik-price__foot { flex-direction: column; align-items: center; text-align: center; }
+  #ik-home .chx-price, #ik-home .ik-price__list > .ik-note { text-align: center; }
 
-  /* ── Closing call to action: the one centred moment ── */
+  /* ── FAQ: centred head; the questions stay left-aligned controls ── */
+  #ik-home .ik-faq .ik-head { margin-bottom: 20px; }
+
+  /* ── Closing call to action ── */
   #ik-home .ik-final { text-align: center; }
   #ik-home .ik-final .ik-head, #ik-home .ik-final .ik-wrap { justify-items: center; }
   #ik-home .ik-final__ring { width: 88px; margin-bottom: 24px; }
   #ik-home .ik-final .ik-h2 { font-size: clamp(30px, 8.6vw, 38px); }
   #ik-home .ik-final .ik-actions { width: 100%; max-width: 420px; margin-inline: auto; display: grid; grid-template-columns: 1fr; gap: 12px; }
 }
+/* the connected steps pop in, one after the other, when they reach the screen */
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  /* the hero platforms arrive after the message */
-  .ik-js .chx-hero2:not(.chx-done) .chx-flow { animation-delay: .3s; }
+  #ik-home .chx-connect__hub { transition: opacity .6s ease, transform .7s cubic-bezier(.16, 1, .3, 1); }
+  #ik-home .chx-connect__hub ol::before { transition: transform 1s cubic-bezier(.65, 0, .35, 1) .35s; }
+  #ik-home .chx-connect__hub li { transition: opacity .5s ease, transform .6s cubic-bezier(.22, 1.2, .36, 1); }
+  #ik-home .chx-connect__hub li::before { transition: none; }
+  #ik-home .chx-connect__hub li:nth-child(1) { transition-delay: .15s; }
+  #ik-home .chx-connect__hub li:nth-child(2) { transition-delay: .27s; }
+  #ik-home .chx-connect__hub li:nth-child(3) { transition-delay: .39s; }
+  #ik-home .chx-connect__hub li:nth-child(4) { transition-delay: .51s; }
+  #ik-home.ik-motion .chx-connect:not(.is-in) .chx-connect__hub { opacity: 0; transform: translateY(12px) scale(.97); }
+  #ik-home.ik-motion .chx-connect:not(.is-in) .chx-connect__hub ol::before { transform: scaleX(0); }
+  #ik-home.ik-motion .chx-connect:not(.is-in) .chx-connect__hub li { opacity: 0; transform: translateY(8px) scale(.86); }
+  #ik-home.ik-motion .chx-connect:not(.is-in) .chx-connect__hub li::before { background: var(--chx-white); box-shadow: 0 0 0 4px var(--chx-white); transform: none; }
 }
 
 /* ── 2c. Small phones (≤ 380 px) ─────────────────────────────────── */
 @media (max-width: 380px) {
   #ik-home { --sec: 48px; }
-  #ik-home .chx-hero2__in { padding-block: 52px; }
+  #ik-home .chx-hero2__in { padding-block: 52px 56px; }
   #ik-home .chx-hero2 .ik-hero__sub { font-size: 16px; }
   #ik-home .ik-problem__lines { font-size: 16px; }
-  #ik-home .chx-flow { gap: 12px; }
-  #ik-home .chx-flow__plats { gap: 11px; }
-  #ik-home .chx-flow__ico { width: 18px; height: 18px; }
-  #ik-home .chx-connect__hub li { font-size: 12px; }
+  #ik-home .chx-connect__hub { padding-inline: 6px; }
+  #ik-home .chx-connect__hub li { font-size: 13px; }
+}
+
+/* ── 4. Inside CAMO: the recording, large (js/camo-landing.js) ─────────
+   The Expand button shows on phones; the viewer covers the screen with the
+   film at its own aspect ratio (object-fit: contain, never stretched). */
+.chx-film-expand { display: none; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line, rgba(23,23,37,.1));
+  background: #FFFFFF; color: var(--text-2, #6B6B7D); font: 500 12px/1 var(--font, inherit); cursor: pointer; }
+.chx-film-expand svg { width: 13px; height: 13px; }
+.chx-film-expand:hover, .chx-film-expand:focus-visible { color: #171725; border-color: rgba(23, 23, 37, .25); }
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1100px) {
+  .chx-film-expand { display: inline-flex; color: #7041C8; border-color: rgba(112, 65, 200, .35); }
+  #ik-home .ik-frame { cursor: zoom-in; }
+}
+.chx-viewer { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: #0E0E16; color: #FFFFFF; opacity: 0; }
+.chx-viewer[hidden] { display: none; }
+.chx-viewer.is-open { opacity: 1; }
+.chx-viewer__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 6px; }
+.chx-viewer__title { margin: 0; font: 500 13px/1.3 var(--mono, ui-monospace, monospace); letter-spacing: .04em; color: rgba(255, 255, 255, .78); }
+.chx-viewer__close { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .08); color: #FFFFFF; cursor: pointer; }
+.chx-viewer__close svg { width: 18px; height: 18px; }
+.chx-viewer__close:hover, .chx-viewer__close:focus-visible { background: rgba(255, 255, 255, .18); outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.chx-viewer__stage { min-height: 0; display: grid; place-items: center; }
+.chx-viewer__video { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 120px); object-fit: contain; background: #000; border-radius: 10px; }
+@media (orientation: landscape) { .chx-viewer__video { max-height: calc(100svh - 76px); } }
+.chx-viewer__hint { margin: 0; text-align: center; font-size: 13px; color: rgba(255, 255, 255, .6); }
+@media (orientation: landscape) { .chx-viewer__hint { display: none; } .chx-viewer { gap: 4px; } }
+html.chx-viewer-open, html.chx-viewer-open body { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .chx-viewer { transition: opacity .25s ease; }
+  .chx-viewer .chx-viewer__video { transition: transform .35s cubic-bezier(.16, 1, .3, 1); transform: scale(.96); }
+  .chx-viewer.is-open .chx-viewer__video { transform: none; }
 }

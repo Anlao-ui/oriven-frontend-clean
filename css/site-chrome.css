@@ -318,3 +318,79 @@
   .pp__nav ol::-webkit-scrollbar { display: none; }
   .pp__nav li { scroll-snap-align: start; }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   Phones (≤ 760 px): one centred axis on every public page (2026-12).
+   Headings, short copy, labels, badges, buttons and card contents are
+   centred. Long reading text stays left-aligned inside a centred column:
+   legal sections, Learn/Blog article bodies, FAQ answers, tables, forms.
+   Checklists keep their marks before the text and sit as one centred block.
+   Desktop and tablet are untouched.
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width: 760px) {
+  /* ── Pages built from index.html (product, platform, pricing, about, FAQ, blog, demo, solutions) ── */
+  .ov-sub-page { text-align: center; }
+  .ov-sub-page .ov-sp-hero-inner, .ov-sub-page .ov-sp-section-inner { margin-inline: auto; }
+  .ov-sub-page .ov-sp-h1, .ov-sub-page .ov-sp-h2, .ov-sub-page .ov-sp-hero-sub, .ov-sub-page .ov-sp-sub, .ov-sub-page .pp__h, .ov-sub-page .pp__intro, .ov-sub-page .pp__lead { margin-inline: auto; text-wrap: balance; }
+  .ov-sub-page .ov-eyebrow, .ov-sub-page .ov-sp-tag, .ov-sub-page .pp__eyebrow, .ov-sub-page .ov-sp-topic { justify-content: center; margin-inline: auto; }
+  .ov-sub-page .ov-hero-btns, .ov-sub-page .ov-demo__actions, .ov-sub-page .ov-hero-pages, .ov-sub-page .ov-section-pages, .ov-sub-page .sol__links, .ov-sub-page .pp__meta, .ov-sub-page .ov-deep-links { justify-content: center; }
+  .ov-sub-page .pp__head { justify-items: center; margin-inline: auto; }
+  .ov-sub-page .ov-plat-logo, .ov-sub-page .ov-about-team-card, .ov-sub-page .ov-about-founder-photo-wrap { margin-inline: auto; }
+  /* icon + text rows become icon above text */
+  .ov-sub-page .ov-sp-feat { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; }
+  .ov-sub-page .ov-sp-feat-icon { margin: 0 auto; }
+  /* checklists: one centred block, marks stay before the text */
+  .ov-sub-page .ov-plat-connect-grid, .ov-sub-page .ov-pc-list, .ov-sub-page .pp__can { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+  /* reading text and controls stay left-aligned */
+  .ov-sub-page .ov-faq-list, .ov-sub-page .ov-faq, .ov-sub-page .ov-deep-faq, .ov-sub-page .ov-blog-modal-body, .ov-sub-page table, .ov-sub-page form, .ov-sub-page .ov-about-story-body p { text-align: left; }
+  .ov-sub-page .ov-about-story-text { text-align: center; }
+
+  /* Pricing page: centred cards, prices, notes and controls */
+  .ov-sub-page .ov-pc { text-align: center; }
+  .ov-sub-page .ov-pc-price, .ov-sub-page .ov-pc-badge-slot { justify-content: center; }
+  .ov-sub-page .ov-pc-badge, .ov-sub-page .ov-pc-tier { margin-inline: auto; }
+  .ov-sub-page .ov-pc-cta { align-self: stretch; width: 100%; }
+  .ov-sub-page .ov-pc-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+  /* the guarantee note: shield above the text */
+  .ov-sub-page .ov-refund { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; }
+  .ov-sub-page .ov-refund__icon { margin: 0 auto; }
+  .ov-sub-page .ov-refund__demo { display: block; width: fit-content; justify-self: center; margin-inline: auto; text-align: center; }
+  /* credits: the rules list and the cost table read left-to-right in a centred column */
+  .ov-sub-page .ov-pd-rules h3, .ov-sub-page .ov-pd-shared { text-align: center; }
+  .ov-sub-page .ov-pd-rules ul { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+  .ov-sub-page .ov-pd-costs, .ov-sub-page .ov-pd-group, .ov-sub-page .ov-pd-group * { text-align: left; }
+  .ov-sub-page .ov-pd-costs h3, .ov-sub-page .ov-pd-costs h4, .ov-sub-page .ov-pd-costs .ov-pd-gh { text-align: center; }
+
+  /* ── Legal and contact pages: the header centred, the sections readable ── */
+  .lp-legal-header { text-align: center; }
+  #view-contact .lp-legal-section > h2, #view-contact .lp-legal-section > p, #view-contact .lp-contact-card, #view-contact .lp-legal-highlight { text-align: center; }
+  #view-contact .lp-legal-section > ul { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+
+  /* cards that set their own left alignment */
+  .ov-sub-page .ov-plat-feat-grid, .ov-sub-page .ov-plat-feat-grid-4, .ov-sub-page .ov-about-values-grid, .ov-sub-page .ov-proof-grid, .ov-sub-page .ov-proof-editorial, .ov-sub-page .ov-bi-card { text-align: center; }
+  .ov-sub-page .ov-section-card { align-items: center; text-align: center; }
+  .ov-sub-page .ov-section-pages { margin-inline: auto; }
+  .ov-sub-page .ov-blog-art-card, .ov-sub-page .ov-blog-art-body { text-align: center; align-items: center; }
+  .ov-sub-page .ov-blog-art-btn { margin-inline: auto; }
+
+  /* ── Product sections (/create, /launch …) and the solutions hub ── */
+  .pp__head { justify-items: center; text-align: center; margin-inline: auto; }
+  .pp__head .pp__intro, .pp__head .pp__h { margin-inline: auto; }
+  .pp__copy, .pp__page > header, .sol__card, .pp__where { text-align: center; }
+  .pp__meta, .sol__links { justify-content: center; }
+  .pp__flow { text-align: center; justify-content: center; justify-items: center; }
+  .pp__flowlinks { justify-content: center; }
+  .pp__can { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+
+  /* ── Shared closing call to action and footer ── */
+  .site-cta__in { text-align: center; }
+  .site-foot__top { justify-items: center; text-align: center; }
+  .site-foot__brand { justify-items: center; }
+  .site-foot__brand p { margin-inline: auto; }
+  .site-foot__col { justify-items: center; justify-content: center; }
+  .site-foot__bottom { justify-content: center; text-align: center; }
+
+  /* ── Mobile menu: centred links and actions ── */
+  .lp-mm-link, .lp-mm-dd-trig, .lp-mm-dd-link, .lp-mm-cat { text-align: center; justify-content: center; }
+  .lp-mm-dd-trig { gap: 8px; }
+}

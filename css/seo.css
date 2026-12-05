@@ -185,3 +185,22 @@ h3{font-size:19px;line-height:1.35;font-weight:600;margin:0 0 8px}
 .sp-tool-out{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .sp-tool-out strong{color:var(--ink)}
 .sp-tool-over{color:#C43D4D}
+
+/* Phones (≤ 760 px): one centred axis, like the rest of the site (2026-12).
+   Headings, intros, buttons, labels and cards are centred; article prose,
+   the "On this page" list, the short answer, FAQ answers, tables, sources
+   and the character tool stay left-aligned for reading. */
+@media (max-width:760px){
+  .sp-crumbs ol,.sp-cta-row,.sp-meta,.sol__path{justify-content:center}
+  .sp-crumbs,.sp-hero,.sp-section,.sp-band{text-align:center}
+  .sp-hero h1,.sp-lede,.sp-section > .sp-wrap > p,.sp-band p{margin-inline:auto}
+  .sp-eyebrow{justify-content:center}
+  .sp-cta-row .sp-btn{flex:1 1 100%}
+  .sp-band{justify-items:center;justify-content:center}
+  .sp-card,.sp-related a{text-align:center}
+  .sp-steps{margin-inline:auto}
+  .sp-steps li{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px}
+  .sp-article,.sp-toc,.sp-tldr,.sp-faq,.sp-table-wrap,.sp-sources,.sp-sources-note,.sp-tool,.sp-figure figcaption{text-align:left}
+  .sp-article,.sp-faq,.sp-toc,.sp-tldr{margin-inline:auto}
+  .sp-hub-group h2{text-align:center}
+}
