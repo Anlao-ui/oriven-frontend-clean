@@ -82,14 +82,17 @@ async function main() {
       const nav = document.getElementById('lpNav').getBoundingClientRect();
       const h1 = document.getElementById('ik-h1'), lines = Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight));
       const cta = document.querySelector('.chx-hero2 [data-ik-cta="hero"]').getBoundingClientRect();
-      const wm = document.querySelector('.chx-flow__wires-m'), wd = document.querySelector('.chx-flow__wires');
-      const plats = [...document.querySelectorAll('.chx-flow__plats li')].map((l) => Math.round(l.getBoundingClientRect().top));
-      return { gap: Math.round(h1.getBoundingClientRect().top - nav.bottom), lines, ctaBottom: Math.round(cta.bottom), ctaW: Math.round(cta.width), vw: innerWidth, vh: innerHeight,
-        wm: getComputedStyle(wm).display, wd: getComputedStyle(wd).display, oneRow: new Set(plats).size === 1 };
+      const shown = (sel) => [...document.querySelectorAll(sel)].some((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0);
+      const plats = [...document.querySelectorAll('.chx-flow__plats li')].map((l) => l.getBoundingClientRect());
+      const gutter = parseFloat(getComputedStyle(document.querySelector('.chx-hero2 .ik-wrap')).paddingLeft);
+      return { gap: Math.round(h1.getBoundingClientRect().top - nav.bottom), lines, left: Math.round(h1.getBoundingClientRect().left), gutter: Math.round(gutter), align: getComputedStyle(h1).textAlign,
+        ctaBottom: Math.round(cta.bottom), ctaW: Math.round(cta.width), vw: innerWidth, vh: innerHeight, hero: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().height),
+        diagram: shown('.chx-flow__hub') || shown('.chx-flow__steps li') || shown('.chx-flow__wires') || shown('.chx-flow__wires-m'),
+        oneRow: new Set(plats.map((r) => Math.round(r.top))).size === 1, iconMax: Math.round(Math.max(...plats.map((r) => r.height))) };
     });
-    check(width + ' px: headline right under the navbar (≤ 48 px), on two lines', h.gap >= 0 && h.gap <= 48 && h.lines === 2, h);
+    check(width + ' px: headline with comfortable room under the navbar (40–110 px), two lines, on the page’s left edge', h.gap >= 40 && h.gap <= 110 && h.lines === 2 && h.align === 'left' && Math.abs(h.left - h.gutter) <= 1, h);
     check(width + ' px: "Get started" full width and above the fold', h.ctaBottom < h.vh && h.ctaW >= h.vw - 2 * 24 - 2, h);
-    check(width + ' px: the five platforms in one row, mobile wires to CAMO (desktop wires hidden)', h.oneRow && h.wm === 'block' && h.wd === 'none', h);
+    check(width + ' px: no diagram in the hero; the five platforms are one small "works with" row; hero ≤ 620 px', !h.diagram && h.oneRow && h.iconMax <= 24 && h.hero <= 620, h);
     await ctx.close();
   }
 
@@ -98,13 +101,24 @@ async function main() {
   {
     const { ctx, page } = await open(375, '/');
     await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.chx-connect').getBoundingClientRect().top - 200; });
-    await page.waitForTimeout(1400); // the tools settle into place
+    await page.waitForTimeout(2600); // the reveals finish (the point comes last)
     const pr = await page.evaluate(() => {
-      const chips = [...document.querySelectorAll('.chx-connect__loose .chx-chip')].map((c) => c.getBoundingClientRect());
+      const wrap = document.querySelector('#problem .ik-wrap'), g = parseFloat(getComputedStyle(wrap).paddingLeft), L = wrap.getBoundingClientRect().left + g;
+      const hub = document.querySelector('.chx-connect__hub').getBoundingClientRect(), ans = document.querySelector('.ik-problem__answer').getBoundingClientRect();
       const lis = [...document.querySelectorAll('.chx-connect__hub li')].map((c) => Math.round(c.getBoundingClientRect().top));
-      return { cols: new Set(chips.map((c) => Math.round(c.left))).size, rows: new Set(chips.map((c) => Math.round(c.top))).size, curvedLines: getComputedStyle(document.querySelector('.chx-connect__lines')).display, stepRow: new Set(lis).size === 1 };
+      const lefts = ['.ik-problem__line', '.ik-problem__punch', '.ik-problem__answer'].map((s) => Math.round(document.querySelector(s).getBoundingClientRect().left - L));
+      return { loose: getComputedStyle(document.querySelector('.chx-connect__loose')).display, lines: getComputedStyle(document.querySelector('.chx-connect__lines')).display,
+        stepRow: new Set(lis).size === 1, hubFull: Math.round(wrap.clientWidth - 2 * g - hub.width), answerFirst: ans.bottom <= hub.top, lefts };
     });
-    check('problem: the four loose tools in a tidy 2 × 2 grid, no curved lines; CAMO\'s four steps in one row', pr.cols === 2 && pr.rows === 2 && pr.curvedLines === 'none' && pr.stepRow, pr);
+    check('problem: lines, point and answer on one left edge, then one small CAMO card (full width, four steps in a row); no scattered chips or curved lines',
+      pr.loose === 'none' && pr.lines === 'none' && pr.stepRow && Math.abs(pr.hubFull) <= 1 && pr.answerFirst && pr.lefts.every((x) => Math.abs(x) <= 1), pr);
+    const calm = await page.evaluate(() => ({
+      stepsOpaque: [...document.querySelectorAll('.ik-step')].every((s) => getComputedStyle(s).opacity === '1'),
+      rail: getComputedStyle(document.querySelector('.ik-steps'), '::before').display,
+      orbit: getComputedStyle(document.querySelector('.ik-net-wrap')).display, vsArrow: getComputedStyle(document.querySelector('.ik-vs__mid')).display,
+      heads: [...document.querySelectorAll('#ik-home main .ik-head')].filter((h) => h.offsetParent).map((h) => getComputedStyle(h).textAlign),
+    }));
+    check('one design language: every section head left-aligned; steps fully readable, no rail; no orbit picture or arrow between the cards', calm.stepsOpaque && calm.rail === 'none' && calm.orbit === 'none' && calm.vsArrow === 'none' && calm.heads.length >= 8 && calm.heads.every((a) => a === 'left'), calm);
     const step = async (i) => { await page.evaluate((i) => { const v = document.getElementById('view-landing'), s = document.querySelectorAll('.ik-step')[i]; v.scrollTop += s.getBoundingClientRect().top - innerHeight * 0.4; }, i); await page.waitForTimeout(450); };
     const states = [];
     for (const i of [0, 1, 2]) {
