@@ -222,9 +222,13 @@
 
   // ── Workflow loop: scroll-linked, Volt only ──────────────────────
   var loopEl = $('[data-ik-loop]'), steps = $$('.ik-step'), loopSegs = $$('.ik-ring--loop .ik-seg'), loopTags = $$('.ik-loop__tag'), loopCount = $('[data-ik-loop-count]'), loopShots = $$('[data-ik-loop-screen] img');
-  var curStep = -2;
+  var curStep = -2, loopLogo = loopEl && loopEl.querySelector('.chx-logo');
   function setStep(i) {
     if (i === curStep) return; curStep = i;
+    // One state for the active step: the logo's purple/green swap is set here,
+    // in the same frame as the steps (01 original, 02 swapped, 03 original …).
+    if (loopLogo) loopLogo.classList.toggle('is-alt', i > 0 && i % 2 === 1);
+    if (loopEl) loopEl.setAttribute('data-step', String(Math.max(0, i) + 1));
     steps.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-done', j < i); });
     loopSegs.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-done', j < i); });
     loopTags.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-done', j < i); });
@@ -264,11 +268,31 @@
       filmBtn.classList.toggle('is-paused', filmPaused);
       if (filmLabel) filmLabel.textContent = filmPaused ? 'Play' : 'Pause';
     };
+    // One state for the visible film: `current` plus an activation token.
+    // A film's <video> stays invisible (.is-ready off) until it presents a
+    // frame from the start of THIS activation; until then its own poster (the
+    // recording's first frame) shows underneath. A film that is left is
+    // paused, hidden and rewound while nobody sees it, so a stale frame, a
+    // late play() or an event from an earlier activation can never appear.
+    var filmToken = 0;
+    var filmVid = function (j) { return shots[j] && shots[j].querySelector('video.ik-film'); };
+    shots.forEach(function (s) {
+      var v = s.querySelector('video.ik-film'), m = s.querySelector('.ik-shot__media');
+      if (v && m && v.poster) m.style.backgroundImage = 'url("' + v.poster + '")';
+    });
+    var revealFilm = function (j, token) {
+      var v = filmVid(j); if (!v) return;
+      var show = function () { if (token === filmToken && j === current && !v.paused && v.currentTime < 2) v.classList.add('is-ready'); };
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show);
+      else v.addEventListener('playing', function once() { v.removeEventListener('playing', once); requestAnimationFrame(show); });
+    };
     var syncFilms = function () {
       shots.forEach(function (s, j) {
-        var v = s.querySelector('video.ik-film'); if (!v) return;
-        if (j === current && filmSeen && !filmPaused) { if (v.preload === 'none') v.preload = 'auto'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-        else if (!v.paused) v.pause();
+        var v = filmVid(j); if (!v) return;
+        if (j === current && filmSeen && !filmPaused) {
+          if (v.preload === 'none') v.preload = 'auto';
+          if (v.paused) { var token = filmToken; revealFilm(j, token); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        } else if (!v.paused) v.pause();
       });
     };
     if (filmBtn) filmBtn.addEventListener('click', function () { filmPaused = !filmPaused; setFilmBtn(); syncFilms(); });
@@ -277,12 +301,17 @@
     setFilmBtn(); syncFilms();
     var showShot = function (i, focus) {
       current = i;
-      shots.forEach(function (s, j) { var on = j === i; s.classList.toggle('is-active', on); var v = s.querySelector('video'); if (v && !on) v.pause(); });
+      filmToken++;
+      shots.forEach(function (s, j) {
+        var on = j === i, v = s.querySelector('video.ik-film');
+        if (v && !on) { v.pause(); v.classList.remove('is-ready'); try { if (v.readyState) v.currentTime = 0; } catch (_) {} }
+        s.classList.toggle('is-active', on);
+      });
       caps.forEach(function (c, j) { c.classList.toggle('is-active', j === i); });
       pgs.forEach(function (c, j) { c.classList.toggle('is-active', j === i); });
       shotTabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
       if (shotName) shotName.textContent = shotTabs[i].textContent.replace(/^\d+/, '');
-      var nv = shots[i] && shots[i].querySelector('video.ik-film'); if (nv) { try { nv.currentTime = 0; } catch (_) {} }
+      var nv = filmVid(i); if (nv && nv.currentTime > 0 && !nv.classList.contains('is-ready')) { try { nv.currentTime = 0; } catch (_) {} }
       syncFilms();
       if (focus) shotTabs[i].focus();
     };

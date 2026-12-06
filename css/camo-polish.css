@@ -15,8 +15,8 @@
 
 /* ── 1. Workspace logo: 01 original, 02 swapped, 03 original … ──────
    Two layers of the official logo (camo-symbol-large.png and its colour-
-   swapped twin camo-symbol-large-swap.png). js/camo-landing.js sets .is-alt
-   on every second step; the swapped layer sweeps in from the left. */
+   swapped twin camo-symbol-large-swap.png). js/landing.js setStep sets .is-alt
+   on every second step, in the same frame as the steps; the swapped layer sweeps in from the left. */
 #ik-home .chx-logo { display: block; aspect-ratio: 528 / 480; }
 #ik-home .chx-logo__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; user-select: none; }
 #ik-home .chx-logo__swap {
@@ -26,8 +26,10 @@
 }
 #ik-home .chx-logo.is-alt .chx-logo__swap { -webkit-mask-position: 0 0; mask-position: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
-  #ik-home .chx-logo__swap { transition: -webkit-mask-position 1.15s cubic-bezier(.65, 0, .35, 1), mask-position 1.15s cubic-bezier(.65, 0, .35, 1); }
-  #ik-home .chx-logo { transition: scale .9s cubic-bezier(.34, 1.36, .64, 1); }
+  /* the swap is part of the step change: it starts in the same frame and
+     runs as long as the steps' own fade (.5s), fast at the start, no spring */
+  #ik-home .chx-logo__swap { transition: -webkit-mask-position .5s cubic-bezier(.22, .61, .36, 1), mask-position .5s cubic-bezier(.22, .61, .36, 1); }
+  #ik-home .chx-logo { transition: scale .5s cubic-bezier(.22, .61, .36, 1); }
   #ik-home .chx-logo.is-alt { scale: 1.035; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -322,3 +324,15 @@ html.chx-viewer-open, html.chx-viewer-open body { overflow: hidden; }
   /* tablets and desktops keep their own breathing room around the copy + platform flow */
   #ik-home .chx-hero2 { padding-bottom: max(clamp(40px, 4.6vw, 64px), env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   6. Product films: never a wrong frame (2026-12-06)
+   js/landing.js keeps one state for the visible film. Its <video> stays
+   invisible until it presents a frame from the start of the current
+   activation (.is-ready); until then the film's own poster, its first
+   frame, shows as the background of the media box. A film that is left is
+   hidden, paused and rewound, so switching tabs (however fast) can never
+   show a previous film or an old frame.
+   ════════════════════════════════════════════════════════════════ */
+#ik-home .ik-shot__media { background-color: #FCFBFE; background-position: center; background-size: cover; background-repeat: no-repeat; }
+#ik-home.ik-js .ik-shot__media video.ik-film:not(.is-ready) { opacity: 0; }

@@ -342,6 +342,9 @@ body.dark-mode .cmx-list .camp-hub-empty-ico { color: var(--og-fresh, #7041C8); 
    three compact cards below. The older Dashboard blocks stay in the page,
    hidden (they still compute the signals Needs Attention reads). */
 #bizPanelOverview.dsh-on > :not(#dshRoot) { display: none !important; }
+/* …also before js/dashboardV2.js has mounted (its first paint waits for the
+   page to be shown): the older blocks never flash up first. */
+#bizPanelOverview > :not(#dshRoot) { display: none !important; }
 .dsh { display: flex; flex-direction: column; gap: 16px; }
 #bizPanelOverview .dsh { --charcoal: #171725; --muted: rgba(23, 23, 37, .78); --c2: rgba(23, 23, 37, .8); color: var(--charcoal); }
 .dsh h1, .dsh h2 { margin: 0; color: var(--charcoal); }

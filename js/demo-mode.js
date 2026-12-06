@@ -30,6 +30,13 @@
   if (!/^\/demo-app\/?$/.test(location.pathname)) return;
   if (window.ORV_DEMO) return;
   window.ORV_DEMO = true;
+  // The demo is signed in from the first frame (sample session below): the
+  // sign-in screen of app.html is never shown, not even for a moment.
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '#authOverlay{display:none!important}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
 
   // js/demo-data.js loads synchronously just before this file (app.html).
   var D = function () { return window.ORV_DEMO_DATA || { api: {}, builtAt: Date.now(), localCampaigns: [] }; };

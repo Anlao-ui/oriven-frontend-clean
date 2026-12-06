@@ -78,7 +78,6 @@
 .ov-demo-hero__ro { flex: 0 0 auto; padding: 2px 8px; border: 1px solid rgba(23, 23, 37, .14); border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
 .ov-demo-hero__view { position: relative; flex: 1 1 auto; min-height: 0; }
 .ov-demo-hero__view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #FCFBFE; }
-.ov-demo-hero__loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 14px; color: rgba(23, 23, 37, .75); }
 .ov-demo-hero__bar { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1360px; margin: 0 auto; padding: 10px 10px 10px 20px; border: 1px solid rgba(23, 23, 37, .1); border-radius: 14px; background: #F2F2FA; }
 .ov-demo-hero__t { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px; color: #171725; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ov-demo-hero__t b { font-weight: 600; } .ov-demo-hero__t span { color: rgba(23, 23, 37, .75); }

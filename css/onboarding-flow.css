@@ -326,12 +326,11 @@ html.onx-lock, html.onx-lock body { overflow: hidden; }
 .onx-plan.is-chosen { box-shadow: 0 0 0 2px #7041C8; }
 
 /* Signed in, the server is deciding where this account goes (js/auth.js
-   _orvEntryState): the sign-in screen shows a spinner instead of its form —
-   never the app, never the form of a session that already exists. */
+   _orvEntryState): the sign-in screen stays plain meanwhile, without a
+   spinner or any other loading animation, and without the form of a
+   session that already exists. The app (or the onboarding / plans) shows
+   as soon as the server has answered and loads its own content. */
 html.orv-routing #authOverlay > :not(:first-child) { visibility: hidden; }
-html.orv-routing #authOverlay::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid rgba(23, 23, 37, .18); border-top-color: #7041C8; animation: orv-routing-spin .8s linear infinite; }
-@keyframes orv-routing-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { html.orv-routing #authOverlay::after { animation-duration: 2.4s; } }
 
 /* ── Welcome: optional first name ─────────────────────────────── */
 .onx-namefield { max-width: 360px; margin: 22px auto 0; text-align: left; }

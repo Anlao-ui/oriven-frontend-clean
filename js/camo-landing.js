@@ -123,14 +123,8 @@
     if (window.ResizeObserver) new ResizeObserver(buildPath).observe(steps); else window.addEventListener('resize', buildPath);
   }
 
-  // ── Six modules: the head's purple and green swap on every step ────
-  var logo = $('#how .chx-logo'), loopSteps = $$('#how .ik-step');
-  if (logo && loopSteps.length && window.MutationObserver) {
-    var syncLogo = function () { var i = loopSteps.findIndex(function (s) { return s.classList.contains('is-active'); }); logo.classList.toggle('is-alt', i > 0 && i % 2 === 1); };
-    var mo = new MutationObserver(syncLogo);
-    loopSteps.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
-    syncLogo();
-  }
+  // (Six modules: the logo's purple/green swap is set by js/landing.js setStep,
+  // the single active-step state, in the same frame as the steps.)
 
   // ── Assistants: the info button sits just outside the top-right corner of the
   // selected assistant's illustration, whichever assistant it is (never over it).
