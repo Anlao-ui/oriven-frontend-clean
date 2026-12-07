@@ -8,8 +8,8 @@
      vertically centred, and the main action is above the fold; the mobile flow (platforms → CAMO)
      shows its own wires, the desktop one keeps its own;
    • the six sections: on phones and tablets a slim sticky bar (≤ 90 px),
-     never the old half-screen block; the logo's purple/green swap follows
-     the steps (01 original, 02 swapped, 03 original);
+     never the old half-screen block; the official logo's step accent follows
+     the steps (01 rest, 02 accent, 03 rest);
    • problem visual: tidy two-column tools and one connected CAMO row;
    • the mobile menu starts under the header and its actions span the list;
    • every page's browser tab reads just "CAMO", while link previews
@@ -134,9 +134,9 @@ async function main() {
     }
     check('six sections: a slim sticky bar (≤ 90 px) at the top of the screen while reading', states.every((s) => s.h <= 90) && states.slice(1).every((s) => s.top >= 0 && s.top <= 80), states);
     check('six sections: the bar names the active section with its counter', states.map((s) => s.count + ' ' + s.tag).join() === '01 / 06 Overview,02 / 06 Campaigns,03 / 06 Creative Studio', states);
-    check('logo colours: 01 original → 02 swapped → 03 original', states.map((s) => s.alt).join() === 'false,true,false', states);
+    check('logo step accent follows the steps: 01 rest → 02 accent → 03 rest', states.map((s) => s.alt).join() === 'false,true,false', states);
     const imgs = await page.evaluate(() => [...document.querySelectorAll('#how .chx-logo img')].map((i) => [i.getAttribute('src'), i.naturalWidth]));
-    check('the swap uses the official logo and its colour-swapped twin (both load)', JSON.stringify(imgs.map((i) => i[0])) === JSON.stringify(['/assets/camo/camo-symbol-large.png', '/assets/camo/camo-symbol-large-swap.png']) && imgs.every((i) => i[1] === 528), imgs);
+    check('the logo is the official one only, unchanged (one image, no recoloured twin, loads)', JSON.stringify(imgs.map((i) => i[0])) === JSON.stringify(['/assets/camo/camo-symbol-large.png']) && imgs.every((i) => i[1] > 0), imgs);
     await ctx.close();
   }
   {

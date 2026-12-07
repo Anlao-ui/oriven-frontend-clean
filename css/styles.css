@@ -3639,8 +3639,6 @@ html{ background:#FCFBFE; }
 }
 .gob-logo-img{
   width:72px;height:72px;object-fit:contain;display:block;
-  filter:drop-shadow(0 0 24px color-mix(in srgb, var(--green) 14%, transparent));
-  opacity:0.92;
 }
 .gob-headline{
   font-family:'Instrument Serif',Georgia,serif;
@@ -23007,8 +23005,6 @@ h1.ov-sp-topic { margin-top: 0; line-height: 1.5; text-wrap: balance; }
   max-width: 240px;
   height: auto;
   display: block;
-  opacity: .92;
-  filter: brightness(1.05);
 }
 .ov-about-story-text { padding-top: 8px; }
 .ov-about-story-body p {
@@ -38352,7 +38348,6 @@ body.dark-mode .orv-sb-logo {
 }
 body.dark-mode .orv-sb-logo-img {
   width: 40px !important; height: 40px !important;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--green) 40%, transparent));
 }
 body.dark-mode .orv-sb-logo-name {
   font-size: 12px !important;
@@ -39831,7 +39826,6 @@ body.dark-mode .orv-sb-logo {
 body.dark-mode .orv-sb-logo-img {
   width: 40px !important;
   height: 40px !important;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--green) 45%, transparent)) !important;
   border-radius: 7px !important;
 }
 body.dark-mode .orv-sb-logo-name {

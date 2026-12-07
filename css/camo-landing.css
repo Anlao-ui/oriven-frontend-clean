@@ -224,12 +224,8 @@
 #ik-home .ik-btn.chx-btn--green svg { color: currentColor; }
 #ik-home .ik-btn.chx-btn--green:focus-visible { outline: 2px solid #1F7F50; outline-offset: 3px; }
 
-/* ── Six modules: the CAMO head in the centre; its two colour areas swap on every step ── */
+/* ── Six modules: the official CAMO logo in the centre ── */
 #ik-home .ik-loop__ringbox .chx-logo { position: absolute; left: 50%; top: 50%; width: 42%; height: auto; transform: translate(-50%, -50%); overflow: visible; }
-.chx-logo__back { fill: #7041C8; transition: fill .7s cubic-bezier(.22, .61, .36, 1); }
-.chx-logo__face { fill: #269B62; transition: fill .7s cubic-bezier(.22, .61, .36, 1); }
-.chx-logo.is-alt .chx-logo__back { fill: #269B62; }
-.chx-logo.is-alt .chx-logo__face { fill: #7041C8; }
 @media (min-width: 901px) {
 #ik-home .ik-loop__ringbox { width: min(100%, 400px); height: auto; aspect-ratio: 1; margin-inline: auto; }
 /* the six modules evenly around the head (the old ring's irregular positions no longer apply) */
