@@ -225,8 +225,8 @@
   var curStep = -2, loopLogo = loopEl && loopEl.querySelector('.chx-logo');
   function setStep(i) {
     if (i === curStep) return; curStep = i;
-    // One state for the active step: the logo's step accent (.is-alt) is set here,
-    // in the same frame as the steps (01, 03, 05 at rest; 02, 04, 06 slightly larger).
+    // One state for the active step: the logo's purple/green swap is set here,
+    // in the same frame as the steps (01 original, 02 swapped, 03 original …).
     if (loopLogo) loopLogo.classList.toggle('is-alt', i > 0 && i % 2 === 1);
     if (loopEl) loopEl.setAttribute('data-step', String(Math.max(0, i) + 1));
     steps.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-done', j < i); });

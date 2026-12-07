@@ -74,7 +74,7 @@ async function main() {
     return {
       steps: [...document.querySelectorAll('.ik-step')].map((s) => ({ name: s.querySelector('.ik-step__num').textContent.replace(/^\d+\s*·\s*/, '').trim(), num: s.querySelector('.ik-step__num').textContent.trim().slice(0, 2), pages: names(s.querySelector('.ik-step__pages')), dev: [...s.querySelectorAll('.ik-step__pages li.is-dev')].map((l) => l.firstChild.textContent.trim()) })),
       tags: [...document.querySelectorAll('.ik-loop__tag')].sort((a, b) => a.dataset.i - b.dataset.i).map((t) => t.textContent.trim()),
-      logo: !!document.querySelector('#how .ik-loop__ringbox .chx-logo img[src$="camo-symbol-large.png"]') && document.querySelectorAll('#how .ik-loop__ringbox .chx-logo img').length === 1,
+      logo: !!document.querySelector('#how .ik-loop__ringbox .chx-logo img[src$="camo-symbol-large.png"]') && !!document.querySelector('#how .ik-loop__ringbox .chx-logo img[src$="camo-symbol-large-swap.png"]'),
       note: !!document.querySelector('.ik-pages-note'),
     };
   }, pageNames.toString());
