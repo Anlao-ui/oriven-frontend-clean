@@ -8372,14 +8372,14 @@ button.lp-cta-btn { cursor:pointer; border:none; }
 .au-input:focus { border-color: color-mix(in srgb, var(--green) 40%, transparent); background: rgba(23, 23, 37, .07); }
 .au-input::placeholder { color: rgba(23, 23, 37, .2); }
 .au-input.au-err { border-color: rgba(196, 61, 77, .45) !important; }
-/* Edge/IE's native password-reveal icon (::-ms-reveal) renders dark by
-   default and is nearly invisible against this dark input background --
-   there's no custom show/hide toggle built in this app to restyle
-   directly, this is the browser's own UA-rendered control, only reachable
-   via this non-standard pseudo-element. filter is the only way to
-   recolor it (color/fill aren't honored here); invert flips it to a
-   crisp white without touching the input's own background/border/size. */
-.au-input::-ms-reveal { filter: invert(100%); }
+/* Edge's own password-reveal eye (::-ms-reveal) on every password field.
+   The fields are light now; the old invert(100%) (made for the former dark
+   fields) and the app's dark color-scheme turned the eye white on a grey
+   field. A light color-scheme on the password field alone makes Edge draw
+   its dark eye (shown and hidden state); the field's own background,
+   border and size are set by its class and do not change. */
+input[type="password"] { color-scheme: light; }
+input[type="password"]::-ms-reveal { filter: none; }
 /* Sign-up: one password field with its own Show/Hide (no repeat field). */
 .au-pass-wrap { position: relative; }
 .au-pass-wrap .au-input { padding-right: 64px; }

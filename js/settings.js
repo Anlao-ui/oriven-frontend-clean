@@ -3261,7 +3261,7 @@ async function renderPlanPanel(){
 
   var creditStatus = (typeof _getCreditStatus === "function") ? await _getCreditStatus(true) : null;
   var _conn = window._orvConnStatus || {};
-  var _connKeys = ['google', 'meta', 'tiktok', 'pinterest'];
+  var _connKeys = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'];
   var connCount = _connKeys.filter(function(k){ return _conn[k] === true; }).length;
   var connKnown = _connKeys.filter(function(k){ return _conn[k] === true || _conn[k] === false; }).length;
 
@@ -3359,7 +3359,7 @@ async function renderPlanPanel(){
     if(hasAccess && next && (next.credits || next.amount)) sub += ' · next ' + orvFormatCredits(next.credits || next.amount) + ' on ' + _formatPlanDate(next.at || next.grant_at || next.grantAt);
     html += '<div class="sub-credit-hd-sub">' + sub + '</div>';
     html += '<div class="sub-usage-list" style="margin-top:16px">';
-    html += _uRow('Connected Platforms', connKnown ? (connCount + ' / 4') : '—', connKnown ? (connCount === 0 ? 'none connected' : connCount + ' platform' + (connCount === 1 ? '' : 's') + ' connected') : 'status not checked yet');
+    html += _uRow('Connected Platforms', connKnown ? (connCount + ' / ' + _connKeys.length) : '—', connKnown ? (connCount === 0 ? 'none connected' : connCount + ' platform' + (connCount === 1 ? '' : 's') + ' connected') : 'status not checked yet');
     html += _uRow('All-time credit use', (creditStatus.lifetimeUsed == null ? '—' : orvFormatCredits(creditStatus.lifetimeUsed)), 'AI credits used since you joined');
     html += '</div>';
   } else {

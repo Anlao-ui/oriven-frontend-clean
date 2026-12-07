@@ -70,6 +70,7 @@ function _oauthReturnMessage(oar){
   return _OAUTH_RETURN_ERROR_MAP[oar.error] || "connection failed.";
 }
 function showApp(){
+  document.documentElement.classList.remove("orv-boot");
   var overlay = document.getElementById("authOverlay");
   var app     = document.querySelector(".app");
   if(overlay) overlay.style.display = "none";
@@ -92,6 +93,7 @@ function showApp(){
 }
 
 function showAuthPage(){
+  document.documentElement.classList.remove("orv-boot");
   var overlay = document.getElementById("authOverlay");
   var app     = document.querySelector(".app");
   if(overlay) overlay.style.display = "flex";
@@ -577,7 +579,7 @@ async function _loadUserProfile(user){
       //   plans      → the plan selection (paid access ended)
       // The app stays hidden until then, so nobody sees the dashboard first.
       // Back from Stripe, the checkout is confirmed with the server first.
-      document.documentElement.classList.add("orv-routing"); // sign-in screen: a spinner instead of the form meanwhile
+      document.documentElement.classList.add("orv-routing"); // the quiet app outline meanwhile (no form, no logo, no spinner)
       var _entry;
       try { _entry = await _orvEntryState(); } finally { document.documentElement.classList.remove("orv-routing"); }
       console.log("[ACCESS] entry route:", _entry && _entry.access ? _entry.access.route + " (" + _entry.access.state + ")" : "unknown — server not reached");
@@ -1842,6 +1844,7 @@ document.addEventListener("DOMContentLoaded", async function(){
 // never logged, never written to localStorage/sessionStorage.
 
 function _orvShowPasswordRecoveryScreen(){
+  document.documentElement.classList.remove("orv-boot");
   var app = document.querySelector(".app");
   if(app) app.style.display = "none";
   var overlay = document.getElementById("orvPwRecoveryOverlay");

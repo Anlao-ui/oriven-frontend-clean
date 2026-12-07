@@ -253,7 +253,7 @@ async function main() {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8') + fs.readFileSync(path.join(ROOT, 'demo.html'), 'utf8');
     check('/demo: no "Loading the demo…" layer in the page (index.html, demo.html)', !/ov-demo-hero__loading|Loading the demo/.test(html));
     const css = fs.readFileSync(path.join(ROOT, 'css/onboarding-flow.css'), 'utf8');
-    check('after sign-in, while the server routes the account: no spinner, no animation (a plain screen)', !/orv-routing[^{]*::after/.test(css) && !/orv-routing-spin/.test(css) && /html\.orv-routing #authOverlay > :not\(:first-child\) \{ visibility: hidden; \}/.test(css));
+    check('after sign-in, while the server routes the account: no spinner, no animation, no logo screen (the quiet app outline)', !/orv-routing[^{]*::after/.test(css) && !/orv-routing-spin/.test(css) && /html\.orv-routing #authOverlay > :not\(:first-child\) \{ visibility: hidden; \}/.test(css) && /html\.orv-routing #authOverlay > :first-child,\s*html\.orv-boot #authOverlay > \* \{ visibility: hidden; \}/.test(css) && !/orv-(routing|boot)[^{]*\{[^}]*animation/.test(css));
     for (const p of ['/demo', '/__framed']) {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
       await ctx.addInitScript(() => {
