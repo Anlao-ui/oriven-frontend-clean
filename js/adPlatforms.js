@@ -188,7 +188,6 @@
       else { st.phase = 'off'; st.lists = {}; st.missing = {}; st.editing = null; st.liveLoaded = {}; }
       // Accounts the status already carries (stored at the last discovery).
       if (st.phase === 'on' && !(st.lists.account && st.lists.account.live)) st.lists.account = { items: accountsOf(p, d), error: errorFromStatus(p, d), loading: false, live: false };
-      if (p === 'meta' && st.phase === 'on' && !(st.lists.page && st.lists.page.live)) st.lists.page = { items: normPages(d.meta_pages), loading: false, live: false };
       publish(p); render(p);
       if (st.phase === 'on') revalidate(p);
     }).catch(function () {
@@ -201,7 +200,15 @@
     var s = d && (d.google_ads_accounts_status || d.pinterest_ads_accounts_status || d.snapchat_ads_accounts_status);
     return s && s.message ? s.message : null;
   }
-  function normPages(raw) { return (Array.isArray(raw) ? raw : []).map(function (pg) { return { id: String(pg.page_id || ''), name: pg.page_name || pg.page_id, sub: (pg.category ? pg.category + ' · ' : '') + 'Page ID ' + pg.page_id }; }).filter(function (x) { return x.id; }); }
+  // Pages for the selected ad account (server: owned by / shared with the
+  // account's Business, or the login's own Pages for a personal account).
+  function normPages(raw, biz) {
+    var bn = biz && biz.name ? biz.name : 'the ad account’s Business';
+    var REL = { owned: 'Owned by ' + bn, shared: 'Shared with ' + bn + ' (partner access)', personal: 'A Page you can advertise for', unverified: 'Link to this ad account not confirmed' };
+    return (Array.isArray(raw) ? raw : []).map(function (pg) {
+      return { id: String(pg.page_id || ''), name: pg.page_name || pg.page_id, sub: (REL[pg.relation] ? REL[pg.relation] + ' · ' : '') + 'Page ID ' + pg.page_id, disabled: pg.usable === false ? (pg.reason || 'Your login can’t advertise for this Page.') : null, relation: pg.relation };
+    }).filter(function (x) { return x.id; });
+  }
 
   // Once per visit: read the live lists so a deleted / no longer shared
   // asset is caught, then the lists the open step needs.
@@ -209,7 +216,7 @@
     var st = S[p];
     if (!st.liveLoaded.account) { st.liveLoaded.account = true; loadList(p, 'account'); }
     if (p === 'meta') {
-      if (!st.liveLoaded.page) { st.liveLoaded.page = true; loadList(p, 'page'); }
+      if (selection(p, 'account') && !st.liveLoaded.page) { st.liveLoaded.page = true; loadList(p, 'page'); }
       if (selection(p, 'account') && !st.liveLoaded.pixel) { st.liveLoaded.pixel = true; loadList(p, 'pixel'); }
     }
     if (p === 'tiktok' && selection(p, 'account') && !st.liveLoaded.identity) { st.liveLoaded.identity = true; loadList(p, 'identity'); }
@@ -235,15 +242,16 @@
       }
       var items, err = r.data.error || null;
       if (key === 'account') items = normAccounts(p, r.data.accounts);
-      else if (key === 'page') items = normPages(r.data.pages);
-      else if (key === 'pixel') items = (r.data.pixels || []).map(function (px) { return { id: String(px.pixel_id), name: px.pixel_name || px.pixel_id, sub: 'Pixel ID ' + px.pixel_id + (px.last_fired_time ? ' · last event ' + String(px.last_fired_time).slice(0, 10) : ' · no events received yet') }; });
+      else if (key === 'page') items = normPages(r.data.pages, r.data.business);
+      else if (key === 'pixel') items = (r.data.pixels || []).map(function (px) { var rel = px.relation === 'owned' ? 'This ad account’s Pixel · ' : px.relation === 'shared' ? 'Shared with this ad account · ' : px.relation === 'business' ? 'Owned by ' + (px.owner_business_name || 'a Business') + ', shared with this ad account · ' : ''; return { id: String(px.pixel_id), name: px.pixel_name || px.pixel_id, sub: rel + 'ID ' + px.pixel_id + (px.last_fired_time ? ' · last event ' + String(px.last_fired_time).slice(0, 10) : ' · no events yet') }; });
       else items = (r.data.identities || []).map(function (i) { return { id: String(i.identity_id), name: i.display_name || i.identity_id, sub: identityType(i.identity_type), type: i.identity_type }; });
-      st.lists[key] = { items: items, error: err && !items.length ? (typeof err === 'string' ? err : 'Couldn’t load your ' + LIST_WHAT[key] + '.') : null, loading: false, live: true };
+      st.lists[key] = { items: items, error: err && !items.length ? (typeof err === 'string' ? err : 'Couldn’t load your ' + LIST_WHAT[key] + '.') : null, loading: false, live: true, note: r.data.note || null, business: r.data.business || null, basis: r.data.basis || null };
       // Is the saved choice still on the live list?
       // Only a real list answer can prove a saved choice is gone.
       var sel = selection(p, key);
       var listKey = { account: 'accounts', page: 'pages', pixel: 'pixels', identity: 'identities' }[key];
       if (key === 'pixel') st.missing.pixel = !!r.data.active_pixel_missing;
+      else if (key === 'page') st.missing.page = !!r.data.active_page_missing;
       else if (sel && !err && Array.isArray(r.data[listKey])) st.missing[key] = !items.some(function (x) { return x.id === sel.id; });
       if (key === 'account' && st.missing.account === false && p === 'meta' && !st.liveLoaded.pixel && selection(p, 'account')) { st.liveLoaded.pixel = true; loadList(p, 'pixel'); }
       render(p);
@@ -280,10 +288,14 @@
       // Saved on the server: re-read the status (the server decides what
       // was reset), then open the next step.
       st.editing = null; st.missing[key] = false;
-      if (key === 'account') { st.missing = {}; st.liveLoaded.pixel = false; st.liveLoaded.identity = false; delete st.lists.pixel; delete st.lists.identity; }
+      if (key === 'account') { st.missing = {}; st.liveLoaded.page = false; st.liveLoaded.pixel = false; st.liveLoaded.identity = false; delete st.lists.page; delete st.lists.pixel; delete st.lists.identity; }
+      var resets = [];
+      if (r.data && r.data.page_reset) resets.push('the Facebook Page isn’t linked to this ad account');
+      if (r.data && r.data.pixel_reset) resets.push('the Pixel belonged to the previous ad account');
+      if (r.data && r.data.identity_reset) resets.push('the identity belonged to the previous advertiser');
       if (key === 'pixel') setSkipped(p, 'pixel', false);
       invalidate(p);
-      toastMsg(stepDef(p, key).label + ' saved: ' + item.name, 'ok');
+      toastMsg(stepDef(p, key).label + ' saved: ' + item.name + (resets.length ? '. Choose again: ' + resets.join('; ') + '.' : ''), 'ok');
       return fetchStatus(p, { quiet: true });
     }).catch(function () { st.busy = null; render(p); toastMsg('Network error. Nothing was changed. Try again.', 'err'); });
   }
@@ -324,7 +336,7 @@
       var who = p === 'google' ? d.google_email : p === 'meta' ? d.meta_user_name : p === 'tiktok' ? d.tiktok_display_name : null;
       return who ? 'Signed in as ' + who : 'Connected';
     }
-    if (st.phase === 'off') return 'Not connected';
+    if (st.phase === 'off') return '';
     if (st.phase === 'unavailable') return 'Not available yet';
     return '';
   }
@@ -333,11 +345,28 @@
     var def = stepDef(p, key), sel = selection(p, key), st = S[p];
     var val, cls = '';
     if (st.missing[key] && sel) { val = esc(sel.name) + ' <em class="adp-warn">No longer accessible</em>'; cls = ' is-missing'; }
-    else if (sel) val = esc(sel.name);
+    else if (sel) { val = esc(sel.name); cls = ' is-set'; }
     else if (def.optional && isSkipped(p, key)) val = '<span class="adp-muted">Skipped (optional)</span>';
     else val = '<span class="adp-muted">Not chosen</span>';
     var change = opts.readonly ? '' : '<button type="button" class="adp-link" data-adp="edit" data-p="' + p + '" data-step="' + key + '">' + (sel || isSkipped(p, key) ? 'Change' : 'Choose') + '</button>';
-    return '<div class="adp-sum' + cls + '"><span class="adp-sum__k">' + esc(def.label) + '</span><span class="adp-sum__v">' + val + '</span>' + change + '</div>';
+    var det = sel && cls === ' is-set' ? sumDetail(p, key, sel) : '';
+    return '<div class="adp-sum' + cls + '"><span class="adp-sum__k">' + esc(def.label) + '</span><span class="adp-sum__v"><span class="adp-sum__n">' + val + '</span>' + (det ? '<span class="adp-sum__d">' + esc(det) + '</span>' : '') + '</span>' + change + '</div>';
+  }
+  // One quiet detail line under a saved choice: the ID (and currency / how
+  // a Page belongs), taken from the live list when it is there.
+  function sumDetail(p, key, sel) {
+    var d = S[p].d || {};
+    var item = ((S[p].lists[key] || {}).items || []).filter(function (x) { return x.id === sel.id; })[0];
+    if (key === 'page') {
+      var rel = (d.active_page && d.active_page.relation) || (item && item.relation);
+      var how = { owned: 'Owned by the ad account’s Business', shared: 'Shared with the ad account’s Business', personal: 'Your Page', unverified: 'Link not confirmed by Meta' }[rel];
+      return (how ? how + ' · ' : '') + 'ID ' + sel.id;
+    }
+    if (key === 'identity') return identityType(sel.type);
+    if (key === 'profile') return '';
+    if (item && item.sub) return item.sub;
+    if (key === 'account') { var a = d.active_ad_account || {}; return (p === 'google' ? 'Customer ID ' : 'ID ') + String(sel.id).replace(/^act_/, '') + (a.currency ? ' · ' + a.currency : ''); }
+    return 'ID ' + sel.id;
   }
   function stepper(p, key) {
     var steps = STEPS[p];
@@ -346,8 +375,8 @@
     return '<div class="adp-step__n">Step ' + (i + 1) + ' of ' + steps.length + (steps[i].optional ? ' · optional' : '') + '</div>';
   }
   function stepIntro(p, key) {
-    if (p === 'meta' && key === 'page') return 'The Facebook Page your Meta ads run under. These are the Pages your Meta login can use for ads; it doesn’t mean you own them.';
-    if (p === 'meta' && key === 'pixel') return 'The Pixels (datasets) Meta lists on your selected ad account, used to measure conversions. You can skip this; awareness and traffic ads run without one.';
+    if (p === 'meta' && key === 'page') return 'The Facebook Page your ads run under: Pages owned by, or shared with, the Business that owns this ad account.';
+    if (p === 'meta' && key === 'pixel') return 'Pixels (datasets) on the selected ad account, used to measure conversions. Optional: awareness and traffic ads run without one.';
     if (p === 'tiktok' && key === 'identity') return 'The TikTok identity your ads are published under. TikTok lists these per advertiser account.';
     if (p === 'snapchat' && key === 'profile') return 'Shown on your Snap Ads. Find it in Snap Business Manager → Public Profiles. Snapchat may reject ads without one.';
     if (p === 'google') return 'The Google Ads account CAMO reads and manages campaigns in.';
@@ -358,6 +387,7 @@
     var sel = selection(p, key);
     var html = '';
     if (L.error) html += '<div class="adp-err" role="alert"><span>' + esc(L.error) + '</span><button type="button" class="adp-link" data-adp="retry" data-p="' + p + '" data-step="' + key + '">Try again</button></div>';
+    if (L.note && !L.loading) html += '<p class="adp-info">' + esc(L.note) + '</p>';
     if (!L.items.length) {
       if (L.loading) return html + '<div class="adp-skel" aria-label="Loading"><i></i><i></i></div>';
       if (L.error) return html;
@@ -380,7 +410,7 @@
         : p === 'pinterest' ? '<button type="button" class="adp-link" data-adp="create" data-p="pinterest">Create a Pinterest ad account</button>' : '';
       return '<div class="adp-empty">No ' + SHORT[p] + ' ad accounts are accessible with this login. Create one in ' + NAME[p] + ', or reconnect with a login that has access. ' + create + '</div>' + createForm(p);
     }
-    if (key === 'page') return '<div class="adp-empty">Your Meta login has no Facebook Page it can advertise with. Create a Page or ask its admin to give you access, then try again.</div>';
+    if (key === 'page') { var L = S[p].lists.page || {}; return '<div class="adp-empty">' + (L.basis === 'business' ? 'No Facebook Page is owned by or shared with ' + esc((L.business && L.business.name) || 'the Business that owns this ad account') + '. Add a Page to that Business in Meta Business settings, then use Refresh.' : 'Your Meta login has no Facebook Page it can advertise for. Create a Page or ask its admin for access, then use Refresh.') + '</div>'; }
     if (key === 'pixel') return '<div class="adp-empty">Meta lists no Pixel on this ad account. You can create one in Advertising settings, or skip this step.</div>';
     if (key === 'identity') return '<div class="adp-empty">TikTok lists no identity on this advertiser account. Authorize a TikTok account in TikTok Business Center, then try again.</div>';
     return '';
@@ -402,10 +432,10 @@
   }
   function bodyHtml(p) {
     var st = S[p];
-    if (st.phase === 'loading') return '<div class="adp-skel" aria-label="Loading"><i></i><i></i></div>';
+    if (st.phase === 'loading') return '<div class="adp-skel" aria-label="Loading"><i></i><i></i><i></i></div>';
     if (st.phase === 'unavailable') return '<p class="adp-text">Snapchat Ads isn’t set up on CAMO’s server yet.</p>';
     if (st.phase === 'unknown') return '<div class="adp-err" role="alert"><span>' + esc(st.statusError || 'Couldn’t check this connection.') + '</span><button type="button" class="adp-link" data-adp="status" data-p="' + p + '">Try again</button></div>';
-    if (st.phase === 'off') return '<p class="adp-text">Connect to choose the ' + (p === 'meta' ? 'ad account, Page and Pixel' : p === 'tiktok' ? 'advertiser account and identity' : 'ad account') + ' CAMO works with.</p>';
+    if (st.phase === 'off') return '<p class="adp-text">Connect ' + esc(NAME[p]) + ', then choose what CAMO works with:</p><ol class="adp-outline">' + STEPS[p].map(function (s) { return '<li><span>' + esc(s.label) + '</span>' + (s.optional ? '<em>optional</em>' : '') + '</li>'; }).join('') + '</ol>';
     if (st.phase === 'reauth') {
       var sums = STEPS[p].filter(function (s) { return selection(p, s.key); }).map(function (s) { return summaryRow(p, s.key, { readonly: true }); }).join('');
       return '<p class="adp-text adp-text--warn">' + esc(st.reauthReason || ('Your ' + SHORT[p] + ' login expired or its access was removed. Reconnect to keep using it.')) + ' Your saved choices stay.</p>' + (sums ? '<div class="adp-sums is-muted">' + sums + '</div>' : '');
@@ -454,9 +484,7 @@
         pill(p) +
         '<button type="button" class="adp-card__open" onclick="_orvPlatOpen(\'' + p + '\')" aria-label="Open ' + esc(NAME[p]) + ' in a new tab" title="Open ' + esc(NAME[p]) + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></button>' +
       '</div>' +
-      (st.phase === 'off' || st.phase === 'unavailable'
-        ? '<div class="adp-card__note">' + bodyHtml(p) + '</div>'
-        : '<div class="adp-card__body">' + bodyHtml(p) + '</div>') +
+      '<div class="adp-card__body">' + bodyHtml(p) + '</div>' +
       '<div class="adp-card__foot">' + footHtml(p) + '</div>';
     if (focusId) { var f = document.getElementById(focusId); if (f) f.focus(); }
   }

@@ -46,7 +46,12 @@ function reset() {
   LIVE = {
     google: [{ customer_id: '1112223333', name: 'Shop GA', status: 'ENABLED', is_manager: false }, { customer_id: '9998887777', name: 'Agency MCC', status: 'ENABLED', is_manager: true }],
     meta: [{ account_id: 'act_111', account_name: 'Shop Meta', currency: 'EUR', status: 1 }, { account_id: 'act_222', account_name: 'Second Meta', currency: 'EUR', status: 1 }],
-    metaPages: [{ page_id: 'pg1', page_name: 'Shop Page', category: 'Shopping' }, { page_id: 'pg2', page_name: 'Blog Page', category: 'Blog' }],
+    metaPages: [{ page_id: '101', page_name: 'Shop Page', category: 'Shopping' }, { page_id: '102', page_name: 'Blog Page', category: 'Blog' }, { page_id: '105', page_name: 'Unrelated Page', category: 'Hobby' }],
+    // What the server resolves per ad account (its Business's owned + shared Pages).
+    metaBiz: {
+      act_111: { business: { id: 'b1', name: 'Shop BM' }, pages: [{ page_id: '101', page_name: 'Shop Page', category: 'Shopping', relation: 'owned', usable: true }, { page_id: '103', page_name: 'Partner Page', category: 'Brand', relation: 'shared', usable: true }, { page_id: '106', page_name: 'Team Page', category: 'Brand', relation: 'owned', usable: false, reason: 'Your Meta login isn’t assigned to this Page. A Business admin can assign it to you in Business settings → Pages.' }] },
+      act_222: { business: { id: 'b2', name: 'Blog BM' }, pages: [{ page_id: '102', page_name: 'Blog Page', category: 'Blog', relation: 'owned', usable: true }] },
+    },
     metaPixels: { act_111: [{ pixel_id: '900001', pixel_name: 'Shop pixel', last_fired_time: null }], act_222: [{ pixel_id: '900009', pixel_name: 'Other pixel', last_fired_time: null }] },
     tiktok: [{ account_id: '7001', account_name: 'TT One', currency: 'EUR' }],
     tiktokIds: { '7001': [{ identity_id: 'id-1', identity_type: 'BC_AUTH_TT', display_name: '@shop' }] },
@@ -115,12 +120,20 @@ async function apiRoute(route) {
     const same = prev && String(prev.account_id) === id;
     row.active_ad_account = { account_id: id, account_name: hit.name || hit.account_name, currency: hit.currency || null, is_manager: !!hit.is_manager };
     if (p === 'meta' && same && prev.pixel) row.active_ad_account.pixel = prev.pixel;
+    let page_reset = false;
+    if (p === 'meta' && !same && row.active_page) { const lp = (LIVE.metaBiz[id] || { pages: [] }).pages; if (!lp.some((x) => x.usable && x.page_id === row.active_page.page_id)) { row.active_page = null; page_reset = true; } }
+    if (p === 'meta') return json(200, { ok: true, active_ad_account: row.active_ad_account, page_reset, pixel_reset: !same && !!(prev && prev.pixel) });
     if (p === 'tiktok' && !same) row.active_identity = null;
     if (p === 'snapchat' && same && prev.profile_id) row.active_ad_account.profile_id = prev.profile_id;
     return json(200, { ok: true, active_ad_account: row.active_ad_account });
   }
-  if (p === 'meta' && rest === 'pages') return json(200, { pages: (row.meta_pages = LIVE.metaPages) });
-  if (p === 'meta' && rest === 'active-page') { const hit = row.meta_pages.find((x) => x.page_id === body.page_id); if (!hit) return json(403, { error: 'no' }); row.active_page = { page_id: hit.page_id, page_name: hit.page_name }; return json(200, { ok: true, active_page: row.active_page }); }
+  if (p === 'meta' && rest === 'pages') {
+    if (!row.active_ad_account) return json(400, { error: 'No active Meta Ads account selected' });
+    const b = LIVE.metaBiz[row.active_ad_account.account_id] || { business: null, pages: [] };
+    const ap = row.active_page;
+    return json(200, { ad_account_id: row.active_ad_account.account_id, business: b.business, basis: 'business', note: null, pages: b.pages, active_page: ap, active_page_missing: !!(ap && !b.pages.some((x) => x.usable && x.page_id === ap.page_id)) });
+  }
+  if (p === 'meta' && rest === 'active-page') { const b = LIVE.metaBiz[row.active_ad_account.account_id] || { pages: [] }; const hit = b.pages.find((x) => x.page_id === body.page_id); if (!hit) return json(403, { error: 'That Facebook Page isn’t linked to the selected ad account.' }); if (!hit.usable) return json(403, { error: hit.reason }); row.active_page = { page_id: hit.page_id, page_name: hit.page_name, relation: hit.relation }; return json(200, { ok: true, active_page: row.active_page }); }
   if (p === 'meta' && rest === 'pixels') {
     if (!row.active_ad_account) return json(400, { error: 'No active Meta Ads account selected' });
     const px = LIVE.metaPixels[row.active_ad_account.account_id] || [];
@@ -246,7 +259,16 @@ const RECORDER = () => {
     const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
     const ratios = all.map((c) => ({ x: c.x, r: +ratio(c.bg, c.ink).toFixed(2) }));
     check('B.2 card text meets WCAG AA (≥ 4.5:1) on every colour', ratios.every((r) => r.r >= 4.5), ratios);
-    check('B.3 not connected: compact (each card under 170 px) with one Connect button', all.every((c) => c.h < 170 && /Not connected/.test(c.text) && /Connect/.test(c.text)), all.map((c) => c.x + ' ' + c.h));
+    check('B.3 not connected: every card the same height, each with its steps outlined and one Connect button', new Set(all.map((c) => c.h)).size === 1 && all[0].h >= 400 && all.every((c) => /Not connected/.test(c.text) && /Connect/.test(c.text) && /Ad account|Advertiser account/.test(c.text)), all.map((c) => c.x + ' ' + c.h));
+    const grid = await page.evaluate(() => ['Google', 'Meta', 'Tiktok', 'Pinterest', 'Snapchat'].map((x) => { const r = document.getElementById('conCard' + x).getBoundingClientRect(); return { x, l: Math.round(r.left), t: Math.round(r.top), w: Math.round(r.width) }; }));
+    const [g, m, t, pi, sn] = grid;
+    check('B.5 desktop: three per row (Google, Meta, TikTok / Pinterest, Snapchat), equal widths, second row aligned under the first', g.t === m.t && m.t === t.t && pi.t === sn.t && pi.t > g.t && pi.l === g.l && sn.l === m.l && new Set(grid.map((c) => c.w)).size === 1 && sn.l + sn.w < t.l + t.w, grid);
+    await page.setViewportSize({ width: 900, height: 1000 }); await sleep(400);
+    const tab = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].map((c) => Math.round(c.getBoundingClientRect().left)));
+    check('B.6 tablet (900 px): two columns', new Set(tab).size === 2, tab);
+    const ov = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].some((c) => [...c.querySelectorAll('*')].some((e) => { const a = e.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.width && (a.right > b.right + 1 || a.bottom > b.bottom + 1); })));
+    check('B.7 nothing spills outside a card', !ov);
+    try { fs.mkdirSync(path.join(__dirname, '_shots'), { recursive: true }); await page.screenshot({ path: path.join(__dirname, '_shots', 'ad-platforms-off.png') }); } catch (_) {}
     const grad = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].some((c) => /gradient/.test(getComputedStyle(c).backgroundImage)));
     check('B.4 no gradients on the cards', !grad);
     await ctx.close();
@@ -265,15 +287,16 @@ const RECORDER = () => {
     const post = CALLS.filter((x) => x.p === '/api/meta/active-account').pop();
     check('C.3 Set active sends only the account id (the server takes the name from its own record)', post && JSON.stringify(post.body) === '{"account_id":"act_111"}', post);
     c = await card(page, 'meta'); s = await st(page, 'meta');
-    check('C.4 then step 2: the Facebook Pages, with the account shown as saved', s.step === 'page' && /Step 2 of 3/i.test(c.text) && c.rows.join() === 'Shop Page,Blog Page' && /Ad account Shop Meta/.test(c.text), c);
-    check('C.5 the Page step says the relationship plainly (pages the login can use, not ownership)', /doesn’t mean you own them/.test(c.text));
-    await choose(page, 'meta', 'page', 'pg1');
+    check('C.4 then step 2: only the Pages of the ad account’s Business (not every Page the login has)', s.step === 'page' && /Step 2 of 3/i.test(c.text) && c.rows.join() === 'Shop Page,Partner Page,Team Page' && !/Unrelated Page|Blog Page/.test(c.text) && /Ad account Shop Meta/.test(c.text), c);
+    check('C.5 each Page says how it belongs (owned / shared with partner access); an unassigned one can’t be chosen and says why', /Owned by Shop BM/.test(c.text) && /Shared with Shop BM \(partner access\)/.test(c.text) && /isn’t assigned to this Page/.test(c.text) && !(await page.$('#conCardMeta [data-adp="choose"][data-id="106"]')), c.text);
+    await choose(page, 'meta', 'page', '101');
     c = await card(page, 'meta'); s = await st(page, 'meta');
     check('C.6 then step 3: only the Pixels Meta lists on the SELECTED ad account', s.step === 'pixel' && c.rows.join() === 'Shop pixel' && !/Other pixel/.test(c.text) && /Step 3 of 3 · optional/i.test(c.text), c);
     await choose(page, 'meta', 'pixel', '900001');
     c = await card(page, 'meta'); s = await st(page, 'meta');
     check('C.7 all saved → summary only (account, Page, Pixel) and “Ready to advertise”', s.step === null && s.ready && c.lists === 0 && /Ad account Shop Meta/.test(c.text) && /Facebook Page Shop Page/.test(c.text) && /Pixel Shop pixel/.test(c.text) && /Ready to advertise/.test(c.text), c);
-    check('C.8 compact when done (under 260 px)', c.h < 260, c.h);
+    const hs = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].map((x) => Math.round(x.getBoundingClientRect().height)));
+    check('C.8 fully set up, the Meta card is exactly as tall as the not-connected cards', new Set(hs).size === 1, hs);
     // Reload with localStorage cleared: everything comes back from the server.
     await page.evaluate(() => { const keep = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-|orv_consent/.test(k)) keep[k] = localStorage.getItem(k); } localStorage.clear(); Object.keys(keep).forEach((k) => localStorage.setItem(k, keep[k])); });
     await page.reload({ waitUntil: 'domcontentloaded' });
@@ -287,18 +310,21 @@ const RECORDER = () => {
     check('C.10 “Change” opens only that step again (with Cancel)', /Choose your ad account/.test(c.text) && /Cancel/.test(c.text) && c.lists === 1, c.text);
     await choose(page, 'meta', 'account', 'act_222');
     c = await card(page, 'meta'); s = await st(page, 'meta');
-    check('C.11 another ad account → its own Pixel list (the old Pixel is cleared), the Page stays', s.step === 'pixel' && c.rows.join() === 'Other pixel' && /Facebook Page Shop Page/.test(c.text) && !/Shop pixel/.test(c.text), c);
+    check('C.11 another ad account → the Page not linked to it is cleared and its own Pages are listed', s.step === 'page' && c.rows.join() === 'Blog Page' && !/Shop Page|Shop pixel/.test(c.text), c);
+    await choose(page, 'meta', 'page', '102');
+    c = await card(page, 'meta'); s = await st(page, 'meta');
+    check('C.11b then that account’s own Pixels (the old Pixel is gone)', s.step === 'pixel' && c.rows.join() === 'Other pixel' && /Facebook Page Blog Page/.test(c.text), c);
     // Skip the optional step.
     await page.click('#conCardMeta [data-adp="skip"]'); await sleep(300);
     c = await card(page, 'meta'); s = await st(page, 'meta');
     check('C.12 Skip closes the optional Pixel step; it shows as “Skipped (optional)”', s.step === null && /Skipped \(optional\)/.test(c.text), c.text);
     // A saved Page that Meta no longer lists.
-    LIVE.metaPages = [{ page_id: 'pg2', page_name: 'Blog Page', category: 'Blog' }];
+    LIVE.metaBiz.act_222.pages = [{ page_id: '107', page_name: 'New Page', category: 'Blog', relation: 'owned', usable: true }];
     await page.click('#conCardMeta [data-adp="refresh"]'); await sleep(1200);
     c = await card(page, 'meta'); s = await st(page, 'meta');
-    check('C.13 a saved Page that is no longer accessible is flagged and its step reopens', s.missing.page === true && s.step === 'page' && /no longer accessible/i.test(c.text) && c.rows.join() === 'Blog Page', c);
+    check('C.13 a saved Page that is no longer accessible is flagged and its step reopens', s.missing.page === true && s.step === 'page' && /no longer accessible/i.test(c.text) && c.rows.join() === 'New Page', c);
     // Saving fails on the server → no success shown.
-    await choose(page, 'meta', 'page', 'pg2');
+    await choose(page, 'meta', 'page', '107');
     await page.click('#conCardMeta [data-adp="edit"][data-step="pixel"]'); await sleep(800);
     FAIL.activePixel = true;
     await choose(page, 'meta', 'pixel', '900009');
@@ -353,7 +379,7 @@ const RECORDER = () => {
 
   // ── E. Errors and reconnect ──
   console.log('\nE. Errors, reconnect');
-  reset(); connect(UA, 'meta', { active_ad_account: { account_id: 'act_111', account_name: 'Shop Meta' }, active_page: { page_id: 'pg1', page_name: 'Shop Page' }, expired: true });
+  reset(); connect(UA, 'meta', { active_ad_account: { account_id: 'act_111', account_name: 'Shop Meta' }, active_page: { page_id: '101', page_name: 'Shop Page' }, expired: true });
   connect(UA, 'pinterest'); connect(UA, 'tiktok');
   FAIL['/api/google/status'] = 500; FAIL['/api/pinterest/accounts'] = 429;
   {
