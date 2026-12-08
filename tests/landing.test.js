@@ -80,7 +80,7 @@ async function main() {
       landingCss: !!document.querySelector('#view-landing link[href="/css/landing.css"]'), oldLanding: !!document.getElementById('ov-system') || !!document.getElementById('ov-pillars'),
     };
   });
-  check('sections in the approved order (2026-12 conversion spec, 12 blocks): hero, trust, problem, solution, six sections, how it works (+ integrations), product showcase, AI, assistants, why, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'problem', 'trust', 'reviews', 'how', 'how-it-works', 'integrations', 'inside', 'ai', 'agents', 'why', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
+  check('sections in the approved order (2026-12 homepage v2): hero, dashboard, ad platforms (+ trust strip; reviews hidden), AI research, real product, ad creation, campaign management, AI assistant, analytics, automations, everything works together, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'dashboard', 'integrations', 'trust', 'reviews', 'ai-research', 'inside', 'ad-creation', 'campaign-management', 'agents', 'analytics', 'automations', 'how', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
   check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
   check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if CAMO isn’t right for me?")', st.faq === 13, st.faq);
   check('exactly one H1: "All your advertising. One workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your advertising. One workspace.', st.h1);
@@ -97,18 +97,21 @@ async function main() {
       selectorH2: document.getElementById('ik-agents-title').textContent.trim(),
       one: /One assistant stays with you everywhere in CAMO/.test(text) && /Every assistant can guide you through all of CAMO/.test(text),
       faqOne: faqQs.includes('Do I use all six assistants at once?'),
-      perAgent: [...ik.querySelectorAll('.ik-agent')].map((a) => ({ tone: !!a.querySelector('.ik-agent__facts dt'), facts: [...a.querySelectorAll('.ik-agent__facts dt')].map((d) => d.textContent).join(','), strong: a.querySelectorAll('.ik-agent__skills li').length, helps: [...a.querySelectorAll('.ik-with a.ik-chip')].map((c) => c.getAttribute('href')), chatLabel: /Illustrative example/.test(a.querySelector('.ik-chat').textContent), turns: a.querySelectorAll('.ik-chat__msg').length, character: /^An imagined backstory:/.test(a.querySelectorAll('.ik-agent__facts dd')[1].textContent) })),
+      perAgent: [...ik.querySelectorAll('.ik-agent')].map((a) => ({ tone: !!a.querySelector('.ik-agent__facts dt'), facts: [...a.querySelectorAll('.ik-agent__facts dt')].map((d) => d.textContent).join(','), strong: a.querySelectorAll('.ik-agent__skills li').length, helps: [...a.querySelectorAll('.ik-with a.ik-chip')].map((c) => c.getAttribute('href')), character: /^An imagined backstory:/.test(a.querySelectorAll('.ik-agent__facts dd')[1].textContent) })),
       stepsAgent: document.querySelectorAll('.ik-step[data-agent], .ik-loop__tag[style*="--sc"], .ik-ring--loop .ik-seg[style*="--sc"]').length,
       heroRingAgent: document.querySelectorAll('.ik-hero .ik-seg[style*="--sc"], .ik-hero__agents').length,
       founder: !!ik.querySelector('.ik-founder, #trust img, #trust aside'),
       capsText: [...ik.querySelectorAll('.ik-shot__cap')].map((c) => c.textContent.trim()),
       chatLine: /Oriven Chat, on the Creator plan/.test(text),
+      oldChats: ik.querySelectorAll('.ik-chat').length,
+      demo: (() => { const d = ik.querySelector('#agents .lv-demo'); const v = d && d.querySelector('video.lv-demo__vid'); return d ? { label: /Recorded in CAMO\s*[–-]\s*Sample workspace/.test(d.textContent), src: v && v.querySelector('source').getAttribute('src'), poster: v && v.getAttribute('poster'), muted: v && v.muted, q: !!d.querySelector('.lv-demo__q'), full: !!d.querySelector('details.lv-demo__full') } : null; })(),
     };
   });
   check('no team / collaboration / section-ownership wording anywhere on the page', pos.banned.length === 0, pos.banned);
   check('assistant heading: "Meet Your AI Assistant" (one assistant stays with you; centred, no intro paragraph)', pos.selectorH2 === 'Meet Your AI Assistant', pos.selectorH2);
   check('one assistant at a time is explained in the FAQ (the long intro paragraph was removed from the showcase)', pos.faqOne);
-  check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, a labelled illustrative multi-turn example', pos.perAgent.length === 6 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h)) && p.chatLabel && p.turns === 4), pos.perAgent);
+  check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, section links it also helps with; the illustrative chats are replaced by one recorded demo', pos.perAgent.length === 6 && pos.oldChats === 0 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h))), pos.perAgent);
+  check('assistant demo: a real recording from a sample workspace, labelled "Recorded in CAMO – Sample workspace", muted, with poster, the question and the full answer as text', pos.demo && pos.demo.label && pos.demo.src === '/assets/home/assistant-demo.mp4' && fs.existsSync(path.join(ROOT, pos.demo.src)) && pos.demo.poster === '/assets/home/assistant-demo-poster.jpg' && pos.demo.muted && pos.demo.q && pos.demo.full, pos.demo);
   check('workflow and hero ring carry no per-assistant colours (Volt only)', pos.stepsAgent === 0 && pos.heroRingAgent === 0, pos);
   check('trust section: founder card removed', !pos.founder);
   check('product films: each caption is only an "Explore …" link; the Oriven Chat line is gone', pos.capsText.length === 6 && pos.capsText.every((c) => /^Explore (Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot)$/.test(c)) && !pos.chatLine, pos.capsText);
@@ -189,9 +192,9 @@ async function main() {
   await page.mouse.move(20, 880, { steps: 3 }); await page.waitForTimeout(1800);
   const pout = await offs();
   check('creature: particles move away from the pointer (more than 1% of the creature’s width) and return to their shape after it leaves', pin > Math.max(2.5, cbox.width * 0.01) && pout < 0.5, { pin, pout, w: cbox.width });
-  // CAMO: the problem section's connection visual is the element under test (the trust strip stays in view at the top).
-  const ruleState = () => page.evaluate(() => document.querySelector('.chx-connect').classList.contains('is-in'));
-  const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.chx-connect').getBoundingClientRect().top - 200; });
+  // The analytics section's screenshot is the element under test.
+  const ruleState = () => page.evaluate(() => document.querySelector('#analytics [data-reveal]').classList.contains('is-in'));
+  const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('#analytics [data-reveal]').getBoundingClientRect().top - 200; });
   await toRules(); await page.waitForTimeout(1000); const rv1 = await ruleState();
   await page.evaluate(() => { document.getElementById('view-landing').scrollTop = 0; }); await page.waitForTimeout(700); const rv2 = await ruleState();
   await toRules(); await page.waitForTimeout(1000); const rv3 = await ruleState();
@@ -216,7 +219,7 @@ async function main() {
   const films = await page.evaluate(() => [...document.querySelectorAll('.ik-shot')].map((s) => { const v = s.querySelector('video.ik-film'); const r = s.querySelector('.ik-shot__media').getBoundingClientRect(); return { id: s.id, src: v && v.querySelector('source').getAttribute('src'), poster: v && v.getAttribute('poster'), muted: v && v.muted, loop: v && v.loop, playing: v && !v.paused, ar: r.height ? +(r.width / r.height).toFixed(2) : 'hidden', play: !!s.querySelector('[data-ik-play]') }; }));
   const KEYS = ['overview', 'campaigns', 'creative-studio', 'analytics', 'research', 'autopilot'];
   check('each section tab holds its own screen recording and poster (tracked assets), muted and looping, 16:9; no tutorial Play button', films.length === 6 && films.every((f, i) => f.id === 'shot-' + KEYS[i] && f.src === '/assets/films/product/' + KEYS[i] + '.mp4' && f.poster === '/assets/films/product/' + KEYS[i] + '.jpg' && f.muted && f.loop && !f.play && (f.ar === 'hidden' || f.ar === 1.78) && fs.existsSync(path.join(ROOT, f.src))), films);
-  check('the visible tab (Campaigns) plays; only its recording was downloaded', films[1].playing && served.filter((p) => /\.mp4$/.test(p)).every((p) => /\/assets\/films\/product\/(overview|campaigns)\.mp4$/.test(p)), served.filter((p) => /\.mp4$/.test(p)));
+  check('the visible tab (Campaigns) plays; only its recording was downloaded', films[1].playing && served.filter((p) => /\/assets\/films\/product\/.*\.mp4$/.test(p)).every((p) => /\/assets\/films\/product\/(overview|campaigns)\.mp4$/.test(p)), served.filter((p) => /\.mp4$/.test(p)));
   await scrollTo(page, 'faq'); await page.waitForTimeout(200);
   await page.locator('#faq summary', { hasText: 'Which advertising platforms are supported?' }).click();
   const qa = await page.evaluate(() => { const d = [...document.querySelectorAll('#faq details')].find((x) => /Which advertising platforms/.test(x.querySelector('summary').textContent)); return { open: d.open, text: d.textContent }; });
@@ -261,8 +264,8 @@ async function main() {
   console.log('── F. Reduced motion / no JS / mobile / contrast ──');
   ({ ctx, page, errors } = await open({ ctx: { reducedMotion: 'reduce' } }));
   await page.waitForTimeout(600);
-  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, field: !!h.querySelector('canvas[data-field="hero"]'), flow: !!h.querySelector('.chx-flow') }; });
-  check('reduced motion: the hero (dot field, message, connected-work visual) is shown at once, with no animation at all', rm.done && rm.anims === 0 && rm.field && rm.flow, rm);
+  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, field: !!h.querySelector('canvas[data-field="hero"]'), flow: h.querySelectorAll('.lv-plats .lv-plat').length === 6 }; });
+  check('reduced motion: the hero (dot field, message, platform circles) is shown at once, with no animation at all', rm.done && rm.anims === 0 && rm.field && rm.flow, rm);
   check('reduced motion: no entrance motion, content visible', await page.evaluate(() => !document.getElementById('ik-home').classList.contains('ik-motion') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')));
   await page.click('[data-ik-next]');
   check('reduced motion: selector still works', await page.evaluate(() => !document.getElementById('agent-vector').hidden));
@@ -297,7 +300,7 @@ async function main() {
     const bg = css(document.querySelector('.ik'), 'backgroundColor');
     const pick = (sel) => document.querySelector(sel);
     return {
-      bg, h1: css(pick('.ik-h1'), 'color'), lead: css(pick('.ik-hero__sub'), 'color'), note: css(pick('.ik-note'), 'color'), meta: css(pick('.ik-problem__answer'), 'color'),
+      bg, h1: css(pick('.ik-h1'), 'color'), lead: css(pick('.ik-hero__sub'), 'color'), note: css(pick('.ik-note'), 'color'), meta: css(pick('.lv-label:not(.lv-label--on)'), 'color'),
       btnFg: css(pick('.ik-hero a.ik-btn--primary'), 'color'), btnBg: css(pick('.ik-hero a.ik-btn--primary'), 'backgroundColor'),
       heroBg: css(pick('.chx-hero2'), 'backgroundColor'), finalBtnBg: css(pick('#start a.ik-btn--primary'), 'backgroundColor'), finalBtnFg: css(pick('#start a.ik-btn--primary'), 'color'),
       ghostBorder: css(pick('.ik-hero a.ik-btn--ghost'), 'borderTopColor'), flux: getComputedStyle(pick('.ik')).getPropertyValue('--flux'),

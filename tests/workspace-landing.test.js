@@ -40,7 +40,7 @@ const srv = http.createServer((q, r) => {
         ow: !!document.querySelector('link[href="/css/ow-system.css"]'), owJs: !!window.owUI,
         heroCta: [...document.querySelectorAll('.ik-hero .ik-btn')].map((a) => a.getAttribute('href')) };
     });
-    check('1.1 "Everything your advertising needs, in one place." with the six sections in the app’s order; the old seven-step block is gone', ws.h2 === 'Everything your advertising needs, in one place.' && ws.steps.map((x) => x.name).join('|') === 'Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot' && ws.workspaceGone, ws.steps.map((x) => x.name));
+    check('1.1 "Everything works together." (homepage v2) with the six sections in the app’s order; the old seven-step block is gone', ws.h2 === 'Everything works together.' && ws.steps.map((x) => x.name).join('|') === 'Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot' && ws.workspaceGone, ws.steps.map((x) => x.name));
     check('1.2 each section: its number, one short line (under 60 characters), its pages; no legend and no "You get" lines', ws.steps.every((x, i) => x.num === String(i + 1).padStart(2, '0') && x.line.length > 0 && x.line.length < 60 && x.pages >= 2 && !x.youGet) && !ws.legend, ws.steps);
     check('1.3 the block has no product screen of its own (the films below show the real app)', ws.shots.length === 0, ws.shots);
     check('1.5 the hero offers Get started and the live demo; the shared design layer (css/ow-system.css, js/ow-ui.js) is loaded', ws.heroCta.join() === '/signup,/demo' && ws.ow && ws.owJs, ws);
@@ -48,18 +48,18 @@ const srv = http.createServer((q, r) => {
     const on = await page.evaluate(() => [...document.querySelectorAll('#how [data-ik-loop-screen] img')].findIndex((i) => i.classList.contains('is-on')));
     check('1.6 scrolling through the sections shows no extra screen', on === -1, on);
 
-    console.log('\n2. AI: understand, analyze, recommend');
-    const ai = await page.evaluate(() => { const s = document.getElementById('ai'); return { h2: s.querySelector('h2').textContent, stages: [...s.querySelectorAll('.ik-ai3 > li')].map((li) => ({ n: li.querySelector('.ik-ai3__n').textContent.replace(/^\d+/, '').trim(), t: li.querySelector('.ik-ai3__t').textContent, img: li.querySelector('img').getAttribute('src'), alt: li.querySelector('img').alt })), words: s.innerText.split(/\s+/).length }; });
-    check('2.1 three connected stages, Understand → Analyze → Recommend, each one short line', ai.stages.map((x) => x.n).join() === 'Understand,Analyze,Recommend' && ai.stages.every((x) => x.t.length < 80), ai.stages);
-    check('2.2 each stage shows a real app screen (file on disk), labelled as a sample workspace', ai.stages.every((x) => fs.existsSync(path.join(ROOT, x.img.slice(1))) && /sample workspace/.test(x.alt)), ai.stages);
-    check('2.3 the section stays short (under 90 words)', ai.words < 90, ai.words);
+    console.log('\n2. AI Research (homepage v2)');
+    const ai = await page.evaluate(() => { const s = document.getElementById('ai-research'); return { gone: !document.getElementById('ai'), h2: s.querySelector('h2').textContent, imgs: [...s.querySelectorAll('img')].map((i) => ({ src: i.getAttribute('src'), alt: i.alt })), words: s.innerText.split(/\s+/).length }; });
+    check('2.1 the old three-stage AI block is replaced by "Research that shows its sources."', ai.gone && ai.h2 === 'Research that shows its sources.', ai.h2);
+    check('2.2 each image is a real app screen (file on disk), labelled as a sample workspace', ai.imgs.length >= 1 && ai.imgs.every((x) => fs.existsSync(path.join(ROOT, x.src.slice(1))) && /sample workspace/.test(x.alt)), ai.imgs);
+    check('2.3 the section stays short (under 120 words)', ai.words < 120, ai.words);
 
     console.log('\n3. The assistant: facts first, profile in a drawer');
     await scrollTo(page, 'agents'); await page.waitForTimeout(1200);
     const ag = await page.evaluate(() => { const a = [...document.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const vis = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight && r.top >= 0; };
-      return { name: a.querySelector('.ik-agent__name').textContent, nameVis: vis(a.querySelector('.ik-agent__name')), skillsVis: vis(a.querySelector('.ik-agent__skills')), moreVis: vis(a.querySelector('[data-ik-profile]')), chatHidden: getComputedStyle(a.querySelector('.ik-chat')).display === 'none', h2: document.getElementById('ik-agents-title').textContent }; });
+      return { name: a.querySelector('.ik-agent__name').textContent, nameVis: vis(a.querySelector('.ik-agent__name')), skillsVis: vis(a.querySelector('.ik-agent__skills')), moreVis: vis(a.querySelector('[data-ik-profile]')), chatHidden: !a.querySelector('.ik-chat') || getComputedStyle(a.querySelector('.ik-chat')).display === 'none', h2: document.getElementById('ik-agents-title').textContent }; });
     check('3.1 heading: "Meet Your AI Assistant"', ag.h2 === 'Meet Your AI Assistant', ag.h2);
-    const info = await page.evaluate(() => { const b = document.querySelector('[data-chx-info]'); b.click(); const pop = document.querySelector('[data-chx-pop]'); const a = [...pop.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const r = a.querySelector('.ik-agent__skills').getBoundingClientRect(); const out = { open: pop.classList.contains('is-open'), expanded: b.getAttribute('aria-expanded'), skillsVis: r.height > 0 && r.bottom <= innerHeight, chatHidden: getComputedStyle(a.querySelector('.ik-chat')).display === 'none' }; b.click(); out.closed = !pop.classList.contains('is-open'); return out; });
+    const info = await page.evaluate(() => { const b = document.querySelector('[data-chx-info]'); b.click(); const pop = document.querySelector('[data-chx-pop]'); const a = [...pop.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const r = a.querySelector('.ik-agent__skills').getBoundingClientRect(); const out = { open: pop.classList.contains('is-open'), expanded: b.getAttribute('aria-expanded'), skillsVis: r.height > 0 && r.bottom <= innerHeight, chatHidden: !a.querySelector('.ik-chat') || getComputedStyle(a.querySelector('.ik-chat')).display === 'none' }; b.click(); out.closed = !pop.classList.contains('is-open'); return out; });
     check('3.2 at 1440×900 the info button opens the assistant’s specialisation and strengths on screen, and closes again', info.open && info.expanded === 'true' && info.skillsVis && info.chatHidden && info.closed, info);
     check('3.3 the showcase stays minimal: no "View full profile" button on screen', !ag.moreVis, ag);
 

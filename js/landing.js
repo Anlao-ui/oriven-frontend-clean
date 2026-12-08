@@ -203,7 +203,7 @@
         var cta = document.createElement('div'); cta.className = 'ik-profile__cta';
         cta.innerHTML = '<a class="ik-btn ik-btn--primary" href="/signup">Get started</a>';
         var note = document.createElement('p'); note.className = 'ik-profile__note';
-        note.textContent = 'You choose one assistant during setup; it stays with you everywhere in CAMO. The backstory and conversation are illustrative.';
+        note.textContent = 'You choose one assistant during setup; it stays with you everywhere in CAMO. The backstory is illustrative.';
         body.appendChild(cta); body.appendChild(note);
         profile.querySelector('.ow-drawer__panel').setAttribute('data-agent', p.getAttribute('data-agent'));
         profile.querySelector('.ow-drawer__panel').style.setProperty('--ac', getComputedStyle(p).getPropertyValue('--ac'));

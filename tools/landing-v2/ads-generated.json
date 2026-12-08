@@ -1,0 +1,1384 @@
+{
+ "note": "Generated 2026-12-08 with CAMO Create Ads: the real backend routes POST /api/ai/create-ad (copy), POST /api/generate-image (new images: creatine, electronics, clothing) and POST /api/video-ads/generate (TikTok clip, image-to-video from the clothing image), run locally in the in-memory test harness with CAMO's live AI provider. Fictional products and brand names (checked 2026-12-08: no existing brand found under these names). Reused existing CAMO images: skincare = assets/ads/GA7.png, supplements = assets/ads/MA1.png, coffee = assets/ads/MA3.png. Shown on the homepage as: Example ads created with CAMO. Not customer ads.",
+ "ads": {
+  "skincare": {
+   "brief": {
+    "key": "skincare",
+    "platform": "meta",
+    "campaignType": "STANDARD",
+    "format": "image",
+    "goal": "Sales",
+    "brief": {
+     "productName": "Dew Theory Barrier Serum",
+     "description": "A lightweight centella and niacinamide serum for calm, hydrated skin. Fragrance-free, 30 ml glass dropper bottle.",
+     "price": "29",
+     "currency": "EUR",
+     "audience": "Women and men 25-40 with sensitive skin",
+     "language": "en",
+     "imageSource": "ai",
+     "offer": "Free shipping this week"
+    }
+   },
+   "createAd": {
+    "campaignName": "Dew Theory Barrier Serum — Calm Skin Sale",
+    "platform": "meta",
+    "strategy": {
+     "businessType": "Skincare / Beauty DTC brand",
+     "targetAudience": "Women and men 25-40 with sensitive, easily irritated skin seeking gentle, fragrance-free hydration",
+     "positioning": "A minimalist, barrier-focused serum that calms reactive skin without fragrance or harsh actives",
+     "usps": [
+      "Centella + niacinamide for calm, hydrated skin",
+      "100% fragrance-free formula",
+      "Lightweight 30 ml glass dropper bottle"
+     ],
+     "painPoints": [
+      "Skin that reacts to fragrance and strong actives",
+      "Tightness, redness and dehydration",
+      "Overwhelmed by complicated routines"
+     ],
+     "objections": [
+      "Will it irritate my sensitive skin?",
+      "Is 29 EUR worth it for 30 ml?"
+     ],
+     "goal": "Sales",
+     "budgetRecommendation": "Start at 20-30 EUR/day, scale winning creative after 3-5 days",
+     "angle": "Gentle hydration for reactive skin, backed by simple, trusted ingredients",
+     "offer": "Free shipping this week"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "Calm In Every Drop",
+      "color": "#3ecf8e",
+      "targetAudience": "Sensitive-skin shoppers 25-40 who want proven, gentle ingredients",
+      "hook": "Redness won't take the day off — but your skin can calm down.",
+      "marketingAngle": "Lead with the centella + niacinamide pairing for visibly calmer, hydrated skin",
+      "offer": "Free shipping this week",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Calm, Hydrated Skin",
+       "primaryText": "Centella + niacinamide in one lightweight serum. Fragrance-free calm for sensitive skin. Free shipping this week.",
+       "description": "Just 29 EUR, 30 ml",
+       "benefits": [
+        "Soothes with centella",
+        "Fragrance-free formula"
+       ],
+       "emotionalTriggers": [
+        "Relief",
+        "Confidence"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Tired Of Tight Skin",
+      "color": "#FBBC04",
+      "targetAudience": "People frustrated by products that sting or dry out their face",
+      "hook": "If your serum stings, it's time for a gentler fix.",
+      "marketingAngle": "Position as the fragrance-free answer for reactive, dehydrated skin",
+      "offer": "Free shipping this week",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "No More Tight Skin",
+       "primaryText": "Stinging serums? Try fragrance-free centella + niacinamide for calm, hydrated skin. Free shipping this week.",
+       "description": "30 ml for 29 EUR",
+       "benefits": [
+        "No fragrance irritation",
+        "Lightweight hydration"
+       ],
+       "emotionalTriggers": [
+        "Frustration relief",
+        "Trust"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "From Reactive To Radiant",
+      "color": "#63b3ff",
+      "targetAudience": "Sensitive-skin users wanting a calmer, healthier-looking complexion",
+      "hook": "Picture skin that feels calm from morning to night.",
+      "marketingAngle": "Show the shift from stressed, tight skin to soft, hydrated comfort",
+      "offer": "Free shipping this week",
+      "cta": "Get Yours",
+      "adCopy": {
+       "headline": "Soft, Comfortable Skin",
+       "primaryText": "Swap irritation for calm. Centella + niacinamide serum for hydrated, happy skin. Free shipping this week.",
+       "description": "29 EUR, glass bottle",
+       "benefits": [
+        "Comfortable all day",
+        "Supports your barrier"
+       ],
+       "emotionalTriggers": [
+        "Hope",
+        "Self-care"
+       ]
+      }
+     }
+    ],
+    "metaAds": {
+     "primaryText": "Sensitive skin acting up? Centella + niacinamide calm & hydrate — fragrance-free. Free shipping this week.",
+     "headline": "Calm, Hydrated Skin",
+     "description": "30 ml for 29 EUR",
+     "cta": "Shop Now",
+     "targetAudience": "Women and men 25-40 with sensitive skin, interested in gentle skincare, fragrance-free beauty, minimalist routines",
+     "placements": [
+      "Facebook Feed",
+      "Instagram Feed",
+      "Stories"
+     ],
+     "campaignObjective": "Sales",
+     "carouselIdeas": [
+      "Centella + niacinamide explained",
+      "Before/after texture of calm skin",
+      "How to use the glass dropper"
+     ],
+     "imageConcepts": [
+      "Serum bottle on soft neutral backdrop",
+      "Dropper mid-drip close-up",
+      "Clean flatlay with minimalist props"
+     ],
+     "retargetingVariation": "Still thinking it over? Free shipping ends this week — calm your skin for 29 EUR.",
+     "lookalikeVariation": "Fragrance-free centella + niacinamide serum for sensitive skin. Free shipping this week."
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Hero shot celebrating the ingredient story and glass bottle",
+      "composition": "Centered bottle with dropper lifted, soft green botanical accents",
+      "lighting": "Soft diffused daylight, gentle shadows",
+      "subject": "30 ml glass dropper serum bottle",
+      "emotion": "Clean, trustworthy, calm",
+      "imagePrompts": [
+       "Cinematic product shot of a 30ml glass dropper serum bottle on a soft sage backdrop with centella leaves, diffused daylight, minimalist clean aesthetic",
+       "Macro close-up of a serum droplet falling, dewy texture, soft green tones, premium skincare mood"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Split visual contrasting irritated skin feeling vs calm comfort",
+      "composition": "Model touching cheek, bottle in foreground, soft focus",
+      "lighting": "Warm natural window light",
+      "subject": "Person with sensitive skin and the serum bottle",
+      "emotion": "Relief, reassurance",
+      "imagePrompts": [
+       "Soft lifestyle portrait of a person gently touching their calm cheek, serum bottle in foreground, warm window light, natural skin texture",
+       "Close-up of hands applying serum from glass dropper to cheek, calm expression, fragrance-free clean beauty vibe"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Serene morning routine showing comfortable, glowing skin",
+      "composition": "Model with soft dewy skin, bottle placed on bathroom shelf",
+      "lighting": "Bright airy morning light",
+      "subject": "Fresh-faced model with healthy-looking skin and serum",
+      "emotion": "Hope, self-care, calm confidence",
+      "imagePrompts": [
+       "Bright airy bathroom scene with a fresh-faced model, dewy calm skin, 30ml glass serum bottle on shelf, morning light, minimalist spa mood",
+       "Soft radiant close-up of hydrated healthy skin, serum bottle resting on linen, pastel neutral palette, clean beauty aesthetic"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 83,
+     "offerStrength": 74,
+     "audienceMatch": 88,
+     "conversionPotential": "High",
+     "explanation": "Clear sensitive-skin targeting, a recognizable ingredient pairing, and a time-limited free shipping incentive align well with high-intent buyers. The modest 29 EUR price lowers purchase friction while fragrance-free messaging reassures reactive-skin audiences."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Dew Theory Barrier Serum",
+      "description": "A lightweight centella and niacinamide serum for calm, hydrated skin. Fragrance-free, 30 ml glass dropper bottle.",
+      "website": "",
+      "price": 29,
+      "currency": "EUR",
+      "offer": "Free shipping this week",
+      "audience": "Women and men 25-40 with sensitive skin",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "ai",
+     "structure": {
+      "unit": "adSet",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 120,
+      "copy": 65,
+      "images": 1,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 0
+     }
+    },
+    "creativeFormat": "image",
+    "metaStructure": {
+     "adSets": 1,
+     "adsPerAdSet": 1
+    }
+   }
+  },
+  "clothing": {
+   "brief": {
+    "key": "clothing",
+    "platform": "tiktok",
+    "campaignType": "STANDARD",
+    "format": "video",
+    "goal": "Traffic",
+    "brief": {
+     "productName": "Northfold Everyday Tee",
+     "description": "Heavyweight organic cotton t-shirts in six earthy colours, boxy fit, made to last.",
+     "price": "35",
+     "currency": "EUR",
+     "audience": "Men and women 20-35 who buy fewer, better basics",
+     "language": "en",
+     "imageSource": "ai"
+    }
+   },
+   "createAd": {
+    "campaignName": "Northfold Everyday Tee — Discover the Last Basic Tee",
+    "platform": "tiktok",
+    "strategy": {
+     "businessType": "Sustainable apparel / everyday basics brand",
+     "targetAudience": "Men and women 20-35 who prefer fewer, better basics and value quality, longevity and organic materials over fast fashion",
+     "positioning": "The heavyweight organic cotton tee designed to be your everyday staple for years, not seasons",
+     "usps": [
+      "Heavyweight organic cotton that holds its shape",
+      "Six earthy, versatile colours",
+      "Boxy, modern fit made to last"
+     ],
+     "painPoints": [
+      "Cheap tees go thin and lose shape after a few washes",
+      "Closets full of basics that never feel right",
+      "Wanting to buy less but better"
+     ],
+     "objections": [
+      "35 EUR feels like a lot for a t-shirt",
+      "Is the fit actually flattering?",
+      "Will it really last longer than cheaper ones?"
+     ],
+     "goal": "Traffic",
+     "budgetRecommendation": "Start at 25-40 EUR/day for 7-10 days to gather click and audience data, then scale winning creatives",
+     "angle": "Curiosity-driven discovery — why one thicker, better-made tee beats a drawer full of thin ones",
+     "offer": "A heavyweight organic cotton everyday tee in six earthy colours, built to last — 35.00 EUR"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "The Weight Test",
+      "color": "#3ecf8e",
+      "targetAudience": "Quality-conscious shoppers 20-35 tired of flimsy fast-fashion tees",
+      "hook": "Pick up a normal tee. Now feel this one.",
+      "marketingAngle": "Demonstrate the heavyweight fabric difference you can literally see and feel",
+      "offer": "Heavyweight organic cotton everyday tee — 35.00 EUR",
+      "cta": "See How",
+      "adCopy": {
+       "headline": "Feel the Difference a Heavier Tee Makes",
+       "primaryText": "Most tees go see-through after a few washes. The Northfold Everyday Tee is heavyweight organic cotton with a boxy fit made to last. Discover why fewer, better basics beat a drawer full of thin ones.",
+       "description": "Six earthy colours. Built to last. 35.00 EUR.",
+       "benefits": [
+        "Thick organic cotton that holds its shape",
+        "A boxy fit that actually looks intentional"
+       ],
+       "emotionalTriggers": [
+        "Confidence",
+        "Satisfaction of quality"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Drawer Full of Nothing",
+      "color": "#FBBC04",
+      "targetAudience": "People frustrated with cluttered closets of cheap basics they don't wear",
+      "hook": "You own 12 t-shirts and still have nothing to wear.",
+      "marketingAngle": "Solve the paradox of too many throwaway tees with one you'll actually reach for",
+      "offer": "One heavyweight everyday tee worth keeping — 35.00 EUR",
+      "cta": "Learn More",
+      "adCopy": {
+       "headline": "Replace the Pile With One You'll Actually Wear",
+       "primaryText": "Thin tees that stretch, pill and fade — sound familiar? The Northfold Everyday Tee is heavyweight organic cotton built to last, in six earthy colours. Buy fewer, better basics.",
+       "description": "Made to last. 35.00 EUR.",
+       "benefits": [
+        "Stop rebuying the same cheap tee",
+        "Organic cotton you'll reach for daily"
+       ],
+       "emotionalTriggers": [
+        "Relief",
+        "Simplicity"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "From Clutter to Capsule",
+      "color": "#63b3ff",
+      "targetAudience": "Minimalist-curious 20-35s building an intentional wardrobe",
+      "hook": "This is what happens when you stop buying throwaway tees.",
+      "marketingAngle": "Show the shift from chaotic closet to a calm, curated capsule of earthy tones",
+      "offer": "Build your capsule with six earthy everyday tees — 35.00 EUR each",
+      "cta": "Explore",
+      "adCopy": {
+       "headline": "Build a Wardrobe That Lasts",
+       "primaryText": "Imagine opening your drawer and loving everything in it. The Northfold Everyday Tee comes in six earthy colours, boxy fit, heavyweight organic cotton — made to last. Discover the basics worth keeping.",
+       "description": "Six earthy colours. 35.00 EUR.",
+       "benefits": [
+        "A calmer, curated closet",
+        "Earthy tones that go with everything"
+       ],
+       "emotionalTriggers": [
+        "Aspiration",
+        "Calm"
+       ]
+      }
+     }
+    ],
+    "tiktokAds": {
+     "hook": "You own a dozen t-shirts and still reach for the same one. Here's the one worth keeping.",
+     "opening3Seconds": "Hands dropping a pile of thin, faded tees onto a table, then holding up one thick, structured Northfold tee that stays crisp.",
+     "script": "[0:00] (Dumping a pile of worn-out tees) Be honest — how many of these do you actually wear? [0:04] They go thin, they stretch, they pill after three washes. [0:08] So I stopped buying throwaway tees and tried the Northfold Everyday Tee. [0:13] (Holds fabric to camera) This is heavyweight organic cotton — you can feel the difference. [0:18] Boxy fit, sits right, doesn't cling. [0:22] (Cuts between the six earthy colours) Six earthy colours that go with everything you own. [0:28] Made to last, so you buy fewer, better basics instead of restocking the same cheap tee. [0:34] It's 35 euros. One tee you'll actually reach for every day. [0:38] Tap to see how it's made and find your colour.",
+     "creatorStyleConcept": "Calm, authentic 'quiet luxury' creator style — soft-spoken honest voiceover, neutral-toned apartment, slow close-up product shots in natural light, à la minimalist wardrobe creators",
+     "ugcConcept": "A real-feeling 'decluttering my t-shirt drawer' video where the creator compares old thin tees to the Northfold tee by feel and fit, ending on styling it three ways",
+     "cta": "Tap to explore the six colours and see how it's made",
+     "targetAudience": "Men and women 20-35 who buy fewer, better basics and care about quality and organic materials",
+     "campaignObjective": "Traffic",
+     "trendingStyleSuggestions": [
+      "'Declutter my wardrobe with me' POV format",
+      "Fabric-feel ASMR close-ups with voiceover",
+      "'Things I stopped buying' list-style reveal"
+     ]
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Tactile side-by-side comparison emphasising fabric weight and structure",
+      "composition": "Tight close-ups of hands pinching fabric, tee held up to light to show opacity, half-frame product on neutral surface",
+      "lighting": "Soft natural window light with gentle shadows to reveal texture",
+      "subject": "Hands and the heavyweight tee in a single earthy colour",
+      "emotion": "Satisfaction and quiet confidence",
+      "imagePrompts": [
+       "Cinematic close-up of hands pinching thick organic cotton t-shirt fabric, soft natural window light, earthy olive tone, shallow depth of field",
+       "A single heavyweight tee held up to a bright window showing it does not go see-through, warm minimalist interior"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Contrast between a chaotic pile of worn tees and one crisp Northfold tee",
+      "composition": "Overhead flat lay of messy old tees transitioning to one folded Northfold tee centre-frame",
+      "lighting": "Even daylight, slightly cooler for the 'problem', warmer for the 'solution'",
+      "subject": "A messy pile versus one structured earthy tee",
+      "emotion": "Relief and simplicity",
+      "imagePrompts": [
+       "Overhead flat lay of a messy pile of faded thin t-shirts on a wooden table, muted cool light",
+       "One neatly folded heavyweight earthy-brown organic cotton tee centred on a clean linen surface, warm natural light, minimalist"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "A calm curated capsule wardrobe of the six earthy colours",
+      "composition": "Clean rail or shelf showing all six tees lined up, then a person wearing one looking relaxed",
+      "lighting": "Soft diffused daylight, airy and bright",
+      "subject": "Six folded earthy tees and a relaxed model in a boxy fit",
+      "emotion": "Aspiration and calm",
+      "imagePrompts": [
+       "Six earthy-toned heavyweight t-shirts folded in a neat row on a wooden shelf, soft diffused daylight, calm minimalist aesthetic",
+       "Relaxed young adult wearing a boxy-fit earthy tee in a bright neutral apartment, natural light, effortless everyday style"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 84,
+     "offerStrength": 74,
+     "audienceMatch": 88,
+     "conversionPotential": "High",
+     "explanation": "The tactile fabric-weight demonstration and relatable 'drawer full of cheap tees' problem strongly resonate with quality-focused 20-35s, driving strong click-through. Discovery framing fits a traffic goal well. Offer strength is slightly lower since there's no promotion and 35 EUR is a premium price point for a single tee, but the quality and organic story supports curiosity-led clicks."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "video",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Northfold Everyday Tee",
+      "description": "Heavyweight organic cotton t-shirts in six earthy colours, boxy fit, made to last.",
+      "website": "",
+      "price": 35,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Men and women 20-35 who buy fewer, better basics",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": null,
+     "structure": {
+      "unit": "adGroup",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 245,
+      "copy": 65,
+      "images": 0,
+      "videos": 1,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 0
+     }
+    },
+    "creativeFormat": "video",
+    "campaignStructure": {
+     "campaigns": 1,
+     "groups": 1,
+     "adsPerGroup": 1
+    }
+   },
+   "image": {
+    "prompt": "Cinematic vertical photo of a neat stack of heavyweight organic cotton t-shirts in six earthy colours (olive, sand, clay, charcoal, cream, rust) on a light oak table, one tee unfolded on top, soft natural window light, warm minimal studio, no text, no logos",
+    "size": "1024x1536",
+    "status": 200
+   }
+  },
+  "coffee": {
+   "brief": {
+    "key": "coffee",
+    "platform": "pinterest",
+    "campaignType": "STANDARD",
+    "format": "image",
+    "goal": "Traffic",
+    "brief": {
+     "productName": "Hollow Ridge Single Origin",
+     "description": "Small-batch roasted single-origin coffee beans from Huila, Colombia. Notes of cocoa and red apple. 250 g resealable kraft bag.",
+     "price": "14",
+     "currency": "EUR",
+     "audience": "Home brewers who love pour-over",
+     "language": "en",
+     "imageSource": "ai"
+    }
+   },
+   "createAd": {
+    "campaignName": "Hollow Ridge Single Origin — Pour-Over Discovery Traffic",
+    "platform": "pinterest",
+    "strategy": {
+     "businessType": "Small-batch specialty coffee roaster",
+     "targetAudience": "Home brewers who love pour-over coffee, curious about single-origin beans and tasting notes",
+     "positioning": "A thoughtfully roasted single-origin from Huila, Colombia for people who treat the morning pour-over as a ritual",
+     "usps": [
+      "Single-origin beans from Huila, Colombia",
+      "Tasting notes of cocoa and red apple",
+      "Small-batch roasted, 250 g resealable kraft bag"
+     ],
+     "painPoints": [
+      "Supermarket blends taste flat and lack character",
+      "Hard to find transparent single-origin beans for pour-over"
+     ],
+     "objections": [
+      "Is single-origin worth it over a blend?",
+      "Will the beans stay fresh at home?"
+     ],
+     "goal": "Traffic",
+     "budgetRecommendation": "EUR 10-15/day to test discovery audiences and refine the best-performing creative over 10-14 days",
+     "angle": "Discover the craft and flavor story behind a single-origin pour-over coffee",
+     "offer": "Single-origin Huila beans with cocoa and red apple notes in a 250 g resealable kraft bag for 14,00 EUR"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "The Perfect Pour-Over Bean",
+      "color": "#3ecf8e",
+      "targetAudience": "Dedicated pour-over brewers seeking beans that highlight clarity and flavor",
+      "hook": "Some beans were made for the pour-over dripper.",
+      "marketingAngle": "Position Hollow Ridge as the ideal single-origin match for pour-over clarity",
+      "offer": "Single-origin Huila beans, 250 g resealable kraft bag for 14,00 EUR",
+      "cta": "Learn More",
+      "adCopy": {
+       "headline": "A Single Origin Built for Pour-Over",
+       "primaryText": "Huila, Colombia in your cup — cocoa and red apple notes that come alive through a slow pour. Small-batch roasted for home brewers who care about the details. Discover the beans behind the brew.",
+       "description": "Hollow Ridge Single Origin, 250 g resealable kraft bag, 14,00 EUR.",
+       "benefits": [
+        "Bright, clear flavor in every pour",
+        "Single-origin transparency from Huila"
+       ],
+       "emotionalTriggers": [
+        "Craftsmanship",
+        "Curiosity"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Beyond the Flat Blend",
+      "color": "#FBBC04",
+      "targetAudience": "Home brewers tired of generic supermarket blends",
+      "hook": "Tired of coffee that tastes like... nothing?",
+      "marketingAngle": "Contrast flat blends with a characterful single-origin",
+      "offer": "Single-origin Huila beans with cocoa and red apple notes, 250 g for 14,00 EUR",
+      "cta": "See How",
+      "adCopy": {
+       "headline": "Trade Flat Blends for Real Character",
+       "primaryText": "If your morning cup feels dull, the beans might be the reason. Hollow Ridge is small-batch roasted single-origin from Huila — cocoa and red apple notes made for your pour-over. See what single-origin can do.",
+       "description": "Hollow Ridge Single Origin, 250 g resealable kraft bag, 14,00 EUR.",
+       "benefits": [
+        "Distinct cocoa and red apple notes",
+        "Freshness kept in a resealable kraft bag"
+       ],
+       "emotionalTriggers": [
+        "Relief",
+        "Discovery"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Elevate the Morning Ritual",
+      "color": "#63b3ff",
+      "targetAudience": "Home brewers who see their morning coffee as a mindful ritual",
+      "hook": "Turn your morning pour into a quiet ritual.",
+      "marketingAngle": "Frame the product as an upgrade to a slow, intentional coffee routine",
+      "offer": "Single-origin Huila beans for a better home brew, 250 g for 14,00 EUR",
+      "cta": "Explore",
+      "adCopy": {
+       "headline": "Make the Morning Pour Count",
+       "primaryText": "Slow water, rising aroma, cocoa and red apple in the cup. Hollow Ridge Single Origin from Huila turns the daily pour-over into something worth waking up for. Explore the story behind the roast.",
+       "description": "Hollow Ridge Single Origin, 250 g resealable kraft bag, 14,00 EUR.",
+       "benefits": [
+        "A more intentional brewing ritual",
+        "Single-origin flavor from Huila, Colombia"
+       ],
+       "emotionalTriggers": [
+        "Calm",
+        "Aspiration"
+       ]
+      }
+     }
+    ],
+    "pinterestAds": {
+     "title": "A Single-Origin Coffee Made for Pour-Over Mornings",
+     "description": "Small-batch roasted beans from Huila, Colombia with notes of cocoa and red apple. 250 g resealable kraft bag. Discover the single-origin behind a better pour-over.",
+     "altText": "A kraft bag of Hollow Ridge Single Origin coffee beside a glass pour-over dripper and freshly ground coffee on a wooden countertop",
+     "cta": "Shop Now",
+     "boardSuggestion": "Pour-Over Coffee Rituals",
+     "campaignObjective": "Traffic",
+     "creativeType": "image"
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Hero shot of the kraft bag beside pour-over gear mid-brew",
+      "composition": "Vertical 2:3 frame, bag left, glass dripper right with water blooming over grounds",
+      "lighting": "Soft natural side light with gentle steam highlights",
+      "subject": "Hollow Ridge kraft bag and pour-over dripper in action",
+      "emotion": "Focused, satisfying craftsmanship",
+      "imagePrompts": [
+       "Cinematic vertical photo of a kraft coffee bag beside a glass pour-over dripper mid-bloom, steam rising, soft morning window light, warm wood counter, shallow depth of field",
+       "Close macro of water blooming over fresh coffee grounds in a cone filter, kraft bag softly blurred behind, golden natural light"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Side-by-side feel of dull cup versus vibrant single-origin pour",
+      "composition": "Vertical frame, clean counter, bright coffee pour as focal point",
+      "lighting": "Crisp daylight with high clarity to emphasize color and detail",
+      "subject": "Fresh beans spilling from the kraft bag next to a bright finished cup",
+      "emotion": "Relief and renewed interest",
+      "imagePrompts": [
+       "Vertical lifestyle photo of whole coffee beans spilling from an open kraft bag onto a light stone counter, a bright clear cup of coffee beside it, crisp daylight",
+       "Overhead flat lay of a kraft coffee bag, scattered beans and a freshly brewed cup, minimal bright styling, natural light"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Calm morning ritual scene with the pour-over in soft focus",
+      "composition": "Vertical frame, hands pouring kettle over dripper, cozy ambiance",
+      "lighting": "Warm low-angle morning light with soft shadows and rising steam",
+      "subject": "Hands guiding a slow pour over the dripper with the kraft bag nearby",
+      "emotion": "Calm, mindful, aspirational",
+      "imagePrompts": [
+       "Cinematic vertical shot of hands pouring a gooseneck kettle over a pour-over dripper, warm morning light, steam curling up, kraft coffee bag in soft focus, cozy mood",
+       "Moody vertical close-up of coffee dripping into a carafe at sunrise, warm backlight, kraft bag and ceramic cup in the scene, intimate atmosphere"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 86,
+     "offerStrength": 74,
+     "audienceMatch": 89,
+     "conversionPotential": "Medium",
+     "explanation": "Pour-over and single-origin coffee are strong visual-discovery topics on Pinterest, and the tasting-note angle fuels curiosity-driven clicks ideal for a traffic goal. The audience match is high, though without a promotion the offer strength is moderate, so discovery framing and evocative imagery carry the click-through appeal."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Hollow Ridge Single Origin",
+      "description": "Small-batch roasted single-origin coffee beans from Huila, Colombia. Notes of cocoa and red apple. 250 g resealable kraft bag.",
+      "website": "",
+      "price": 14,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Home brewers who love pour-over",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "ai",
+     "structure": {
+      "unit": "adGroup",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 120,
+      "copy": 65,
+      "images": 1,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 0
+     }
+    },
+    "creativeFormat": "image",
+    "campaignStructure": {
+     "campaigns": 1,
+     "groups": 1,
+     "adsPerGroup": 1
+    }
+   }
+  },
+  "supplements": {
+   "brief": {
+    "key": "supplements",
+    "platform": "meta",
+    "campaignType": "STANDARD",
+    "format": "image",
+    "goal": "Sales",
+    "brief": {
+     "productName": "Fieldgrain Whey Protein",
+     "description": "Grass-fed whey protein with 24 g protein per scoop, vanilla bean flavour, no added sugar. 900 g tub.",
+     "price": "39",
+     "currency": "EUR",
+     "audience": "Active adults 25-45 who train 3-4 times a week",
+     "language": "en",
+     "imageSource": "ai"
+    }
+   },
+   "createAd": {
+    "campaignName": "Fieldgrain Whey — Fuel Your Training",
+    "platform": "meta",
+    "strategy": {
+     "businessType": "Sports nutrition / supplements e-commerce",
+     "targetAudience": "Active adults 25-45 who train 3-4 times a week and care about clean, quality ingredients",
+     "positioning": "Clean, grass-fed whey that fits a serious training routine without added sugar",
+     "usps": [
+      "24 g protein per scoop",
+      "Grass-fed whey",
+      "No added sugar"
+     ],
+     "painPoints": [
+      "Chalky, overly sweet protein powders",
+      "Supplements packed with hidden sugars and fillers"
+     ],
+     "objections": [
+      "Will it actually taste good?",
+      "Is grass-fed worth the price?"
+     ],
+     "goal": "Sales",
+     "budgetRecommendation": "Start at 25-40 EUR/day, scale winning creative after 3-5 days",
+     "angle": "Clean fuel for consistent training",
+     "offer": "Grass-fed whey, 24 g protein per scoop, no added sugar — 900 g tub for 39,00 €"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "24g Per Scoop",
+      "color": "#3ecf8e",
+      "targetAudience": "Active adults 25-45 chasing stronger, more consistent training results",
+      "hook": "24 g of grass-fed protein in every scoop.",
+      "marketingAngle": "Lead with the hard number that matters to people who train",
+      "offer": "900 g tub of Fieldgrain Whey — 39,00 €",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "24g Protein, Every Scoop",
+       "primaryText": "Train 3-4x a week? Fuel every session with 24 g grass-fed protein per scoop. No added sugar. Shop now.",
+       "description": "Grass-fed. 900 g.",
+       "benefits": [
+        "24 g protein per scoop",
+        "Grass-fed whey quality"
+       ],
+       "emotionalTriggers": [
+        "Ambition",
+        "Discipline"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Drop The Sugar",
+      "color": "#FBBC04",
+      "targetAudience": "Lifters tired of sugary, chalky protein shakes",
+      "hook": "Your protein shouldn't taste like dessert.",
+      "marketingAngle": "Position against sugar-loaded competitors",
+      "offer": "900 g tub of Fieldgrain Whey — 39,00 €",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "No Added Sugar Whey",
+       "primaryText": "Tired of sugary protein powders? Fieldgrain has 24 g protein, vanilla bean flavour, zero added sugar. Get yours.",
+       "description": "No added sugar.",
+       "benefits": [
+        "No added sugar",
+        "Smooth vanilla bean flavour"
+       ],
+       "emotionalTriggers": [
+        "Frustration relief",
+        "Trust"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Consistency Pays",
+      "color": "#63b3ff",
+      "targetAudience": "Dedicated trainers building long-term results",
+      "hook": "Showing up 3-4x a week deserves clean fuel.",
+      "marketingAngle": "Connect daily habit to long-term progress",
+      "offer": "900 g tub of Fieldgrain Whey — 39,00 €",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Clean Fuel For Progress",
+       "primaryText": "Every session counts. Back your training with 24 g grass-fed protein, no added sugar. Start today.",
+       "description": "900 g · 39,00 €",
+       "benefits": [
+        "Supports recovery after training",
+        "Clean grass-fed ingredients"
+       ],
+       "emotionalTriggers": [
+        "Pride",
+        "Momentum"
+       ]
+      }
+     }
+    ],
+    "metaAds": {
+     "primaryText": "24 g grass-fed protein per scoop, vanilla bean, no added sugar. Fuel your training. 900 g for 39,00 €.",
+     "headline": "24g Grass-Fed Protein",
+     "description": "No added sugar.",
+     "cta": "Shop Now",
+     "targetAudience": "Active adults 25-45 who train 3-4 times a week, interested in fitness and clean nutrition",
+     "placements": [
+      "Facebook Feed",
+      "Instagram Feed",
+      "Stories"
+     ],
+     "campaignObjective": "Sales",
+     "carouselIdeas": [
+      "Scoop close-up with 24 g callout",
+      "Shake being blended with vanilla pods",
+      "Tub beside gym gear mid-session"
+     ],
+     "imageConcepts": [
+      "Studio shot of tub with protein scoop",
+      "Vanilla bean + creamy shake flat lay",
+      "Post-workout athlete with shaker"
+     ],
+     "retargetingVariation": "Still thinking it over? Fieldgrain Whey: 24 g protein, no added sugar, 39,00 € for 900 g. Grab yours.",
+     "lookalikeVariation": "Serious about training? Meet Fieldgrain — 24 g grass-fed protein, no added sugar. Shop the 900 g tub now."
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Bold product hero emphasising the per-scoop protein number",
+      "composition": "Centered tub with scoop foreground, large 24g graphic overlay",
+      "lighting": "Crisp studio light with soft green rim glow",
+      "subject": "Fieldgrain tub and overflowing scoop",
+      "emotion": "Confidence and drive",
+      "imagePrompts": [
+       "Cinematic studio product shot of a vanilla whey protein tub with an overflowing scoop in sharp focus, soft green rim lighting, clean seamless background",
+       "Dynamic close-up of protein powder mid-pour into a scoop, dramatic directional light, high detail, premium feel"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Clean-ingredient contrast highlighting no added sugar",
+      "composition": "Flat lay of tub, fresh vanilla beans, creamy shake, no sugar cubes crossed out",
+      "lighting": "Bright natural daylight, airy",
+      "subject": "Protein tub with vanilla beans and smooth shake",
+      "emotion": "Relief and trust",
+      "imagePrompts": [
+       "Overhead flat lay of a whey protein tub surrounded by real vanilla pods and a creamy shake in glass, bright natural light, clean minimalist styling",
+       "Close-up of a smooth vanilla protein shake with fresh vanilla beans, soft daylight, fresh and wholesome mood"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Lifestyle moment linking the daily habit to progress",
+      "composition": "Athlete in gym holding shaker, tub visible on bench",
+      "lighting": "Moody gym lighting with warm key light",
+      "subject": "Fit adult post-workout with Fieldgrain shaker",
+      "emotion": "Pride and momentum",
+      "imagePrompts": [
+       "Cinematic gym scene of a focused athlete drinking a vanilla protein shake after training, moody lighting with warm highlights, protein tub on bench",
+       "Candid lifestyle shot of an active adult preparing a protein shake at home gym, warm natural light, authentic determined mood"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 83,
+     "offerStrength": 74,
+     "audienceMatch": 88,
+     "conversionPotential": "High",
+     "explanation": "Clear, specific hooks (24 g protein, no added sugar) match a well-defined active audience with high transactional intent. Scores reflect strong audience fit and solid creative, with offer strength limited by the absence of a promotion."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Fieldgrain Whey Protein",
+      "description": "Grass-fed whey protein with 24 g protein per scoop, vanilla bean flavour, no added sugar. 900 g tub.",
+      "website": "",
+      "price": 39,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Active adults 25-45 who train 3-4 times a week",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "ai",
+     "structure": {
+      "unit": "adSet",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 120,
+      "copy": 65,
+      "images": 1,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 0
+     }
+    },
+    "creativeFormat": "image",
+    "metaStructure": {
+     "adSets": 1,
+     "adsPerAdSet": 1
+    }
+   }
+  },
+  "creatine": {
+   "brief": {
+    "key": "creatine",
+    "platform": "snapchat",
+    "campaignType": "STANDARD",
+    "format": "image",
+    "goal": "Traffic",
+    "brief": {
+     "productName": "Stillpeak Creatine Monohydrate",
+     "description": "Pure micronised creatine monohydrate, unflavoured, 5 g per serving, 60 servings in a 300 g tub.",
+     "price": "24",
+     "currency": "EUR",
+     "audience": "Gym-goers 18-30",
+     "language": "en",
+     "imageSource": "ai"
+    }
+   },
+   "createAd": {
+    "campaignName": "Stillpeak Creatine Discovery Traffic",
+    "platform": "snapchat",
+    "strategy": {
+     "businessType": "Sports nutrition / supplements e-commerce",
+     "targetAudience": "Gym-goers aged 18-30 who train regularly and want simple, no-nonsense supplements to support strength and recovery",
+     "positioning": "Pure, no-frills micronised creatine monohydrate — just the basics done right, with no flavours or fillers",
+     "usps": [
+      "Pure micronised creatine monohydrate, nothing added",
+      "5 g per serving, 60 servings per 300 g tub",
+      "Unflavoured — mixes into any drink"
+     ],
+     "painPoints": [
+      "Confused by overloaded supplement labels full of extras",
+      "Not sure which creatine actually does the job"
+     ],
+     "objections": [
+      "Is creatine actually worth it for me?",
+      "Why unflavoured instead of a flavoured one?"
+     ],
+     "goal": "Traffic",
+     "budgetRecommendation": "Start at 15-25 EUR/day for 7-10 days to gather click and audience data before scaling the best concept",
+     "angle": "Simple, pure creatine that fits any routine — learn how it supports your training",
+     "offer": "Micronised creatine monohydrate, 5 g per serving, 60 servings in a 300 g tub for 24,00 EUR"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "5g That Does The Work",
+      "color": "#3ecf8e",
+      "targetAudience": "Serious lifters 18-30 chasing progress in the gym",
+      "hook": "One scoop. 5 grams. That's the whole routine",
+      "marketingAngle": "Focus on the clean, simple spec that serious trainers actually want",
+      "offer": "300 g tub, 60 servings of pure micronised creatine for 24,00 EUR",
+      "cta": "Learn More",
+      "adCopy": {
+       "headline": "5g Creatine Done Simple",
+       "primaryText": "Pure micronised creatine monohydrate. 5 g per serving, 60 servings per tub. No flavours, no fillers — just the basics your training actually needs. See what's inside.",
+       "description": "Unflavoured creatine that mixes into anything",
+       "benefits": [
+        "5 g pure creatine per serving",
+        "60 servings in one 300 g tub"
+       ],
+       "emotionalTriggers": [
+        "Clarity",
+        "Confidence"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Skip The Label Maze",
+      "color": "#FBBC04",
+      "targetAudience": "Gym-goers overwhelmed by complicated supplement labels",
+      "hook": "Tired of reading 20 ingredients on a creatine tub?",
+      "marketingAngle": "Position purity as the answer to overloaded, confusing products",
+      "offer": "One ingredient, 60 servings, 24,00 EUR per tub",
+      "cta": "See How",
+      "adCopy": {
+       "headline": "One Ingredient That's It",
+       "primaryText": "Most tubs are full of extras you didn't ask for. Stillpeak keeps it to one thing — pure micronised creatine monohydrate. 5 g, 60 servings, unflavoured. See why simple wins.",
+       "description": "Pure creatine with nothing to hide",
+       "benefits": [
+        "Just creatine, no fillers",
+        "Mixes clear into any drink"
+       ],
+       "emotionalTriggers": [
+        "Relief",
+        "Trust"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Build The Routine",
+      "color": "#63b3ff",
+      "targetAudience": "Lifters building long-term habits around their training",
+      "hook": "Your daily 5g that stacks up over time",
+      "marketingAngle": "Frame creatine as the steady habit behind consistent training",
+      "offer": "60 servings to support two months of training, 24,00 EUR",
+      "cta": "Explore",
+      "adCopy": {
+       "headline": "Your Daily 5g Habit",
+       "primaryText": "Consistency is the whole game. One 5 g scoop a day, 60 servings per tub — the simple habit that fits into any training routine. Discover how it works.",
+       "description": "60 servings to keep your routine going",
+       "benefits": [
+        "Easy daily 5 g scoop",
+        "60 servings per 300 g tub"
+       ],
+       "emotionalTriggers": [
+        "Momentum",
+        "Discipline"
+       ]
+      }
+     }
+    ],
+    "snapchatAds": {
+     "headline": "Pure Creatine Done Simple",
+     "brandName": "Stillpeak",
+     "cta": "More",
+     "targetAudience": "Gym-goers 18-30 who train regularly and want straightforward supplements",
+     "verticalConcept": "Full-screen 9:16 shot of the 300 g tub centred and filling the frame, a scoop of white micronised powder beside it on a clean gym-grey surface, text-safe zones kept clear top and bottom",
+     "firstSecondHook": "A scoop of creatine pours into frame in crisp slow motion — instantly signals 'this is your pre-mix moment'",
+     "campaignObjective": "Traffic",
+     "creativeType": "image"
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Hero product shot emphasising the clean 5 g scoop and tub spec",
+      "composition": "Vertical 9:16, tub lower-centre, single scoop raised above it, generous negative space top for headline",
+      "lighting": "Crisp cool studio light with a soft highlight edge on the tub",
+      "subject": "Stillpeak 300 g tub and a filled scoop of white powder",
+      "emotion": "Focused and confident",
+      "imagePrompts": [
+       "cinematic vertical 9:16 product shot of a matte creatine tub centred on a dark gym-grey surface, single white scoop of fine powder raised above it, crisp cool studio lighting, shallow depth of field, clean negative space at top, mobile-native",
+       "cinematic close-up 9:16 of micronised white creatine powder cascading into a scoop, soft rim light, moody grey backdrop, premium minimal supplement aesthetic"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Contrast between a cluttered label and a clean single-ingredient tub",
+      "composition": "Vertical split feel, cluttered blurred jar on left edge, sharp Stillpeak tub dominant centre-right",
+      "lighting": "Bright even light on the clean tub, dimmer on the cluttered side",
+      "subject": "Stillpeak tub set apart from a busy generic supplement jar",
+      "emotion": "Relief and clarity",
+      "imagePrompts": [
+       "cinematic vertical 9:16 showing a clean minimal creatine tub in sharp focus beside a blurred cluttered busy supplement jar, bright light on the clean product, dim on the busy one, clear text space top and bottom",
+       "cinematic 9:16 overhead of a single scoop of clear-dissolving creatine stirred into a glass of water, bright kitchen light, minimalist clean composition"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Daily ritual of scooping creatine as part of a gym routine",
+      "composition": "Vertical 9:16, hands scooping powder in foreground with gym blurred behind, headline space at top",
+      "lighting": "Warm natural morning gym light with soft shadows",
+      "subject": "A young gym-goer preparing their 5 g scoop before training",
+      "emotion": "Momentum and discipline",
+      "imagePrompts": [
+       "cinematic vertical 9:16 of a young athlete's hands scooping white creatine powder from a tub in a gym, warm morning light, blurred gym equipment behind, authentic mobile-native feel, clear space top and bottom",
+       "cinematic 9:16 of a shaker bottle and creatine tub on a gym bench, soft natural light, water droplets on the bottle, aspirational yet simple routine vibe"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 83,
+     "offerStrength": 76,
+     "audienceMatch": 88,
+     "conversionPotential": "High",
+     "explanation": "Strong audience fit for 18-30 gym-goers on Snapchat and clean, curiosity-driven creative support solid click-through. Offer strength is moderate since there's no promotion, but the purity and simple spec angle give clear reasons to explore the site, matching the traffic goal well."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Stillpeak Creatine Monohydrate",
+      "description": "Pure micronised creatine monohydrate, unflavoured, 5 g per serving, 60 servings in a 300 g tub.",
+      "website": "",
+      "price": 24,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Gym-goers 18-30",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "ai",
+     "structure": {
+      "unit": "adGroup",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 120,
+      "copy": 65,
+      "images": 1,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 0
+     }
+    },
+    "creativeFormat": "image",
+    "campaignStructure": {
+     "campaigns": 1,
+     "groups": 1,
+     "adsPerGroup": 1
+    }
+   },
+   "image": {
+    "prompt": "cinematic vertical 9:16 product shot of a matte creatine tub centred on a dark gym-grey surface, single white scoop of fine powder raised above it, crisp cool studio lighting, shallow depth of field, clean negative space at top, mobile-native. No text, no logos, no brand names.",
+    "size": "1024x1536",
+    "status": 200
+   }
+  },
+  "electronics": {
+   "brief": {
+    "key": "electronics",
+    "platform": "google",
+    "campaignType": "DEMAND_GEN",
+    "format": "image",
+    "goal": "Traffic",
+    "brief": {
+     "productName": "Lunvo Buds Wireless Earbuds",
+     "description": "True wireless earbuds with active noise cancelling, 32-hour battery with the case and a matte stone-grey finish.",
+     "price": "89",
+     "currency": "EUR",
+     "audience": "Commuters and remote workers 22-40",
+     "language": "en",
+     "imageSource": "ai"
+    }
+   },
+   "createAd": {
+    "campaignName": "Lunvo Buds Demand Gen Traffic",
+    "platform": "google",
+    "strategy": {
+     "businessType": "Consumer audio / true wireless earbuds",
+     "targetAudience": "Commuters and remote workers aged 22-40 who value quiet focus and all-day battery",
+     "positioning": "Minimalist true wireless earbuds that quiet the world and last through your whole day",
+     "usps": [
+      "Active noise cancelling",
+      "32-hour battery with the case",
+      "Matte stone-grey finish"
+     ],
+     "painPoints": [
+      "Noisy commutes break concentration",
+      "Earbuds dying before the day ends",
+      "Flashy designs that feel cheap"
+     ],
+     "objections": [
+      "Will ANC actually block noise",
+      "Is the battery claim realistic",
+      "Do they fit comfortably all day"
+     ],
+     "goal": "Traffic",
+     "budgetRecommendation": "Start at 20-30 EUR/day for Demand Gen, optimise toward clicks and engaged visits",
+     "angle": "Quiet focus and all-day battery for people on the move",
+     "offer": "True wireless earbuds with ANC, 32-hour battery and a matte stone-grey design"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "All-Day Sound",
+      "color": "#3ecf8e",
+      "targetAudience": "Remote workers who need earbuds that last a full workday",
+      "hook": "32 hours of play. One quiet day after another.",
+      "marketingAngle": "Lead with the 32-hour battery and ANC as the core performance proof",
+      "offer": "True wireless earbuds with 32-hour battery and active noise cancelling",
+      "cta": "Learn More",
+      "adCopy": {
+       "headline": "32 Hours Of Quiet",
+       "primaryText": "Lunvo Buds pair active noise cancelling with up to 32 hours of battery using the case. See how they keep up with your whole day.",
+       "description": "Explore true wireless earbuds built for long days. Learn More.",
+       "benefits": [
+        "32-hour battery with case",
+        "Active noise cancelling"
+       ],
+       "emotionalTriggers": [
+        "Reliability",
+        "Focus"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Mute The Commute",
+      "color": "#FBBC04",
+      "targetAudience": "Commuters tired of noisy trains and buses",
+      "hook": "Your commute just got a lot quieter.",
+      "marketingAngle": "Frame ANC as the answer to loud, distracting travel",
+      "offer": "Active noise cancelling earbuds for everyday commutes",
+      "cta": "See How",
+      "adCopy": {
+       "headline": "Quiet The Commute",
+       "primaryText": "Crowds, engines, chatter. Lunvo Buds use active noise cancelling to turn the noise down so you can focus. See how it works.",
+       "description": "Turn down the noise on your commute. See how it works.",
+       "benefits": [
+        "Active noise cancelling",
+        "Comfortable all-day fit"
+       ],
+       "emotionalTriggers": [
+        "Calm",
+        "Control"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Focus Mode On",
+      "color": "#63b3ff",
+      "targetAudience": "Remote workers seeking a distraction-free setup",
+      "hook": "Press play. Everything else fades out.",
+      "marketingAngle": "Show the shift from distraction to deep focus",
+      "offer": "Earbuds that help you switch into focus wherever you work",
+      "cta": "Explore",
+      "adCopy": {
+       "headline": "Switch On Your Focus",
+       "primaryText": "From busy cafe to home desk, Lunvo Buds help you tune out and lock in. A matte stone-grey design that keeps it simple. Explore the details.",
+       "description": "Tune out distractions and lock in. Explore the details.",
+       "benefits": [
+        "Matte stone-grey finish",
+        "32-hour battery with case"
+       ],
+       "emotionalTriggers": [
+        "Clarity",
+        "Flow"
+       ]
+      }
+     }
+    ],
+    "googleAds": {
+     "headlines": [
+      "32 Hours Of Quiet",
+      "Quiet The Commute",
+      "Switch On Your Focus",
+      "True Wireless Earbuds",
+      "Noise Cancelling Buds",
+      "All Day Battery Life",
+      "Matte Stone Grey Buds",
+      "Tune Out The Noise",
+      "Built For Long Days",
+      "Lunvo Buds",
+      "Focus Anywhere",
+      "Hear Less Noise",
+      "Clean Minimal Design",
+      "Play All Day Long",
+      "Discover Lunvo Buds"
+     ],
+     "descriptions": [
+      "Active noise cancelling and 32-hour battery. See how Lunvo Buds work.",
+      "True wireless earbuds for commuters and remote workers. Learn More.",
+      "Turn down the noise on your commute. Explore now.",
+      "A matte stone-grey design built for long days. Discover the details."
+     ],
+     "keywords": [
+      "wireless earbuds",
+      "noise cancelling earbuds",
+      "true wireless earbuds",
+      "earbuds for commuting",
+      "earbuds for working from home",
+      "long battery earbuds",
+      "best earbuds for focus",
+      "anc earbuds",
+      "earbuds with long battery life",
+      "minimalist wireless earbuds"
+     ],
+     "negativeKeywords": [
+      "free",
+      "repair",
+      "wired",
+      "headphones over ear",
+      "cheap knockoff"
+     ],
+     "searchIntent": "Informational and discovery intent from people exploring noise cancelling true wireless earbuds",
+     "biddingStrategy": "Maximize Clicks to drive site traffic, shifting to engaged visits as data builds",
+     "longHeadline": "Lunvo Buds: active noise cancelling and 32-hour battery for commutes and remote work",
+     "callouts": [
+      "Active Noise Cancelling",
+      "32-Hour Battery",
+      "Matte Stone-Grey Finish",
+      "True Wireless",
+      "Built For Long Days",
+      "Minimalist Design"
+     ],
+     "structuredSnippetHeader": "Types",
+     "structuredSnippets": [
+      "In-Ear Earbuds",
+      "Noise Cancelling",
+      "True Wireless",
+      "Commuter Earbuds"
+     ],
+     "sitelinks": [
+      "How ANC Works",
+      "Battery Details",
+      "Design Overview",
+      "About Lunvo Buds"
+     ],
+     "campaignType": "DEMAND_GEN"
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Earbuds in case glowing with full charge next to a long day timeline",
+      "composition": "Centered hero product on a clean desk, shallow depth of field",
+      "lighting": "Soft daylight with gentle rim light",
+      "subject": "Lunvo Buds case open showing both earbuds",
+      "emotion": "Confidence and reliability",
+      "imagePrompts": [
+       "Cinematic close-up of matte stone-grey wireless earbuds in open charging case on a minimalist desk, soft morning daylight, shallow depth of field, calm tones",
+       "Product hero shot of true wireless earbuds beside a laptop at dusk, warm rim light, clean negative space for text"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Commuter in a busy train with the chaos softly blurred around calm earbuds",
+      "composition": "Over-the-shoulder of commuter, blurred crowd, sharp earbud in ear",
+      "lighting": "Cool ambient train light with a warm focus on the subject",
+      "subject": "Young commuter wearing stone-grey earbuds",
+      "emotion": "Calm amid chaos",
+      "imagePrompts": [
+       "Cinematic shot of a 30-year-old commuter on a crowded train wearing matte grey earbuds, surrounding crowd motion-blurred, subject in calm sharp focus",
+       "Candid frame of a remote worker at a noisy cafe with earbuds in, background blurred into soft bokeh, serene expression"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Split moment from distracted desk to focused deep work with earbuds on",
+      "composition": "Side profile at a home desk, clean minimal setup",
+      "lighting": "Natural window light, soft shadows",
+      "subject": "Remote worker settling into focus",
+      "emotion": "Clarity and flow",
+      "imagePrompts": [
+       "Cinematic side profile of a focused remote worker at a tidy home desk wearing stone-grey earbuds, soft window light, minimalist aesthetic",
+       "Lifestyle shot of a young professional closing their eyes mid-task with earbuds in, calm neutral interior, gentle natural lighting"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "1.9%",
+     "creativeStrength": 84,
+     "offerStrength": 76,
+     "audienceMatch": 88,
+     "conversionPotential": "Medium",
+     "explanation": "Strong visual-first angles and a clear commuter/remote-worker fit drive solid click appeal for a Demand Gen traffic goal. Offer strength is moderate since there is no promotion, but the ANC and 32-hour battery hooks give concrete reasons to click and learn more."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Lunvo Buds Wireless Earbuds",
+      "description": "True wireless earbuds with active noise cancelling, 32-hour battery with the case and a matte stone-grey finish.",
+      "website": "",
+      "price": 89,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Commuters and remote workers 22-40",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "ai",
+     "structure": {
+      "unit": "adGroup",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 120,
+      "copy": 65,
+      "images": 1,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 0
+     }
+    },
+    "creativeFormat": "image"
+   },
+   "image": {
+    "prompt": "Cinematic close-up of matte stone-grey wireless earbuds in open charging case on a minimalist desk, soft morning daylight, shallow depth of field, calm tones. No text, no logos, no brand names.",
+    "size": "1536x1024",
+    "status": 200
+   }
+  }
+ }
+}

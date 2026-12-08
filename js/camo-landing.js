@@ -16,7 +16,7 @@
     var finish = function () { hero.classList.add('chx-done'); };
     if (reduce.matches) finish();
     else {
-      var last = $('.chx-flow', hero);
+      var last = $('.chx-flow', hero) || $('.lv-plat--camo', hero); // homepage v2: the platform cluster's last circle
       if (last) last.addEventListener('animationend', function (e) { if (e.target === last) finish(); });
       setTimeout(finish, 2600); // safety net
     }

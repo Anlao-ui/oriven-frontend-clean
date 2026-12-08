@@ -1,0 +1,21 @@
+{
+  "note": "Recorded 2026-12-08: the real CAMO backend (server.js, POST /api/ai/chat) answered this question for the sample workspace Amber & Clay. It ran locally in the in-memory test harness (no production data); the reply came from CAMO's live AI provider. Shown on the homepage as \"Recorded in CAMO – Sample workspace\".",
+  "recordedAt": "2026-12-08T20:01:08.244Z",
+  "assistant": {
+    "id": "nova",
+    "name": "Nova"
+  },
+  "question": "We have €900 a month for ads and the candle gift season starts in three weeks. Meta has been bringing in sales at about €11 per order and Google Shopping at €16. How should I split next month's budget, and what should I test first?",
+  "response": {
+    "reply": "With gift season landing in three weeks and Meta already pulling orders at €11 versus Google Shopping's €16, I'd lean the budget toward what's converting — but keep Google in the game, because Shopping intent gets stronger as people actively search for gifts.\n\n**Suggested split of your €900:**\n- **Meta — €540 (60%):** your cheapest orders today. This is where Amber Glow's story and visuals do the heavy lifting for gift buyers 25–45.\n- **Google Shopping — €360 (40%):** higher cost per order, but shopping searches spike in gift season and these are high-intent buyers ready to purchase. Don't starve it.\n\nThat's roughly €18 Meta / €12 Google per day.\n\n**What to test first (start now, so winners are ready before the rush):**\n1. **Gift angle vs. product angle on Meta** — \"The gift that glows for 50 hours\" vs. a straight Amber Glow beauty shot. Gift framing usually lifts CTR in this window.\n2. **Creative format** — a styled lifestyle shot (candle lit, cozy Amsterdam interior) vs. a clean product-on-ceramic shot. Different scroll-stoppers for different moods.\n3. **Google Shopping title tweak** — leading with \"Handmade Soy Candle Gift\" vs. \"Amber Glow Ceramic Candle\" to catch gift-intent queries.\n\nOne honest note: those €11 / €16 numbers are your real signal, but I don't have the order volume or trend behind them. If Meta's cost per order starts climbing as you scale spend, be ready to shift a little back toward Google.\n\nWant me to draft the two Meta gift-angle concepts so you can get them tested this week?",
+    "usedContext": [
+      "Product: Amber Glow candle",
+      "Audience: Gift buyers 25–45",
+      "Competitor: Vlam & Was"
+    ],
+    "agent": {
+      "id": "nova",
+      "name": "Nova"
+    }
+  }
+}

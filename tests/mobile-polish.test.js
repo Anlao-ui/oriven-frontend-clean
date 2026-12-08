@@ -86,13 +86,13 @@ async function main() {
       const r = h1.getBoundingClientRect(), wrap = document.querySelector('.chx-hero2 .ik-wrap').getBoundingClientRect();
       return { gap: Math.round(r.top - nav.bottom), lines, align: getComputedStyle(h1).textAlign, centre: Math.round((r.left + r.right) / 2 - (wrap.left + wrap.right) / 2),
         ctaBottom: Math.round(cta.bottom), ctaW: Math.round(cta.width), vw: innerWidth, vh: innerHeight, hero: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().height),
-        flow: shown('.chx-flow'), platforms: shown('.chx-flow__plats li'),
-        heroTop: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().top), above: Math.round(document.querySelector('.chx-hero2__copy').getBoundingClientRect().top - document.querySelector('.chx-hero2').getBoundingClientRect().top), below: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().bottom - document.querySelector('.chx-hero2__copy').getBoundingClientRect().bottom) };
+        flow: shown('.chx-flow'), platforms: [...document.querySelectorAll('.chx-hero2 .lv-plats .lv-plat')].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().right <= innerWidth && e.getBoundingClientRect().bottom <= innerHeight).length,
+        heroTop: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().top), above: Math.round(document.querySelector('.chx-hero2__copy').getBoundingClientRect().top - document.querySelector('.chx-hero2').getBoundingClientRect().top), below: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().bottom - document.querySelector('.chx-hero2 .lv-plats').getBoundingClientRect().bottom) };
     });
     check(width + ' px: headline centred, on two lines', h.lines === 2 && h.align === 'center' && Math.abs(h.centre) <= 1, h);
     check(width + ' px: "Get started" full width and above the fold', h.ctaBottom < h.vh && h.ctaW >= h.vw - 2 * 24 - 2, h);
-    check(width + ' px: no platform row or diagram in the hero ("Works with" removed)', !h.flow && !h.platforms, h);
-    check(width + ' px: hero fills the screen under the navbar, copy vertically centred', h.heroTop === 64 && Math.abs(h.hero - (h.vh - 64)) <= 1 && Math.abs(h.above - h.below) <= 6, h);
+    check(width + ' px: the hero shows the five platform circles + CAMO on screen (homepage v2), no diagram', !h.flow && h.platforms === 6, h);
+    check(width + ' px: hero fills the screen under the navbar, copy + platform circles vertically centred', h.heroTop === 64 && Math.abs(h.hero - (h.vh - 64)) <= 1 && Math.abs(h.above - h.below) <= 6, h);
     await ctx.close();
   }
 
@@ -100,9 +100,8 @@ async function main() {
   console.log('\nC. Problem visual, six sections, logo swap');
   {
     const { ctx, page } = await open(375, '/');
-    await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.chx-connect').getBoundingClientRect().top - 200; });
-    await page.waitForTimeout(2600); // the reveals finish (the point comes last)
-    const pr = await page.evaluate(() => {
+    check('homepage v2: the problem band and its connection visual are gone', await page.evaluate(() => !document.getElementById('problem') && !document.querySelector('.chx-connect')));
+    const pr = null && await page.evaluate(() => {
       const wrap = document.querySelector('#problem .ik-wrap').getBoundingClientRect(), mid = (wrap.left + wrap.right) / 2;
       const hub = document.querySelector('.chx-connect__hub'), hr = hub.getBoundingClientRect(), ans = document.querySelector('.ik-problem__answer').getBoundingClientRect();
       const lis = [...hub.querySelectorAll('li')];
@@ -112,12 +111,10 @@ async function main() {
         labels: lis.map((l) => l.textContent.trim()).join(), nums: lis.map((l) => getComputedStyle(l, '::before').content).join(), weight: +getComputedStyle(lis[0]).fontWeight, size: parseFloat(getComputedStyle(lis[0]).fontSize),
         stepRow: new Set(lis.map((l) => Math.round(l.getBoundingClientRect().top))).size === 1, answerFirst: ans.bottom <= hr.top, centres, align: getComputedStyle(document.querySelector('.ik-problem__lines')).textAlign };
     });
-    check('problem: centred lines, point and answer, then the connected steps; no scattered chips or curved lines', pr.loose === 'none' && pr.lines === 'none' && pr.answerFirst && pr.align === 'center' && pr.centres.every((x) => Math.abs(x) <= 1), pr);
-    check('connected steps: no CAMO logo or text; Research, Plan, Ads, Results numbered 1–4 on one line, larger and bolder (≥ 13 px, ≥ 600)', pr.brand === 'none' && pr.logos === 0 && pr.labels === 'Research,Plan,Ads,Results' && pr.nums.split(",").length === 4 && pr.nums.split(",").every((n) => n.includes("chxstep")) && pr.stepRow && pr.weight >= 600 && pr.size >= 13, pr);
     const calm = await page.evaluate(() => ({
       stepsOpaque: [...document.querySelectorAll('.ik-step')].every((s) => getComputedStyle(s).opacity === '1'),
       rail: getComputedStyle(document.querySelector('.ik-steps'), '::before').display,
-      orbit: getComputedStyle(document.querySelector('.ik-net-wrap')).display, vsArrow: getComputedStyle(document.querySelector('.ik-vs__mid')).display,
+      orbit: document.querySelector('.ik-net-wrap') ? getComputedStyle(document.querySelector('.ik-net-wrap')).display : 'none', vsArrow: document.querySelector('.ik-vs__mid') ? getComputedStyle(document.querySelector('.ik-vs__mid')).display : 'none',
       heads: [...document.querySelectorAll('#ik-home main .ik-head')].filter((h) => h.offsetParent).map((h) => getComputedStyle(h).textAlign),
       cards: [...document.querySelectorAll('#ik-home .ik-price__c, #ik-home .ik-step, #ik-home .ik-int, #ik-home .ik-4steps > li')].map((e) => getComputedStyle(e).textAlign),
     }));
@@ -141,8 +138,8 @@ async function main() {
   }
   {
     const { ctx, page } = await open(1440, '/', 900);
-    const d = await page.evaluate(() => ({ ring: Math.round(document.querySelector('.ik-loop__ringbox').getBoundingClientRect().width), sticky: getComputedStyle(document.querySelector('.ik-loop__visual')).position, wm: getComputedStyle(document.querySelector('.chx-flow__wires-m')).display, flow: getComputedStyle(document.querySelector('.chx-flow')).display, tags: [...document.querySelectorAll('.ik-loop__tag')].filter((t) => getComputedStyle(t).display !== 'none').length }));
-    check('desktop keeps its layout: the ring with six tags, the desktop flow wires, the platform flow still shown', d.ring >= 300 && d.sticky === 'sticky' && d.wm === 'none' && d.tags === 6 && d.flow !== 'none', d);
+    const d = await page.evaluate(() => ({ ring: Math.round(document.querySelector('.ik-loop__ringbox').getBoundingClientRect().width), sticky: getComputedStyle(document.querySelector('.ik-loop__visual')).position, plats: [...document.querySelectorAll('.chx-hero2 .lv-plat')].filter((e) => e.getBoundingClientRect().height > 0).length, tags: [...document.querySelectorAll('.ik-loop__tag')].filter((t) => getComputedStyle(t).display !== 'none').length }));
+    check('desktop keeps its layout: the ring with six tags; the hero shows the six platform circles', d.ring >= 300 && d.sticky === 'sticky' && d.tags === 6 && d.plats === 6, d);
     const hd = await page.evaluate(() => { const h = document.querySelector('.chx-hero2').getBoundingClientRect(), i = document.querySelector('.chx-hero2__in').getBoundingClientRect(); return { top: Math.round(h.top), h: Math.round(h.height), vh: innerHeight, above: Math.round(i.top - h.top), below: Math.round(h.bottom - i.bottom) }; });
     check('desktop 1440×900: hero fills the screen under the navbar, content vertically centred', hd.top === 64 && Math.abs(hd.h - (hd.vh - 64)) <= 1 && Math.abs(hd.above - hd.below) <= 6, hd);
     await ctx.close();

@@ -1,0 +1,253 @@
+/* ════════════════════════════════════════════════════════════════
+   CAMO homepage v2: the fourteen-section page.
+   Loaded after css/camo-polish.css. Every selector is scoped to #ik-home
+   (the homepage view), so the header, navigation, footer and the app are
+   never touched. Uses the landing's own tokens (css/landing.css: --ink,
+   --surface, --line, --volt, --green, --font, --mono, --ease-*).
+
+   Sections added here: platform cluster (hero), #dashboard, #integrations
+   (re-laid out), #ai-research, #ad-creation, #campaign-management, the
+   recorded assistant demo in #agents, #analytics, #automations.
+   Motion: transforms and opacity only (no layout shift), and none at all
+   with prefers-reduced-motion.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 01 Hero: five platforms and CAMO, overlapping circles ───────── */
+#ik-home .lv-plats { margin: clamp(28px, 4vw, 44px) 0 0; display: grid; justify-items: center; gap: 14px; }
+#ik-home .lv-plats__row { --sz: clamp(56px, 6.6vw, 84px); list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+#ik-home .lv-plat { position: relative; width: var(--sz); height: var(--sz); flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF;
+  box-shadow: 0 0 0 4px var(--ink, #FCFBFE), 0 10px 26px rgba(23, 23, 37, .13); transition: transform .35s var(--ease-out, ease); }
+#ik-home .lv-plat + .lv-plat { margin-left: calc(var(--sz) * -.2); }
+#ik-home .lv-plat__logo { width: 54%; height: 54%; display: block; }
+#ik-home .lv-plat--google .lv-plat__logo { width: 50%; height: 50%; }
+#ik-home .lv-plat--meta .lv-plat__logo { width: 60%; height: 60%; }
+#ik-home .lv-plat--tiktok { background: #000000; color: #FFFFFF; }
+#ik-home .lv-plat--tiktok .lv-plat__logo { width: 46%; height: 46%; }
+#ik-home .lv-plat--pinterest .lv-plat__logo { width: 100%; height: 100%; }
+#ik-home .lv-plat--snapchat { background: #FFFC00; }
+#ik-home .lv-plat--snapchat .lv-plat__logo { width: 58%; height: 58%; }
+#ik-home .lv-plat--camo { width: calc(var(--sz) * 1.18); height: calc(var(--sz) * 1.18); margin-left: calc(var(--sz) * -.12);
+  border: 3px solid transparent; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(135deg, var(--volt, #7041C8), var(--green, #269B62)) border-box; }
+#ik-home .lv-plat--camo img { width: 62%; height: auto; display: block; }
+#ik-home .lv-plats__cap { font-size: 14px; color: var(--text-2, #4F4F5A); text-align: center; text-wrap: balance; }
+#ik-home .lv-plats__cap b { color: var(--text, #171725); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  #ik-home .lv-plat:hover { transform: translateY(-5px); z-index: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ik-home.ik-js .chx-hero2:not(.chx-done) .lv-plat { animation: lv-plat-in .75s var(--ease-spring, ease) both; animation-delay: calc(.42s + var(--i, 0) * .075s); }
+  #ik-home.ik-js .chx-hero2:not(.chx-done) .lv-plats__cap { animation: lv-fade .6s ease both .95s; }
+}
+@keyframes lv-plat-in { from { opacity: 0; transform: translate3d(-22px, 0, 0) scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes lv-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Shared: browser-framed app stills, split layouts, links ─────── */
+#ik-home .lv-shot { margin: 0; position: relative; background: #FFFFFF; border: 1px solid var(--line, #E6E5ED); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(23, 23, 37, .04), 0 22px 50px -18px rgba(44, 26, 92, .22); }
+#ik-home .lv-shot__bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--line, #E6E5ED); background: var(--surface, #F2F2FA); }
+#ik-home .lv-shot__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong, #D8D8DE); }
+#ik-home .lv-shot__bar span { margin-left: 8px; font: 500 11px/1 var(--mono); color: var(--text-2, #4F4F5A); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ik-home .lv-shot img { display: block; width: 100%; height: auto; }
+
+#ik-home .lv-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+#ik-home .lv-split--rev { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+#ik-home .lv-split__text .ik-head { margin-bottom: 0; }
+#ik-home .lv-split__media { min-width: 0; }
+
+/* two stills, the second overlapping the first's corner */
+#ik-home .lv-stack { position: relative; padding-bottom: 56px; }
+#ik-home .lv-stack .lv-stack__b { position: absolute; width: 60%; right: -18px; bottom: 0; box-shadow: 0 2px 4px rgba(23, 23, 37, .05), 0 26px 60px -16px rgba(44, 26, 92, .32); }
+#ik-home .lv-stack--left .lv-stack__b { right: auto; left: -18px; }
+
+#ik-home .lv-sec__more { margin: 28px 0 0; }
+#ik-home .lv-sec__more--center { text-align: center; }
+#ik-home .lv-sec__more .ik-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+#ik-home .lv-sec__more svg { width: 15px; height: 15px; transition: transform .25s var(--ease-out, ease); }
+#ik-home .lv-sec__more a:hover svg { transform: translateX(3px); }
+
+#ik-home .lv-label { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 600 11.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green, #269B62); flex: 0 0 auto; }
+
+/* ── 02 Dashboard ─────────────────────────────────────────────────── */
+#ik-home .lv-dash__stage { position: relative; max-width: 1060px; margin: clamp(32px, 4vw, 48px) auto 0; }
+#ik-home .lv-facts { list-style: none; margin: clamp(40px, 5vw, 64px) auto 0; padding: 0; max-width: 1060px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+#ik-home .lv-facts li { border-top: 1px solid var(--line-strong, #D8D8DE); padding-top: 14px; display: grid; gap: 6px; }
+#ik-home .lv-facts b { font-size: 15.5px; font-weight: 600; }
+#ik-home .lv-facts span { font-size: 14.5px; line-height: 1.5; color: var(--text-2, #4F4F5A); }
+
+/* ── 03 Ad platforms ──────────────────────────────────────────────── */
+#ik-home .lv-ints { background: var(--surface, #F2F2FA); }
+#ik-home .lv-ints .lv-shot { box-shadow: 0 1px 2px rgba(23, 23, 37, .04), 0 26px 60px -22px rgba(44, 26, 92, .28); }
+#ik-home .lv-ints__list { margin: 28px 0 0; }
+#ik-home .lv-int__logo { width: 20px; height: 20px; flex: 0 0 auto; color: #000000; }
+#ik-home .lv-ints .ik-ints__note { margin-top: clamp(28px, 3vw, 40px); }
+
+/* ── 04 AI Research ───────────────────────────────────────────────── */
+#ik-home .lv-marks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; }
+#ik-home .lv-marks li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: baseline; font-size: 14.5px; line-height: 1.45; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-mark { justify-self: start; font: 600 12px/1 var(--font); padding: 6px 10px; border-radius: 999px; background: var(--surface, #F2F2FA); color: var(--text, #171725); border: 1px solid var(--line, #E6E5ED); white-space: nowrap; }
+#ik-home .lv-mark--ok { background: var(--green-soft, #E7F4EC); color: #17663F; border-color: #BFE3CD; }
+#ik-home .lv-mark--idea { background: var(--volt-soft, #E9E1F7); color: #4E2B94; border-color: #D5C6F0; }
+
+/* ── 06 AI ad creation: a sideways row of example ads ─────────────── */
+#ik-home .lv-adsx { background: var(--surface, #F2F2FA); overflow: hidden; }
+#ik-home .lv-adsx__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: clamp(28px, 3.4vw, 40px) 0 18px; }
+#ik-home .lv-adsx__nav { display: flex; gap: 8px; }
+#ik-home .lv-adsx__nav .ik-arrow[disabled] { opacity: .35; cursor: default; }
+#ik-home .lv-adsx__track { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; border-radius: 4px; }
+#ik-home .lv-adsx__track:focus-visible { outline: 2px solid var(--volt, #7041C8); outline-offset: 4px; }
+#ik-home .lv-adsx__list { list-style: none; margin: 0; padding: 6px 2px 22px; display: flex; align-items: flex-end; gap: 24px; width: max-content; }
+#ik-home .lv-ad { flex: 0 0 auto; width: 300px; scroll-snap-align: start; }
+#ik-home .lv-ad--v { width: 252px; }
+#ik-home .lv-ad--pin { width: 262px; }
+#ik-home .lv-ad--gd { width: 344px; }
+#ik-home .lv-ad__plat { margin: 0 0 10px; display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--text, #171725); }
+#ik-home .lv-ad__logo { width: 16px; height: 16px; flex: 0 0 auto; }
+#ik-home .lv-ad__what { margin: 10px 0 0; font: 500 11.5px/1.3 var(--mono); color: var(--text-2, #4F4F5A); }
+#ik-home .lv-ad__card { position: relative; background: #FFFFFF; border: 1px solid var(--line, #E6E5ED); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 16px 38px -14px rgba(23, 23, 37, .2); transition: transform .35s var(--ease-out, ease), box-shadow .35s var(--ease-out, ease); }
+@media (hover: hover) and (pointer: fine) {
+  #ik-home .lv-ad__card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -16px rgba(23, 23, 37, .28); }
+}
+#ik-home .lv-ad__card img, #ik-home .lv-ad__card video { display: block; width: 100%; height: auto; }
+#ik-home .lv-ad__av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; background: var(--volt-soft, #E9E1F7); color: #4E2B94; font-size: 13px; font-weight: 700; }
+#ik-home .lv-ad__cta { display: inline-block; white-space: nowrap; font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 6px; background: #E9E9EE; color: #171725; }
+/* feed */
+#ik-home .lv-ad__head { display: flex; align-items: center; gap: 9px; padding: 11px 12px 8px; }
+#ik-home .lv-ad__head b { display: block; font-size: 13px; line-height: 1.2; }
+#ik-home .lv-ad__head small { display: block; font-size: 11px; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-ad__text { margin: 0; padding: 0 12px 10px; font-size: 13px; line-height: 1.4; }
+#ik-home .lv-ad__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--surface, #F2F2FA); }
+#ik-home .lv-ad__bar > span:first-child { min-width: 0; display: grid; gap: 1px; }
+#ik-home .lv-ad__bar small { font-size: 11px; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-ad__bar b { font-size: 13.5px; line-height: 1.25; }
+/* vertical (TikTok, Snapchat) */
+#ik-home .lv-ad__card--v { aspect-ratio: 9 / 16; background: #111111; border-color: #1E1E24; }
+#ik-home .lv-ad__card--v > img, #ik-home .lv-ad__card--v > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#ik-home .lv-ad__over { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 14px 14px; color: #FFFFFF; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .66)); }
+#ik-home .lv-ad__over b { font-size: 14px; }
+#ik-home .lv-ad__over p { margin: 4px 0 10px; font-size: 12.5px; line-height: 1.38; }
+#ik-home .lv-ad__tag { display: inline-block; margin-bottom: 6px; font-size: 10.5px; padding: 2px 6px; border-radius: 3px; background: rgba(255, 255, 255, .24); }
+#ik-home .lv-ad__over b + p { margin-top: 3px; }
+#ik-home .lv-ad__over .lv-ad__tag { display: table; }
+#ik-home .lv-ad__cta--wide { display: block; text-align: center; padding: 9px 12px; border-radius: 4px; background: #FE2C55; color: #FFFFFF; }
+#ik-home .lv-ad__over--snap { top: 0; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, rgba(0, 0, 0, .42), transparent 22%, transparent 58%, rgba(0, 0, 0, .6)); }
+#ik-home .lv-ad__snaptop { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+#ik-home .lv-ad__snaptop b { font-size: 13px; }
+#ik-home .lv-ad__snaptop small { opacity: .8; }
+#ik-home .lv-ad__over .lv-ad__snaph { margin: 0 0 12px; font-size: 18px; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+#ik-home .lv-ad__cta--snap { display: block; text-align: center; padding: 10px 12px; border-radius: 999px; background: #FFFFFF; color: #000000; font-weight: 700; }
+#ik-home .lv-vtoggle { position: absolute; z-index: 2; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(10, 10, 14, .5); color: #FFFFFF; }
+#ik-home .lv-vtoggle svg { width: 14px; height: 14px; }
+#ik-home .lv-vtoggle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+#ik-home .lv-vtoggle .lv-ic-play, #ik-home .lv-vtoggle[aria-pressed="true"] .lv-ic-pause { display: none; }
+#ik-home .lv-vtoggle[aria-pressed="true"] .lv-ic-play { display: block; }
+/* Pinterest */
+#ik-home .lv-ad__card--pin { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+#ik-home .lv-ad__card--pin img { border-radius: 16px; box-shadow: 0 16px 38px -14px rgba(23, 23, 37, .22); }
+#ik-home .lv-ad__card--pin:hover { box-shadow: none; }
+#ik-home .lv-ad__pt { margin: 10px 4px 6px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+#ik-home .lv-ad__pby { margin: 0 4px; display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+#ik-home .lv-ad__pby .lv-ad__av { width: 24px; height: 24px; font-size: 11px; }
+#ik-home .lv-ad__pby small { color: var(--text-2, #4F4F5A); }
+/* Google Demand Gen */
+#ik-home .lv-ad__gtext { padding: 12px 14px 14px; }
+#ik-home .lv-ad__gtag { margin: 0 0 4px; font-size: 11.5px; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-ad__gtag b { color: var(--text, #171725); }
+#ik-home .lv-ad__gh { display: block; font-size: 16px; line-height: 1.25; }
+#ik-home .lv-ad__gtext p:not(.lv-ad__gtag) { margin: 4px 0 12px; font-size: 13px; line-height: 1.4; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-ad__gtext .lv-ad__cta { background: #1A73E8; color: #FFFFFF; border-radius: 999px; padding: 7px 16px; }
+#ik-home .lv-adsx__note { margin-top: 18px; }
+
+/* ── 07 Campaign management ───────────────────────────────────────── */
+#ik-home .lv-steps { list-style: none; counter-reset: lvs; margin: 26px 0 0; padding: 0; display: grid; gap: 18px; }
+#ik-home .lv-steps li { counter-increment: lvs; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; row-gap: 3px; }
+#ik-home .lv-steps li::before { content: counter(lvs); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--mono);
+  background: var(--volt-soft, #E9E1F7); color: #4E2B94; }
+#ik-home .lv-steps b { font-size: 15.5px; font-weight: 600; }
+#ik-home .lv-steps span { font-size: 14.5px; line-height: 1.5; color: var(--text-2, #4F4F5A); }
+
+/* ── 08 Assistant: no example chat any more; the recorded demo ────── */
+#ik-home .lv-agents .ik-head .ik-lead { margin-inline: auto; }
+#ik-home .lv-demo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin-top: clamp(64px, 8vw, 104px); }
+#ik-home .lv-demo__media { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line, #E6E5ED); background: #FFFFFF; box-shadow: 0 26px 60px -22px rgba(44, 26, 92, .3); }
+#ik-home .lv-demo__vid { display: block; width: 100%; height: auto; aspect-ratio: 1254 / 1140; object-fit: cover; }
+#ik-home .lv-label--on { position: absolute; z-index: 2; left: 12px; bottom: 12px; padding: 7px 11px; border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--text, #171725); box-shadow: 0 4px 14px rgba(23, 23, 37, .14); }
+#ik-home .lv-demo__toggle { top: 12px; right: 12px; }
+#ik-home .lv-demo__text h3 { margin: 0 0 10px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -.01em; }
+#ik-home .lv-demo__text > p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-demo__q { margin: 18px 0 14px; padding: 14px 16px; border-radius: 12px; background: #FBEAF2; border: 1px solid #F3CFDF; font-size: 14.5px; line-height: 1.5; color: var(--text, #171725); }
+#ik-home .lv-demo__full { margin: 0 0 14px; border: 1px solid var(--line, #E6E5ED); border-radius: 12px; background: #FFFFFF; }
+#ik-home .lv-demo__full summary { cursor: pointer; padding: 12px 16px; font-size: 14px; font-weight: 600; color: var(--volt, #7041C8); }
+#ik-home .lv-demo__full summary:focus-visible { outline: 2px solid var(--volt, #7041C8); outline-offset: 2px; border-radius: 10px; }
+#ik-home .lv-demo__full > div { padding: 0 16px 14px; font-size: 14px; line-height: 1.55; border-left: 3px solid var(--nova, #DF528D); margin: 0 16px 14px; }
+#ik-home .lv-demo__full p, #ik-home .lv-demo__full ul, #ik-home .lv-demo__full ol { margin: 0 0 10px; }
+#ik-home .lv-demo__full ul, #ik-home .lv-demo__full ol { padding-left: 20px; }
+
+/* ── 09 Analytics: three stills in a bento ────────────────────────── */
+#ik-home .lv-analytics { background: var(--surface, #F2F2FA); }
+#ik-home .lv-bento { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; gap: 18px; margin-top: clamp(32px, 4vw, 48px); }
+#ik-home .lv-bento figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid var(--line, #E6E5ED); border-radius: 16px; overflow: hidden; padding: 18px 18px 0;
+  box-shadow: 0 14px 34px -18px rgba(44, 26, 92, .2); }
+#ik-home .lv-bento__a { grid-row: 1 / span 2; }
+#ik-home .lv-bento figcaption { display: grid; gap: 4px; margin-bottom: 14px; }
+#ik-home .lv-bento figcaption b { font-size: 15.5px; font-weight: 600; }
+#ik-home .lv-bento figcaption span { font-size: 14px; line-height: 1.45; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-bento img { display: block; width: 100%; height: auto; margin-top: auto; border: 1px solid var(--line, #E6E5ED); border-bottom: 0; border-radius: 10px 10px 0 0; }
+
+/* ── 10 Automations ───────────────────────────────────────────────── */
+#ik-home .lv-modes { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#ik-home .lv-modes li { display: grid; gap: 5px; align-content: start; padding: 14px; border-radius: 12px; background: var(--surface, #F2F2FA); border: 1px solid var(--line, #E6E5ED); }
+#ik-home .lv-modes b { font-size: 14.5px; font-weight: 600; }
+#ik-home .lv-modes span { font-size: 13px; line-height: 1.45; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-auto__acts { margin: 18px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--text-2, #4F4F5A); max-width: 38rem; }
+
+/* ── Tablet ───────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  #ik-home .lv-stack .lv-stack__b { right: 0; }
+  #ik-home .lv-stack--left .lv-stack__b { left: 0; }
+}
+@media (max-width: 900px) {
+  #ik-home .lv-split, #ik-home .lv-split--rev { grid-template-columns: minmax(0, 1fr); }
+  #ik-home .lv-split--rev .lv-split__text { order: -1; }
+  #ik-home .lv-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #ik-home .lv-demo { grid-template-columns: minmax(0, 1fr); }
+  #ik-home .lv-bento { grid-template-columns: minmax(0, 1fr); }
+  #ik-home .lv-bento__a { grid-row: auto; }
+}
+
+/* ── Phone ────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  #ik-home .lv-plats { margin-top: 26px; gap: 10px; }
+  #ik-home .lv-plats__row { --sz: 50px; }
+  #ik-home .lv-plat { box-shadow: 0 0 0 3px var(--ink, #FCFBFE), 0 6px 16px rgba(23, 23, 37, .13); }
+  #ik-home .lv-plats__cap { font-size: 13px; max-width: 22rem; }
+  #ik-home .lv-stack { padding-bottom: 0; }
+  #ik-home .lv-stack .lv-stack__b { position: relative; width: 82%; right: auto; left: auto; bottom: auto; margin: -22px 0 0 auto; }
+  #ik-home .lv-stack--left .lv-stack__b { margin: -22px auto 0 0; }
+  #ik-home .lv-shot__bar { height: 24px; }
+  #ik-home .lv-marks li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  #ik-home .lv-modes { grid-template-columns: minmax(0, 1fr); }
+  #ik-home .lv-adsx__nav { display: none; }
+  #ik-home .lv-adsx__track { margin-inline: calc(var(--gutter, 16px) * -1); padding-inline: var(--gutter, 16px); scroll-padding-inline: var(--gutter, 16px); scrollbar-width: none; }
+  #ik-home .lv-adsx__track::-webkit-scrollbar { display: none; }
+  #ik-home .lv-adsx__list { gap: 16px; }
+  #ik-home .lv-ad { width: 260px; }
+  #ik-home .lv-ad--v { width: 220px; }
+  #ik-home .lv-ad--pin { width: 230px; }
+  #ik-home .lv-ad--gd { width: 286px; }
+  #ik-home .lv-bento figure { padding: 14px 14px 0; }
+}
+
+/* ── Reduced motion: everything is shown in its final state ───────── */
+@media (prefers-reduced-motion: reduce) {
+  #ik-home .lv-plat, #ik-home .lv-ad__card, #ik-home .lv-sec__more svg { transition: none; }
+  #ik-home .lv-adsx__track { scroll-behavior: auto; }
+}
+
+/* Short phone screens (e.g. 360×640): keep the circles inside the first screen */
+@media (max-width: 760px) and (max-height: 700px) {
+  #ik-home .lv-plats { margin-top: 18px; gap: 8px; }
+  #ik-home .lv-plats__row { --sz: 46px; }
+}

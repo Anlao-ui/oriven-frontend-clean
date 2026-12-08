@@ -38,20 +38,15 @@ const srv = http.createServer((q, r) => {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(BASE + '/');
     await page.locator('#integrations').scrollIntoViewIfNeeded();
-    const d = await page.evaluate(() => {
-      const svg = document.querySelector('#integrations .ik-net'), r = svg.getBoundingClientRect();
-      const hub = document.querySelector('#integrations .ik-net__hub').getBoundingClientRect();
-      const c = (b) => [b.x + b.width / 2 - r.x, b.y + b.height / 2 - r.y];
-      const nodes = {}; document.querySelectorAll('#integrations .ik-net__node').forEach((n) => { nodes[n.dataset.int] = c(n.getBoundingClientRect()); });
-      return { w: r.width, hub: c(hub), nodes, pulses: Array.from(document.querySelectorAll('#integrations .ik-net__pulse')).map((p) => p.dataset.int), rows: Array.from(document.querySelectorAll('#integrations .ik-int')).map((e) => e.dataset.int), snapHref: (document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more') || {}).getAttribute && document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more').getAttribute('href'), overflow: document.documentElement.scrollWidth - innerWidth };
-    });
+    // Homepage v2: the network diagram became a list with the official platform logos.
+    const d = await page.evaluate(() => ({
+      rows: Array.from(document.querySelectorAll('#integrations .ik-int')).map((e) => e.dataset.int),
+      logos: Array.from(document.querySelectorAll('#integrations .ik-int .lv-int__logo use')).map((u) => u.getAttribute('href')),
+      drawn: Array.from(document.querySelectorAll('#integrations .ik-int .lv-int__logo')).filter((x) => x.getBoundingClientRect().width >= 16).length,
+      oldNet: !!document.querySelector('#integrations .ik-net'),
+      snapHref: (document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more') || {}).getAttribute && document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more').getAttribute('href'), overflow: document.documentElement.scrollWidth - innerWidth }));
     const ids = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'];
-    const n = d.nodes, hc = d.hub, close = (a, b) => Math.abs(a - b) <= 2;
-    const dist = (k) => Math.hypot(n[k][0] - hc[0], n[k][1] - hc[1]);
-    check(w + ' · five platform nodes, five lines and five list rows, in the same order', ids.every((k) => n[k]) && d.pulses.join() === ids.join() && d.rows.join() === ids.join(), d);
-    check(w + ' · the CAMO logo is centred in the network', close(hc[0], d.w / 2) && close(hc[1], d.w / 2), { hub: hc, w: d.w });
-    check(w + ' · nodes on one circle around the logo (regular pentagon)', ids.every((k) => Math.abs(dist(k) - dist('google')) <= 2), ids.map((k) => Math.round(dist(k))));
-    check(w + ' · mirror-symmetric: Google on the axis, Meta/Snapchat and TikTok/Pinterest level and equidistant', close(n.google[0], hc[0]) && close(n.meta[1], n.snapchat[1]) && close(n.tiktok[1], n.pinterest[1]) && close(n.meta[0] - hc[0], hc[0] - n.snapchat[0]) && close(n.tiktok[0] - hc[0], hc[0] - n.pinterest[0]), n);
+    check(w + ' · five platform rows in order, each with its official logo (no network diagram)', d.rows.join() === ids.join() && d.logos.join() === ids.map((k) => '#lv-g-' + k).join() && d.drawn === 5 && !d.oldNet, d);
     check(w + ' · Snapchat row links to its product page; nothing scrolls sideways', d.snapHref === '/product/snapchat-ads' && d.overflow <= 0, d);
     await page.close();
   }
