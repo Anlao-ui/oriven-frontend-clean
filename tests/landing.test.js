@@ -104,14 +104,14 @@ async function main() {
       capsText: [...ik.querySelectorAll('.ik-shot__cap')].map((c) => c.textContent.trim()),
       chatLine: /Oriven Chat, on the Creator plan/.test(text),
       oldChats: ik.querySelectorAll('.ik-chat').length,
-      demo: (() => { const d = ik.querySelector('#agents .lv-demo'); const v = d && d.querySelector('video.lv-demo__vid'); return d ? { title: (d.querySelector('#lv-demo-title') || {}).textContent, src: v && (v.getAttribute('src') || (v.querySelector('source') || { getAttribute: () => null }).getAttribute('src')), poster: v && v.getAttribute('poster'), muted: v && v.muted, zoom: !!d.querySelector('[data-lv-demo-zoom]'), q: !!d.querySelector('.lv-demo__q'), full: !!d.querySelector('details.lv-demo__full'), note: /Recorded on|recording date/i.test(d.textContent) } : null; })(),
+      demo: { box: !!ik.querySelector('#agents .lv-demo, [data-lv-demo]'), videos: ik.querySelectorAll('#agents video').length, zoom: !!document.querySelector('[data-lv-demo-zoom], .lv-zoom'), real: /A real answer from/.test(ik.querySelector('#agents').textContent) },
     };
   });
   check('no team / collaboration / section-ownership wording anywhere on the page', pos.banned.length === 0, pos.banned);
   check('assistant heading: "Meet Your AI Assistant" (one assistant stays with you; centred, no intro paragraph)', pos.selectorH2 === 'Meet Your AI Assistant', pos.selectorH2);
   check('one assistant at a time is explained in the FAQ (the long intro paragraph was removed from the showcase)', pos.faqOne);
   check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, section links it also helps with; the illustrative chats are replaced by one recorded demo', pos.perAgent.length === 6 && pos.oldChats === 0 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h))), pos.perAgent);
-  check('assistant demo: "A real answer from Scout" above the recording of the selected assistant (muted, with poster), an enlarge control; no question box, no full-answer link, no recording-date note', pos.demo && /^A real answer from Scout$/.test((pos.demo.title || '').trim()) && pos.demo.src === '/assets/home/assistant/scout.mp4' && fs.existsSync(path.join(ROOT, pos.demo.src)) && pos.demo.poster === '/assets/home/assistant/scout.jpg' && pos.demo.muted && pos.demo.zoom && !pos.demo.q && !pos.demo.full && !pos.demo.note, pos.demo);
+  check('assistant section introduces the six assistants only: no demonstration area, no recordings, no enlarge control, no "A real answer from" heading', !pos.demo.box && pos.demo.videos === 0 && !pos.demo.zoom && !pos.demo.real, pos.demo);
   check('workflow and hero ring carry no per-assistant colours (Volt only)', pos.stepsAgent === 0 && pos.heroRingAgent === 0, pos);
   check('trust section: founder card removed', !pos.founder);
   check('product films: each caption is only an "Explore …" link; the Oriven Chat line is gone', pos.capsText.length === 6 && pos.capsText.every((c) => /^Explore (Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot)$/.test(c)) && !pos.chatLine, pos.capsText);
@@ -211,11 +211,32 @@ async function main() {
   check('AI research: CAMO in the centre with six research circles; one lights at a time and the loop moves on', orb1.nodes.join('|') === 'Competitor Research|Ad Research|Audience Research|Idea to Test|Source Check|Research Insights' && orb1.count === 1 && orb2 !== orb1.on && orb2 >= 0, [orb1, orb2]);
   // Ad carousel: infinite, three visible, the centre one in focus.
   await scrollTo(page, 'ad-creation'); await page.waitForTimeout(400);
-  await page.click('[data-lv-car-play]');
+  check('ad carousel: no pause button next to the arrows', await page.evaluate(() => !document.querySelector('[data-lv-car-play], .lv-car__play') && document.querySelectorAll('.lv-car__nav .ik-arrow').length === 2));
+  await page.hover('[data-lv-car]'); await page.waitForTimeout(200); // hovering holds the autoplay
   const car0 = await page.evaluate(() => document.querySelector('[data-lv-car-n]').textContent);
   await page.click('[data-lv-car-prev]'); await page.waitForTimeout(700);
   const car1 = await page.evaluate(() => ({ n: document.querySelector('[data-lv-car-n]').textContent, slides: document.querySelectorAll('.lv-car__slide').length, center: document.querySelectorAll('.lv-car__slide.is-center').length, side: document.querySelectorAll('.lv-car__slide.is-side').length, scroll: (() => { const t = document.querySelector('.lv-car'); return t.scrollWidth > t.clientWidth && getComputedStyle(t).overflowX !== 'hidden'; })() }));
-  check('ad carousel: 11 example ads, one in the centre and two beside it, wraps from the first ad back to the last, no scrollbar', car0 === '1' && car1.n === '11' && car1.slides === 11 && car1.center === 1 && car1.side === 2 && !car1.scroll, [car0, car1]);
+  check('ad carousel: 11 example ads, one in the centre and two beside it, the left arrow steps back (wrapping round), no scrollbar', car1.n === String(car0 === '1' ? 11 : +car0 - 1) && car1.slides === 11 && car1.center === 1 && car1.side === 2 && !car1.scroll, [car0, car1]);
+  // Analytics: an interactive Performance Overview with simulated data, entirely in the page.
+  const reqA = served.length;
+  await scrollTo(page, 'analytics'); await page.waitForTimeout(500);
+  const pvRead = () => page.evaluate(() => ({ sel: [...document.querySelectorAll('[data-pv]')].filter((t) => t.getAttribute('aria-selected') === 'true').map((t) => t.dataset.pv), vals: [...document.querySelectorAll('[data-pv-m]')].map((t) => t.dataset.pvM + '=' + t.querySelector('[data-pv-v]').textContent), line: document.querySelector('[data-pv-line]').getAttribute('d'), ct: document.querySelector('[data-pv-ct]').textContent, tag: (document.querySelector('.lv-pv__tag') || {}).textContent, imgs: document.querySelectorAll('#analytics img').length }));
+  const pv0 = await pvRead();
+  check('analytics: the Performance Overview preview replaces the screenshots: five platforms, Google Ads selected, six figures (Spend, Impressions, Clicks, Conversions, ROAS, CPA), a drawn chart, labelled sample data', pv0.sel.join() === 'google' && pv0.vals.map((v) => v.split('=')[0]).join() === 'spend,impressions,clicks,conversions,roas,cpa' && pv0.vals.every((v) => /=.+\d/.test(v)) && pv0.line.length > 100 && pv0.tag === 'Sample data' && pv0.imgs === 0 && (await page.evaluate(() => document.querySelectorAll('[data-pv]').length)) === 5, pv0);
+  await page.click('[data-pv="meta"]'); await page.waitForTimeout(800);
+  const pv1 = await pvRead();
+  check('analytics: choosing Meta Ads highlights it and updates every figure and the chart', pv1.sel.join() === 'meta' && pv1.vals.every((v, i) => v !== pv0.vals[i]) && pv1.line !== pv0.line, [pv0.vals, pv1.vals]);
+  await page.focus('[data-pv="meta"]'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(800);
+  const pv2 = await pvRead();
+  check('analytics: arrow keys move between platforms (Meta → TikTok)', pv2.sel.join() === 'tiktok' && pv2.vals[0] !== pv1.vals[0], pv2.sel);
+  await page.click('[data-pv-m="spend"]'); await page.waitForTimeout(800);
+  const pv3 = await pvRead();
+  check('analytics: choosing a figure charts it per day', pv3.ct === 'Spend per day' && pv3.line !== pv2.line && (await page.getAttribute('[data-pv-m="spend"]', 'aria-pressed')) === 'true', pv3.ct);
+  const pvBox = await page.$eval('.lv-pv__plot', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.5 }; });
+  await page.mouse.move(pvBox.x, pvBox.y); await page.waitForTimeout(150);
+  const tipTxt = await page.evaluate(() => { const t = document.querySelector('[data-pv-tip]'); return t.hidden ? null : t.textContent; });
+  check('analytics: hovering the chart shows that day and its value', !!tipTxt && /€\d/.test(tipTxt), tipTxt);
+  check('analytics: the preview sends no requests (simulated data only)', served.slice(reqA).every((p) => !/^\/api\//.test(p)), served.slice(reqA).filter((p) => /^\/api\//.test(p)));
   // Autopilot rule builder: a local preview only (no request leaves the page).
   const reqBefore = served.length;
   await scrollTo(page, 'automations'); await page.waitForTimeout(400);

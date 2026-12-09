@@ -134,8 +134,8 @@
   // (Six modules: the logo's purple/green swap is set by js/landing.js setStep,
   // the single active-step state, in the same frame as the steps.)
 
-  // ── Assistants: the info button sits just outside the top-right corner of the
-  // assistant illustration in the middle of the stage. Its place comes from the
+  // ── Assistants: the info button sits on the top-right corner of the round
+  // assistant icon in the middle of the stage. Its place comes from the
   // layout (stage width, creature size and offsets), never from the creatures'
   // on-screen boxes, so the figures' glide, entrance and hover animations can't
   // move it: it stays exactly where it is while you scroll or switch assistants.
@@ -144,13 +144,22 @@
     var place = function () {
       var fig = $('#agents .ik-fig.is-active .ik-creature') || $('#agents .ik-fig .ik-creature'); if (!fig) return;
       var w = fig.offsetWidth, sw = stage.clientWidth; if (!w || !sw) return;
-      var y = 0, el = fig; while (el && el !== stage) { y += el.offsetTop; el = el.offsetParent; }
-      if (el !== stage) y = 0;
+      // the icon's resting box in the stage: offsets, plus the figure's own
+      // centring translate(-50%, -54%) from css/landing.css (the glide and scale
+      // on top of that are left out on purpose)
+      var fx = 0, y = 0, el = fig;
+      while (el && el !== stage) {
+        fx += el.offsetLeft; y += el.offsetTop;
+        if (el.classList.contains('ik-fig')) { fx -= el.offsetWidth * 0.5; y -= el.offsetHeight * 0.54; }
+        el = el.offsetParent;
+      }
+      if (el !== stage) { fx = (sw - w) / 2; y = 0; }
       var size = info.offsetWidth || 40;
-      var left = (sw + w) / 2 + 6, top = y - size * 0.35;
-      // no room beside it (phones): just above its top-right corner instead
-      if (left + size > sw - 2) { left = (sw + w) / 2 - size; top = y - size - 6; }
-      top = Math.max(0, top);
+      // on the top-right corner of the round icon (45° on its circle), inside
+      // the icon's own box, so it never reaches a neighbouring assistant
+      var inset = w * 0.146;
+      var left = fx + w - inset - size / 2, top = y + inset - size / 2;
+      left = Math.max(0, Math.min(left, sw - size)); top = Math.max(0, top);
       info.style.left = left.toFixed(0) + 'px'; info.style.top = top.toFixed(0) + 'px'; info.style.right = 'auto';
       var pw = pop.offsetWidth || 340;
       pop.style.left = Math.max(4, Math.min(left + size - pw, sw - pw - 4)).toFixed(0) + 'px'; pop.style.top = (top + size + 8).toFixed(0) + 'px'; pop.style.transform = 'none';
