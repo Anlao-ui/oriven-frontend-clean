@@ -86,12 +86,12 @@ async function main() {
       const r = h1.getBoundingClientRect(), wrap = document.querySelector('.chx-hero2 .ik-wrap').getBoundingClientRect();
       return { gap: Math.round(r.top - nav.bottom), lines, align: getComputedStyle(h1).textAlign, centre: Math.round((r.left + r.right) / 2 - (wrap.left + wrap.right) / 2),
         ctaBottom: Math.round(cta.bottom), ctaW: Math.round(cta.width), vw: innerWidth, vh: innerHeight, hero: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().height),
-        flow: shown('.chx-flow'), platforms: [...document.querySelectorAll('.chx-hero2 .lv-plats .lv-plat')].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().right <= innerWidth && e.getBoundingClientRect().bottom <= innerHeight).length,
-        heroTop: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().top), above: Math.round(document.querySelector('.chx-hero2__copy').getBoundingClientRect().top - document.querySelector('.chx-hero2').getBoundingClientRect().top), below: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().bottom - document.querySelector('.chx-hero2 .lv-plats').getBoundingClientRect().bottom) };
+        flow: shown('.chx-flow'), platforms: [...document.querySelectorAll('.chx-hero2 .lv-hub__camo, .chx-hero2 .lv-hub [class*="lv-hub__node--"]')].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().right <= innerWidth && e.getBoundingClientRect().bottom <= innerHeight).length,
+        heroTop: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().top), above: Math.round(document.querySelector('.chx-hero2__copy').getBoundingClientRect().top - document.querySelector('.chx-hero2').getBoundingClientRect().top), below: Math.round(document.querySelector('.chx-hero2').getBoundingClientRect().bottom - document.querySelector('.chx-hero2 .lv-hub').getBoundingClientRect().bottom) };
     });
     check(width + ' px: headline centred, on two lines', h.lines === 2 && h.align === 'center' && Math.abs(h.centre) <= 1, h);
     check(width + ' px: "Get started" full width and above the fold', h.ctaBottom < h.vh && h.ctaW >= h.vw - 2 * 24 - 2, h);
-    check(width + ' px: the hero shows the five platform circles + CAMO on screen (homepage v2), no diagram', !h.flow && h.platforms === 6, h);
+    check(width + ' px: the hero shows CAMO in its circle above the five platform circles, on screen', !h.flow && h.platforms === 6, h);
     check(width + ' px: hero fills the screen under the navbar, copy + platform circles vertically centred', h.heroTop === 64 && Math.abs(h.hero - (h.vh - 64)) <= 1 && Math.abs(h.above - h.below) <= 6, h);
     await ctx.close();
   }
@@ -112,34 +112,20 @@ async function main() {
         stepRow: new Set(lis.map((l) => Math.round(l.getBoundingClientRect().top))).size === 1, answerFirst: ans.bottom <= hr.top, centres, align: getComputedStyle(document.querySelector('.ik-problem__lines')).textAlign };
     });
     const calm = await page.evaluate(() => ({
-      stepsOpaque: [...document.querySelectorAll('.ik-step')].every((s) => getComputedStyle(s).opacity === '1'),
-      rail: getComputedStyle(document.querySelector('.ik-steps'), '::before').display,
-      orbit: document.querySelector('.ik-net-wrap') ? getComputedStyle(document.querySelector('.ik-net-wrap')).display : 'none', vsArrow: document.querySelector('.ik-vs__mid') ? getComputedStyle(document.querySelector('.ik-vs__mid')).display : 'none',
+      vsArrow: document.querySelector('.ik-vs__mid') ? getComputedStyle(document.querySelector('.ik-vs__mid')).display : 'none',
       heads: [...document.querySelectorAll('#ik-home main .ik-head')].filter((h) => h.offsetParent).map((h) => getComputedStyle(h).textAlign),
-      cards: [...document.querySelectorAll('#ik-home .ik-price__c, #ik-home .ik-step, #ik-home .ik-int, #ik-home .ik-4steps > li')].map((e) => getComputedStyle(e).textAlign),
+      cards: [...document.querySelectorAll('#ik-home .ik-price__c, #ik-home .ik-int, #ik-home .ik-4steps > li')].map((e) => getComputedStyle(e).textAlign),
+      how: !!document.getElementById('how') || !!document.querySelector('.ik-step, [data-ik-loop]'),
+      net: (() => { const n = document.querySelector('#integrations .ik-net-wrap'); if (!n) return null; const r = n.getBoundingClientRect(); return { shown: getComputedStyle(n).display !== 'none' && r.height > 0, inside: r.left >= 0 && r.right <= innerWidth }; })(),
     }));
-    check('one centred design language: every section head, step, platform row and price card centred; no rail, orbit or arrow', calm.stepsOpaque && calm.rail === 'none' && calm.orbit === 'none' && calm.vsArrow === 'none' && calm.heads.length >= 8 && calm.heads.every((a) => a === 'center') && calm.cards.length >= 15 && calm.cards.every((a) => a === 'center'), calm);
-    const step = async (i) => { await page.evaluate((i) => { const v = document.getElementById('view-landing'), s = document.querySelectorAll('.ik-step')[i]; v.scrollTop += s.getBoundingClientRect().top - innerHeight * 0.4; }, i); await page.waitForTimeout(450); };
-    const states = [];
-    for (const i of [0, 1, 2]) {
-      await step(i);
-      states.push(await page.evaluate(() => {
-        const vis = document.querySelector('.ik-loop__visual'), logo = document.querySelector('#how .chx-logo');
-        const tag = [...document.querySelectorAll('.ik-loop__tag')].find((t) => getComputedStyle(t).display !== 'none');
-        return { h: Math.round(vis.getBoundingClientRect().height), top: Math.round(vis.getBoundingClientRect().top), alt: logo.classList.contains('is-alt'), count: document.querySelector('[data-ik-loop-count]').textContent, tag: tag && tag.textContent };
-      }));
-    }
-    check('six sections: a slim sticky bar (≤ 90 px) at the top of the screen while reading', states.every((s) => s.h <= 90) && states.slice(1).every((s) => s.top >= 0 && s.top <= 80), states);
-    check('six sections: the bar names the active section with its counter', states.map((s) => s.count + ' ' + s.tag).join() === '01 / 06 Overview,02 / 06 Campaigns,03 / 06 Creative Studio', states);
-    check('logo colours: 01 original → 02 swapped → 03 original', states.map((s) => s.alt).join() === 'false,true,false', states);
-    const imgs = await page.evaluate(() => [...document.querySelectorAll('#how .chx-logo img')].map((i) => [i.getAttribute('src'), i.naturalWidth]));
-    check('the swap uses the official logo and its colour-swapped twin (both load)', JSON.stringify(imgs.map((i) => i[0])) === JSON.stringify(['/assets/camo/camo-symbol-large.png', '/assets/camo/camo-symbol-large-swap.png']) && imgs.every((i) => i[1] === 792), imgs);
+    check('one centred design language: every section head, platform row and price card centred; no arrow', calm.vsArrow === 'none' && calm.heads.length >= 8 && calm.heads.every((a) => a === 'center') && calm.cards.length >= 10 && calm.cards.every((a) => a === 'center'), calm);
+    check('"Everything works together" is gone; the CAMO platform network fits the phone screen', !calm.how && calm.net && calm.net.shown && calm.net.inside, calm);
     await ctx.close();
   }
   {
     const { ctx, page } = await open(1440, '/', 900);
-    const d = await page.evaluate(() => ({ ring: Math.round(document.querySelector('.ik-loop__ringbox').getBoundingClientRect().width), sticky: getComputedStyle(document.querySelector('.ik-loop__visual')).position, plats: [...document.querySelectorAll('.chx-hero2 .lv-plat')].filter((e) => e.getBoundingClientRect().height > 0).length, tags: [...document.querySelectorAll('.ik-loop__tag')].filter((t) => getComputedStyle(t).display !== 'none').length }));
-    check('desktop keeps its layout: the ring with six tags; the hero shows the six platform circles', d.ring >= 300 && d.sticky === 'sticky' && d.tags === 6 && d.plats === 6, d);
+    const d = await page.evaluate(() => ({ plats: [...document.querySelectorAll('.chx-hero2 .lv-hub__camo, .chx-hero2 .lv-hub [class*="lv-hub__node--"]')].filter((e) => e.getBoundingClientRect().height > 0).length, lines: document.querySelectorAll('.chx-hero2 .lv-hub__line').length, cap: !!document.querySelector('.chx-hero2 figcaption') }));
+    check('desktop: the hero shows CAMO and the five platform circles joined by five lines, no caption', d.plats === 6 && d.lines === 5 && !d.cap, d);
     const hd = await page.evaluate(() => { const h = document.querySelector('.chx-hero2').getBoundingClientRect(), i = document.querySelector('.chx-hero2__in').getBoundingClientRect(); return { top: Math.round(h.top), h: Math.round(h.height), vh: innerHeight, above: Math.round(i.top - h.top), below: Math.round(h.bottom - i.bottom) }; });
     check('desktop 1440×900: hero fills the screen under the navbar, content vertically centred', hd.top === 64 && Math.abs(hd.h - (hd.vh - 64)) <= 1 && Math.abs(hd.above - hd.below) <= 6, hd);
     await ctx.close();

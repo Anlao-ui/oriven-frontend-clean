@@ -73,16 +73,14 @@ async function main() {
     const names = eval(fnSrc);
     return {
       steps: [...document.querySelectorAll('.ik-step')].map((s) => ({ name: s.querySelector('.ik-step__num').textContent.replace(/^\d+\s*·\s*/, '').trim(), num: s.querySelector('.ik-step__num').textContent.trim().slice(0, 2), pages: names(s.querySelector('.ik-step__pages')), dev: [...s.querySelectorAll('.ik-step__pages li.is-dev')].map((l) => l.firstChild.textContent.trim()) })),
+      how: !!document.getElementById('how'),
       tags: [...document.querySelectorAll('.ik-loop__tag')].sort((a, b) => a.dataset.i - b.dataset.i).map((t) => t.textContent.trim()),
       logo: !!document.querySelector('#how .ik-loop__ringbox .chx-logo img[src$="camo-symbol-large.png"]') && !!document.querySelector('#how .ik-loop__ringbox .chx-logo img[src$="camo-symbol-large-swap.png"]'),
       note: !!document.querySelector('.ik-pages-note'),
     };
   }, pageNames.toString());
   check('the app sidebar (js/appNav.js) has exactly these six sections and pages (Campaign Studio is labelled “Campaigns” there)', JSON.stringify(APP_NAV.map((x) => x[0])) === JSON.stringify(SECTIONS) && APP_NAV.every(([n, pages]) => JSON.stringify(pages.map((p) => (n === 'Campaigns' && p === 'Campaigns' ? 'Campaign Studio' : p))) === JSON.stringify(PAGES[n])), APP_NAV);
-  check('workflow: six numbered sections in the app’s order Overview → Campaigns → Creative Studio → Analytics → Research → Autopilot', JSON.stringify(wf.steps.map((s) => s.name)) === JSON.stringify(SECTIONS) && wf.steps.map((s) => s.num).join() === '01,02,03,04,05,06', wf.steps.map((s) => s.num + ' ' + s.name));
-  check('workflow visual: the CAMO head in the centre, the six module tags around it in the same order', wf.logo && JSON.stringify(wf.tags) === JSON.stringify(SECTIONS), wf.tags);
-  check('workflow: the seventeen pages, each under its own section, with the app’s names', wf.steps.every((s) => JSON.stringify(s.pages) === JSON.stringify(PAGES[s.name])) && wf.steps.reduce((n, s) => n + s.pages.length, 0) === 17, wf.steps);
-  check('workflow: every page listed exists in the app, so none is marked "In development"; no separate disclaimer line', wf.steps.flatMap((s) => s.dev).length === 0 && !wf.note, wf.steps.flatMap((s) => s.dev));
+  check('homepage: the "Everything works together" workflow block was removed (2026-12-09 review); the six sections are shown on /product', wf.steps.length === 0 && wf.tags.length === 0 && !wf.how, wf);
   const landingFaq = await page.evaluate(() => [...document.querySelectorAll('#faq details')].map((d) => ({ q: d.querySelector('summary').textContent.trim(), a: d.querySelector('div').textContent.trim() })));
   const nav = await page.evaluate(() => ({
     desk: [...document.querySelectorAll('#lpDdProduct .lp-dd-col')].map((c) => [...c.querySelectorAll('.lp-dd-item-name')].map((n) => n.textContent.trim())),

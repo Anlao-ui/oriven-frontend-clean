@@ -80,7 +80,7 @@ async function main() {
       landingCss: !!document.querySelector('#view-landing link[href="/css/landing.css"]'), oldLanding: !!document.getElementById('ov-system') || !!document.getElementById('ov-pillars'),
     };
   });
-  check('sections in the approved order (2026-12 homepage v2): hero, dashboard, ad platforms (+ trust strip; reviews hidden), AI research, real product, ad creation, campaign management, AI assistant, analytics, automations, everything works together, pricing preview, FAQ, final CTA (+ header, footer)', JSON.stringify(st.order) === JSON.stringify(['top', 'dashboard', 'integrations', 'trust', 'reviews', 'ai-research', 'inside', 'ad-creation', 'campaign-management', 'agents', 'analytics', 'automations', 'how', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
+  check('sections in the approved order (2026-12 homepage v2): hero, dashboard, ad platforms (reviews hidden), AI research, trust strip, real product, ad creation, campaign management, AI assistant, analytics, automations, pricing preview, FAQ, final CTA (+ header, footer); "Everything works together" removed', JSON.stringify(st.order) === JSON.stringify(['top', 'dashboard', 'integrations', 'reviews', 'ai-research', 'trust', 'inside', 'ad-creation', 'campaign-management', 'agents', 'analytics', 'automations', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
   check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
   check('FAQ present (13 questions, incl. who it is for, the marketing plan and "What if CAMO isn’t right for me?")', st.faq === 13, st.faq);
   check('exactly one H1: "All your advertising. One workspace."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your advertising. One workspace.', st.h1);
@@ -104,14 +104,14 @@ async function main() {
       capsText: [...ik.querySelectorAll('.ik-shot__cap')].map((c) => c.textContent.trim()),
       chatLine: /Oriven Chat, on the Creator plan/.test(text),
       oldChats: ik.querySelectorAll('.ik-chat').length,
-      demo: (() => { const d = ik.querySelector('#agents .lv-demo'); const v = d && d.querySelector('video.lv-demo__vid'); return d ? { label: /Recorded in CAMO\s*[–-]\s*Sample workspace/.test(d.textContent), src: v && v.querySelector('source').getAttribute('src'), poster: v && v.getAttribute('poster'), muted: v && v.muted, q: !!d.querySelector('.lv-demo__q'), full: !!d.querySelector('details.lv-demo__full') } : null; })(),
+      demo: (() => { const d = ik.querySelector('#agents .lv-demo'); const v = d && d.querySelector('video.lv-demo__vid'); return d ? { title: (d.querySelector('#lv-demo-title') || {}).textContent, src: v && (v.getAttribute('src') || (v.querySelector('source') || { getAttribute: () => null }).getAttribute('src')), poster: v && v.getAttribute('poster'), muted: v && v.muted, zoom: !!d.querySelector('[data-lv-demo-zoom]'), q: !!d.querySelector('.lv-demo__q'), full: !!d.querySelector('details.lv-demo__full'), note: /Recorded on|recording date/i.test(d.textContent) } : null; })(),
     };
   });
   check('no team / collaboration / section-ownership wording anywhere on the page', pos.banned.length === 0, pos.banned);
   check('assistant heading: "Meet Your AI Assistant" (one assistant stays with you; centred, no intro paragraph)', pos.selectorH2 === 'Meet Your AI Assistant', pos.selectorH2);
   check('one assistant at a time is explained in the FAQ (the long intro paragraph was removed from the showcase)', pos.faqOne);
   check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, section links it also helps with; the illustrative chats are replaced by one recorded demo', pos.perAgent.length === 6 && pos.oldChats === 0 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h))), pos.perAgent);
-  check('assistant demo: a real recording from a sample workspace, labelled "Recorded in CAMO – Sample workspace", muted, with poster, the question and the full answer as text', pos.demo && pos.demo.label && pos.demo.src === '/assets/home/assistant-demo.mp4' && fs.existsSync(path.join(ROOT, pos.demo.src)) && pos.demo.poster === '/assets/home/assistant-demo-poster.jpg' && pos.demo.muted && pos.demo.q && pos.demo.full, pos.demo);
+  check('assistant demo: "A real answer from Scout" above the recording of the selected assistant (muted, with poster), an enlarge control; no question box, no full-answer link, no recording-date note', pos.demo && /^A real answer from Scout$/.test((pos.demo.title || '').trim()) && pos.demo.src === '/assets/home/assistant/scout.mp4' && fs.existsSync(path.join(ROOT, pos.demo.src)) && pos.demo.poster === '/assets/home/assistant/scout.jpg' && pos.demo.muted && pos.demo.zoom && !pos.demo.q && !pos.demo.full && !pos.demo.note, pos.demo);
   check('workflow and hero ring carry no per-assistant colours (Volt only)', pos.stepsAgent === 0 && pos.heroRingAgent === 0, pos);
   check('trust section: founder card removed', !pos.founder);
   check('product films: each caption is only an "Explore …" link; the Oriven Chat line is gone', pos.capsText.length === 6 && pos.capsText.every((c) => /^Explore (Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot)$/.test(c)) && !pos.chatLine, pos.capsText);
@@ -202,14 +202,33 @@ async function main() {
 
   // ── C. Workflow loop, films, FAQ ──
   console.log('── C. Loop, films, FAQ ──');
-  await page.evaluate(() => { const v = document.getElementById('view-landing'); const st = document.querySelectorAll('.ik-step')[3]; v.scrollTop = st.getBoundingClientRect().top + v.scrollTop - v.getBoundingClientRect().top - v.clientHeight * 0.4; });
-  await page.waitForTimeout(1100);
-  const loop = await page.evaluate(() => ({ step: [...document.querySelectorAll('.ik-step')].findIndex((x) => x.classList.contains('is-active')), done: document.querySelectorAll('.ik-step.is-done').length, tag: (document.querySelector('.ik-loop__tag.is-active') || {}).textContent, logo: (() => { const l = document.querySelector('#how .chx-logo'), im = l ? [...l.querySelectorAll('img')] : []; return im.length === 2 && /camo-symbol-large\.png$/.test(im[0].getAttribute('src')) && /camo-symbol-large-swap\.png$/.test(im[1].getAttribute('src')) && im.every((i) => i.complete && i.naturalWidth > 0) && l.classList.contains('is-alt'); })(), count: (document.querySelector('[data-ik-loop-count]') || {}).textContent }));
-  check('scrolling the loop activates step 4 (Analytics): earlier steps done, the official CAMO logo sits in the centre (both colour layers loaded; step 4 shows the swapped colours), counter 04 / 06', loop.step === 3 && loop.done === 3 && loop.tag === 'Analytics' && loop.logo === true && loop.count === '04 / 06', loop);
-  const rail = await page.evaluate(() => +getComputedStyle(document.querySelector('.ik-steps')).getPropertyValue('--prog'));
-  check('the dotted rail between the steps has filled about halfway at step 4', rail > 0.4 && rail < 0.75, rail);
-  await scrollTo(page, 'how', -200); await page.waitForTimeout(300);
-  check('the loop starts calm: no step active before the first step reaches the reading line', await page.evaluate(() => !document.querySelector('.ik-step.is-active') && !document.querySelector('[data-ik-loop]').classList.contains('has-active')));
+  check('"Everything works together" is gone (no #how, no workflow loop)', await page.evaluate(() => !document.getElementById('how') && !document.querySelector('[data-ik-loop], .ik-step')));
+  await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('[data-lv-orbit]').getBoundingClientRect().top - 120; });
+  await page.waitForTimeout(800);
+  const orb1 = await page.evaluate(() => ({ nodes: [...document.querySelectorAll('.lv-orbit__node')].map((n) => n.querySelector('.lv-orbit__name').textContent.trim()), on: [...document.querySelectorAll('.lv-orbit__node')].findIndex((n) => n.classList.contains('is-on')), count: document.querySelectorAll('.lv-orbit__node.is-on').length }));
+  await page.waitForTimeout(2600);
+  const orb2 = await page.evaluate(() => [...document.querySelectorAll('.lv-orbit__node')].findIndex((n) => n.classList.contains('is-on')));
+  check('AI research: CAMO in the centre with six research circles; one lights at a time and the loop moves on', orb1.nodes.join('|') === 'Competitor Research|Ad Research|Audience Research|Idea to Test|Source Check|Research Insights' && orb1.count === 1 && orb2 !== orb1.on && orb2 >= 0, [orb1, orb2]);
+  // Ad carousel: infinite, three visible, the centre one in focus.
+  await scrollTo(page, 'ad-creation'); await page.waitForTimeout(400);
+  await page.click('[data-lv-car-play]');
+  const car0 = await page.evaluate(() => document.querySelector('[data-lv-car-n]').textContent);
+  await page.click('[data-lv-car-prev]'); await page.waitForTimeout(700);
+  const car1 = await page.evaluate(() => ({ n: document.querySelector('[data-lv-car-n]').textContent, slides: document.querySelectorAll('.lv-car__slide').length, center: document.querySelectorAll('.lv-car__slide.is-center').length, side: document.querySelectorAll('.lv-car__slide.is-side').length, scroll: (() => { const t = document.querySelector('.lv-car'); return t.scrollWidth > t.clientWidth && getComputedStyle(t).overflowX !== 'hidden'; })() }));
+  check('ad carousel: 11 example ads, one in the centre and two beside it, wraps from the first ad back to the last, no scrollbar', car0 === '1' && car1.n === '11' && car1.slides === 11 && car1.center === 1 && car1.side === 2 && !car1.scroll, [car0, car1]);
+  // Autopilot rule builder: a local preview only (no request leaves the page).
+  const reqBefore = served.length;
+  await scrollTo(page, 'automations'); await page.waitForTimeout(400);
+  await page.check('input[name="lv-if"][value="roas-above"]', { force: true });
+  await page.click('[data-lv-rb-next]');
+  await page.$eval('[data-lv-rb-range]', (r) => { r.value = '4'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.click('[data-lv-rb-next]');
+  await page.check('input[name="lv-then"][value="increase"]', { force: true });
+  await page.click('[data-lv-rb-next]');
+  await page.check('input[name="lv-mode"][value="act"]', { force: true });
+  await page.click('[data-lv-rb-next]'); await page.waitForTimeout(200);
+  const rb = await page.evaluate(() => ({ sentence: document.querySelector('[data-lv-rb-sentence]').textContent, mode: document.querySelector('[data-lv-rb-sum-mode]').textContent }));
+  check('Autopilot rule builder: condition → value → action → settings → summary, in plain words, with nothing sent', /ROAS rises above 4\.0×/.test(rb.sentence) && /raise the daily budget by 20%/.test(rb.sentence) && /Act within limits/.test(rb.mode) && served.slice(reqBefore).every((p) => !/^\/api\//.test(p)), rb);
   await scrollTo(page, 'inside'); await page.waitForTimeout(300);
   await page.click('#ik-shot-tab-campaigns');
   const shot = await page.evaluate(() => ({ active: (document.querySelector('.ik-shot.is-active') || {}).id, cap: (document.querySelector('.ik-shot__cap.is-active') || {}).dataset, name: document.querySelector('[data-ik-shot-name]').textContent, sel: document.querySelector('#ik-shot-tab-campaigns').getAttribute('aria-selected') }));
@@ -264,7 +283,7 @@ async function main() {
   console.log('── F. Reduced motion / no JS / mobile / contrast ──');
   ({ ctx, page, errors } = await open({ ctx: { reducedMotion: 'reduce' } }));
   await page.waitForTimeout(600);
-  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, field: !!h.querySelector('canvas[data-field="hero"]'), flow: h.querySelectorAll('.lv-plats .lv-plat').length === 6 }; });
+  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, field: !!h.querySelector('canvas[data-field="hero"]'), flow: h.querySelectorAll('.lv-hub [class*="lv-hub__node--"]').length === 5 && !!h.querySelector('.lv-hub__camo') && !h.querySelector('figcaption') }; });
   check('reduced motion: the hero (dot field, message, platform circles) is shown at once, with no animation at all', rm.done && rm.anims === 0 && rm.field && rm.flow, rm);
   check('reduced motion: no entrance motion, content visible', await page.evaluate(() => !document.getElementById('ik-home').classList.contains('ik-motion') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')));
   await page.click('[data-ik-next]');
@@ -300,7 +319,7 @@ async function main() {
     const bg = css(document.querySelector('.ik'), 'backgroundColor');
     const pick = (sel) => document.querySelector(sel);
     return {
-      bg, h1: css(pick('.ik-h1'), 'color'), lead: css(pick('.ik-hero__sub'), 'color'), note: css(pick('.ik-note'), 'color'), meta: css(pick('.lv-label:not(.lv-label--on)'), 'color'),
+      bg, h1: css(pick('.ik-h1'), 'color'), lead: css(pick('.ik-hero__sub'), 'color'), note: css(pick('.ik-note'), 'color'), meta: css(pick('.lv-orbit__name'), 'color'),
       btnFg: css(pick('.ik-hero a.ik-btn--primary'), 'color'), btnBg: css(pick('.ik-hero a.ik-btn--primary'), 'backgroundColor'),
       heroBg: css(pick('.chx-hero2'), 'backgroundColor'), finalBtnBg: css(pick('#start a.ik-btn--primary'), 'backgroundColor'), finalBtnFg: css(pick('#start a.ik-btn--primary'), 'color'),
       ghostBorder: css(pick('.ik-hero a.ik-btn--ghost'), 'borderTopColor'), flux: getComputedStyle(pick('.ik')).getPropertyValue('--flux'),

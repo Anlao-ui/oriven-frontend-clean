@@ -38,15 +38,16 @@ const srv = http.createServer((q, r) => {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(BASE + '/');
     await page.locator('#integrations').scrollIntoViewIfNeeded();
-    // Homepage v2: the network diagram became a list with the official platform logos.
+    // Homepage v2 (2026-12-09): the CAMO network is back beside the list of platforms with their official logos.
     const d = await page.evaluate(() => ({
       rows: Array.from(document.querySelectorAll('#integrations .ik-int')).map((e) => e.dataset.int),
       logos: Array.from(document.querySelectorAll('#integrations .ik-int .lv-int__logo use')).map((u) => u.getAttribute('href')),
       drawn: Array.from(document.querySelectorAll('#integrations .ik-int .lv-int__logo')).filter((x) => x.getBoundingClientRect().width >= 16).length,
       oldNet: !!document.querySelector('#integrations .ik-net'),
+      netNodes: ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'].filter((k) => document.querySelector('#integrations .ik-net .lv-net__node--' + k + ' use[href="#lv-g-' + k + '"]')),
       snapHref: (document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more') || {}).getAttribute && document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more').getAttribute('href'), overflow: document.documentElement.scrollWidth - innerWidth }));
     const ids = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'];
-    check(w + ' · five platform rows in order, each with its official logo (no network diagram)', d.rows.join() === ids.join() && d.logos.join() === ids.map((k) => '#lv-g-' + k).join() && d.drawn === 5 && !d.oldNet, d);
+    check(w + ' · five platform rows in order, each with its official logo, beside the CAMO network (CAMO centre, five platforms)', d.rows.join() === ids.join() && d.logos.join() === ids.map((k) => '#lv-g-' + k).join() && d.drawn === 5 && d.oldNet && d.netNodes.join() === ids.join(), d);
     check(w + ' · Snapchat row links to its product page; nothing scrolls sideways', d.snapHref === '/product/snapchat-ads' && d.overflow <= 0, d);
     await page.close();
   }

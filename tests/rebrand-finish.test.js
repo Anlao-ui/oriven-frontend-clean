@@ -1,10 +1,8 @@
 /* ════════════════════════════════════════════════════════════════
    The last rebrand finish (2026-12-06):
 
-   A. Six modules (#how): the logo's purple/green swap follows the ONE
-      active-step state (js/landing.js setStep) in the same frame as the
-      steps, at every step, scrolling slowly, fast and back and forth; the
-      swap runs as long as the steps' own fade (≤ .5 s), no spring.
+   A. Six modules (#how): removed from the homepage (2026-12-09 review);
+      only checks that it stays gone and the page has no errors.
    B. Product films (#inside): switching tabs, however fast and back and
       forth, never shows another film or an old frame. A film's video is
       only visible once it shows a frame from the start of the current
@@ -65,63 +63,12 @@ async function main() {
     return { ctx, page, errors };
   }
 
-  // ── A. Logo swap = the active step, in the same frame ──
-  console.log('\nA. Six modules: logo follows the active step');
+  // ── A. Six modules: the #how block (and its logo swap) was removed in the 2026-12-09 homepage review ──
+  console.log('\nA. Six modules block removed');
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     const { ctx, page, errors } = await open('/', { viewport: { width: w, height: h }, isMobile: w < 800, hasTouch: w < 800 });
-    // every frame: the active step and the logo's state, while scrolling
-    await page.evaluate(() => {
-      window.__mis = []; window.__frames = 0; window.__seen = new Set();
-      const steps = [...document.querySelectorAll('#how .ik-step')], logo = document.querySelector('#how .chx-logo');
-      const tick = () => {
-        const i = steps.findIndex((s) => s.classList.contains('is-active'));
-        const alt = logo.classList.contains('is-alt'), want = i > 0 && i % 2 === 1;
-        window.__frames++; window.__seen.add(i);
-        if (alt !== want) window.__mis.push({ i, alt });
-        if (!window.__stop) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-    const sc = '#view-landing';
-    const stepTop = async (k) => page.evaluate(([k, sc]) => { const s = document.querySelectorAll('#how .ik-step')[k], el = document.querySelector(sc); return el.scrollTop + s.getBoundingClientRect().top - innerHeight * 0.45; }, [k, sc]);
-    const tops = []; for (let k = 0; k < 6; k++) tops.push(await stepTop(k));
-    const go = (y) => page.evaluate(([y, sc]) => { document.querySelector(sc).scrollTop = y; }, [y, sc]);
-    // slow: step by step, a pause on each
-    for (const y of tops) { await go(y); await page.waitForTimeout(450); }
-    // fast: jumps without waiting, forward, back, random
-    for (const k of [0, 5, 1, 4, 2, 3, 0, 3, 5, 0, 2, 1, 5]) { await go(tops[k]); await page.waitForTimeout(16); }
-    // back and forth around each boundary
-    for (let k = 1; k < 6; k++) for (let r = 0; r < 4; r++) { await go(tops[k] - 30); await page.waitForTimeout(20); await go(tops[k] + 30); await page.waitForTimeout(20); }
-    await page.waitForTimeout(200);
-    const res = await page.evaluate(() => { window.__stop = true; return { mis: window.__mis, frames: window.__frames, seen: [...window.__seen].sort() }; });
-    check(w + ' px: in every frame the logo matches the active step (01 original, 02 swapped, 03 original …), slow, fast and back and forth', res.mis.length === 0 && res.frames > 60 && [0, 1, 2, 3, 4, 5].every((k) => res.seen.includes(k)), res);
-    // the active step's own number and the swap agree on the step itself
-    await go(tops[1]); await page.waitForTimeout(100);
-    const st = await page.evaluate(() => ({ step: document.querySelector('[data-ik-loop]').getAttribute('data-step'), alt: document.querySelector('#how .chx-logo').classList.contains('is-alt') }));
-    check(w + ' px: one state: the loop carries the active step (data-step="2") and the logo is swapped with it', st.step === '2' && st.alt === true, st);
-    const tr = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('#how .chx-logo__swap')), l = getComputedStyle(document.querySelector('#how .chx-logo')); return { swap: s.transitionDuration, swapEase: s.transitionTimingFunction, logo: l.transitionDuration, logoEase: l.transitionTimingFunction }; });
-    const secs = (v) => Math.max(...String(v).split(',').map((x) => parseFloat(x) || 0));
-    check(w + ' px: the swap runs with the step change (≤ .5 s, quick start), no spring overshoot', secs(tr.swap) <= 0.5 && secs(tr.logo) <= 0.5 && !/1\.\d+\)/.test(tr.logoEase) && !/,\s*1\.\d/.test(tr.logoEase), tr);
-    // how far the swap has come 120 ms after a step change: clearly under way
-    await go(tops[2]); await page.waitForTimeout(700);
-    await go(tops[3]);
-    await page.waitForTimeout(120);
-    const mp = await page.evaluate(() => { const v = getComputedStyle(document.querySelector('#how .chx-logo__swap')); return v.maskPosition || v.webkitMaskPosition; });
-    const x = parseFloat(String(mp));
-    check(w + ' px: 120 ms after the step change the swap is already well under way (mask past 40 %)', x < 60, mp);
-    check(w + ' px: no page errors', errors.length === 0, errors);
-    await ctx.close();
-  }
-  // reduced motion: the colours simply change with the step
-  {
-    const { ctx, page } = await open('/', { reducedMotion: 'reduce' });
-    const r = await page.evaluate(async () => {
-      const el = document.querySelector('#view-landing'), s = document.querySelectorAll('#how .ik-step')[1];
-      el.scrollTop += s.getBoundingClientRect().top - innerHeight * 0.45;
-      await new Promise((r) => setTimeout(r, 150));
-      return { alt: document.querySelector('#how .chx-logo').classList.contains('is-alt'), op: getComputedStyle(document.querySelector('#how .chx-logo__swap')).opacity };
-    });
-    check('reduced motion: the swap still follows the step (no sweep)', r.alt === true && r.op === '1', r);
+    await page.waitForTimeout(600);
+    check(w + ' px: no "Everything works together" block, no page errors', await page.evaluate(() => !document.getElementById('how') && !document.querySelector('[data-ik-loop]')) && errors.length === 0, errors);
     await ctx.close();
   }
 

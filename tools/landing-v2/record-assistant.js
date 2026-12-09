@@ -1,29 +1,33 @@
 /* ════════════════════════════════════════════════════════════════
-   Records the AI Assistant demo on the homepage (#agents):
-   assets/home/assistant-demo.mp4, assistant-demo.webp (still of the finished
-   conversation) and assistant-demo-poster.jpg (the same still, the video's poster).
+   Records the AI Assistant demos on the homepage (#agents), one per
+   assistant: assets/home/assistant/<id>.mp4 and <id>.jpg (the poster, a
+   still of the finished conversation).
 
    The app is the real one: /demo-app (js/demo-mode.js, the read-only
    sample workspace "Amber & Clay") in a full-size frame. The assistant
-   panel is opened, the question is typed into it and sent. The answer is
-   the one CAMO's own backend gave to that question (tools/landing-v2/
-   assistant-demo.json: POST /api/ai/chat, real AI provider, sample
-   business). Only that one request is answered from the recording;
-   everything else is the demo workspace as /demo shows it.
+   panel is opened for that assistant, the question is typed into it and
+   sent. The answer is the one CAMO's own backend gave to that question
+   with that assistant chosen (tools/landing-v2/assistant-demos/<id>.json:
+   POST /api/ai/chat, real AI provider, sample business). Only that one
+   request is answered from the recording, and the sample workspace's
+   chosen assistant is switched to <id>; everything else is the demo
+   workspace as /demo shows it.
 
    NEEDS: playwright, ffmpeg (FFMPEG), Python 3 + Pillow, Chromium (CHROME_PATH)
-   RUN:   node tools/landing-v2/record-assistant.js
+   RUN:   node tools/landing-v2/record-assistant.js <id>   (scout, vector, nova, momentum, metric, flux)
    ════════════════════════════════════════════════════════════════ */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
-const OUT = path.join(ROOT, 'assets', 'home');
-const DEMO = require('./assistant-demo.json');
+const OUT = path.join(ROOT, 'assets', 'home', 'assistant');
+const ID = process.argv[2];
+if (!/^(scout|vector|nova|momentum|metric|flux)$/.test(ID || '')) { console.error('usage: record-assistant.js <scout|vector|nova|momentum|metric|flux>'); process.exit(1); }
+const DEMO = require('./assistant-demos/' + ID + '.json');
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const PORT = 8948, BASE = 'http://127.0.0.1:' + PORT;
 const FPS = 30, W = 1100, H = 760, SCALE = 1.5;
-const SHOT_ONLY = process.argv.includes('--shot');
+const SHOT_ONLY = false;
 
 const rules = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.json': 'application/json', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
@@ -48,6 +52,12 @@ async function main() {
     await ctx.route(/^(?!http:\/\/127\.0\.0\.1:8948)/, (r) => (/^https:\/\/(cdn\.jsdelivr\.net|unpkg\.com|esm\.sh|fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com)\//.test(r.request().url()) ? r.continue() : r.abort()));
     // the demo replaces orvAiSend with a "not available" message; keep the
     // app's own function so the real send flow (typing, bubbles) is recorded
+    // the sample workspace's chosen assistant becomes <id> (name, colour, hello)
+    await ctx.addInitScript((agent) => {
+      let data;
+      const swap = (o) => { if (!o || typeof o !== 'object') return; for (const k of Object.keys(o)) { if (k === 'assistant' && o[k] === 'nova') o[k] = agent.id; else if (k === 'agent' && o[k] && o[k].id) o[k] = agent; else swap(o[k]); } };
+      Object.defineProperty(window, 'ORV_DEMO_DATA', { configurable: true, get: () => data, set: (v) => { swap(v); data = v; } });
+    }, DEMO.agent);
     await ctx.addInitScript(() => {
       let cur;
       Object.defineProperty(window, 'orvAiSend', { configurable: true, get: () => cur, set: (fn) => { if (fn && !fn._demo && !window.__realAiSend) window.__realAiSend = fn; cur = fn; } });
@@ -106,14 +116,12 @@ async function main() {
     await page.screenshot({ path: still, type: 'png', clip });
     await ctx.close();
     fs.mkdirSync(OUT, { recursive: true });
-    execFileSync('python', ['-c', 'import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert("RGB");im.save(sys.argv[2],"WEBP",quality=86,method=6)', still, path.join(OUT, 'assistant-demo.webp')]);
-    if (!SHOT_ONLY) {
-      const mp4 = path.join(OUT, 'assistant-demo.mp4'), jpg = path.join(OUT, 'assistant-demo-poster.jpg');
+    {
+      const mp4 = path.join(OUT, ID + '.mp4'), jpg = path.join(OUT, ID + '.jpg');
       execFileSync(FFMPEG, ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(dir, '%05d.jpg'), '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '24', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p', '-movflags', '+faststart', '-an', mp4]);
       execFileSync('python', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=84,optimize=True,progressive=True)', still, jpg]);
-      console.log('assistant-demo.mp4 ' + (n / FPS).toFixed(1) + ' s, ' + Math.round(fs.statSync(mp4).size / 1024) + ' KB');
+      console.log(ID + '.mp4 ' + (n / FPS).toFixed(1) + ' s, ' + Math.round(fs.statSync(mp4).size / 1024) + ' KB');
     }
-    console.log('still → assets/home/assistant-demo.webp');
   } finally {
     await browser.close(); server.close();
     fs.rmSync(tmp, { recursive: true, force: true });

@@ -1,5 +1,5 @@
 {
- "note": "Generated 2026-12-08 with CAMO Create Ads: the real backend routes POST /api/ai/create-ad (copy), POST /api/generate-image (new images: creatine, electronics, clothing) and POST /api/video-ads/generate (TikTok clip, image-to-video from the clothing image), run locally in the in-memory test harness with CAMO's live AI provider. Fictional products and brand names (checked 2026-12-08: no existing brand found under these names). Reused existing CAMO images: skincare = assets/ads/GA7.png, supplements = assets/ads/MA1.png, coffee = assets/ads/MA3.png. Shown on the homepage as: Example ads created with CAMO. Not customer ads.",
+ "note": "Generated 2026-12-08 with CAMO Create Ads: the real backend routes POST /api/ai/create-ad (copy), POST /api/generate-image (new images: creatine, electronics, clothing) and POST /api/video-ads/generate (TikTok clip, image-to-video from the clothing image), run locally in the in-memory test harness with CAMO's live AI provider. Fictional products and brand names (checked 2026-12-08: no existing brand found under these names). Reused existing CAMO images: skincare = assets/ads/GA7.png, supplements = assets/ads/MA1.png, coffee = assets/ads/MA3.png. Shown on the homepage as: Example ads created with CAMO. Not customer ads. Added 2026-12-09 for the homepage ad carousel: fragrance, latte, activewear, drink, duffel. Their copy was written by POST /api/ai/create-ad in the same harness; images are existing CAMO library images (fragrance = assets/ads/GA4.png, latte = GA5.png, activewear = MA5.png, drink = MA7.png, duffel = MA6.png). No new images were generated.",
  "ads": {
   "skincare": {
    "brief": {
@@ -1378,6 +1378,1232 @@
     "prompt": "Cinematic close-up of matte stone-grey wireless earbuds in open charging case on a minimalist desk, soft morning daylight, shallow depth of field, calm tones. No text, no logos, no brand names.",
     "size": "1536x1024",
     "status": 200
+   }
+  },
+  "fragrance": {
+   "brief": {
+    "key": "fragrance",
+    "platform": "meta",
+    "campaignType": "STANDARD",
+    "format": "image",
+    "goal": "Sales",
+    "brief": {
+     "productName": "Ashmere Eau de Parfum",
+     "description": "A warm amber and smoked cedar eau de parfum in a 50 ml dark glass bottle. Long-lasting, unisex.",
+     "price": "68",
+     "currency": "EUR",
+     "audience": "Men and women 25-45 who like niche fragrances",
+     "language": "en",
+     "imageSource": "own"
+    }
+   },
+   "createAd": {
+    "campaignName": "Ashmere Eau de Parfum — Amber & Smoked Cedar",
+    "platform": "meta",
+    "strategy": {
+     "businessType": "Niche fragrance / perfumery",
+     "targetAudience": "Men and women 25-45 who appreciate niche, distinctive fragrances over mainstream designer scents",
+     "positioning": "A refined unisex amber and smoked cedar eau de parfum for those who want a signature scent that lasts and stands apart",
+     "usps": [
+      "Warm amber and smoked cedar blend",
+      "Long-lasting eau de parfum",
+      "Unisex 50 ml in dark glass"
+     ],
+     "painPoints": [
+      "Mainstream scents everyone else wears",
+      "Fragrances that fade within hours"
+     ],
+     "objections": [
+      "Is a niche perfume worth the price?",
+      "Will it suit both men and women?"
+     ],
+     "goal": "Sales",
+     "budgetRecommendation": "Start at 25-40 EUR/day, scale winning creative after 3-5 days",
+     "angle": "A warm, lasting signature scent that isn't like everyone else's",
+     "offer": "Ashmere Eau de Parfum, 50 ml — amber and smoked cedar, long-lasting and unisex, for 68.00 EUR"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "The Scent That Stays",
+      "color": "#3ecf8e",
+      "targetAudience": "Fragrance lovers 25-45 who want longevity and a distinctive scent",
+      "hook": "Still noticeable at midnight.",
+      "marketingAngle": "Emphasize long-lasting performance and the depth of amber and smoked cedar",
+      "offer": "Ashmere Eau de Parfum 50 ml — 68.00 EUR",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Amber & Cedar, All Day",
+       "primaryText": "Warm amber. Smoked cedar. A long-lasting eau de parfum that stays with you. Ashmere, 50 ml — 68.00 EUR.",
+       "description": "Long-lasting unisex scent",
+       "benefits": [
+        "Long-lasting wear",
+        "Rich amber and smoked cedar"
+       ],
+       "emotionalTriggers": [
+        "Confidence",
+        "Distinction"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Tired of Smelling Like Everyone",
+      "color": "#FBBC04",
+      "targetAudience": "People bored of mainstream designer fragrances seeking something niche",
+      "hook": "Tired of wearing the same scent as everyone else?",
+      "marketingAngle": "Position Ashmere as the niche answer to generic designer fragrances",
+      "offer": "Ashmere Eau de Parfum 50 ml — 68.00 EUR",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Not Another Mass Scent",
+       "primaryText": "Done with the scent everyone wears? Ashmere blends warm amber and smoked cedar. 50 ml — 68.00 EUR.",
+       "description": "Niche unisex eau de parfum",
+       "benefits": [
+        "Distinctive niche blend",
+        "Unisex for men and women"
+       ],
+       "emotionalTriggers": [
+        "Individuality",
+        "Belonging to the few"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Your Signature Scent",
+      "color": "#63b3ff",
+      "targetAudience": "People searching for a scent that becomes their personal signature",
+      "hook": "The scent people remember you by.",
+      "marketingAngle": "Frame Ashmere as the signature that defines you",
+      "offer": "Ashmere Eau de Parfum 50 ml — 68.00 EUR",
+      "cta": "Get Yours",
+      "adCopy": {
+       "headline": "Find Your Signature",
+       "primaryText": "Warm amber and smoked cedar become the scent they remember you by. Ashmere, 50 ml — 68.00 EUR.",
+       "description": "Make it your signature",
+       "benefits": [
+        "Memorable signature scent",
+        "Warm, grounded character"
+       ],
+       "emotionalTriggers": [
+        "Identity",
+        "Being remembered"
+       ]
+      }
+     }
+    ],
+    "metaAds": {
+     "primaryText": "Warm amber, smoked cedar, long-lasting. Ashmere Eau de Parfum, 50 ml — a scent that stays. 68.00 EUR.",
+     "headline": "Amber & Smoked Cedar",
+     "description": "Long-lasting unisex EDP",
+     "cta": "Shop Now",
+     "targetAudience": "Men and women 25-45 interested in niche and artisan fragrances",
+     "placements": [
+      "Facebook Feed",
+      "Instagram Feed",
+      "Stories"
+     ],
+     "campaignObjective": "Sales",
+     "carouselIdeas": [
+      "Dark glass bottle close-up",
+      "Amber and cedar ingredient story",
+      "Day-to-night wear scenes"
+     ],
+     "imageConcepts": [
+      "Bottle on warm amber-lit surface",
+      "Cedar wood and amber resin styling",
+      "Hand holding the dark glass bottle"
+     ],
+     "retargetingVariation": "Still thinking about Ashmere? Your amber and smoked cedar signature is waiting. 50 ml — 68.00 EUR.",
+     "lookalikeVariation": "For those who love niche scents: Ashmere blends warm amber and smoked cedar. 50 ml — 68.00 EUR."
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "The dark glass bottle glowing in warm amber light, suggesting lasting depth",
+      "composition": "Centered bottle, shallow depth of field, negative space for copy",
+      "lighting": "Low-key warm amber side light with soft shadows",
+      "subject": "Ashmere 50 ml dark glass bottle",
+      "emotion": "Confidence and warmth",
+      "imagePrompts": [
+       "cinematic close-up of a dark glass perfume bottle on a stone surface, warm amber rim light, smoke wisps, moody shadows, luxury product photography",
+       "dark glass eau de parfum bottle glowing in amber light, deep shadows, soft reflections, premium niche fragrance aesthetic"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "The bottle standing apart from a blurred row of generic bottles",
+      "composition": "One sharp bottle in foreground, out-of-focus bottles behind",
+      "lighting": "Directional warm light on the hero bottle, cool muted background",
+      "subject": "Ashmere bottle standing out from the crowd",
+      "emotion": "Individuality and intrigue",
+      "imagePrompts": [
+       "dark amber perfume bottle in sharp focus, row of blurred generic bottles behind, warm spotlight, editorial fragrance photography",
+       "single niche perfume bottle isolated by warm light against a muted blurred shelf, cinematic depth"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Intimate moment applying the scent, soft golden evening mood",
+      "composition": "Over-shoulder or wrist close-up with bottle in frame",
+      "lighting": "Golden hour warmth, soft bokeh highlights",
+      "subject": "Person wearing Ashmere, bottle nearby",
+      "emotion": "Memorable, personal, grounded",
+      "imagePrompts": [
+       "elegant hand holding a dark glass perfume bottle near wrist, warm golden evening light, cedar and amber tones, cinematic intimate mood",
+       "close-up of wrist with perfume applied, dark glass bottle softly blurred, warm amber bokeh, luxurious niche fragrance feel"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 84,
+     "offerStrength": 74,
+     "audienceMatch": 88,
+     "conversionPotential": "Medium",
+     "explanation": "Strong niche positioning and sensory copy appeal well to the 25-45 fragrance audience, and unisex longevity is a clear differentiator. Without a discount or social proof, offer strength is moderate, but distinctive scent storytelling and tight creative should drive solid engagement and conversions."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Ashmere Eau de Parfum",
+      "description": "A warm amber and smoked cedar eau de parfum in a 50 ml dark glass bottle. Long-lasting, unisex.",
+      "website": "",
+      "price": 68,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Men and women 25-45 who like niche fragrances",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "own",
+     "structure": {
+      "unit": "adSet",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 65,
+      "copy": 65,
+      "images": 0,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 1
+     }
+    },
+    "creativeFormat": "image",
+    "metaStructure": {
+     "adSets": 1,
+     "adsPerAdSet": 1
+    }
+   },
+   "image": {
+    "source": "assets/ads/GA4.png",
+    "note": "Existing CAMO library image, cropped to the ad format"
+   }
+  },
+  "latte": {
+   "brief": {
+    "key": "latte",
+    "platform": "google",
+    "campaignType": "DEMAND_GEN",
+    "format": "image",
+    "goal": "Sales",
+    "brief": {
+     "productName": "Hollow Ridge Espresso Blend",
+     "description": "A chocolatey, low-acid espresso blend roasted for milk drinks. 1 kg bag of whole beans, roasted to order.",
+     "price": "29",
+     "currency": "EUR",
+     "audience": "Home baristas with an espresso machine",
+     "language": "en",
+     "imageSource": "own"
+    }
+   },
+   "createAd": {
+    "campaignName": "Hollow Ridge Espresso Demand Gen",
+    "platform": "google",
+    "strategy": {
+     "businessType": "Specialty coffee roaster",
+     "targetAudience": "Home baristas with an espresso machine who make milk-based drinks like lattes and cappuccinos",
+     "positioning": "A chocolatey, low-acid espresso blend roasted to order for silky milk drinks at home",
+     "usps": [
+      "Roasted to order in 1 kg bags",
+      "Chocolatey and low-acid flavour profile",
+      "Built for espresso and milk drinks"
+     ],
+     "painPoints": [
+      "Sour or harsh espresso in milk drinks",
+      "Stale supermarket beans",
+      "Hard to find a blend that cuts through milk"
+     ],
+     "objections": [
+      "Is 1 kg too much coffee",
+      "Will it suit my machine",
+      "Is it worth more than grocery beans"
+     ],
+     "goal": "Sales",
+     "budgetRecommendation": "Start at 25-40 EUR/day and scale winning creatives",
+     "angle": "A dependable chocolatey espresso made for your daily latte",
+     "offer": "1 kg of roasted-to-order chocolatey low-acid espresso beans for 29.00 EUR"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "The Milk Drink Specialist",
+      "color": "#3ecf8e",
+      "targetAudience": "Home baristas pulling daily lattes and cappuccinos",
+      "hook": "Espresso built to shine through milk",
+      "marketingAngle": "A blend engineered for creamy, chocolatey milk drinks",
+      "offer": "1 kg whole beans, roasted to order, 29.00 EUR",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Espresso Made For Milk",
+       "primaryText": "Hollow Ridge is a chocolatey, low-acid espresso blend roasted to order for silky lattes and cappuccinos. 1 kg of whole beans for 29.00 EUR.",
+       "description": "Chocolatey low-acid beans built for milk drinks. Order yours.",
+       "benefits": [
+        "Chocolatey low-acid profile",
+        "Cuts beautifully through milk"
+       ],
+       "emotionalTriggers": [
+        "Craft pride",
+        "Daily ritual"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "No More Sour Shots",
+      "color": "#FBBC04",
+      "targetAudience": "Home baristas frustrated with sharp, acidic espresso",
+      "hook": "Tired of sour, harsh shots",
+      "marketingAngle": "Solve acidic espresso with a smooth low-acid blend",
+      "offer": "1 kg whole beans, roasted to order, 29.00 EUR",
+      "cta": "Buy Now",
+      "adCopy": {
+       "headline": "Say Goodbye To Sour Shots",
+       "primaryText": "Harsh, acidic espresso ruining your latte? Hollow Ridge is a low-acid, chocolatey blend roasted to order. 1 kg of whole beans for 29.00 EUR.",
+       "description": "Smooth low-acid espresso in every cup. Order a kilo today.",
+       "benefits": [
+        "Low acidity",
+        "Smooth chocolatey finish"
+       ],
+       "emotionalTriggers": [
+        "Relief",
+        "Satisfaction"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Cafe Lattes At Home",
+      "color": "#63b3ff",
+      "targetAudience": "Home baristas wanting cafe-quality milk drinks",
+      "hook": "Turn your machine into a cafe",
+      "marketingAngle": "From ordinary beans to cafe-worthy lattes",
+      "offer": "1 kg whole beans, roasted to order, 29.00 EUR",
+      "cta": "Get Yours",
+      "adCopy": {
+       "headline": "Cafe Lattes In Your Kitchen",
+       "primaryText": "Pull cafe-quality milk drinks at home with Hollow Ridge, a chocolatey low-acid espresso roasted to order. 1 kg of whole beans for 29.00 EUR.",
+       "description": "Upgrade your daily latte. Grab a kilo of fresh beans.",
+       "benefits": [
+        "Roasted to order",
+        "Cafe-style milk drinks"
+       ],
+       "emotionalTriggers": [
+        "Aspiration",
+        "Everyday luxury"
+       ]
+      }
+     }
+    ],
+    "googleAds": {
+     "headlines": [
+      "Espresso Made For Milk",
+      "Chocolatey Low Acid Beans",
+      "Roasted To Order Espresso",
+      "Hollow Ridge Espresso",
+      "Latte Ready Coffee Beans",
+      "Smooth Low Acid Espresso",
+      "1 Kg Of Fresh Beans",
+      "Beans Built For Milk",
+      "Cafe Lattes At Home",
+      "Say Goodbye Sour Shots",
+      "Whole Bean Espresso Blend",
+      "Espresso For Home Baristas",
+      "Chocolatey Espresso Blend",
+      "Fresh Roasted Espresso",
+      "Order Your Kilo Today"
+     ],
+     "descriptions": [
+      "Chocolatey low-acid espresso roasted to order. 1 kg for 29.00 EUR. Shop now.",
+      "Beans built for silky lattes and cappuccinos. Order yours today.",
+      "Smooth low-acid espresso in every cup. Get your kilo.",
+      "Roasted to order for home baristas. Buy Hollow Ridge now."
+     ],
+     "keywords": [
+      "buy espresso beans",
+      "low acid espresso beans",
+      "espresso blend for milk drinks",
+      "chocolatey espresso beans",
+      "whole bean espresso 1kg",
+      "espresso beans for latte",
+      "home barista coffee beans",
+      "order espresso beans online",
+      "best espresso for cappuccino",
+      "fresh roasted espresso beans"
+     ],
+     "negativeKeywords": [
+      "free coffee",
+      "instant coffee",
+      "coffee jobs",
+      "decaf",
+      "coffee machine repair"
+     ],
+     "searchIntent": "Transactional — people ready to buy espresso beans for milk drinks",
+     "biddingStrategy": "Maximize conversions, shift to target CPA once data builds",
+     "longHeadline": "Hollow Ridge Espresso: a chocolatey low-acid blend roasted to order for milk drinks",
+     "callouts": [
+      "Roasted To Order",
+      "Low Acid Blend",
+      "Chocolatey Profile",
+      "1 Kg Whole Beans",
+      "Made For Milk Drinks",
+      "For Home Baristas"
+     ],
+     "structuredSnippetHeader": "Types",
+     "structuredSnippets": [
+      "Espresso Blend",
+      "Whole Beans",
+      "Low Acid",
+      "Milk Drink Roast"
+     ],
+     "sitelinks": [
+      "Shop The Blend",
+      "How We Roast",
+      "Tasting Notes",
+      "Brew Tips"
+     ],
+     "campaignType": "DEMAND_GEN"
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Hero shot of a freshly poured latte with glossy microfoam next to the 1 kg bag",
+      "composition": "Top-down flat lay, latte and bag centered, scattered whole beans",
+      "lighting": "Warm soft daylight with gentle steam highlight",
+      "subject": "Latte with silky foam and 1 kg bean bag",
+      "emotion": "Craft pride and satisfaction",
+      "imagePrompts": [
+       "Cinematic top-down flat lay of a creamy latte with glossy microfoam beside a 1 kg espresso bean bag, scattered whole beans, warm morning light, shallow depth of field",
+       "Close-up of a latte being poured with silky milk foam, chocolatey crema, soft steam rising, warm kitchen tones, premium coffee product photography"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Split mood from harsh sour shot to smooth creamy drink",
+      "composition": "Diagonal split frame, dull cup on one side, rich latte on other",
+      "lighting": "Cooler flat light on problem side, warm glow on solution side",
+      "subject": "Two espresso drinks contrasting quality",
+      "emotion": "Relief and reassurance",
+      "imagePrompts": [
+       "Cinematic split-frame of a dull thin espresso versus a rich chocolatey latte with creamy foam, warm glow on the better cup, moody contrast, editorial coffee photography",
+       "Close-up of smooth chocolatey espresso crema in a white cup, low-acid espresso, warm inviting light, home kitchen background softly blurred"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Home barista crafting a cafe-quality latte at their espresso machine",
+      "composition": "Mid-shot of hands steaming milk at a home espresso machine, bag visible",
+      "lighting": "Golden hour warm kitchen light with steam catching the glow",
+      "subject": "Home barista and espresso machine with Hollow Ridge bag",
+      "emotion": "Aspiration and everyday luxury",
+      "imagePrompts": [
+       "Cinematic shot of a home barista steaming milk at an espresso machine, Hollow Ridge 1 kg bag on the counter, golden hour light, steam glowing, lifestyle coffee photography",
+       "Warm lifestyle photo of hands pouring latte art in a cozy kitchen, espresso machine and bean bag in frame, chocolatey tones, shallow depth of field"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 84,
+     "offerStrength": 76,
+     "audienceMatch": 89,
+     "conversionPotential": "High",
+     "explanation": "Strong niche-audience fit for home baristas making milk drinks, with clear low-acid chocolatey positioning and appetizing visuals. No discount limits urgency, but roasted-to-order freshness and specific use case drive solid conversion potential."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Hollow Ridge Espresso Blend",
+      "description": "A chocolatey, low-acid espresso blend roasted for milk drinks. 1 kg bag of whole beans, roasted to order.",
+      "website": "",
+      "price": 29,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Home baristas with an espresso machine",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "own",
+     "structure": {
+      "unit": "adGroup",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 65,
+      "copy": 65,
+      "images": 0,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 1
+     }
+    },
+    "creativeFormat": "image"
+   },
+   "image": {
+    "source": "assets/ads/GA5.png",
+    "note": "Existing CAMO library image, cropped to the ad format"
+   }
+  },
+  "activewear": {
+   "brief": {
+    "key": "activewear",
+    "platform": "meta",
+    "campaignType": "STANDARD",
+    "format": "image",
+    "goal": "Sales",
+    "brief": {
+     "productName": "Tidelane Studio Set",
+     "description": "High-rise sculpt leggings in sea-green and a soft support sports bra, made from recycled nylon with four-way stretch.",
+     "price": "89",
+     "currency": "EUR",
+     "audience": "Women 22-40 who do yoga and pilates",
+     "language": "en",
+     "imageSource": "own"
+    }
+   },
+   "createAd": {
+    "campaignName": "Tidelane Studio Set — Flow Freely Sales",
+    "platform": "meta",
+    "strategy": {
+     "businessType": "Sustainable activewear brand",
+     "targetAudience": "Women 22-40 who practice yoga and pilates and value eco-conscious, high-performance apparel",
+     "positioning": "Studio-ready sculpt wear made from recycled nylon that moves with you through every pose",
+     "usps": [
+      "High-rise sculpt leggings in sea-green",
+      "Four-way stretch for full range of motion",
+      "Made from recycled nylon"
+     ],
+     "painPoints": [
+      "Leggings that roll down or go sheer during poses",
+      "Wanting sustainable gear without sacrificing fit"
+     ],
+     "objections": [
+      "Will it actually stay put during pilates?",
+      "Is 89 EUR worth it for a set?"
+     ],
+     "goal": "Sales",
+     "budgetRecommendation": "Start with 25-35 EUR/day, scale winning creative after 3-5 days",
+     "angle": "Move freely in sculpting, sustainable studio wear",
+     "offer": "The complete Tidelane Studio Set — sculpt leggings and soft support bra for 89.00 EUR"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "Four-Way Freedom",
+      "color": "#3ecf8e",
+      "targetAudience": "Active women 22-40 who want gear that performs through every pose",
+      "hook": "Leggings that move the way you do.",
+      "marketingAngle": "Emphasize four-way stretch and secure high-rise fit for yoga and pilates",
+      "offer": "The full Tidelane Studio Set for 89.00 EUR",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Stretch That Keeps Up",
+       "primaryText": "Flow, fold, repeat. Four-way stretch & high-rise sculpt that stays put through every pose. Set for 89 EUR.",
+       "description": "Sculpt set — 89 EUR",
+       "benefits": [
+        "Four-way stretch range of motion",
+        "High-rise sculpt that stays put"
+       ],
+       "emotionalTriggers": [
+        "Confidence",
+        "Freedom"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "No More Roll-Down",
+      "color": "#FBBC04",
+      "targetAudience": "Women frustrated with leggings that slip or go sheer during practice",
+      "hook": "Tired of tugging at your waistband mid-pose?",
+      "marketingAngle": "Solve the slipping, see-through legging problem with a secure high-rise sculpt fit",
+      "offer": "Tidelane Studio Set leggings and bra for 89.00 EUR",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "No Tugging, Just Flow",
+       "primaryText": "Done adjusting your leggings mid-flow? Our high-rise sculpt fit stays put. Full set for 89 EUR.",
+       "description": "Stay-put fit — 89 EUR",
+       "benefits": [
+        "Secure high-rise waistband",
+        "Soft support sports bra"
+       ],
+       "emotionalTriggers": [
+        "Relief",
+        "Focus"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Studio-Ready You",
+      "color": "#63b3ff",
+      "targetAudience": "Women who want to feel put-together and confident in sustainable studio wear",
+      "hook": "Step into the studio feeling unstoppable.",
+      "marketingAngle": "Show the before/after confidence of an eco-conscious set that fits perfectly",
+      "offer": "Complete sea-green Studio Set for 89.00 EUR",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Feel Studio-Ready",
+       "primaryText": "Sea-green sculpt leggings + soft support bra from recycled nylon. Look good, feel good. Set 89 EUR.",
+       "description": "Recycled nylon set",
+       "benefits": [
+        "Flattering sculpt silhouette",
+        "Made from recycled nylon"
+       ],
+       "emotionalTriggers": [
+        "Confidence",
+        "Pride"
+       ]
+      }
+     }
+    ],
+    "metaAds": {
+     "primaryText": "Move freely in sculpt leggings & a soft support bra from recycled nylon. Complete set for 89 EUR.",
+     "headline": "Flow in the Studio Set",
+     "description": "Sculpt set — 89 EUR",
+     "cta": "Shop Now",
+     "targetAudience": "Women 22-40 interested in yoga, pilates, activewear and sustainable fashion",
+     "placements": [
+      "Facebook Feed",
+      "Instagram Feed",
+      "Stories"
+     ],
+     "campaignObjective": "Sales",
+     "carouselIdeas": [
+      "Close-up of four-way stretch in a deep pose",
+      "Sea-green colorway detail shot",
+      "Recycled nylon fabric texture highlight"
+     ],
+     "imageConcepts": [
+      "Woman mid-pilates in sea-green set on light studio floor",
+      "Flat-lay of leggings and bra with recycled nylon label",
+      "High-rise waistband detail during a yoga fold"
+     ],
+     "retargetingVariation": "Still thinking it over? Your Tidelane Studio Set is waiting — complete set for 89 EUR.",
+     "lookalikeVariation": "Yoga & pilates lovers are switching to sculpt wear that moves. Meet the Studio Set — 89 EUR."
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Dynamic motion capture of a woman mid-flow showing the leggings' stretch",
+      "composition": "Full-body side angle, subject centered with negative space above",
+      "lighting": "Bright natural daylight through large studio windows",
+      "subject": "Woman in sea-green set transitioning between pilates poses",
+      "emotion": "Empowered and focused",
+      "imagePrompts": [
+       "Cinematic shot of a woman in sea-green high-rise leggings and matching bra mid-pilates stretch, bright airy studio, natural window light, recycled nylon sheen, sharp fabric detail",
+       "Dynamic side profile of athletic woman folding into a deep pose, sea-green activewear, soft daylight, minimalist studio background"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Close-up emphasizing the secure high-rise waistband staying in place",
+      "composition": "Mid-body crop focusing on waistband during movement",
+      "lighting": "Soft diffused studio light, gentle shadows",
+      "subject": "Woman's midsection in high-rise leggings during a bend",
+      "emotion": "Relieved and comfortable",
+      "imagePrompts": [
+       "Close-up of a high-rise sea-green legging waistband staying smooth during a deep bend, soft diffused studio light, premium recycled nylon texture",
+       "Detail shot of a woman adjusting nothing mid-pose, confident, high-rise fit, calm studio tones"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Confident woman standing tall in the full set, studio-ready and composed",
+      "composition": "Front-facing full-body portrait, symmetrical framing",
+      "lighting": "Warm golden-hour light filtering into a calm studio",
+      "subject": "Woman in complete sea-green Studio Set standing poised",
+      "emotion": "Confident and self-assured",
+      "imagePrompts": [
+       "Cinematic portrait of a confident woman in a complete sea-green sculpt legging and bra set, warm golden studio light, serene expression, flattering silhouette",
+       "Full-body shot of a poised woman in recycled nylon activewear, soft natural glow, minimalist yoga studio, empowering mood"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 84,
+     "offerStrength": 72,
+     "audienceMatch": 89,
+     "conversionPotential": "Medium",
+     "explanation": "Strong audience fit and clear product benefits for yoga/pilates women drive solid engagement. Without a promotional discount, offer strength is moderate, so leaning on fit, sustainability and sculpt benefits is key to conversions."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Tidelane Studio Set",
+      "description": "High-rise sculpt leggings in sea-green and a soft support sports bra, made from recycled nylon with four-way stretch.",
+      "website": "",
+      "price": 89,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Women 22-40 who do yoga and pilates",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "own",
+     "structure": {
+      "unit": "adSet",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 65,
+      "copy": 65,
+      "images": 0,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 1
+     }
+    },
+    "creativeFormat": "image",
+    "metaStructure": {
+     "adSets": 1,
+     "adsPerAdSet": 1
+    }
+   },
+   "image": {
+    "source": "assets/ads/MA5.png",
+    "note": "Existing CAMO library image, cropped to the ad format"
+   }
+  },
+  "drink": {
+   "brief": {
+    "key": "drink",
+    "platform": "snapchat",
+    "campaignType": "STANDARD",
+    "format": "image",
+    "goal": "Traffic",
+    "brief": {
+     "productName": "Orrin Sparkling Blood Orange",
+     "description": "A lightly sparkling blood orange and grapefruit drink with no added sugar and only 15 calories per can.",
+     "price": "24",
+     "currency": "EUR",
+     "audience": "Adults 18-34 who want a lighter alternative to soda",
+     "language": "en",
+     "imageSource": "own",
+     "offer": "12-can starter pack"
+    }
+   },
+   "createAd": {
+    "campaignName": "Orrin Blood Orange Discovery",
+    "platform": "snapchat",
+    "strategy": {
+     "businessType": "Beverage brand — sparkling soft drinks",
+     "targetAudience": "Adults 18-34 looking for a lighter, lower-calorie alternative to regular soda",
+     "positioning": "A lightly sparkling blood orange and grapefruit drink that tastes bold but keeps it light — no added sugar, 15 calories a can",
+     "usps": [
+      "No added sugar",
+      "Only 15 calories per can",
+      "Blood orange and grapefruit flavor"
+     ],
+     "painPoints": [
+      "Regular soda is loaded with sugar",
+      "Sparkling water feels boring and flavorless",
+      "Hard to find a drink that tastes good without the guilt"
+     ],
+     "objections": [
+      "Low-cal drinks usually taste watery or artificial",
+      "Is it actually flavorful?",
+      "Worth the price?"
+     ],
+     "goal": "Traffic",
+     "budgetRecommendation": "Start at 20-30 EUR/day to find your audience, then scale the best-performing creative",
+     "angle": "Bold flavor, barely any calories — discover your new everyday sip",
+     "offer": "12-can starter pack"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "Light but Loud",
+      "color": "#3ecf8e",
+      "targetAudience": "18-34 soda drinkers curious about lighter options",
+      "hook": "Soda flavor, basically no calories",
+      "marketingAngle": "Prove you don't have to trade taste for low-cal",
+      "offer": "12-can starter pack",
+      "cta": "More",
+      "adCopy": {
+       "headline": "15 Calories Never Tasted Bold",
+       "primaryText": "Blood orange meets grapefruit in a lightly sparkling drink with no added sugar and just 15 calories a can. See what the hype is about.",
+       "description": "Grab the 12-can starter pack for 24,00 €",
+       "benefits": [
+        "Only 15 calories per can",
+        "No added sugar"
+       ],
+       "emotionalTriggers": [
+        "curiosity",
+        "guilt-free enjoyment"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "Ditch the Sugar Crash",
+      "color": "#FBBC04",
+      "targetAudience": "18-34 who want to cut soda sugar without boring sparkling water",
+      "hook": "Tired of sugary soda but hate plain water?",
+      "marketingAngle": "Position Orrin as the middle ground between soda and sparkling water",
+      "offer": "12-can starter pack",
+      "cta": "Learn More",
+      "adCopy": {
+       "headline": "Soda Minus the Sugar Overload",
+       "primaryText": "Sparkling water's too plain, soda's too much. Orrin is the in-between: real blood orange and grapefruit flavor, no added sugar, 15 calories. See why people are switching.",
+       "description": "Try the 12-can starter pack for 24,00 €",
+       "benefits": [
+        "No added sugar",
+        "Bold flavor, not boring"
+       ],
+       "emotionalTriggers": [
+        "relief",
+        "smart choice"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Upgrade Your Everyday Sip",
+      "color": "#63b3ff",
+      "targetAudience": "18-34 ready to swap their daily drink for something lighter",
+      "hook": "What if your everyday drink was better?",
+      "marketingAngle": "Frame Orrin as the easy everyday upgrade",
+      "offer": "12-can starter pack",
+      "cta": "Explore",
+      "adCopy": {
+       "headline": "Swap Your Soda the Easy Way",
+       "primaryText": "One swap, zero compromise. Blood orange and grapefruit, lightly sparkling, no added sugar, 15 calories. Discover your new go-to.",
+       "description": "Start with the 12-can starter pack for 24,00 €",
+       "benefits": [
+        "Easy everyday swap",
+        "15 calories per can"
+       ],
+       "emotionalTriggers": [
+        "aspiration",
+        "fresh start"
+       ]
+      }
+     }
+    ],
+    "snapchatAds": {
+     "headline": "Bold Flavor Just 15 Calories",
+     "brandName": "Orrin",
+     "cta": "More",
+     "targetAudience": "Adults 18-34 who want a lighter alternative to soda",
+     "verticalConcept": "A single chilled can of Orrin Sparkling Blood Orange fills the center of a vertical 9:16 frame, condensation beading on the metal, blood orange and grapefruit slices scattered around it. Bright citrus color pops against a clean background. Text-safe space kept clear top and bottom.",
+     "firstSecondHook": "A frosty can cracks open with a quick fizz and citrus splash in the first second",
+     "campaignObjective": "Traffic",
+     "creativeType": "image"
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Hero shot of the Orrin can mid-fizz with a calorie callout floating nearby",
+      "composition": "Centered can, vertical 9:16, citrus slices framing the lower third",
+      "lighting": "Bright natural daylight with crisp highlights on condensation",
+      "subject": "Chilled Orrin Sparkling Blood Orange can",
+      "emotion": "Refreshed, intrigued",
+      "imagePrompts": [
+       "Cinematic close-up of a frosty blood orange soda can mid-fizz, condensation droplets catching bright daylight, vibrant orange and pink citrus slices scattered around, vertical 9:16, clean minimal background, text-safe top and bottom",
+       "Dynamic product shot of a sparkling citrus can with a splash of blood orange juice frozen mid-air, crisp studio lighting, bold saturated colors, vertical mobile format"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Split-vibe frame contrasting a dull glass of plain water against the colorful Orrin can",
+      "composition": "Vertical split, plain water left-dim, Orrin can right-vivid",
+      "lighting": "Flat muted light on the water side, warm glowing light on the Orrin side",
+      "subject": "Orrin can as the exciting upgrade",
+      "emotion": "Relief, satisfaction",
+      "imagePrompts": [
+       "Vertical 9:16 split composition, left side a dull glass of plain sparkling water in flat gray light, right side a vibrant Orrin blood orange can in warm glowing light with citrus slices, high contrast, text-safe margins",
+       "Mobile-native comparison shot, boring clear water versus a colorful fizzy blood orange drink, cinematic lighting, saturated citrus tones, vertical format"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "A young person casually reaching for an Orrin can instead of a soda, lifestyle feel",
+      "composition": "Vertical 9:16, subject's hand grabbing the Orrin can on a sunlit table",
+      "lighting": "Soft warm afternoon light, golden tones",
+      "subject": "Hand choosing Orrin over a regular soda",
+      "emotion": "Aspirational, effortless",
+      "imagePrompts": [
+       "Lifestyle vertical 9:16 shot of a young adult's hand reaching for a chilled Orrin blood orange can on a sunlit wooden table, warm golden afternoon light, candid casual vibe, text-safe top and bottom",
+       "Cinematic mobile-native scene of a person casually choosing a sparkling blood orange drink over a generic soda, bright airy lighting, fresh citrus color palette, vertical format"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.3%",
+     "creativeStrength": 84,
+     "offerStrength": 78,
+     "audienceMatch": 88,
+     "conversionPotential": "High",
+     "explanation": "Bold citrus visuals and a low-calorie hook match the 18-34 audience's interest in lighter drinks. Curiosity-driven headlines and soft discovery CTAs suit a traffic goal, while the 12-can starter pack gives a clear reason to click through and learn more."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Orrin Sparkling Blood Orange",
+      "description": "A lightly sparkling blood orange and grapefruit drink with no added sugar and only 15 calories per can.",
+      "website": "",
+      "price": 24,
+      "currency": "EUR",
+      "offer": "12-can starter pack",
+      "audience": "Adults 18-34 who want a lighter alternative to soda",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "own",
+     "structure": {
+      "unit": "adGroup",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 65,
+      "copy": 65,
+      "images": 0,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 1
+     }
+    },
+    "creativeFormat": "image",
+    "campaignStructure": {
+     "campaigns": 1,
+     "groups": 1,
+     "adsPerGroup": 1
+    }
+   },
+   "image": {
+    "source": "assets/ads/MA7.png",
+    "note": "Existing CAMO library image, cropped to the ad format"
+   }
+  },
+  "duffel": {
+   "brief": {
+    "key": "duffel",
+    "platform": "google",
+    "campaignType": "DEMAND_GEN",
+    "format": "image",
+    "goal": "Sales",
+    "brief": {
+     "productName": "Brisle Weekender Duffel",
+     "description": "A 40-litre waxed canvas weekender with a separate shoe compartment and padded shoulder strap. Fits airline cabin limits.",
+     "price": "119",
+     "currency": "EUR",
+     "audience": "Men and women 25-45 who travel for short weekends",
+     "language": "en",
+     "imageSource": "own"
+    }
+   },
+   "createAd": {
+    "campaignName": "Brisle Weekender Duffel Demand Gen",
+    "platform": "google",
+    "strategy": {
+     "businessType": "Premium travel bags and accessories",
+     "targetAudience": "Men and women 25-45 who take short weekend trips and value quality carry-on luggage",
+     "positioning": "A durable waxed canvas weekender built for cabin travel with smart, thoughtful storage",
+     "usps": [
+      "40-litre waxed canvas build",
+      "Separate shoe compartment",
+      "Fits airline cabin limits"
+     ],
+     "painPoints": [
+      "Flimsy bags that fall apart",
+      "Shoes messing up clean clothes",
+      "Bags too big for the cabin"
+     ],
+     "objections": [
+      "Is it really cabin-sized",
+      "Will the canvas hold up",
+      "Is it comfortable to carry"
+     ],
+     "goal": "Sales",
+     "budgetRecommendation": "EUR 30-50 per day to start, scale winning creatives",
+     "angle": "A handsome, hard-wearing weekender that keeps your trip organised and makes it through security without the check-in hassle",
+     "offer": "A 40-litre waxed canvas weekender with a dedicated shoe compartment and padded strap for EUR 119.00"
+    },
+    "concepts": [
+     {
+      "angle": "Performance",
+      "name": "Built To Last",
+      "color": "#3ecf8e",
+      "targetAudience": "Frequent weekend travellers who want gear that endures",
+      "hook": "One bag. Every weekend. For years.",
+      "marketingAngle": "Showcase waxed canvas durability and smart capacity",
+      "offer": "40-litre waxed canvas weekender for EUR 119.00",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Pack It Once Carry It Easy",
+       "primaryText": "Waxed canvas that only looks better with age. 40 litres of smart space, a padded shoulder strap, and a dedicated shoe compartment to keep your clothes clean. The Brisle Weekender Duffel is built for the way you actually travel.",
+       "description": "Durable waxed canvas built for every weekend away.",
+       "benefits": [
+        "Rugged waxed canvas",
+        "40-litre capacity",
+        "Padded shoulder strap"
+       ],
+       "emotionalTriggers": [
+        "Confidence",
+        "Pride in quality"
+       ]
+      }
+     },
+     {
+      "angle": "Problem / Solution",
+      "name": "No More Dirty Shoes",
+      "color": "#FBBC04",
+      "targetAudience": "Travellers tired of messy, disorganised packing",
+      "hook": "Shoes in one place. Clean clothes in another.",
+      "marketingAngle": "Solve the dirty-shoes-on-clothes problem with the separate compartment",
+      "offer": "Weekender with separate shoe compartment for EUR 119.00",
+      "cta": "Get Yours",
+      "adCopy": {
+       "headline": "Keep Shoes Out Of Your Shirts",
+       "primaryText": "Stop stuffing shoes next to your shirts. The Brisle Weekender Duffel has a separate shoe compartment, so everything stays where it belongs. 40 litres, waxed canvas, cabin-friendly. Pack smarter this weekend.",
+       "description": "Separate shoe compartment keeps your clothes clean.",
+       "benefits": [
+        "Dedicated shoe compartment",
+        "Organised packing",
+        "40-litre space"
+       ],
+       "emotionalTriggers": [
+        "Relief",
+        "Control"
+       ]
+      }
+     },
+     {
+      "angle": "Transformation",
+      "name": "Skip The Check-In",
+      "color": "#63b3ff",
+      "targetAudience": "Short-trip flyers who hate waiting at baggage claim",
+      "hook": "Walk straight to the gate.",
+      "marketingAngle": "Position the duffel as the ticket to faster, lighter travel",
+      "offer": "Cabin-sized weekender for EUR 119.00",
+      "cta": "Shop Now",
+      "adCopy": {
+       "headline": "Made To Fit The Cabin",
+       "primaryText": "No check-in. No waiting at the carousel. The Brisle Weekender Duffel fits airline cabin limits, so you breeze from kerb to gate. 40 litres of waxed canvas with room for everything you need for the weekend.",
+       "description": "Fits cabin limits so you skip the baggage wait.",
+       "benefits": [
+        "Cabin-sized fit",
+        "Faster travel",
+        "Weekend-ready capacity"
+       ],
+       "emotionalTriggers": [
+        "Freedom",
+        "Ease"
+       ]
+      }
+     }
+    ],
+    "googleAds": {
+     "headlines": [
+      "Weekender Built To Last",
+      "Fits The Cabin Easily",
+      "Waxed Canvas Duffel",
+      "40 Litres Of Space",
+      "Keep Shoes Separate",
+      "Pack Smarter Travel Light",
+      "The Brisle Weekender",
+      "Clean Clothes Every Trip",
+      "Skip The Baggage Claim",
+      "Carry On Ready",
+      "Padded Shoulder Strap",
+      "Shop The Weekender Duffel",
+      "Travel Ready For EUR 119",
+      "Your Weekend Bag Sorted",
+      "Durable Canvas Duffel"
+     ],
+     "descriptions": [
+      "Waxed canvas weekender with a separate shoe compartment. Shop now.",
+      "40 litres that fit cabin limits. Get yours for EUR 119.00.",
+      "Keep shoes away from clothes. Shop now.",
+      "Padded strap and smart storage for every weekend. Order today."
+     ],
+     "keywords": [
+      "buy weekender duffel",
+      "waxed canvas weekend bag",
+      "cabin size duffel bag",
+      "weekender bag with shoe compartment",
+      "travel duffel 40 litre",
+      "mens weekend travel bag",
+      "carry on duffel bag price",
+      "order waxed canvas duffel",
+      "best weekend duffel bag",
+      "duffel bag for short trips"
+     ],
+     "negativeKeywords": [
+      "free duffel bag",
+      "duffel bag repair",
+      "gym duffel bag",
+      "used duffel bag",
+      "wholesale duffel bags"
+     ],
+     "searchIntent": "Transactional shoppers looking to buy a quality cabin-sized weekend duffel",
+     "biddingStrategy": "Maximize Conversions with target CPA once data accrues",
+     "longHeadline": "The Brisle Weekender Duffel: 40L waxed canvas, separate shoe compartment, fits cabin limits",
+     "callouts": [
+      "40-Litre Capacity",
+      "Waxed Canvas Build",
+      "Separate Shoe Pocket",
+      "Padded Shoulder Strap",
+      "Fits Cabin Limits",
+      "Weekend Ready"
+     ],
+     "structuredSnippetHeader": "Types",
+     "structuredSnippets": [
+      "Weekender Duffel",
+      "Waxed Canvas",
+      "Cabin Carry-On",
+      "Shoe Compartment"
+     ],
+     "sitelinks": [
+      "Shop The Duffel",
+      "Features & Specs",
+      "Why Waxed Canvas",
+      "Cabin Size Guide"
+     ],
+     "campaignType": "DEMAND_GEN"
+    },
+    "visualConcepts": [
+     {
+      "conceptRef": "Performance",
+      "visualConcept": "Hero shot of the waxed canvas duffel showing texture and craftsmanship",
+      "composition": "Close three-quarter angle on a wooden table, bag slightly open",
+      "lighting": "Warm directional window light raking across the canvas grain",
+      "subject": "The Brisle Weekender Duffel with padded strap draped forward",
+      "emotion": "Confidence and craftsmanship",
+      "imagePrompts": [
+       "Cinematic product shot of a 40-litre waxed canvas weekender duffel on a reclaimed wood table, warm raking window light highlighting canvas texture and leather trim, shallow depth of field, premium editorial look",
+       "Detailed macro of waxed canvas duffel strap and stitching, soft golden hour light, moody tones, high-end lifestyle photography"
+      ]
+     },
+     {
+      "conceptRef": "Problem / Solution",
+      "visualConcept": "Open bag revealing the separate shoe compartment with folded clothes above",
+      "composition": "Top-down flat lay showing two distinct packing zones",
+      "lighting": "Bright even studio light, clean and clear",
+      "subject": "Duffel opened to show shoes isolated from neatly folded clothes",
+      "emotion": "Relief and order",
+      "imagePrompts": [
+       "Overhead flat lay of an open waxed canvas duffel, shoes neatly in a separate side compartment, folded clothes above, bright even studio lighting, crisp organised feel",
+       "Side cutaway styled shot of weekender duffel showing dedicated shoe pocket, clean minimal background, soft shadows, lifestyle commercial photography"
+      ]
+     },
+     {
+      "conceptRef": "Transformation",
+      "visualConcept": "Traveller walking through an airport with the duffel over the shoulder",
+      "composition": "Wide tracking shot, subject mid-stride past departure gates",
+      "lighting": "Soft daylight through terminal windows, airy and bright",
+      "subject": "Stylish 30s traveller carrying the Brisle Weekender Duffel to the gate",
+      "emotion": "Freedom and ease",
+      "imagePrompts": [
+       "Cinematic shot of a confident traveller in their 30s striding through a sunlit airport terminal, waxed canvas weekender duffel over one shoulder, motion blur, bright airy daylight, lifestyle travel photography",
+       "Lifestyle image of a person stepping onto a train platform with a 40-litre waxed canvas duffel, early morning soft light, candid travel mood, filmic colour grade"
+      ]
+     }
+    ],
+    "performancePrediction": {
+     "ctr": "2.1%",
+     "creativeStrength": 84,
+     "offerStrength": 76,
+     "audienceMatch": 88,
+     "conversionPotential": "High",
+     "explanation": "Strong visual-first concepts and a clear, differentiated product fit Demand Gen placements well. The separate shoe compartment and cabin-fit angles solve real traveller pain points, though the absence of a promotional offer modestly limits offer strength."
+    },
+    "brandIdentityEnabled": true,
+    "inputs": {
+     "compatVersion": "2026-10-17.1",
+     "format": "image",
+     "language": "en",
+     "languageSource": "user",
+     "brief": {
+      "productName": "Brisle Weekender Duffel",
+      "description": "A 40-litre waxed canvas weekender with a separate shoe compartment and padded shoulder strap. Fits airline cabin limits.",
+      "website": "",
+      "price": 119,
+      "currency": "EUR",
+      "offer": "",
+      "audience": "Men and women 25-45 who travel for short weekends",
+      "tone": "",
+      "styles": [],
+      "notes": ""
+     },
+     "imageSource": "own",
+     "structure": {
+      "unit": "adGroup",
+      "groups": 1,
+      "adsPerGroup": 1,
+      "ads": 1
+     },
+     "creditEstimate": {
+      "total": 65,
+      "copy": 65,
+      "images": 0,
+      "videos": 0,
+      "imageCost": 55,
+      "videoCost": 180,
+      "ownImageSlots": 1
+     }
+    },
+    "creativeFormat": "image"
+   },
+   "image": {
+    "source": "assets/ads/MA6.png",
+    "note": "Existing CAMO library image, cropped to the ad format"
    }
   }
  }

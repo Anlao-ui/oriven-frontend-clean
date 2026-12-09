@@ -16,7 +16,7 @@
     var finish = function () { hero.classList.add('chx-done'); };
     if (reduce.matches) finish();
     else {
-      var last = $('.chx-flow', hero) || $('.lv-plat--camo', hero); // homepage v2: the platform cluster's last circle
+      var last = $('.chx-flow', hero) || $('[data-lv-hub-last]', hero); // homepage v2: the last platform circle of the hub
       if (last) last.addEventListener('animationend', function (e) { if (e.target === last) finish(); });
       setTimeout(finish, 2600); // safety net
     }
@@ -32,6 +32,15 @@
       if (!open) pinned = false;
       pop.classList.toggle('is-open', open);
       info.setAttribute('aria-expanded', String(open));
+      if (open) fit();
+    };
+    // Open below the button; when the screen ends first and there is room above, open above it.
+    var fit = function () {
+      if (!info.style.top) return; // phones keep the stylesheet position
+      var below = info.offsetTop + info.offsetHeight + 8, h = pop.offsetHeight;
+      pop.style.top = below + 'px';
+      var b = info.getBoundingClientRect();
+      if (b.bottom + 8 + h > window.innerHeight - 8 && b.top - 8 - h >= 8) pop.style.top = (info.offsetTop - 8 - h) + 'px';
     };
     // A click (or tap) pins it open; a second click, Escape or a click outside closes it.
     info.addEventListener('click', function (e) { e.stopPropagation(); if (pinned) set(false); else { pinned = true; set(true); } });
@@ -79,7 +88,6 @@
   index('.chx-steps .ik-4steps > li', '--ni');
   index('#ai .ik-ai3 > li', '--si');
   index('#why .ik-vs__side--without li', '--li'); index('#why .ik-vs__side--with li', '--li');
-  index('#how .ik-loop__tag', '--ti');
   var priceList = $('[data-orv-home-pricing]');
   var indexPrices = function () { if (priceList) $$('.ik-price__c', priceList).forEach(function (el, i) { el.style.setProperty('--pi', i); }); };
   indexPrices();
@@ -127,25 +135,28 @@
   // the single active-step state, in the same frame as the steps.)
 
   // ── Assistants: the info button sits just outside the top-right corner of the
-  // selected assistant's illustration, whichever assistant it is (never over it).
+  // assistant illustration in the middle of the stage. Its place comes from the
+  // layout (stage width, creature size and offsets), never from the creatures'
+  // on-screen boxes, so the figures' glide, entrance and hover animations can't
+  // move it: it stays exactly where it is while you scroll or switch assistants.
   var stage = $('#agents .ik-stage');
   if (info && pop && stage) {
     var place = function () {
-      var fig = $('#agents .ik-fig.is-active .ik-creature'); if (!fig) return;
-      var sb = stage.getBoundingClientRect(), fb = fig.getBoundingClientRect(); if (!fb.width) return;
+      var fig = $('#agents .ik-fig.is-active .ik-creature') || $('#agents .ik-fig .ik-creature'); if (!fig) return;
+      var w = fig.offsetWidth, sw = stage.clientWidth; if (!w || !sw) return;
+      var y = 0, el = fig; while (el && el !== stage) { y += el.offsetTop; el = el.offsetParent; }
+      if (el !== stage) y = 0;
       var size = info.offsetWidth || 40;
-      var left = fb.right - sb.left + 6, top = fb.top - sb.top - size * 0.35;
+      var left = (sw + w) / 2 + 6, top = y - size * 0.35;
       // no room beside it (phones): just above its top-right corner instead
-      if (left + size > sb.width - 2) { left = fb.right - sb.left - size; top = fb.top - sb.top - size - 6; }
+      if (left + size > sw - 2) { left = (sw + w) / 2 - size; top = y - size - 6; }
       top = Math.max(0, top);
       info.style.left = left.toFixed(0) + 'px'; info.style.top = top.toFixed(0) + 'px'; info.style.right = 'auto';
       var pw = pop.offsetWidth || 340;
-      pop.style.left = Math.max(4, Math.min(left + size - pw, sb.width - pw - 4)).toFixed(0) + 'px'; pop.style.top = (top + size + 8).toFixed(0) + 'px'; pop.style.transform = 'none';
+      pop.style.left = Math.max(4, Math.min(left + size - pw, sw - pw - 4)).toFixed(0) + 'px'; pop.style.top = (top + size + 8).toFixed(0) + 'px'; pop.style.transform = 'none';
     };
     place();
     if (window.ResizeObserver) new ResizeObserver(place).observe(stage); else window.addEventListener('resize', place);
-    if (window.MutationObserver) { var figMo = new MutationObserver(function () { requestAnimationFrame(place); }); $$('#agents .ik-fig').forEach(function (f) { figMo.observe(f, { attributes: true, attributeFilter: ['class', 'style'] }); }); }
-    stage.addEventListener('transitionend', place);
   }
 })();
 

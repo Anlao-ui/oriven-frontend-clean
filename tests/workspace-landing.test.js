@@ -31,27 +31,16 @@ const srv = http.createServer((q, r) => {
   try {
     console.log('\n1. The six-section workspace (2026-12 visual pass)');
     let page = await open(1440, 900);
-    const ws = await page.evaluate(() => {
-      const s = document.getElementById('how');
-      return { h2: s.querySelector('h2').textContent,
-        steps: [...s.querySelectorAll('.ik-step')].map((li) => ({ name: li.querySelector('.ik-step__num').textContent.replace(/^\d+\s*·\s*/, '').trim(), num: li.querySelector('.ik-step__num').textContent.trim().slice(0, 2), line: (li.querySelector('h3 + p') || {}).textContent || '', pages: li.querySelectorAll('.ik-step__pages li').length, youGet: !!li.querySelector('.ik-step__out') })),
-        legend: !!s.querySelector('.ik-legend'), workspaceGone: !document.getElementById('workspace'),
-        shots: [...s.querySelectorAll('[data-ik-loop-screen] img')].map((i) => ({ src: i.getAttribute('src'), on: i.classList.contains('is-on'), alt: i.alt })),
-        ow: !!document.querySelector('link[href="/css/ow-system.css"]'), owJs: !!window.owUI,
-        heroCta: [...document.querySelectorAll('.ik-hero .ik-btn')].map((a) => a.getAttribute('href')) };
-    });
-    check('1.1 "Everything works together." (homepage v2) with the six sections in the app’s order; the old seven-step block is gone', ws.h2 === 'Everything works together.' && ws.steps.map((x) => x.name).join('|') === 'Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot' && ws.workspaceGone, ws.steps.map((x) => x.name));
-    check('1.2 each section: its number, one short line (under 60 characters), its pages; no legend and no "You get" lines', ws.steps.every((x, i) => x.num === String(i + 1).padStart(2, '0') && x.line.length > 0 && x.line.length < 60 && x.pages >= 2 && !x.youGet) && !ws.legend, ws.steps);
-    check('1.3 the block has no product screen of its own (the films below show the real app)', ws.shots.length === 0, ws.shots);
+    const ws = await page.evaluate(() => ({ how: !!document.getElementById('how'), loop: !!document.querySelector('[data-ik-loop], .ik-step'), workspaceGone: !document.getElementById('workspace'),
+      ow: !!document.querySelector('link[href="/css/ow-system.css"]'), owJs: !!window.owUI,
+      heroCta: [...document.querySelectorAll('.ik-hero .ik-btn')].map((a) => a.getAttribute('href')) }));
+    check('1.1 "Everything works together" was removed (2026-12-09 review); the old seven-step block stays gone', !ws.how && !ws.loop && ws.workspaceGone, ws);
     check('1.5 the hero offers Get started and the live demo; the shared design layer (css/ow-system.css, js/ow-ui.js) is loaded', ws.heroCta.join() === '/signup,/demo' && ws.ow && ws.owJs, ws);
-    await page.evaluate(() => { const v = document.getElementById('view-landing'); const st = document.querySelectorAll('#how .ik-step')[2]; v.scrollTop += st.getBoundingClientRect().top - innerHeight * 0.4; }); await page.waitForTimeout(900);
-    const on = await page.evaluate(() => [...document.querySelectorAll('#how [data-ik-loop-screen] img')].findIndex((i) => i.classList.contains('is-on')));
-    check('1.6 scrolling through the sections shows no extra screen', on === -1, on);
 
     console.log('\n2. AI Research (homepage v2)');
-    const ai = await page.evaluate(() => { const s = document.getElementById('ai-research'); return { gone: !document.getElementById('ai'), h2: s.querySelector('h2').textContent, imgs: [...s.querySelectorAll('img')].map((i) => ({ src: i.getAttribute('src'), alt: i.alt })), words: s.innerText.split(/\s+/).length }; });
+    const ai = await page.evaluate(() => { const s = document.getElementById('ai-research'); return { gone: !document.getElementById('ai'), h2: s.querySelector('h2').textContent, imgs: [...s.querySelectorAll('img')].map((i) => ({ src: i.getAttribute('src'), alt: i.alt })), nodes: s.querySelectorAll('.lv-orbit__node').length, words: s.innerText.split(/\s+/).length }; });
     check('2.1 the old three-stage AI block is replaced by "Research that shows its sources."', ai.gone && ai.h2 === 'Research that shows its sources.', ai.h2);
-    check('2.2 each image is a real app screen (file on disk), labelled as a sample workspace', ai.imgs.length >= 1 && ai.imgs.every((x) => fs.existsSync(path.join(ROOT, x.src.slice(1))) && /sample workspace/.test(x.alt)), ai.imgs);
+    check('2.2 the research illustration: CAMO in the centre (decorative, files on disk) with the six research circles', ai.imgs.length >= 1 && ai.imgs.every((x) => fs.existsSync(path.join(ROOT, x.src.slice(1))) && (x.alt === '' || /sample workspace/.test(x.alt))) && ai.nodes === 6, ai);
     check('2.3 the section stays short (under 120 words)', ai.words < 120, ai.words);
 
     console.log('\n3. The assistant: facts first, profile in a drawer');

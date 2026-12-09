@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'tmp-stills'));
 const ONLY = process.argv.slice(3);
 const PORT = 8949, BASE = 'http://127.0.0.1:' + PORT;
-const W = 1440, H = 900, SCALE = 2;
+const W = 1440, H = +process.env.STILLS_HEIGHT || 900, SCALE = 2; // STILLS_HEIGHT: a taller window for long pages (compare: 1300)
 
 // name → { nav: sidebar id | foot: footer id, sel?: element to capture, scroll?: px }
 const SHOTS = {
@@ -38,6 +38,11 @@ const SHOTS = {
   'auto-overview': { nav: 'auto-overview' },
   'auto-rules': { nav: 'auto-rules' },
   'auto-activity': { nav: 'auto-activity' },
+  // single cards for the homepage Dashboard section (the card around a heading)
+  'card-performance': { nav: 'dashboard', card: 'Performance' },
+  'card-attention': { nav: 'dashboard', card: 'Needs attention' },
+  'card-next': { nav: 'dashboard', card: 'Recommended next' },
+  'card-plan': { nav: 'plan', card: 'Action plan', maxH: 470 },
 };
 
 const rules = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
@@ -76,6 +81,15 @@ async function main() {
       await page.waitForTimeout(2200);
       await app.evaluate((y) => { const sc = document.querySelector('.mc'); if (sc) sc.scrollTop = y || 0; }, s.scroll || 0);
       await page.waitForTimeout(300);
+      if (s.card) {
+        const cb = await app.evaluate((o) => { const h = [...document.querySelectorAll('.mc h2, .mc h3')].find((x) => x.offsetParent && x.textContent.trim().indexOf(o.card) === 0); if (!h) return null; const c = h.closest('.dsh-card') || h.closest('.mpl-sec') || h.closest('section'); c.scrollIntoView({ block: 'start' }); const sc = document.querySelector('.mc'); if (sc) sc.scrollTop -= 24; const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, width: r.width, height: Math.min(r.height, o.maxH || 9999, innerHeight - r.top) }; }, s);
+        if (!cb) throw new Error('card not found: ' + s.card);
+        await page.waitForTimeout(400);
+        const pad = 1; const box2 = { x: Math.floor(cb.x) - pad, y: Math.floor(cb.y) - pad, width: Math.ceil(cb.width) + 2 * pad, height: Math.ceil(cb.height) + 2 * pad };
+        await page.screenshot({ path: path.join(OUT, name + '.png'), type: 'png', clip: box2, omitBackground: false });
+        process.stdout.write(name + ' ' + JSON.stringify(box2) + '\n');
+        continue;
+      }
       const box = await app.evaluate(() => { const side = document.querySelector('.onv-item'); const sx = side ? Math.round(side.closest('nav,aside,div').getBoundingClientRect().right) : 0; const el = document.querySelector('.mc'); const r = el && el.getBoundingClientRect(); return r && r.width > 50 && r.height > 50 && r.top >= 0 ? { x: r.left, y: r.top, width: r.width, height: Math.min(r.height, innerHeight - r.top) } : { x: 264, y: 0, width: innerWidth - 264, height: innerHeight }; });
       await page.screenshot({ path: path.join(OUT, name + '.png'), type: 'png', clip: box });
       process.stdout.write(name + ' ' + JSON.stringify(box) + '\n');
