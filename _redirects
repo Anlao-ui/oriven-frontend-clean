@@ -56,6 +56,11 @@ http://www.orivenai.com/*    https://joincamo.com/:splat   301!
 /8              /?utm_source=heycatch&utm_campaign=8   302
 /9              /?utm_source=heycatch&utm_campaign=9   302
 
+# Blog posts renamed from the old brand (2026-12-10)
+/blog/oriven-ai-is-now-live          /blog/camo-is-now-live          301!
+/blog/what-you-can-do-with-oriven    /blog/what-you-can-do-with-camo 301!
+/blog/why-we-built-oriven            /blog/why-we-built-camo         301!
+
 # Prerendered marketing pages: one static file per route
 /                          /home.html                     200!
 /about                     /about.html                     200!

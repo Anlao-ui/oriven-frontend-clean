@@ -23,7 +23,7 @@ const NEXT = (k) => { const d = PP.D[k]; return d.next[0] === '/business' ? ['/p
 const CTA = {
   product: { eyebrow: 'Six sections · one workspace', secondary: ['/solutions', 'Explore solutions'] },
   solutions: { eyebrow: 'Solutions', secondary: ['/product', 'See the six sections'] },
-  about: { eyebrow: 'About', secondary: ['/blog/why-we-built-oriven', 'Why we built CAMO'] },
+  about: { eyebrow: 'About', secondary: ['/blog/why-we-built-camo', 'Why we built CAMO'] },
   'case-studies': { eyebrow: 'Case studies', secondary: ['/product', 'Explore the product'] },
   faq: { eyebrow: 'FAQ', primary: ['mailto:support@joincamo.com', 'Contact us'], secondary: ['/learn/', 'Read the guides'] },
   blog: { eyebrow: 'Blog', title: 'Read about it,<br>then try it.', text: 'See the plans, from 14 days to a year, or keep reading in the guides.', secondary: ['/learn/', 'Continue learning'] },

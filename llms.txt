@@ -6,7 +6,7 @@
 
 - [Home](https://joincamo.com/): Overview of the platform and its core value proposition.
 - [Product](https://joincamo.com/product): Full feature breakdown: AI ad creation, campaign management and cross-platform publishing.
-- [Pricing](https://joincamo.com/pricing): Plans and pricing for small businesses and agencies.
+- [Pricing](https://joincamo.com/pricing): Plans paid once, from 14 days to a year, with no automatic renewal.
 - [Solutions](https://joincamo.com/solutions): Use cases by business type and advertising goal.
 - [Demo](https://joincamo.com/demo): Interactive product demo.
 - [Learn](https://joincamo.com/learn/): Guides on AI advertising, PPC automation and ad platforms.
@@ -14,6 +14,16 @@
 - [About](https://joincamo.com/about): Company background and mission.
 - [Contact](https://joincamo.com/contact): Get in touch with the CAMO team.
 - [FAQ](https://joincamo.com/faq): Common questions about the platform.
+
+## Tools
+
+- [AI ad generator](https://joincamo.com/ai-ad-generator/): Turn a short brief into ad copy, images or video and launch it on five ad platforms.
+- [AI video ad maker](https://joincamo.com/ai-video-ad-maker/): Vertical video ads for TikTok and Snapchat, made with AI.
+- [AI ad copy generator](https://joincamo.com/ai-ad-copy-generator/): Headlines, primary text and calls to action within each platform's character limits.
+- [Ad software without a subscription](https://joincamo.com/ad-software-without-subscription/): Pay once for 14 days up to a year; nothing renews automatically.
+- [Cross-platform ad management](https://joincamo.com/cross-platform-ad-management/): Google, Meta, TikTok, Pinterest and Snapchat ads from one workspace.
+- [PPC automation software](https://joincamo.com/ppc-automation-software/): Rules that pause, resume or adjust budgets within limits you set.
+- [Google Ads](https://joincamo.com/product/google-ads), [Meta Ads](https://joincamo.com/product/meta-ads), [TikTok Ads](https://joincamo.com/product/tiktok-ads), [Pinterest Ads](https://joincamo.com/product/pinterest-ads), [Snapchat Ads](https://joincamo.com/product/snapchat-ads): What CAMO builds on each platform.
 
 ## Legal
 

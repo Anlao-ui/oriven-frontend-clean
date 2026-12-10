@@ -58,9 +58,9 @@ module.exports = {
     <a href="/pricing"><strong>Pricing</strong><span>Five plans from 14 days to a year, the same product in each.</span></a>
   </div></div>
   <div class="sp-hub-group"><h2 id="g7">From the CAMO blog</h2><div class="sp-related">
-    <a href="/blog/what-you-can-do-with-oriven"><strong>What you can do with CAMO</strong><span>A walkthrough of Control Center, Research, Create, Launch, Campaigns and Automations.</span></a>
-    <a href="/blog/why-we-built-oriven"><strong>Why we built CAMO</strong><span>The problem we saw, and the principles behind the product.</span></a>
-    <a href="/blog/oriven-ai-is-now-live"><strong>CAMO is now live</strong><span>What CAMO is, what it does today, and how to get started.</span></a>
+    <a href="/blog/what-you-can-do-with-camo"><strong>What you can do with CAMO</strong><span>A walkthrough of Control Center, Research, Create, Launch, Campaigns and Automations.</span></a>
+    <a href="/blog/why-we-built-camo"><strong>Why we built CAMO</strong><span>The problem we saw, and the principles behind the product.</span></a>
+    <a href="/blog/camo-is-now-live"><strong>CAMO is now live</strong><span>What CAMO is, what it does today, and how to get started.</span></a>
   </div></div>
 </div></section>`,
   faqTitle: 'About CAMO',

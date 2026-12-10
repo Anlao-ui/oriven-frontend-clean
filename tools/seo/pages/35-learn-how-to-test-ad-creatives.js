@@ -71,6 +71,6 @@ module.exports = {
     ['What is a good CTR for an ad?', '<p>It varies widely by platform, placement, industry and offer, so compare with your own previous ads rather than a general benchmark. Judge winners on cost per result, not CTR alone.</p>'],
     ['How often should I refresh ad creative?', '<p>When you see fatigue: rising frequency, falling click-through rate and rising cost per result. Many advertisers prepare new variations every few weeks so they’re ready in time.</p>'],
   ],
-  related: ['/learn/how-to-research-competitor-ads/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/what-is-ppc-automation/'],
+  related: ['/learn/how-to-research-competitor-ads/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/what-is-ppc-automation/', '/ai-ad-copy-generator/'],
   cta: { title: 'Generate variations worth testing', text: 'Build a campaign with several ad versions to test.', label: 'Get started' },
 };

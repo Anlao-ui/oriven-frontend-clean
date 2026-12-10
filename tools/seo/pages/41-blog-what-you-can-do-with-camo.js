@@ -1,11 +1,11 @@
 // Blog post — originally published 13 July 2026 (short modal post).
-// Rewritten at the SAME URL (/blog/what-you-can-do-with-oriven) as a full
+// Rewritten at the SAME URL (/blog/what-you-can-do-with-camo) as a full
 // walkthrough of what CAMO does today. Intent: branded / product
 // ("CAMO features", "what can CAMO do").
 const F = require('../facts');
 const FC = require('../../../js/plans.js').ORIVEN_PRICING.featureCosts;
 module.exports = {
-  path: '/blog/what-you-can-do-with-oriven',
+  path: '/blog/what-you-can-do-with-camo',
   kind: 'article',
   datePublished: '2026-07-13',
   dateModified: '2026-11-08',
@@ -97,7 +97,7 @@ module.exports = {
 <h2>Where to start</h2>
 <p>The quickest way to see CAMO work is to fill in Control Center, then create one campaign for the platform you already use. If you advertise on several platforms, our guide to <a href="/learn/how-to-manage-multiple-ad-platforms/">managing multiple ad platforms</a> explains how to keep them organized.</p>`,
   faq: [],
-  related: ['/blog/oriven-ai-is-now-live', '/blog/why-we-built-oriven', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/'],
+  related: ['/blog/camo-is-now-live', '/blog/why-we-built-camo', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/'],
   relatedTitle: 'Read next',
   cta: { title: 'See it with your own business', text: 'All six sections are included in every plan.', label: 'Get started' },
 };

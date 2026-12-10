@@ -86,5 +86,5 @@ module.exports = {
     ['Do I need the TikTok Pixel?', '<p>You need it to measure or optimise for actions on your website, such as purchases. Traffic and reach campaigns can run without it.</p>'],
     ['What are Spark Ads?', '<p>Spark Ads promote an existing organic TikTok post, keeping its engagement and the account behind it. They’re a simple start if one of your organic videos already does well.</p>'],
   ],
-  related: ['/product/tiktok-ads', '/learn/ad-character-limits/', '/learn/how-to-test-ad-creatives/'],
+  related: ['/product/tiktok-ads', '/learn/ad-character-limits/', '/learn/how-to-test-ad-creatives/', '/ai-video-ad-maker/'],
 };

@@ -1,10 +1,10 @@
 // Blog post — originally published 13 July 2026 (short modal post).
-// Rewritten at the SAME URL (/blog/why-we-built-oriven): the problem
+// Rewritten at the SAME URL (/blog/why-we-built-camo): the problem
 // CAMO addresses and the principles behind it. Intent: branded /
 // story. Links to the practical guides instead of repeating them.
 const F = require('../facts');
 module.exports = {
-  path: '/blog/why-we-built-oriven',
+  path: '/blog/why-we-built-camo',
   kind: 'article',
   datePublished: '2026-07-13',
   dateModified: '2026-11-08',
@@ -82,9 +82,9 @@ module.exports = {
 <p>If any of these doesn’t hold, we want to know.</p>
 
 <h2>Where we are now</h2>
-<p>CAMO supports Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads today. You can read what each part does in <a href="/blog/what-you-can-do-with-oriven">What you can do with CAMO</a>, or learn more about the category in <a href="/learn/what-is-an-ai-advertising-platform/">What is an AI advertising platform?</a> If you have feedback, we’d like to hear it at <a href="mailto:support@joincamo.com">support@joincamo.com</a>.</p>`,
+<p>CAMO supports Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads today. You can read what each part does in <a href="/blog/what-you-can-do-with-camo">What you can do with CAMO</a>, or learn more about the category in <a href="/learn/what-is-an-ai-advertising-platform/">What is an AI advertising platform?</a> If you have feedback, we’d like to hear it at <a href="mailto:support@joincamo.com">support@joincamo.com</a>.</p>`,
   faq: [],
-  related: ['/blog/what-you-can-do-with-oriven', '/blog/oriven-ai-is-now-live', '/learn/how-to-manage-multiple-ad-platforms/'],
+  related: ['/blog/what-you-can-do-with-camo', '/blog/camo-is-now-live', '/learn/how-to-manage-multiple-ad-platforms/'],
   relatedTitle: 'Read next',
   cta: { title: 'One workspace for your advertising', text: 'Try it with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
 };

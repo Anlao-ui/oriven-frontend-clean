@@ -92,6 +92,6 @@ module.exports = {
     ['Do I need an AI advertising tool if Google and Meta already use AI?', '<p>Not always. Platform AI handles delivery well. Separate tools earn their place when producing creative, setting up campaigns correctly or working across several platforms is what costs you time.</p>'],
     ['Can AI run my ads without me?', '<p>It shouldn’t. AI is good at producing drafts and applying rules, but you should approve what gets published, set budget limits and review results against your own sales data.</p>'],
   ],
-  related: ['/learn/what-is-an-ai-advertising-platform/', '/learn/adcreative-ai-alternatives/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/'],
+  related: ['/learn/what-is-an-ai-advertising-platform/', '/learn/adcreative-ai-alternatives/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/ad-software-without-subscription/'],
   cta: { title: 'See what an all-in-one workflow feels like', text: 'Create and launch your first campaign, with any plan from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
 };

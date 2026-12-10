@@ -72,6 +72,6 @@ module.exports = {
     ['Do I still need Google Shopping if I use AI ads?', '<p>For most stores with more than a handful of products, yes. Shopping and feed-based Performance Max campaigns show your catalog automatically and complement creative campaigns built around specific products or offers.</p>'],
     ['Which ad platform is best for e-commerce?', '<p>It depends on how people find your products. Google captures people already searching; Meta, TikTok and Pinterest create demand among people who weren’t looking yet. Many stores combine Google with one discovery platform.</p>'],
   ],
-  related: ['/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/how-to-test-ad-creatives/', '/learn/google-ads-vs-meta-ads/'],
+  related: ['/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/how-to-test-ad-creatives/', '/learn/google-ads-vs-meta-ads/', '/ai-ad-generator/'],
   cta: { title: 'Turn a product photo into a campaign', text: 'Create product ads for Google, Meta, TikTok, Pinterest or Snapchat from one brief.', label: 'Get started' },
 };

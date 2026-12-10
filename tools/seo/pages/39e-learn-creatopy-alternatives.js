@@ -80,6 +80,6 @@ module.exports = {
     ['Which Creatopy alternative also launches campaigns?', '<p>The ad platforms’ own tools publish within their platform. CAMO creates and publishes campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads. The Brief itself can publish to Meta and Google on its higher plans.</p>'],
     ['Is there a free alternative to Creatopy?', '<p>Meta’s and Google’s built-in generative features cost nothing beyond your ad spend, and Canva has a free plan. CAMO is paid-only, from ' + F.fromPrice + ' for 14 days, paid once.</p>'],
   ],
-  related: ['/learn/adcreative-ai-alternatives/', '/learn/predis-ai-alternatives/', '/learn/how-to-test-ad-creatives/'],
+  related: ['/learn/adcreative-ai-alternatives/', '/learn/predis-ai-alternatives/', '/learn/how-to-test-ad-creatives/', '/ai-ad-generator/'],
   cta: { title: 'Turn one brief into a live campaign', text: 'Try CAMO, from ' + F.fromPrice + ' for 14 days, paid once.', label: 'Get started' },
 };

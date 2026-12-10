@@ -45,7 +45,7 @@ const pngSize = (b) => (b.slice(1, 4).toString() === 'PNG' ? [b.readUInt32BE(16)
 
 const files = htmlFiles();
 console.log('\n1. Every HTML page carries the standard icon block (' + files.length + ' pages)');
-check('the site has its pages (home, app, Learn, Blog, legal, admin…)', files.length >= 50 && ['index.html', 'app.html', 'privacy.html', 'terms.html', 'refund-policy.html', 'contact.html', 'about.html', 'pricing.html', 'blog.html', path.join('learn', 'index.html'), path.join('blog', 'oriven-ai-is-now-live.html'), path.join('admin', 'index.html')].every((f) => files.includes(path.join(ROOT, f))), files.length);
+check('the site has its pages (home, app, Learn, Blog, legal, admin…)', files.length >= 50 && ['index.html', 'app.html', 'privacy.html', 'terms.html', 'refund-policy.html', 'contact.html', 'about.html', 'pricing.html', 'blog.html', path.join('learn', 'index.html'), path.join('blog', 'camo-is-now-live.html'), path.join('admin', 'index.html')].every((f) => files.includes(path.join(ROOT, f))), files.length);
 const bad = [], dup = [], legacy = [];
 for (const f of files) {
   const h = fs.readFileSync(f, 'utf8');

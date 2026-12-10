@@ -128,7 +128,7 @@ async function main() {
 
   // ── D. Header dot field ──
   console.log('── D. Header dot field ──');
-  for (const url of ['/product', '/solutions', '/about', '/learn/', '/blog/what-you-can-do-with-oriven']) {
+  for (const url of ['/product', '/solutions', '/about', '/learn/', '/blog/what-you-can-do-with-camo']) {
     ({ ctx, page, errors } = await open(url));
     const h = await page.evaluate(() => {
       const hero = document.querySelector('.ov-sp-hero, .sp-hero'), c = hero.querySelector('canvas.ik-field--header'), h1 = hero.querySelector('h1').getBoundingClientRect();
@@ -175,7 +175,7 @@ async function main() {
 
   // ── E. Shared chrome: one navbar, one footer, one closing CTA ──
   console.log('── E. Shared navbar, footer and closing CTA ──');
-  const PUBLIC = ['/', '/product', '/business', '/research', '/create', '/launch', '/campaigns', '/autopilot', '/solutions', '/pricing', '/faq', '/about', '/case-studies', '/blog', '/blog/why-we-built-oriven', '/learn/', '/learn/what-is-ppc-automation/', '/product/meta-ads', '/terms'];
+  const PUBLIC = ['/', '/product', '/business', '/research', '/create', '/launch', '/campaigns', '/autopilot', '/solutions', '/pricing', '/faq', '/about', '/case-studies', '/blog', '/blog/why-we-built-camo', '/learn/', '/learn/what-is-ppc-automation/', '/product/meta-ads', '/terms'];
   const chrome = {};
   for (const url of PUBLIC) {
     ({ ctx, page, errors } = await open(url));
@@ -271,7 +271,7 @@ async function main() {
 
   // ── G. Restored routes: direct load and refresh ──
   console.log('── G. Restored routes ──');
-  for (const [url, h1] of [['/blog', /Blog/], ['/faq', /Questions/], ['/case-studies', /How CAMO replaces/], ['/about', /Built to solve/], ['/pricing', /pricing/i], ['/blog/oriven-ai-is-now-live', /now live/i]]) {
+  for (const [url, h1] of [['/blog', /Blog/], ['/faq', /Questions/], ['/case-studies', /How CAMO replaces/], ['/about', /Built to solve/], ['/pricing', /pricing/i], ['/blog/camo-is-now-live', /now live/i]]) {
     ({ ctx, page, errors } = await open(url));
     const first = await page.evaluate(() => document.querySelector('h1').textContent);
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(800);

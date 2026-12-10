@@ -1,6 +1,6 @@
 // Blog post — originally published 13 July 2026 as a short launch note
 // inside the single-page app (modal). Rewritten as a full, crawlable page
-// at the SAME URL (/blog/oriven-ai-is-now-live, served from
+// at the SAME URL (/blog/camo-is-now-live, served from
 // blog/oriven-ai-is-now-live.html). Intent: branded ("CAMO launch",
 // "what is CAMO"). Describes the product as it is today.
 const F = require('../facts');
@@ -10,7 +10,7 @@ const EX = { research: 3, images: 5, videos: 1, automations: 2, messages: 15 };
 const EX_TOTAL = EX.research * F.costs.researchRun + EX.images * F.costs.imageAd + EX.videos * F.costs.videoAd + EX.automations * F.costs.automationCreate + EX.messages * F.costs.chatMessage;
 const n = (x) => x.toLocaleString('en-US');
 module.exports = {
-  path: '/blog/oriven-ai-is-now-live',
+  path: '/blog/camo-is-now-live',
   kind: 'article',
   datePublished: '2026-07-13',
   dateModified: '2026-11-08',
@@ -92,7 +92,7 @@ ${F.plans.map((p) => '    <tr><th scope="row">' + p.name + '</th><td>' + F.euro(
 <h2>What comes next</h2>
 <p>We’ll keep improving CAMO based on how people use it, and we’ll share product updates here on the blog. Questions or feedback are always welcome at <a href="mailto:support@joincamo.com">support@joincamo.com</a>.</p>`,
   faq: [],
-  related: ['/blog/what-you-can-do-with-oriven', '/blog/why-we-built-oriven', '/learn/what-is-an-ai-advertising-platform/'],
+  related: ['/blog/what-you-can-do-with-camo', '/blog/why-we-built-camo', '/learn/what-is-an-ai-advertising-platform/'],
   relatedTitle: 'Read next',
   cta: { title: 'Try CAMO', text: 'Create your first campaign with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
 };

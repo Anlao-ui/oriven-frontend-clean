@@ -117,5 +117,5 @@ module.exports = {
     ['How many characters can a Pinterest Pin description have?', '<p>Up to 800 characters. Descriptions are not shown in feeds, but Pinterest uses them to decide where your Pin is relevant. Titles allow up to 100 characters.</p>'],
     ['Is there a character limit for TikTok ad captions?', '<p>TikTok’s ad specification page does not state a hard character limit. It shows captions in at most four lines, so keep them to one short sentence.</p>'],
   ],
-  related: ['/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/how-to-test-ad-creatives/', '/product/google-ads'],
+  related: ['/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/how-to-test-ad-creatives/', '/product/google-ads', '/ai-ad-copy-generator/'],
 };

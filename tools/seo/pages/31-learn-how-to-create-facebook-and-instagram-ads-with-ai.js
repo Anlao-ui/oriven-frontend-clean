@@ -102,6 +102,6 @@ module.exports = {
     ['Do Facebook and Instagram need separate ads?', '<p>No. One Meta campaign can run on both. You do need creative in the right shapes: square or 4:5 for feeds, 9:16 for Stories and Reels.</p>'],
     ['Is it allowed to use AI-generated images in Meta ads?', '<p>Yes, as long as the ad follows Meta’s advertising standards. Meta may label some AI-generated or AI-edited content, and ads about social issues, elections or politics have additional disclosure rules.</p>'],
   ],
-  related: ['/learn/meta-pixel-vs-conversions-api/', '/learn/how-to-test-ad-creatives/', '/learn/ai-ads-for-ecommerce/'],
+  related: ['/learn/meta-pixel-vs-conversions-api/', '/learn/how-to-test-ad-creatives/', '/learn/ai-ads-for-ecommerce/', '/ai-ad-generator/'],
   cta: { title: 'Build a Facebook and Instagram campaign from one brief', text: 'Create it in CAMO and publish to your own Meta ad account when you’re ready.', label: 'Get started' },
 };

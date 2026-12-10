@@ -79,6 +79,6 @@ module.exports = {
     ['Which Predis.ai alternative also launches the ads?', '<p>The ad platforms’ own tools publish within their platform; The Brief publishes to Meta and Google on higher plans; CAMO creates and publishes campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads.</p>'],
     ['Is there a free alternative to Predis.ai?', '<p>Meta’s and Google’s built-in generative features cost nothing beyond your ad spend, and Canva has a free plan. CAMO is paid-only, from ' + F.fromPrice + ' for 14 days, paid once.</p>'],
   ],
-  related: ['/learn/adcreative-ai-alternatives/', '/learn/creatopy-alternatives/', '/learn/ai-ads-for-ecommerce/'],
+  related: ['/learn/adcreative-ai-alternatives/', '/learn/creatopy-alternatives/', '/learn/ai-ads-for-ecommerce/', '/ai-video-ad-maker/'],
   cta: { title: 'Turn one brief into a live campaign', text: 'Try CAMO, from ' + F.fromPrice + ' for 14 days, paid once.', label: 'Get started' },
 };
