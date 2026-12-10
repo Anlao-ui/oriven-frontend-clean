@@ -5,12 +5,12 @@ module.exports = {
   path: '/learn/what-is-ppc-automation/',
   kind: 'article',
   datePublished: '2026-10-09',
-  dateModified: '2026-10-15',
-  reviewed: '2026-10-15',
+  dateModified: '2026-12-10',
+  reviewed: '2026-12-10',
   readMinutes: 8,
-  title: 'What Is PPC Automation? Rule-Based vs AI | CAMO',
+  title: 'What Is PPC Automation? Rules, Examples and Risks | CAMO',
   ogTitle: 'What is PPC automation? Rule-based vs AI, explained',
-  description: 'PPC automation applies routine changes to pay-per-click campaigns. The types, how rule-based and AI automation differ, and the risks to manage.',
+  description: 'PPC automation explained: the four types, rule-based vs AI, example automated rules you can copy, and the risks to check before you automate bids and budgets.',
   crumb: 'What is PPC automation?',
   teaser: 'The types of PPC automation, rule-based vs AI, and the risks to manage.',
   breadcrumbs: [{ name: 'Learn', path: '/learn/' }],
@@ -20,6 +20,20 @@ module.exports = {
   sources: [{"title":"Set up automated rules — Google Ads Help","url":"https://support.google.com/google-ads/answer/2472779"},{"title":"About Smart Bidding — Google Ads Help","url":"https://support.google.com/google-ads/answer/7065882"},{"title":"Google Ads scripts — Google for Developers","url":"https://developers.google.com/google-ads/scripts/docs/start"},{"title":"About the learning phase — Meta Business Help Center","url":"https://www.facebook.com/business/help/112167992830700"}],
   body: `
 <div class="sp-tldr"><strong>Short answer</strong><p>PPC automation means letting software make routine changes to pay-per-click campaigns, such as bids, budgets, pausing and alerts, based on rules or models instead of manual checks. The goal is faster, more consistent decisions, while people keep control over the limits.</p></div>
+
+<h2>Examples of PPC automation rules</h2>
+<p>Most accounts get the most value from a handful of simple rules. Adjust the thresholds to your own targets and give each rule enough data before it acts.</p>
+<div class="sp-table-wrap"><table class="sp-table">
+  <thead><tr><th scope="col">Goal</th><th scope="col">If…</th><th scope="col">Then…</th></tr></thead>
+  <tbody>
+    <tr><td>Stop wasted spend</td><td>A campaign spent twice your target CPA in the last 7 days with no conversions</td><td>Pause it and notify you</td></tr>
+    <tr><td>Catch rising costs early</td><td>CPA is 30% above target over the last 14 days</td><td>Notify you; don’t change anything yet</td></tr>
+    <tr><td>Scale what works</td><td>ROAS has been above target for 7 days and the campaign is limited by budget</td><td>Raise the daily budget by 10–20%, at most once a week</td></tr>
+    <tr><td>Protect the monthly budget</td><td>Today’s spend is above 120% of the planned daily spend</td><td>Notify you or ask for approval</td></tr>
+    <tr><td>Spot tired creative</td><td>CTR fell 30% compared with the previous 14 days</td><td>Notify you to refresh the ads</td></tr>
+    <tr><td>Run on a schedule</td><td>Outside your opening hours or after a promotion ends</td><td>Pause, then resume at a set time</td></tr>
+  </tbody>
+</table></div>
 
 <h2>The four kinds of PPC automation</h2>
 <p>“Automation” in paid media usually means one of four things, and most accounts use several at once:</p>
