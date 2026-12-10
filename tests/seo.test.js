@@ -97,7 +97,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   const org = idxLd.find((x) => x['@type'] === 'Organization'), app = idxLd.find((x) => x['@type'] === 'SoftwareApplication');
   check('index.html JSON-LD parses; Organization "CAMO" with the former names as alternates', idxLd.length === 3 && org.name === 'CAMO' && org.alternateName.includes('OrivenAI'));
   check('PAGE_SEO titles unique and branded CAMO', new Set(Object.values(pageSeo).map((s) => s.title)).size === Object.keys(pageSeo).length && Object.values(pageSeo).every((s) => /CAMO/.test(s.title)));
-  check('Google/Meta product pages target their commercial intent', /Google Ads Campaign Builder/.test(pageSeo['product-google-ads'].title) && /Facebook & Instagram Ads/.test(pageSeo['product-meta-ads'].title));
+  check('Google/Meta product pages target their commercial intent', /Google Ads Generator/.test(pageSeo['product-google-ads'].title) && /Facebook & Instagram Ad Generator/.test(pageSeo['product-meta-ads'].title));
   check('homepage: the workspace headline (2026-12 conversion spec), no eyebrow above it (CAMO final pass); the category is stated in the title', /<h1 class="ik-h1" id="ik-h1"><span>All your advertising\.<\/span> <span>One workspace\.<\/span><\/h1>/.test(idx) && !/ik-hero__eyebrow/.test(idx) && !/ik-eyebrow">AI marketing platform/.test(idx) && /content="AI Advertising Platform for Small Businesses \| CAMO" id="ovOgTitle"/.test(idx));
   // c_title: every indexed page's title, as rendered (suffix included), is 30–60
   // characters — long enough to say what the page is, short enough not to be cut.
