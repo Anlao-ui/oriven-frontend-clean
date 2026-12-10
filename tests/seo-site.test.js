@@ -67,7 +67,7 @@ async function run() {
       const p = loc.replace(ORIGIN, '') || '/';
       const r = await get(p);
       const h = r.body;
-      // the tab reads just CAMO (2026-12); each page's own title is its preview title (og:title)
+      // the <title> is the page's descriptive title, the same as its preview title (og:title)
       const tab = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
       const t = (h.match(/<meta property="og:title" content="([^"]*)"/) || [])[1];
       const d = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
@@ -78,7 +78,7 @@ async function run() {
       const h1 = all(/<h1[\s>]/, body).length;
       const words = textOf(body).split(' ').length;
       const problems = [];
-      if (tab !== 'CAMO') problems.push('tab title is not CAMO');
+      if (!tab || tab === 'CAMO' || tab.replace(/&amp;/g, '&') !== (t || '').replace(/&amp;/g, '&')) problems.push('tab title is not the descriptive title');
       if (r.status !== 200) problems.push('status ' + r.status);
       const tDec = (t || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
       if (!t || tDec.length > 80) problems.push('title ' + tDec.length);

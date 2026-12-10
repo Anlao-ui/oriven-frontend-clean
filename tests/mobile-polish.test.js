@@ -141,18 +141,20 @@ async function main() {
     await ctx.close();
   }
 
-  // ── E. Browser tab: just CAMO; previews keep their own titles ──
+  // ── E. Browser tab: the descriptive title, as in search results ──
   console.log('\nE. Tab title');
   const files = [];
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', '.git', 'tests', 'assets'].includes(e.name) || e.name.startsWith('.')) continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) files.push(p); } })(ROOT);
-  const notCamo = files.filter((f) => !/<title>CAMO<\/title>/.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(ROOT, f));
-  check('every HTML page (' + files.length + '): <title>CAMO</title>', files.length >= 55 && notCamo.length === 0, notCamo);
+  // the <title> is the page's descriptive title (what search results show): the same as its og:title, never just "CAMO"
+  const dec = (s) => (s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  const badTitle = files.filter((f) => { const h = fs.readFileSync(f, 'utf8'), t = dec((h.match(/<title>([^<]*)<\/title>/) || [])[1]), og = (h.match(/property="og:title" content="([^"]*)"/) || [])[1]; return !t || t === 'CAMO' && !!og || (og && t !== dec(og)); }).map((f) => path.relative(ROOT, f));
+  check('every HTML page (' + files.length + '): a descriptive <title>, the same as its preview title (og:title)', files.length >= 55 && badTitle.length === 0, badTitle);
   const og = files.filter((f) => /id="ovOgTitle"|property="og:title"/.test(fs.readFileSync(f, 'utf8'))).map((f) => (fs.readFileSync(f, 'utf8').match(/property="og:title" content="([^"]*)"/) || [])[1]);
   check('link previews keep descriptive titles (og:title is not just "CAMO")', og.length >= 50 && og.every((t) => t && t !== 'CAMO' && t.length > 10), og.filter((t) => !t || t === 'CAMO').length);
   for (const p of ['/', '/pricing', '/login', '/learn/']) {
     const { ctx, page } = await open(375, p);
     const t = await page.evaluate(() => [document.title, (document.querySelector('meta[property="og:title"]') || {}).content]);
-    check(p + ': tab reads "CAMO" after scripts ran; preview title stays descriptive', t[0] === 'CAMO' && t[1] && t[1] !== 'CAMO', t);
+    check(p + ': tab shows the descriptive title after scripts ran, same as the preview title', t[1] && t[1] !== 'CAMO' && t[0] === t[1], t);
     await ctx.close();
   }
 

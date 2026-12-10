@@ -264,7 +264,7 @@ function render(page, all) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAMO</title>
+<title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index, follow">
@@ -376,7 +376,7 @@ export function rewriteHead(html, pathname) {
   const url = ORIGIN + pathname;
   const t = esc(seo.title), d = esc(seo.desc);
   const setContent = (h, id, v) => h.replace(new RegExp('(<meta[^>]*\\\\bcontent=")[^"]*("[^>]*\\\\bid="' + id + '")'), '$1' + v + '$2');
-  let h = html.replace(/<title>[^<]*<\\/title>/, '<title>CAMO</title>'); // the tab reads just CAMO; previews keep the title
+  let h = html.replace(/<title>[^<]*<\\/title>/, '<title>' + t + '</title>'); // SEO: descriptive <title> per route
   h = h.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + d + '$2');
   h = h.replace(/(<link rel="canonical" href=")[^"]*(" id="ovCanonical")/, '$1' + url + '$2');
   h = setContent(h, 'ovOgTitle', t);

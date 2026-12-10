@@ -31,7 +31,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   for (const p of pages) {
     const html = read(outFile(p));
     const tab = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
-    // the browser tab reads just CAMO (2026-12); the page's own title lives on in og:title / twitter:title
+    // SEO (2026-12-10): <title> is the descriptive page title again and matches og:title
     const t = (html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1];
     const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
     const canon = all(/<link rel="canonical" href="([^"]*)"/, html).map((m) => m[1]);
@@ -39,7 +39,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
     const ld = jsonLd(html);
     const types = ld.map((x) => x['@type']);
     titles.add(t); descs.add(d);
-    const ok = tab === 'CAMO' && t && t !== 'CAMO' && d && t.length <= 90 && d.length >= 90 && d.length <= 200 && canon.length === 1 && canon[0] === ORIGIN + p.path && h1s === 1
+    const ok = tab === t && t && t !== 'CAMO' && d && t.length <= 90 && d.length >= 90 && d.length <= 200 && canon.length === 1 && canon[0] === ORIGIN + p.path && h1s === 1
       && /<meta name="robots" content="index, follow">/.test(html) && html.includes(`<meta property="og:url" content="${ORIGIN + p.path}">`)
       && html.includes('og:image" content="https://joincamo.com/assets/og/camo-og.png"') && html.includes('twitter:card" content="summary_large_image"');
     check(`${p.path}: title, description, one self-canonical, one h1, robots, OG/Twitter`, ok, { t, tl: t && t.length, dl: d && d.length, canon, h1s });
@@ -91,7 +91,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
 
   console.log('\nC. index.html head, structured data, homepage');
   const headTitle = (idx.match(/<title>([^<]*)<\/title>/) || [])[1];
-  check('static <head>: tab title CAMO; preview title/description = PAGE_SEO.landing (no raw vs rendered conflict on /)', headTitle === 'CAMO' && idx.includes(`content="${pageSeo.landing.title}" id="ovOgTitle"`) && idx.includes(`<meta name="description" content="${pageSeo.landing.desc}">`));
+  check('static <head>: <title> and preview title/description = PAGE_SEO.landing (no raw vs rendered conflict on /)', headTitle === pageSeo.landing.title && idx.includes(`content="${pageSeo.landing.title}" id="ovOgTitle"`) && idx.includes(`<meta name="description" content="${pageSeo.landing.desc}">`));
   check('one canonical tag, homepage self-reference', all(/rel="canonical"/, idx).length === 1 && idx.includes('<link rel="canonical" href="https://joincamo.com/" id="ovCanonical">'));
   const idxLd = jsonLd(idx);
   const org = idxLd.find((x) => x['@type'] === 'Organization'), app = idxLd.find((x) => x['@type'] === 'SoftwareApplication');
@@ -145,7 +145,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   for (const r of routes) {
     const out = E.rewriteHead(idx, r); const s = E.ROUTES[r];
     const e = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const ok = out.includes('<title>CAMO</title>') && out.includes(`<meta name="description" content="${e(s.desc)}">`)
+    const ok = out.includes(`<title>${e(s.title)}</title>`) && out.includes(`<meta name="description" content="${e(s.desc)}">`)
       && out.includes(`<link rel="canonical" href="${ORIGIN + r}" id="ovCanonical">`) && out.includes(`content="${ORIGIN + r}" id="ovOgUrl"`)
       && out.includes(`content="${e(s.title)}" id="ovOgTitle"`) && out.includes(`content="${e(s.desc)}" id="ovTwDesc"`)
       && out.includes(`content="${s.noindex ? 'noindex, follow' : 'index, follow'}" id="ovRobotsMeta"`);

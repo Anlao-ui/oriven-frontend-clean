@@ -57,7 +57,7 @@
        further down this file) since this is a single static HTML
        document serving every URL (see vercel.json / _redirects). -->
   <meta name="description" content="Prepare TikTok video ads with AI: hook, ad text, vertical video, countries and budget, created on TikTok paused for traffic and awareness campaigns.">
-  <title>CAMO</title>
+  <title>TikTok Ads Tool: Create Video Ads with AI | CAMO</title>
   <link rel="canonical" href="https://joincamo.com/product/tiktok-ads" id="ovCanonical">
   <meta name="robots" content="index, follow" id="ovRobotsMeta">
 
@@ -1397,7 +1397,7 @@
     security: { title: 'Security: How We Protect Your Ad Accounts | CAMO', desc: 'How CAMO protects your account and connected Google, Meta, TikTok, Pinterest and Snapchat ad accounts: OAuth, encryption and access.', path: '/security' },
     contact: { title: 'Contact Us: Product, Account and Billing Help | CAMO', desc: 'Contact the CAMO team with questions about the product, your account, billing or partnerships. We reply by email.', path: '/contact' },
     about: { title: 'About CAMO: Why We Built One Ad Workspace', desc: 'Ad work is scattered across platforms and tools. Why we built CAMO as one workspace for research, planning, creating, launching and following ads.', path: '/about' },
-    blog: { title: 'CAMO Blog: Product Updates and Company News | CAMO', desc: 'News from CAMO: what we launched, why we built it, and how the product works today.', path: '/blog' },
+    blog: { title: 'CAMO Blog: Product Updates and Company News', desc: 'News from CAMO: what we launched, why we built it, and how the product works today.', path: '/blog' },
     product: { title: 'Google, Meta, TikTok, Pinterest & Snapchat Ads | CAMO', desc: 'CAMO connects to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads through each platform’s official API: research, create, launch, track and automate ads.', path: '/product' },
     solutions: { title: 'Advertising Solutions for Small Teams | CAMO', desc: 'Five ways CAMO simplifies advertising for small teams: one connected workflow, research first, plan to ads, campaign management and rule-based automation.', path: '/solutions' },
     'case-studies': { title: 'Case Studies | CAMO', desc: 'Illustrative examples of how CAMO changes a real advertising workflow.', path: '/case-studies' },
@@ -1427,9 +1427,9 @@
   window._applyPageSeo = function(seoKey){
     var seo = PAGE_SEO[seoKey];
     if(!seo) return;
-    // The browser tab always reads just CAMO; seo.title stays the descriptive
+    // SEO: the tab and search results show the descriptive seo.title; it is also
     // title for link previews (Open Graph / Twitter) below.
-    document.title = 'CAMO';
+    document.title = seo.title || 'CAMO';
     var descTag = document.querySelector('meta[name="description"]');
     if(descTag && seo.desc) descTag.setAttribute('content', seo.desc);
     var canonicalHref = 'https://joincamo.com' + (seo.path || '/');

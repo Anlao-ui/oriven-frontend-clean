@@ -267,7 +267,7 @@ async function main() {
     if (url.endsWith('connected-workflow') || url.endsWith('plan-to-content')) check(`${url}: unfinished pages are named as in development (Progress / My Content)`, a.devPages, a);
     await ctx.close();
   }
-  check('the five solution pages are distinct: different H1s, share titles (og:title; the tab says CAMO) and descriptions', seen.h1.size === 5 && seen.title.size === 5 && seen.desc.size === 5, [...seen.h1]);
+  check('the five solution pages are distinct: different H1s, share titles (og:title = <title>) and descriptions', seen.h1.size === 5 && seen.title.size === 5 && seen.desc.size === 5, [...seen.h1]);
 
   // ── G. Restored routes: direct load and refresh ──
   console.log('── G. Restored routes ──');

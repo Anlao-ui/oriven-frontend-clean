@@ -1,0 +1,21 @@
+# CAMO
+
+> AI advertising platform for small businesses (formerly OrivenAI). Research your market, create ads with AI, and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns from one workspace.
+
+## Main pages
+
+- [Home](https://joincamo.com/): Overview of the platform and its core value proposition.
+- [Product](https://joincamo.com/product): Full feature breakdown: AI ad creation, campaign management and cross-platform publishing.
+- [Pricing](https://joincamo.com/pricing): Plans and pricing for small businesses and agencies.
+- [Solutions](https://joincamo.com/solutions): Use cases by business type and advertising goal.
+- [Demo](https://joincamo.com/demo): Interactive product demo.
+- [Learn](https://joincamo.com/learn/): Guides on AI advertising, PPC automation and ad platforms.
+- [Blog](https://joincamo.com/blog): Product updates and company news.
+- [About](https://joincamo.com/about): Company background and mission.
+- [Contact](https://joincamo.com/contact): Get in touch with the CAMO team.
+- [FAQ](https://joincamo.com/faq): Common questions about the platform.
+
+## Legal
+
+- [Privacy Policy](https://joincamo.com/privacy)
+- [Terms of Service](https://joincamo.com/terms)
