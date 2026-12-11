@@ -73,7 +73,7 @@ module.exports = {
     ['Does it write Facebook ad copy?', '<p>Yes. For Facebook and Instagram image ads CAMO writes the headline, primary text and call to action, then creates the campaign through Meta’s API, paused.</p>'],
     ['Can I write the copy myself?', '<p>Yes. You can edit everything the AI writes, or build the ad manually with the fields each platform requires. Switching between AI and manual keeps your work.</p>'],
   ],
-  related: ['/ai-ad-generator/', '/learn/ad-character-limits/', '/learn/how-to-test-ad-creatives/', '/product/google-ads', '/product/meta-ads', '/pricing'],
+  related: ['/ai-ad-generator/', '/learn/ad-character-limits/', '/learn/how-to-test-ad-creatives/', '/product/google-ads', '/product/meta-ads', '/free-ad-check/'],
   relatedTitle: 'Related',
   cta: { title: 'Get ad copy you can launch today', text: 'AI copy, creative and campaigns, from ' + F.fromPrice + ' for 14 days. Paid once.', label: 'Get started' },
 };

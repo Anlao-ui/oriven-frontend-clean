@@ -1,0 +1,88 @@
+/* CAMO Free Ad Check (/free-ad-check/) — form and result. Loaded only on that
+   page, after css/seo.css. Behaviour: js/ad-check.js. Prefix: ac-. */
+
+/* ── Form (in the hero) ── */
+.ac-form{max-width:640px;margin:0}
+.ac-label{display:block;font-size:14px;font-weight:600;color:var(--ink-2);margin:0 0 8px}
+.ac-row{display:flex;gap:10px;align-items:stretch}
+.ac-input{flex:1 1 auto;min-width:0;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font:inherit;font-size:17px;transition:border-color .15s ease,box-shadow .15s ease}
+.ac-input::placeholder{color:rgba(23,23,37,.45)}
+.ac-input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+.ac-submit{min-height:52px;flex:0 0 auto;cursor:pointer;font-family:inherit}
+.ac-submit:disabled{opacity:.6;cursor:progress}
+.ac-error{margin:10px 0 0;color:var(--camo-error-text,#C43D4D);font-size:15px;font-weight:500}
+.ac-form.is-busy .ac-input{background:var(--surface)}
+
+/* ── Results ── */
+.ac-results{padding:8px 0 56px;scroll-margin-top:84px}
+.ac-loading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:48px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.ac-loading-text{margin:10px 0 0;font-weight:600;font-size:18px}
+.ac-loading-note{margin:0;color:var(--muted);font-size:14px}
+.ac-spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--lime-soft);border-top-color:var(--lime);animation:ac-spin .9s linear infinite}
+@keyframes ac-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ac-spinner{animation-duration:3s}}
+
+.ac-head{display:flex;gap:28px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.ac-head h2{margin:0 0 8px}
+.ac-head .sp-eyebrow{margin-bottom:10px}
+.ac-business{margin:0;color:var(--ink-2);font-size:15.5px}
+.ac-score{--ac-p:0;flex:0 0 auto;width:132px;height:132px;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:radial-gradient(closest-side,var(--surface) 78%,transparent 79% 100%),conic-gradient(var(--lime) calc(var(--ac-p)*1%),var(--line-2) 0)}
+.ac-score strong{display:block;font-size:40px;line-height:1;letter-spacing:-.03em}
+.ac-score span{font-size:13px;color:var(--muted)}
+
+.ac-checks{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ac-check{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ac-check-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ac-check-label{font-weight:600}
+.ac-pill{flex:0 0 auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.ac-check.is-clear .ac-pill{background:var(--camo-green-soft,#E7F4EC);color:var(--camo-green-text,#1F7F50)}
+.ac-check.is-weak .ac-pill{background:var(--camo-warning-soft,#F9EBCB);color:var(--camo-warning-text,#A86210)}
+.ac-check.is-missing .ac-pill{background:#FBE7EA;color:var(--camo-error-text,#C43D4D)}
+.ac-check-note{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.ac-quote{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--lime-line);background:var(--surface);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink-2);font-style:italic}
+
+.ac-platform{margin-top:20px;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--lime-line);background:var(--lime-soft)}
+.ac-platform h3{margin:0 0 4px;font-size:22px}
+.ac-platform p{margin:0;color:var(--ink-2)}
+.ac-platform .ac-k{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+
+.ac-ads-h{margin:44px 0 16px}
+.ac-ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ac-ad{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.ac-ad-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 16px 0}
+.ac-ad-platform{font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--lime)}
+.ac-ad-angle{font-size:12.5px;color:var(--muted)}
+.ac-ad-text{margin:10px 16px 14px;font-size:15px;line-height:1.55;flex:1 1 auto;white-space:pre-line}
+.ac-ad-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--line)}
+.ac-ad-hl{min-width:0}
+.ac-ad-domain{display:block;font-size:11px;color:var(--muted);letter-spacing:.4px}
+.ac-ad-hl strong{display:block;font-size:15px;line-height:1.3}
+.ac-ad-cta{flex:0 0 auto;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;background:var(--line);color:var(--ink)}
+.ac-disclaimer{margin:12px 0 0;font-size:13px;color:var(--muted)}
+
+.ac-next{margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 28px;border-radius:var(--radius);background:var(--ink);color:#fff}
+.ac-next h3{margin:0 0 6px;font-size:22px}
+.ac-next p{margin:0;color:rgba(255,255,255,.78);max-width:560px;font-size:15.5px}
+.ac-next .sp-cta-row{flex:0 0 auto}
+.ac-next .sp-btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.ac-again{margin-top:18px;background:none;border:0;padding:0;color:var(--lime);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+.ac-steps{margin:0;padding-left:22px;display:grid;gap:12px;max-width:var(--prose)}
+.ac-steps li{color:var(--ink-2)}
+.ac-steps strong{color:var(--ink)}
+
+@media (max-width:980px){
+  .ac-ads{grid-template-columns:1fr}
+  .ac-next{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:760px){
+  .ac-row{flex-direction:column}
+  .ac-submit{width:100%}
+  .ac-form{margin-inline:auto;text-align:left}
+  .ac-head{flex-direction:column;text-align:center;padding:24px 20px}
+  .ac-checks{grid-template-columns:1fr}
+  .ac-check,.ac-ad,.ac-platform{text-align:left}
+  .ac-next{text-align:left;padding:22px 20px}
+  .ac-next .sp-cta-row{width:100%}
+}

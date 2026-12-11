@@ -241,7 +241,7 @@ function render(page, all) {
     ? `<header class="sp-hero sp-wrap"><p class="sp-eyebrow">${esc(page.eyebrow || 'Learn')}</p><h1>${esc(page.h1)}</h1>
        <${metaTag} class="sp-meta"><span>By the CAMO team</span><span>Published <time datetime="${page.datePublished}">${F.fmtDate(page.datePublished)}</time></span>${updated}${page.readMinutes ? `<span>${page.readMinutes} min read</span>` : ''}</${metaTag}></header>`
     : `<header class="sp-hero sp-wrap"><p class="sp-eyebrow">${esc(page.eyebrow)}</p><h1>${esc(page.h1)}</h1><p class="sp-lede">${page.lede}</p>
-       <div class="sp-cta-row"><a class="sp-btn sp-btn-primary" href="/signup" data-cta="hero_signup">${esc((page.cta && page.cta.label) || 'Get started')} &rarr;</a>${page.secondary ? `<a class="sp-btn sp-btn-ghost" href="${page.secondary.href}">${esc(page.secondary.label)}</a>` : ''}</div>
+       ${page.heroHtml || `<div class="sp-cta-row"><a class="sp-btn sp-btn-primary" href="/signup" data-cta="hero_signup">${esc((page.cta && page.cta.label) || 'Get started')} &rarr;</a>${page.secondary ? `<a class="sp-btn sp-btn-ghost" href="${page.secondary.href}">${esc(page.secondary.label)}</a>` : ''}</div>`}
        ${page.heroNote ? `<p class="sp-note">${page.heroNote}</p>` : ''}</header>`;
 
   let body = page.body;
@@ -295,7 +295,7 @@ ${page.kind === 'article' ? `<meta property="article:published_time" content="${
 <link rel="stylesheet" href="/css/seo.css">
 <link rel="stylesheet" href="/css/site-nav.css">
 <link rel="stylesheet" href="/css/site-chrome.css">
-<script src="/js/site-nav.js" defer></script>
+${(page.styles || []).map((h) => `<link rel="stylesheet" href="${esc(h)}">\n`).join('')}<script src="/js/site-nav.js" defer></script>
 <script src="/js/dot-field.js" defer></script>
 <script src="/js/site-top.js" defer></script>
 ${lds.map(ld).join('\n')}
@@ -318,7 +318,7 @@ ${related(page, all)}
 </main>
 ${band(page)}
 ${footer()}
-${page.script ? `<script>${page.script}</script>` : ''}
+${(page.scripts || []).map((src) => `<script src="${esc(src)}" defer></script>\n`).join('')}${page.script ? `<script>${page.script}</script>` : ''}
 </body>
 </html>
 `;

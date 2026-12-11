@@ -26,7 +26,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   check('generated pages, sitemap block and edge function are up to date (build --check)', fresh);
   const { loadPages, outFile } = require(path.join(ROOT, 'tools/seo/build.js'));
   const pages = loadPages();
-  check('37 pages: learn hub, 22 Learn articles (Madgicx and Smartly.io comparisons added 2026-11; Revealbot, AdEspresso, Creatopy, Optmyzr and Predis.ai 2026-12), 3 blog posts, 6 commercial pages (AI ad generator, AI video ad maker, AI ad copy generator and no-subscription added 2026-12), 5 solution pages', pages.length === 37 && pages.filter((p) => /^\/solutions\/[a-z-]+$/.test(p.path) && p.kind === 'commercial').length === 5 && pages.filter((p) => p.kind === 'article' && p.path.startsWith('/learn/')).length === 22 && pages.filter((p) => p.path.startsWith('/blog/')).length === 3, pages.map((p) => p.path));
+  check('38 pages: learn hub, 22 Learn articles (Madgicx and Smartly.io comparisons added 2026-11; Revealbot, AdEspresso, Creatopy, Optmyzr and Predis.ai 2026-12), 3 blog posts, 7 commercial pages (AI ad generator, AI video ad maker, AI ad copy generator and no-subscription added 2026-12; Free Ad Check 2026-12-11), 5 solution pages', pages.length === 38 && pages.filter((p) => /^\/solutions\/[a-z-]+$/.test(p.path) && p.kind === 'commercial').length === 5 && pages.filter((p) => p.kind === 'article' && p.path.startsWith('/learn/')).length === 22 && pages.filter((p) => p.path.startsWith('/blog/')).length === 3, pages.map((p) => p.path));
   const titles = new Set(), descs = new Set();
   for (const p of pages) {
     const html = read(outFile(p));

@@ -89,7 +89,7 @@ module.exports = {
     ['Is there a free AI ad generator plan?', '<p>No. CAMO has no free plan. The smallest plan is ' + F.euro(flex.price) + ' for 14 days, paid once, with the full product included.</p>'],
     ['Can I edit what the AI makes?', '<p>Yes. Every line of copy and every setting can be changed before you save, and you can switch between AI and manual creation at any point without losing your work.</p>'],
   ],
-  related: ['/ai-video-ad-maker/', '/ai-ad-copy-generator/', '/create', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/adcreative-ai-alternatives/', '/pricing'],
+  related: ['/ai-video-ad-maker/', '/ai-ad-copy-generator/', '/create', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/adcreative-ai-alternatives/', '/free-ad-check/'],
   relatedTitle: 'Related',
   cta: { title: 'Make your first ad with AI today', text: 'The full product, from ' + F.fromPrice + ' for 14 days. Paid once, no subscription.', label: 'Get started' },
 };
