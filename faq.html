@@ -3329,7 +3329,7 @@ async function auSignup(){
     var signupRes = await apiFetch('/api/signup', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ firstName: v.value.firstName, lastName: v.value.lastName, email: email, password: pass, marketingOptIn: !!(document.getElementById('auOptInSignup') || {}).checked,
-        attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined })
+        attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined, via: window.orvSiteAnalytics && orvSiteAnalytics.signupVia ? orvSiteAnalytics.signupVia() : undefined })
     });
     if(!signupRes.ok){
       var se = F.signupError(signupRes);

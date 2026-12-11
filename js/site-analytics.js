@@ -89,11 +89,23 @@
     try { fetch(API + '/api/events', { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: name, sessionId: sessionId(), props: p }) }).catch(function () {}); } catch (_) {}
     try { if (window.dataLayer && window.dataLayer.push) window.dataLayer.push(Object.assign({ event: name }, p)); } catch (_) {}
   }
+  // Free Ad Check (joincamo.com/free-ad-check/): its result buttons are
+  // counted without any id (no session id, nothing stored in the browser),
+  // and a signup that started from its button carries via=ad-check, read
+  // from this page's address only (kept in memory, never stored). Both only
+  // with statistics allowed.
+  var VIA = (function () { try { return new URLSearchParams(location.search).get('via') === 'ad-check' ? 'ad-check' : null; } catch (_) { return null; } })();
+  function count(name, props) {
+    if (!allowed()) return;
+    try { fetch(API + '/api/events', { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: name, props: props }) }).catch(function () {}); } catch (_) {}
+  }
   var lastFeature = '';
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a, button, [role="tab"]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
+    var cta = a.getAttribute('data-cta');
+    if (cta === 'ad_check_signup' || cta === 'ad_check_demo') { count('ad_check_cta_click', { target: cta === 'ad_check_signup' ? 'signup' : 'demo' }); return; }
     if (a.closest('#top, .ik-hero') && /^\/signup(\?|$)/.test(href)) funnel('hero_get_started_click', { target: 'hero' });
     else if (/^\/signup(\?|$)/.test(href) && a.closest('.lp-nav, .lp-mobile-menu, .lp-mm')) funnel('hero_get_started_click', { target: 'nav' });
     if (/^\/demo(\?|#|$)/.test(href) || a.hasAttribute('data-orv-demo')) funnel('demo_click', { target: a.closest('nav, .lp-nav') ? 'nav' : 'page' });
@@ -107,6 +119,8 @@
     pageview: pageview,
     funnel: funnel,
     signupStarted: function () { send('signup_started', '/signup'); funnel('signup_started'); },
+    // 'ad-check' when this signup started from the free Ad Check's button.
+    signupVia: function () { return allowed() && VIA ? VIA : undefined; },
     // Attribution sent with signup requests (sanitized and classified on the server).
     attribution: function () { return allowed() ? (firstTouch() || undefined) : { optOut: true }; },
   };

@@ -1686,7 +1686,7 @@
           <li>Connected ad accounts: if you connect Google Ads, Meta, TikTok, Pinterest or Snapchat, the access tokens for that connection and the account, campaign and performance data we read from it</li>
           <li>Payment data: processed via Stripe. We do not store card details.</li>
           <li>Technical data: IP address, browser type, device information, session tokens</li>
-          <li>Acquisition data: how you first found CAMO, recorded once when you create an account (a traffic channel such as “Google search” or “LinkedIn”, campaign tags in the link you used, the referring website’s domain and the first page you visited). Only if statistics are on.</li>
+          <li>Acquisition data: how you first found CAMO, recorded once when you create an account (a traffic channel such as “Google search” or “LinkedIn”, campaign tags in the link you used, the referring website’s domain, the first page you visited and whether you came through the sign-up button of our free Ad Check). Only if statistics are on.</li>
         </ul>
       </div>
 
@@ -6581,7 +6581,7 @@ async function auSignup(){
     var signupRes = await apiFetch('/api/signup', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ firstName: v.value.firstName, lastName: v.value.lastName, email: email, password: pass, marketingOptIn: !!(document.getElementById('auOptInSignup') || {}).checked,
-        attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined })
+        attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined, via: window.orvSiteAnalytics && orvSiteAnalytics.signupVia ? orvSiteAnalytics.signupVia() : undefined })
     });
     if(!signupRes.ok){
       var se = F.signupError(signupRes);

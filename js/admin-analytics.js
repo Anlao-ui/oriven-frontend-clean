@@ -163,7 +163,28 @@
         }).join('') +
         '</div><div class="ad-note">Recorded since the December 2026 release; accounts from before have no journey events. Website clicks in this range (visitors who allowed statistics): Get started ' + fmt(sc.hero_get_started_click || 0) + ' · Demo ' + fmt(sc.demo_click || 0) + ' · Pricing ' + fmt(sc.pricing_click || 0) + ' · Product tabs ' + fmt(sc.feature_interaction || 0) + ' · Assistants ' + fmt(sc.agent_section_interaction || 0) + ' · Sign-up attempts ' + fmt(sc.signup_started || 0) + ' · Rejected sign-ups ' + fmt(sc.signup_failed || 0) + '.</div></div></div>';
     }
-    root.innerHTML = top + funnel + journey + site + regs + acti + subs + system;
+    // Free Ad Check (since 2026-12-11): everything without cookies. Page visitors
+    // are counted once per day; checks by the server; button clicks and signups
+    // only from visitors who allow statistics.
+    var ac = d.adCheck, adCheck = '';
+    if (ac && ac.status === 'not_tracked') adCheck = '<div class="ad-section"><h2>Free Ad Check</h2><div class="ad-card"><div class="ad-note">Not tracked yet (the events or page-view tables are missing).</div></div></div>';
+    else if (ac) {
+      var acSteps = [
+        { label: 'Visitors to /free-ad-check/', value: ac.visitors },
+        { label: 'Checks finished', value: ac.checks },
+        { label: 'Clicked “Try 2 weeks for €1”', value: ac.signupClicks },
+        { label: 'Signed up through that button', value: ac.signups },
+        { label: 'Paid (any time since signing up)', value: ac.paid },
+      ], a0 = acSteps[0].value || 0;
+      var fb = ac.failedBy || {}, fails = Object.keys(fb).map(function (k) { return esc(k) + ' ' + fmt(fb[k]); }).join(', ');
+      adCheck = '<div class="ad-section"><h2>Free Ad Check <span class="ad-pill">Counts in this range, without cookies</span></h2><div class="ad-card"><div class="ad-funnel">' +
+        acSteps.map(function (st, i) {
+          var prev = i ? acSteps[i - 1].value : null, r = i && prev ? Math.round(st.value / prev * 1000) / 10 : null;
+          return '<div class="ad-fstep"><div class="lbl">' + esc(st.label) + '</div><div class="ad-fbar"><div style="width:' + (a0 ? Math.min(100, Math.max(1, Math.round(st.value / a0 * 100))) : 0) + '%"></div></div><div class="ad-fval"><b>' + fmt(st.value) + '</b><small>' + (r == null ? '' : r + '% of previous step') + '</small></div></div>';
+        }).join('') +
+        '</div><div class="ad-note">Checks: ' + fmt(ac.fresh) + ' new, ' + fmt(ac.cached) + ' repeated (same site within 24 hours, free). Refused: ' + fmt(ac.failed) + (fails ? ' (' + fails + ')' : '') + '. “See the live demo” clicks: ' + fmt(ac.demoClicks) + '. Visitors count once per day; a check is counted by the server for everyone, clicks and signups only for visitors who allow statistics, so those two can be lower than reality. Recorded since ' + esc(ac.since) + '.</div></div></div>';
+    }
+    root.innerHTML = top + funnel + journey + adCheck + site + regs + acti + subs + system;
     root.classList.toggle('ad-loading', !!state.loading);
     root.setAttribute('aria-busy', state.loading ? 'true' : 'false');
     if (keep) { var el = root.querySelector(keep); if (el) el.focus(); }

@@ -233,7 +233,7 @@ async function handleSignUp(){
       method:  "POST",
       headers: { "Content-Type": "application/json" },
       body:    JSON.stringify({ firstName, lastName, email, password: pass, phone: phone||null, marketingOptIn: !!(document.getElementById("suOptIn") || {}).checked,
-                 attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined })
+                 attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined, via: window.orvSiteAnalytics && orvSiteAnalytics.signupVia ? orvSiteAnalytics.signupVia() : undefined })
     });
     if(!signupResult.ok){
       var se = F.signupError(signupResult);

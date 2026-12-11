@@ -143,7 +143,7 @@
     nt.appendChild(el('p', null, 'CAMO turns ideas like these into finished image and video ads and launches them on Google, Meta, TikTok, Pinterest and Snapchat. New customers can try it for 2 weeks for €1, paid once.'));
     next.appendChild(nt);
     var btns = el('div', 'sp-cta-row');
-    btns.appendChild(link('/signup', 'sp-btn sp-btn-primary', 'Try 2 weeks for €1 →', 'ad_check_signup'));
+    btns.appendChild(link('/signup?via=ad-check', 'sp-btn sp-btn-primary', 'Try 2 weeks for €1 →', 'ad_check_signup'));
     btns.appendChild(link('/demo', 'sp-btn sp-btn-ghost', 'See the live demo', 'ad_check_demo'));
     next.appendChild(btns);
     wrap.appendChild(next);

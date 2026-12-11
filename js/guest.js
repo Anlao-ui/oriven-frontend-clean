@@ -596,7 +596,7 @@ async function _ggDoSignup(){
     var reg = await apiFetch("/api/signup", {
       method: "POST", headers: {"Content-Type":"application/json"},
       body: JSON.stringify({ firstName: first, lastName: last, email: email, password: pass, marketingOptIn: !!(document.getElementById('ggOptIn') || {}).checked,
-        attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined })
+        attribution: window.orvSiteAnalytics ? orvSiteAnalytics.attribution() : undefined, via: window.orvSiteAnalytics && orvSiteAnalytics.signupVia ? orvSiteAnalytics.signupVia() : undefined })
     });
     if(!reg.ok){
       var se = F.signupError(reg);
