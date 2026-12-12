@@ -345,3 +345,9 @@ body.dark-mode .onv [data-sec] { --onv-g1: #7041C8; --onv-g2: #7041C8; --onv-g3:
 .onv .onv-route i { display: none; }
 .onv-item.is-on .onv-ic { color: var(--onv-acc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--onv-g2) 55%, transparent); }
 .onv-sec.is-active .onv-sec__h { color: var(--onv-strong); }
+/* Account row: the live credit balance sits on the name line (no extra
+   row, so the sidebar still fits a 900px-high window). */
+.onv-acct__t .onv-acct__r1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; font: inherit; color: inherit; }
+.onv-acct__r1 b { flex: 1 1 auto; min-width: 0; }
+.onv-acct__r1 [data-onv-credits] { flex: none; }
+.onv-acct__r1 [data-onv-credits][hidden] { display: none; }

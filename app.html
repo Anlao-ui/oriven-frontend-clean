@@ -522,6 +522,11 @@
             <h2 class="cf-step-h" id="cfS1h">What are you advertising?</h2>
             <p class="cf-step-sub" id="cfS1sub">Tell us about your product or service. Plain words are perfect.</p>
             <div class="cf-field">
+              <label class="cf-lbl" for="cfBrand" id="cfBrandNameL">Brand on this ad</label>
+              <input class="cf-inp" id="cfBrand" type="text" maxlength="80" autocomplete="organization" placeholder="e.g. Northbean Coffee" aria-describedby="cfBrandHelp">
+              <p class="cf-help" id="cfBrandHelp">The ad, image and text use only this brand. Change it when the ad is for another brand or a client.</p>
+            </div>
+            <div class="cf-field">
               <label class="cf-lbl" for="cfName" id="cfNameL">Product or service name</label>
               <input class="cf-inp" id="cfName" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Handmade leather wallet">
             </div>
@@ -4552,8 +4557,18 @@
         </div>
 
         <div class="aw-col aw-col-details" data-awpane="details">
-          <div class="aw-details-head">Campaign Details</div>
+          <div class="aw-details-head"><span>Campaign Details</span>
+            <span class="aw-details-actions">
+              <button type="button" class="aw-hbtn" id="awUndoBtn" onclick="awUndo()" disabled title="Undo the last change">Undo</button>
+              <button type="button" class="aw-hbtn" id="awVersionsBtn" onclick="awToggleVersions()" aria-expanded="false" title="Earlier versions of this ad">History</button>
+            </span>
+          </div>
+          <div class="aw-versions" id="awVersions" hidden></div>
           <div class="aw-details-body" id="awDetailsBody"></div>
+          <div class="aw-details-foot">
+            <button type="button" class="aw-launch-btn" id="awLaunchBtn" onclick="awGoLaunch()">Check and launch →</button>
+            <p class="aw-details-hint">Nothing goes live until you publish it in Launch.</p>
+          </div>
         </div>
 
       </div>
@@ -4647,6 +4662,152 @@
       cur[path[path.length-1]] = value;
     }
 
+    // ── Undo + version history (tester report: "no undo or version
+    //    history"). Every change in this editor — inline edits and Chat
+    //    edits — first saves a copy of the ad. The copies are kept with the
+    //    campaign (pkg.versions, newest last, at most AW_MAX_VERSIONS) so
+    //    they survive a reload; restoring one is itself undoable. ─────────
+    var AW_MAX_VERSIONS = 15;
+    // …and at most this much text in all (they are stored with the campaign,
+    // locally and on the server): the oldest copies go first.
+    var AW_VERSIONS_MAX_CHARS = 250000;
+    function _awTrimVersions(list){
+      while(list.length > AW_MAX_VERSIONS) list.shift();
+      try { while(list.length > 1 && JSON.stringify(list).length > AW_VERSIONS_MAX_CHARS) list.shift(); } catch(_){}
+      return list;
+    }
+    var AW_VERSION_LABELS = { headline:'Headline', primaryText:'Primary text', description:'Description', cta:'Call to action', campaignName:'Campaign name', audience:'Audience', image:'Image', budget:'Budget', platform:'Platform', settings:'Settings', variant:'Variant', restore:'Restored version' };
+    // Snapshots leave out large embedded images (data: URIs) to stay small
+    // in browser storage; restoring fills them back in from the current ad.
+    var AW_KEEP = '__aw_keep__';
+    function _awStrip(pkg){
+      var c = JSON.parse(JSON.stringify(pkg || {}, function(k, v){ return (typeof v === 'string' && v.length > 4000 && /^data:/.test(v)) ? AW_KEEP : v; }));
+      delete c.versions; return c;
+    }
+    function _awFill(snap, cur){
+      if(!snap || typeof snap !== 'object') return snap;
+      Object.keys(snap).forEach(function(k){
+        if(snap[k] === AW_KEEP) snap[k] = (cur && typeof cur === 'object' && cur[k] !== undefined) ? cur[k] : null;
+        else if(snap[k] && typeof snap[k] === 'object') _awFill(snap[k], cur && cur[k]);
+      });
+      return snap;
+    }
+    function _awSnapshot(kind){
+      var pkg = _awState.pkg; if(!pkg) return;
+      var list = Array.isArray(pkg.versions) ? pkg.versions : [];
+      list.push({ at: new Date().toISOString(), kind: kind || 'edit', pkg: _awStrip(pkg) });
+      _awTrimVersions(list);
+      pkg.versions = list;
+      _awUpdateUndo();
+    }
+    window._awSnapshot = _awSnapshot;
+    function _awUpdateUndo(){
+      var n = (_awState.pkg && Array.isArray(_awState.pkg.versions)) ? _awState.pkg.versions.length : 0;
+      var b = document.getElementById('awUndoBtn'); if(b) b.disabled = !n;
+      var h = document.getElementById('awVersionsBtn'); if(h) h.disabled = !n;
+      var panel = document.getElementById('awVersions'); if(panel && !panel.hidden) _awRenderVersions();
+    }
+    function _awRestore(index, asUndo){
+      var pkg = _awState.pkg; if(!pkg || !Array.isArray(pkg.versions) || !pkg.versions[index]) return;
+      var list = pkg.versions.slice();
+      var target = list[index];
+      if(asUndo) list.splice(index, 1);
+      else list.push({ at: new Date().toISOString(), kind: 'restore', pkg: _awStrip(pkg) });
+      _awTrimVersions(list);
+      var restored = _awFill(JSON.parse(JSON.stringify(target.pkg)), pkg);
+      restored.versions = list;
+      _awState.pkg = restored;
+      if(restored.platform && restored.platform !== _awState.platform) _awState.platform = restored.platform;
+      if(window._orvAiCurrentCampaign) window._orvAiCurrentCampaign.pkg = restored;
+      _awPersist();
+      _awRenderAll();
+      _awUpdateUndo();
+      if(typeof orvToast === 'function') orvToast(asUndo ? 'Last change undone.' : 'Earlier version restored. Undo brings the newer one back.', 'ok');
+    }
+    window.awUndo = function(){
+      var pkg = _awState.pkg; if(!pkg || !Array.isArray(pkg.versions) || !pkg.versions.length) return;
+      _awRestore(pkg.versions.length - 1, true);
+    };
+    window.awToggleVersions = function(){
+      var panel = document.getElementById('awVersions'), btn = document.getElementById('awVersionsBtn');
+      if(!panel) return;
+      panel.hidden = !panel.hidden;
+      if(btn) btn.setAttribute('aria-expanded', String(!panel.hidden));
+      if(!panel.hidden) _awRenderVersions();
+    };
+    function _awRenderVersions(){
+      var panel = document.getElementById('awVersions'); if(!panel) return;
+      var list = (_awState.pkg && _awState.pkg.versions) || [];
+      if(!list.length){ panel.innerHTML = '<p class="aw-versions-empty">No earlier versions yet.</p>'; return; }
+      panel.innerHTML = '<p class="aw-versions-title">Before each change</p>' + list.map(function(v, i){
+        var d = new Date(v.at); var t = isNaN(d) ? '' : d.toLocaleString(undefined, { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+        return '<div class="aw-version"><span>' + _awEsc(AW_VERSION_LABELS[v.kind] || 'Edit') + ' changed · ' + _awEsc(t) + '</span>'
+          + '<button type="button" class="aw-hbtn" onclick="awRestoreVersion(' + i + ')">Restore</button></div>';
+      }).reverse().join('');
+    }
+    window.awRestoreVersion = function(i){ _awRestore(i, false); };
+
+    // ── Inline editing of the ad's text (no AI, no credits). The same
+    //    paths Chat edits use (tools/adEditTools.js FIELD_MAP); edited
+    //    fields are listed in pkg.editedCopy so Launch publishes them. ────
+    var AW_EDIT_PATHS = {
+      meta:      { headline:['metaAds','headline'], primaryText:['metaAds','primaryText'], description:['metaAds','description'], cta:['metaAds','cta'] },
+      tiktok:    { headline:['tiktokAds','hook'], description:['tiktokAds','script'], cta:['tiktokAds','cta'] },
+      pinterest: { headline:['pinterestAds','title'], description:['pinterestAds','description'], cta:['pinterestAds','cta'] },
+      snapchat:  { headline:['snapchatAds','headline'], cta:['snapchatAds','cta'] },
+      google:    {}
+    };
+    var AW_EDIT_MAX = { headline: 120, primaryText: 600, description: 800, cta: 30, campaignName: 200, audience: 300 };
+    function _awEditPath(key){
+      if(key === 'campaignName') return ['campaignName'];
+      if(key === 'audience') return ['strategy','targetAudience'];
+      var m = AW_EDIT_PATHS[_awState.platform] || {};
+      return m[key] || null;
+    }
+    window.awEditField = function(key){
+      var row = _awFieldRowEl(key), path = _awEditPath(key);
+      if(!row || !path || row.querySelector('.aw-edit')) return;
+      var cur = _awGetPath(_awState.pkg, path);
+      var long = key === 'primaryText' || key === 'description' || key === 'audience';
+      var val = row.querySelector('.aw-field-val');
+      var box = document.createElement('div'); box.className = 'aw-edit';
+      box.innerHTML = (long ? '<textarea class="aw-edit-inp" rows="4"></textarea>' : '<input class="aw-edit-inp" type="text">')
+        + '<div class="aw-edit-row"><button type="button" class="aw-hbtn aw-hbtn-primary" data-aw="save">Save</button><button type="button" class="aw-hbtn" data-aw="cancel">Cancel</button></div>';
+      var inp = box.querySelector('.aw-edit-inp');
+      inp.value = cur == null ? '' : String(cur);
+      inp.maxLength = AW_EDIT_MAX[key] || 300;
+      inp.setAttribute('aria-label', 'Edit ' + key);
+      if(val) val.hidden = true;
+      row.appendChild(box);
+      inp.focus();
+      function close(){ box.remove(); if(val) val.hidden = false; }
+      function save(){
+        var v = inp.value.replace(/\s+$/,'').trim();
+        if(!v){ inp.setAttribute('aria-invalid','true'); inp.focus(); return; }
+        if(v === String(cur == null ? '' : cur)){ close(); return; }
+        _awSnapshot(key);
+        _awSetPath(_awState.pkg, path, v);
+        if(key === 'audience'){ ['metaAds','tiktokAds','pinterestAds','snapchatAds'].forEach(function(k){ if(_awState.pkg[k]) _awState.pkg[k].targetAudience = v; }); }
+        if(key !== 'campaignName' && key !== 'audience'){ _awState.pkg.editedCopy = Object.assign({}, _awState.pkg.editedCopy || {}); _awState.pkg.editedCopy[key] = true; }
+        _awPersist();
+        _awRenderAll();
+        _awFieldPulse(_awFieldRowEl(key));
+      }
+      box.querySelector('[data-aw="save"]').onclick = save;
+      box.querySelector('[data-aw="cancel"]').onclick = close;
+      inp.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){ e.preventDefault(); close(); }
+        else if(e.key === 'Enter' && (!long || e.ctrlKey || e.metaKey)){ e.preventDefault(); save(); }
+      });
+    };
+
+    // Next step after editing: the pre-flight check in Launch.
+    window.awGoLaunch = function(){
+      var id = _awState.campId;
+      if(typeof _orvNav === 'function') _orvNav('launch','page-launch');
+      if(id && typeof window._launchOpenControl === 'function') setTimeout(function(){ try { window._launchOpenControl(id); } catch(_){} }, 60);
+    };
+
     // ── Open the workspace ──────────────────────────────────────────
     window._awOpenWorkspace = function(pkg, prompt, campId, platform){
       if(!pkg) return;
@@ -4709,6 +4870,32 @@
     var AW_SCROLL_BOTTOM_SLACK = 40;
     function _awIsNearBottom(feed){
       return (feed.scrollHeight - feed.scrollTop - feed.clientHeight) <= AW_SCROLL_BOTTOM_SLACK;
+    }
+    // Confirmation card for an action that costs credits (POST /api/ai/execute
+    // runs it; its result is applied like any other chat edit).
+    function _awConfirmAction(pa){
+      var div = _awAddBubble('ai', (pa.preface ? pa.preface + ' ' : '') + (pa.summary || 'Confirm this action') + '.');
+      if(!div) return;
+      var row = document.createElement('div');
+      row.className = 'aw-confirm-row';
+      row.innerHTML = '<button type="button" class="aw-hbtn aw-confirm-go">Go ahead</button><button type="button" class="aw-hbtn aw-confirm-no">Cancel</button>';
+      div.appendChild(row);
+      var go = row.querySelector('.aw-confirm-go'), no = row.querySelector('.aw-confirm-no');
+      no.addEventListener('click', function(){ row.remove(); _awAddBubble('ai', 'Okay, nothing was changed.'); });
+      go.addEventListener('click', function(){
+        go.disabled = true; no.disabled = true; go.textContent = 'Working…';
+        apiFetch('/api/ai/execute', { method: 'POST', body: JSON.stringify({ actionId: pa.id }) }).then(function(r){
+          row.remove();
+          if(r.ok && r.data){
+            if(r.data.appliedEdit) _awApplyEdit(r.data.appliedEdit);
+            var msg = r.data.message || 'Done.';
+            _awAddBubble('ai', msg);
+            _awState.history.push({ role: 'assistant', content: msg });
+          } else {
+            _awAddBubble('ai', (r.data && r.data.error) || 'That didn’t work. Please try again.');
+          }
+        }).catch(function(){ row.remove(); _awAddBubble('ai', 'Something went wrong. Please try again.'); });
+      });
     }
     function _awAddBubble(role, text, animate){
       var feed = document.getElementById('awChatFeed');
@@ -4789,6 +4976,9 @@
           return;
         }
 
+        // A paid action (a new image) waits for the user's OK, with its cost shown.
+        if(res.data.pendingAction){ _awConfirmAction(res.data.pendingAction); return; }
+
         if(res.data.appliedEdit) _awApplyEdit(res.data.appliedEdit);
 
         var text = res.data.reply || res.data.message || "Done.";
@@ -4811,6 +5001,13 @@
     });
 
     // ── Apply a tool's result to the local pkg + animate ─────────────
+    // Also used by the assistant panel: an ad edit confirmed there (e.g. a
+    // paid new image) lands on the ad it was made for.
+    window._awApplyEditFromAssistant = function(edit){
+      var cc = window._orvAiCurrentCampaign;
+      if(!edit || !_awState.pkg || !cc || cc.pkg !== _awState.pkg) return false;
+      _awApplyEdit(edit); return true;
+    };
     function _awApplyEdit(edit){
       if(!edit || !_awState.pkg) return;
       var pkg = _awState.pkg;
@@ -4818,12 +5015,15 @@
 
       switch(edit.tool){
         case 'edit_ad_copy':
+          _awSnapshot(r.field);
           _awSetPath(pkg, r.path, r.value);
+          pkg.editedCopy = Object.assign({}, pkg.editedCopy || {}); pkg.editedCopy[r.field] = true;
           _awPersist();
           _awAnimateField(r.field, r.value);
           break;
         case 'update_campaign_budget':
           var _F = window.orvWorkspace && orvWorkspace.flow;
+          _awSnapshot('budget');
           if(!_F || !_F.pkg.setBudget(pkg, _awState.platform || pkg.platform, r.value)){
             if(typeof orvToast==='function') orvToast('That budget is below this platform’s minimum, so it wasn’t saved.', 'warn');
             break;
@@ -4833,6 +5033,7 @@
           _awFieldPulse(_awFieldRowEl('budget'));
           break;
         case 'update_audience':
+          _awSnapshot('audience');
           pkg.strategy = pkg.strategy || {};
           pkg.strategy.targetAudience = r.value;
           if(pkg.metaAds) pkg.metaAds.targetAudience = r.value;
@@ -4842,11 +5043,21 @@
           _awFieldPulse(_awFieldRowEl('audience'));
           break;
         case 'generate_new_creative':
-          if(pkg.visualConcepts && pkg.visualConcepts[r.idx]) pkg.visualConcepts[r.idx].generatedImageUrl = r.imageUrl;
+          if(pkg.visualConcepts && pkg.visualConcepts[r.idx]){
+            _awSnapshot('image');
+            pkg.visualConcepts[r.idx].generatedImageUrl = r.imageUrl;
+            // Brand/text check of the new image (server, services/adBrand.js); Launch reads it.
+            pkg.visualConcepts[r.idx].brandCheck = r.brandCheck || null;
+            pkg.visualConcepts[r.idx].imageSource = 'ai';
+          }
+          if(typeof window.orvRefreshCredits === 'function') window.orvRefreshCredits();
+          if(r.adBrand && r.adBrand.name && !(pkg.adBrand && pkg.adBrand.name)) pkg.adBrand = { name: r.adBrand.name, isAccountBrand: !!r.adBrand.isAccountBrand };
           _awPersist();
           _awCreativeSwap(r.imageUrl);
           break;
         case 'convert_platform':
+          _awSnapshot('platform');
+          r.pkg.versions = pkg.versions;
           _awState.pkg = r.pkg;
           _awState.platform = r.platform;
           _awState.placement = _awPlacementsFor(r.pkg, r.platform)[0].key;
@@ -4858,6 +5069,8 @@
           // Server applied the change with the same rules as the review
           // screen (services/campaignSpec.js applyChanges) and re-validated it.
           if(!r.pkg) break;
+          _awSnapshot('settings');
+          r.pkg.versions = pkg.versions;
           _awState.pkg = r.pkg;
           if(window._orvAiCurrentCampaign) window._orvAiCurrentCampaign.pkg = r.pkg;
           _awPersist();
@@ -4865,6 +5078,7 @@
           _awRenderDetails();
           break;
         case 'select_concept_variant':
+          _awSnapshot('variant');
           pkg.activeConceptIndex = r.idx;
           _awPersist();
           _awPreviewCrossfade();
@@ -4882,6 +5096,7 @@
     function _awRenderAll(){
       _awRenderPreview();
       _awRenderDetails();
+      _awUpdateUndo();
     }
 
     // Generation only ever produces images for as many ad slots as the
@@ -4922,6 +5137,12 @@
       tiktok:  { feed: [240,426], video: [240,426] }
     };
 
+    // The connected Facebook Page name arrived: redraw the preview header.
+    document.addEventListener('orv:ad-identity', function(){
+      var pg = document.getElementById('page-campaign-workspace');
+      if(_awState.pkg && pg && pg.classList.contains('active')) { try { _awRenderPreview(); } catch(_){} }
+      if(typeof window._launchRepaint === 'function') { try { window._launchRepaint(); } catch(_){} }
+    });
     function _awRenderPreview(){
       var stage = document.getElementById('awPreviewStage');
       var sizer = document.getElementById('awPvSizer');
@@ -5055,9 +5276,10 @@
       var m = pkg.metaAds || {};
       var ac = _awActiveConcept();
       var img = ac.image;
-      var initial = (pkg.campaignName || 'O').charAt(0).toUpperCase();
+      var _idn = window._orvAdIdentity(pkg, 'meta') || 'Your Page';
+      var initial = _idn.charAt(0).toUpperCase();
       return '<div class="aw-pv aw-pv-meta">'
-        + '<div class="aw-pv-m-head"><span class="aw-pv-m-avatar">' + _awEsc(initial) + '</span><div><div class="aw-pv-m-name">' + _awEsc(pkg.campaignName||'Your Brand') + '</div><div class="aw-pv-m-sponsored">Sponsored</div></div></div>'
+        + '<div class="aw-pv-m-head"><span class="aw-pv-m-avatar">' + _awEsc(initial) + '</span><div><div class="aw-pv-m-name">' + _awEsc(_idn) + '</div><div class="aw-pv-m-sponsored">Sponsored</div></div></div>'
         + '<div class="aw-pv-m-visual">' + (img ? '<img id="awPvImg" class="aw-pv-img" src="'+_awEsc(img)+'" alt="">' : '<div id="awPvImg" class="aw-pv-img aw-pv-img-empty"></div>') + '<div class="aw-wipe" id="awPvWipe"></div></div>'
         + '<div class="aw-pv-m-body">'
         + '<div class="aw-pv-m-primary" id="awPvDesc">' + _awEsc(m.primaryText || '') + '</div>'
@@ -5070,10 +5292,11 @@
       var m = pkg.metaAds || {};
       var ac = _awActiveConcept();
       var img = ac.image;
-      var initial = (pkg.campaignName || 'O').charAt(0).toUpperCase();
+      var _idn = window._orvAdIdentity(pkg, 'meta') || 'Your Page';
+      var initial = _idn.charAt(0).toUpperCase();
       return '<div class="aw-pv aw-pv-m-vert">'
         + '<div class="aw-pv-m-vert-bar"><span></span><span></span></div>'
-        + '<div class="aw-pv-m-vert-head"><span class="aw-pv-m-avatar aw-pv-m-avatar-sm">' + _awEsc(initial) + '</span><span class="aw-pv-m-vert-name">' + _awEsc(pkg.campaignName||'Your Brand') + '</span><span class="aw-pv-m-vert-spon">Sponsored</span></div>'
+        + '<div class="aw-pv-m-vert-head"><span class="aw-pv-m-avatar aw-pv-m-avatar-sm">' + _awEsc(initial) + '</span><span class="aw-pv-m-vert-name">' + _awEsc(_idn) + '</span><span class="aw-pv-m-vert-spon">Sponsored</span></div>'
         + (img ? '<img id="awPvImg" class="aw-pv-img" src="'+_awEsc(img)+'" alt="">' : '<div id="awPvImg" class="aw-pv-img aw-pv-img-empty"></div>') + '<div class="aw-wipe" id="awPvWipe"></div>'
         + '<div class="aw-pv-m-vert-scrim"></div>'
         + '<div class="aw-pv-m-vert-foot">'
@@ -5088,7 +5311,8 @@
       var m = pkg.metaAds || {};
       var ac = _awActiveConcept();
       var img = ac.image;
-      var initial = (pkg.campaignName || 'O').charAt(0).toUpperCase();
+      var _idn = window._orvAdIdentity(pkg, 'meta') || 'Your Page';
+      var initial = _idn.charAt(0).toUpperCase();
       return '<div class="aw-pv aw-pv-m-vert aw-pv-m-reels">'
         + (img ? '<img id="awPvImg" class="aw-pv-img" src="'+_awEsc(img)+'" alt="">' : '<div id="awPvImg" class="aw-pv-img aw-pv-img-empty"></div>') + '<div class="aw-wipe" id="awPvWipe"></div>'
         + '<div class="aw-pv-m-vert-scrim"></div>'
@@ -5098,7 +5322,7 @@
         + '<span class="aw-pv-m-vert-ico"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 7h9M7 3l4 4-4 4"/></svg></span>'
         + '</div>'
         + '<div class="aw-pv-m-vert-foot">'
-        + '<div class="aw-pv-m-vert-name" style="font-weight:700;margin-bottom:4px">' + _awEsc(pkg.campaignName||'Your Brand') + ' <span class="aw-pv-m-vert-spon">&middot; Sponsored</span></div>'
+        + '<div class="aw-pv-m-vert-name" style="font-weight:700;margin-bottom:4px">' + _awEsc(_idn) + ' <span class="aw-pv-m-vert-spon">&middot; Sponsored</span></div>'
         + '<div class="aw-pv-m-vert-headline" id="awPvHeadline">' + _awEsc(m.headline || '') + '</div>'
         + '<button class="aw-pv-m-vert-cta" id="awPvCta">' + _awEsc(m.cta || 'Learn More') + '</button>'
         + '</div>'
@@ -5143,8 +5367,9 @@
 
     // ── Right panel ───────────────────────────────────────────────────
     function _awField(label, value, key){
+      var editable = !!_awEditPath(key);
       return '<div class="aw-field" data-awfield="' + key + '">'
-        + '<div class="aw-field-label">' + _awEsc(label) + '</div>'
+        + '<div class="aw-field-label">' + _awEsc(label) + (editable ? ' <button type="button" class="aw-field-edit" onclick="awEditField(\'' + key + '\')" aria-label="Edit ' + _awEsc(label) + '">Edit</button>' : '') + '</div>'
         + '<div class="aw-field-val">' + _awEsc(value == null || value === '' ? '—' : value) + '</div>'
         + '</div>';
     }
@@ -8954,7 +9179,7 @@ function _launchAdPreviewCardHtml(platform, m, imageUrl, campaignName, media){
     // of the creative, swipe-up CTA at the bottom.
     var snHl = m.headline || '';
     return '<div class="lw-adp-card lw-adp-tiktok lw-adp-snap">' + imgHtml +
-      '<div class="lw-adp-snap-top">' + _prfEsc(m.brandName || (campaignName || _LT('lch_yourBrand')).split(' ').slice(0, 2).join(' ')) + '</div>' +
+      '<div class="lw-adp-snap-top">' + _prfEsc(m.brandName || campaignName || _LT('lch_yourBrand')) + '</div>' +
       '<div class="lw-adp-tt-overlay">' +
         '<div class="lw-adp-tt-hook">' + (snHl ? _prfEsc(snHl.length > 34 ? snHl.slice(0, 33) + '…' : snHl) : '<span class="lw-adp-empty">' + _prfEsc(_LT('lch_noHeadline')) + '</span>') + '</div>' +
         '<button type="button" class="lw-adp-snap-cta" disabled>' + (m.cta ? _prfEsc(m.cta) : _prfEsc(_LT('lch_noCta'))) + '</button>' +
@@ -8964,7 +9189,7 @@ function _launchAdPreviewCardHtml(platform, m, imageUrl, campaignName, media){
   // Meta (and any other/unrecognized real platform) — the same generic,
   // clearly-labeled image-ad composition (spec 19: "if only a generic
   // image ad representation is possible, use a clean generic preview").
-  var brand = (campaignName || _LT('lch_yourBrand')).split(' ').slice(0, 2).join(' ');
+  var brand = campaignName || _LT('lch_yourBrand');
   return '<div class="lw-adp-card lw-adp-meta">' +
     '<div class="lw-adp-m-hd"><div class="lw-adp-m-av"></div><div><div class="lw-adp-m-brand">' + _prfEsc(brand) + '</div><div class="lw-adp-m-spon">' + _prfEsc(_LT('lch_sponsored')) + '</div></div></div>' +
     (m.primaryText ? '<div class="lw-adp-m-body">' + _prfEsc(m.primaryText.length > 140 ? m.primaryText.slice(0, 140) + '…' : m.primaryText) + '</div>' : '<div class="lw-adp-m-body lw-adp-empty">' + _prfEsc(_LT('lch_noPrimary')) + '</div>') +
@@ -8975,11 +9200,35 @@ function _launchAdPreviewCardHtml(platform, m, imageUrl, campaignName, media){
     '</div>' +
   '</div>';
 }
+// The name an ad preview shows as its advertiser. Meta: the connected
+// Facebook Page (the identity Meta really shows); otherwise the brand chosen
+// for this ad in Create. Never the internal campaign name.
+(function(){
+  var _metaPage = null, _metaPageAt = 0, _metaPageReq = null;
+  function loadMetaPage(){
+    if (_metaPageReq || (_metaPageAt && Date.now() - _metaPageAt < 60000) || typeof apiFetch !== 'function') return;
+    _metaPageReq = apiFetch('/api/meta/status').then(function(r){
+      var d = r && r.ok && r.data ? r.data : null;
+      var name = d && d.active_page && d.active_page.page_name ? d.active_page.page_name : null;
+      var changed = name !== _metaPage;
+      _metaPage = name; _metaPageAt = Date.now(); _metaPageReq = null;
+      if (changed) { try { document.dispatchEvent(new CustomEvent('orv:ad-identity')); } catch(_){} }
+    }, function(){ _metaPageAt = Date.now(); _metaPageReq = null; });
+  }
+  window._orvAdIdentity = function(pkg, platform){
+    pkg = pkg || {};
+    if ((platform || pkg.platform || 'meta') === 'meta') { loadMetaPage(); if (_metaPage) return _metaPage; }
+    return (pkg.adBrand && pkg.adBrand.name) || (pkg.inputs && pkg.inputs.brief && pkg.inputs.brief.brandName)
+      || (pkg.snapchatAds && pkg.snapchatAds.brandName) || '';
+  };
+})();
 function _launchRenderAdPreview(camp, fields, r){
+
   var el = document.getElementById('lcAdPreview');
   if (!el) return;
   var platform = camp.platform || 'meta';
-  var campaignName = camp.name || (fields.s && fields.s.campaignName) || '';
+  // The advertiser name shown on the preview (not the campaign name).
+  var campaignName = window._orvAdIdentity(camp.pkg, platform);
   var sp = r && r.spec && r.spec.spec;
   var cr = (sp && sp.creative) || {};
   var media = { videoUrl: cr.format === 'VIDEO' ? cr.videoUrl : null, pending: !!cr.videoPending, destinationUrl: sp ? sp.tracking.destinationUrl : '' };
@@ -11844,6 +12093,9 @@ window._launchRepaint = function(){
           if (pill) { pill.className = 'lq-readiness lq-readiness-' + cs.state; pill.textContent = cs.label; }
         });
         _launchRenderFilterPills();
+        // The summary tiles / status bars read the same states: repaint them too,
+        // or they keep the first ("checking") state while the cards move on.
+        try { if (window.orvCampaignsShell) window.orvCampaignsShell.paint(); } catch (_) {}
         var modal = document.getElementById('lqModalOverlay');
         if (modal && modal.style.display !== 'none') _lqRenderControl();
       }
@@ -13799,6 +14051,9 @@ window._launchRepaint = function(){
     }).then(function(res){
       if(res.ok && res.data && res.data.message){
         _orvAiSetCardBody(cardEl, _escHtml(res.data.message), 'orv-ai-action-success');
+        /* An ad edit (a paid new image) applies to the ad it was made for. */
+        if(res.data.appliedEdit && typeof window._awApplyEditFromAssistant === 'function'){ try { window._awApplyEditFromAssistant(res.data.appliedEdit); } catch(_){} }
+        if(typeof window.orvRefreshCredits === 'function'){ try { window.orvRefreshCredits(); } catch(_){} }
         /* What the confirmed action produced (server card), and a note so
            the conversation knows it was done. */
         var done = (window.orvAgent && res.data.card) ? orvAgent.renderResults([{ ok: true, card: res.data.card }], true) : null;
@@ -22013,7 +22268,7 @@ window.rptExport = function(format) {
         +'</div>';
     } else if(platform==='meta'){
       var m = pkg.metaAds||{};
-      var brand = (pkg.campaignName||'Your Brand').split(' ').slice(0,2).join(' ');
+      var brand = window._orvAdIdentity(pkg, 'meta') || 'Your Page';
       var primary = m.primaryText||'';
       html = '<div class="crv-prev-meta">'
         +'<div class="crv-prev-m-hd"><div class="crv-prev-m-av"></div><div><div class="crv-prev-m-brand">'+_esc(brand)+'</div><div class="crv-prev-m-spon">Sponsored</div></div></div>'
@@ -25156,7 +25411,10 @@ window.rptExport = function(format) {
     var p = pkg || (typeof _cgrPkg !== 'undefined' && _cgrPkg) || {};
     var plat = p.platform || window._ov3Platform || null;
     if(!plat) return null;
-    return { platform: plat, campaignType: plat === 'google' ? ((p.googleAds && p.googleAds.campaignType) || window._ov3GoogleCampaignType || 'SEARCH') : null, format: p.creativeFormat || null };
+    // brandName: the brand this ad is for (server: services/adBrand.js) —
+    // the account's own brand is left out of another brand's image.
+    var brandName = (p.adBrand && p.adBrand.name) || (p.inputs && p.inputs.brief && p.inputs.brief.brandName) || '';
+    return { platform: plat, campaignType: plat === 'google' ? ((p.googleAds && p.googleAds.campaignType) || window._ov3GoogleCampaignType || 'SEARCH') : null, format: p.creativeFormat || null, brandName: brandName };
   }
   window._cgrAdContext = _cgrAdContext;
 
@@ -25378,6 +25636,7 @@ window.rptExport = function(format) {
     var url = task.attachedImage;
     if(_cgrPkg && _cgrPkg.visualConcepts && _cgrPkg.visualConcepts[idx]){
       _cgrPkg.visualConcepts[idx].generatedImageUrl = url;
+      _cgrPkg.visualConcepts[idx].imageSource = 'own'; _cgrPkg.visualConcepts[idx].brandCheck = null;
       if(typeof window._orvUpdateCampPkg==='function' && window._cgrCurrentCampId){
         window._orvUpdateCampPkg(window._cgrCurrentCampId, _cgrPkg);
       }
@@ -25674,11 +25933,16 @@ window.rptExport = function(format) {
         var img = new Image();
         img.onload = function(){
           console.log('[cgr] Image loaded', idx);
+          if(typeof window.orvRefreshCredits === 'function') { try { window.orvRefreshCredits(); } catch(_){} }
           // Onboarding (js/onboarding.js): the free first ad is ready once its image is.
           try { document.dispatchEvent(new CustomEvent('orv:image-ready', { detail: { campId: window._cgrCurrentCampId || null } })); } catch(_){}
           /* Persist imageUrl so reopening the campaign restores it */
           if(_cgrPkg && _cgrPkg.visualConcepts && _cgrPkg.visualConcepts[idx]){
             _cgrPkg.visualConcepts[idx].generatedImageUrl = url;
+            // Brand/text check of this image (server); Launch's Creative check reads it.
+            _cgrPkg.visualConcepts[idx].brandCheck = res.data.brandCheck || null;
+            _cgrPkg.visualConcepts[idx].imageSource = 'ai';
+            if(res.data.adBrand && res.data.adBrand.name && !_cgrPkg.adBrand) _cgrPkg.adBrand = { name: res.data.adBrand.name, isAccountBrand: !!res.data.adBrand.isAccountBrand };
             if(typeof window._orvUpdateCampPkg==='function' && window._cgrCurrentCampId){
               window._orvUpdateCampPkg(window._cgrCurrentCampId, _cgrPkg);
             }
@@ -25687,6 +25951,7 @@ window.rptExport = function(format) {
                a stale clone, and refresh whichever stage is currently shown. */
             if (typeof _cst !== 'undefined' && _cst.pkg && _cst.pkg.visualConcepts && _cst.pkg.visualConcepts[idx]) {
               _cst.pkg.visualConcepts[idx].generatedImageUrl = url;
+              _cst.pkg.visualConcepts[idx].brandCheck = res.data.brandCheck || null;
               if (typeof _cstRenderActiveStage === 'function') _cstRenderActiveStage();
             }
             /* Same sync for Pinterest's screen (_cgp) — Preview/Review must
@@ -25941,6 +26206,8 @@ window.rptExport = function(format) {
         if(typeof consumeUsage === 'function') consumeUsage(CREDIT_COSTS.campaign); // reflects the real server-side campaign_generation deduction
         _rendering = true;
         _renderPackage(pkg, prompt);
+        // The build was charged: show the new balance (sidebar, Settings).
+        if(typeof window.orvRefreshCredits === 'function') { try { window.orvRefreshCredits(); } catch(_){} }
         if(window.orvActionEvent) orvActionEvent('success', 'create');
         return;
       }

@@ -67,6 +67,7 @@ async function _getCreditStatus(forceRefresh){
     var data = await resp.json();
     _cachedCreditStatus   = data;
     _creditStatusCachedAt = now;
+    _creditsChanged();
     return data;
   } catch(_){ return _cachedCreditStatus; }
 }
@@ -78,6 +79,19 @@ async function _getCreditStatus(forceRefresh){
 function _optimisticSpend(amount){
   if(!_cachedCreditStatus) return;
   _cachedCreditStatus.balance = Math.max(0, (_cachedCreditStatus.balance || 0) - amount);
+  _creditsChanged();
+}
+
+// The live balance for the sidebar account row and Settings (tester report
+// Dec 2026: "no credit balance anywhere"). null until known.
+window.orvCreditBalance = function(){
+  return _cachedCreditStatus && typeof _cachedCreditStatus.balance === "number" ? Math.max(0, _cachedCreditStatus.balance) : null;
+};
+// Re-reads the balance from the server (after a paid action finished).
+window.orvRefreshCredits = function(){ return _getCreditStatus(true); };
+function _creditsChanged(){
+  if(typeof window.orvAppNavAccount === "function") { try { window.orvAppNavAccount(); } catch(_){} }
+  try { document.dispatchEvent(new CustomEvent("orv:credits", { detail: { balance: window.orvCreditBalance() } })); } catch(_){}
 }
 
 // ── Check whether the user may generate (credit-aware) ───────

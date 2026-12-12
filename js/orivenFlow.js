@@ -118,11 +118,25 @@
     }
     return { platform: p, required: true, min: rule.min, amount: set, applied: set, source: 'set', low: set < rule.min, raw: o.budget };
   };
-  P.setBudget = function (pkg, p, amount, minOverride) {
+  // Daily budget guard. Mirror of services/campaignSpec.js budgetLimits —
+  // the server enforces the same limits again before anything is published.
+  var BUDGET_GUARD = { confirmAboveEur: 500, maxEur: 25000 };
+  var EUR_PER_UNIT_INV = { EUR: 1, USD: 1.1, GBP: 0.86, CHF: 0.95, SEK: 11.5, NOK: 11.8, DKK: 7.46, PLN: 4.3, CZK: 25, HUF: 400, RON: 5, BGN: 1.96, CAD: 1.5, AUD: 1.65, NZD: 1.8, JPY: 165, KRW: 1500, INR: 92, BRL: 6, MXN: 20, ZAR: 20, TRY: 38, AED: 4, SAR: 4.1, SGD: 1.45, HKD: 8.5, CNY: 7.8, TWD: 35, THB: 38, IDR: 17500, PHP: 63, MYR: 5, ILS: 4, CLP: 1000, COP: 4500, ARS: 1000, ISK: 150, VND: 28000, PYG: 8500 };
+  P.budgetLimits = function (currency) {
+    var f = EUR_PER_UNIT_INV[String(currency || '').toUpperCase()] || 1;
+    function round(n) { var m = Math.pow(10, Math.max(0, String(Math.round(n)).length - 2)); return Math.round(n / m) * m; }
+    return { confirmAbove: round(BUDGET_GUARD.confirmAboveEur * f), max: round(BUDGET_GUARD.maxEur * f), currency: currency ? String(currency).toUpperCase() : null };
+  };
+  P.setBudget = function (pkg, p, amount, minOverride, confirmedHigh) {
     var n = Number(amount);
     var min = typeof minOverride === 'number' ? minOverride : (p === 'google' ? 1 : (BUDGET_RULE[p] || BUDGET_RULE.meta).min);
     if (!isFinite(n) || n < min) return false;
     n = Math.round(n * 100) / 100;
+    // An unusually high amount counts only once the user confirmed that exact amount.
+    pkg.spec = pkg.spec && typeof pkg.spec === 'object' ? pkg.spec : {};
+    var ov = pkg.spec.overrides = pkg.spec.overrides && typeof pkg.spec.overrides === 'object' ? pkg.spec.overrides : {};
+    if (confirmedHigh === true) ov.budgetConfirmedAmount = n;
+    else if (Number(ov.budgetConfirmedAmount) !== n) delete ov.budgetConfirmedAmount;
     if (p === 'google') {
       var s = strat(pkg, true);
       var prev = s.budgetRecommendation;
@@ -148,8 +162,10 @@
   P.url = function (pkg, p) {
     pkg = pkg || {};
     var s = strat(pkg), o = platObj(pkg, p);
-    return String(s.landingPageUrl || o[URL_FIELD[p] || 'finalUrl'] || pkg.websiteUrl || s.websiteUrl || '').trim();
+    return String(s.landingPageUrl || o[URL_FIELD[p] || 'finalUrl'] || pkg.websiteUrl || s.websiteUrl || s.suggestedLandingPageUrl || '').trim();
   };
+  // A page the AI suggested (not one the user gave or confirmed).
+  P.urlSuggested = function (pkg, p) { pkg = pkg || {}; return !strat(pkg).landingPageUrl && !!P.url(pkg, p); };
   P.validateUrl = function (u) {
     u = String(u || '').trim();
     if (!u) return TX('ofl_urlEmpty');
@@ -799,16 +815,22 @@
     if (!camp || !camp.pkg) { toast(TX('ofl_campNotFound'), 'warn'); return; }
     var p = camp.platform || camp.pkg.platform;
     var b = P.budget(camp.pkg, p);
-    var start = b.source === 'set' ? b.applied : (b.suggestion || '');
+    // Never prefilled with a suggestion: the user types the amount themselves.
+    var start = b.source === 'set' ? b.applied : '';
     var rule = p === 'google' ? { min: 1 } : BUDGET_RULE[p];
+    var currency = b.currency || null;
+    var limits = P.budgetLimits(currency);
+    var prevOv = camp.pkg.spec && camp.pkg.spec.overrides;
+    var confirmedAmount = prevOv && prevOv.budgetConfirmedAmount != null ? Number(prevOv.budgetConfirmedAmount) : null;
     var d = F.dialog({
       title: TX('ofl_setDailyBudget'), eyebrow: PLAT[p] || p,
       body:
         '<form class="ofd-form" novalidate>' +
           '<label class="ofd-lbl" for="ofdBudget">' + esc(TX('ofl_dailyBudget')) + '</label>' +
-          '<div class="ofd-money"><input id="ofdBudget" class="ofd-input" type="number" inputmode="decimal" min="' + rule.min + '" step="0.01" value="' + esc(start) + '" aria-describedby="ofdBudgetHint ofdBudgetErr" data-autofocus>' +
-          '<span class="ofd-money-unit" id="ofdBudgetUnit">' + esc(TX('ofl_perDay')) + '</span></div>' +
+          '<div class="ofd-money"><input id="ofdBudget" class="ofd-input" type="number" inputmode="decimal" min="' + rule.min + '" step="0.01" value="' + esc(start) + '"' + (b.suggestion && start === '' ? ' placeholder="' + esc(b.suggestion) + '"' : '') + ' aria-describedby="ofdBudgetHint ofdBudgetErr" data-autofocus>' +
+          '<span class="ofd-money-unit" id="ofdBudgetUnit">' + esc(currency ? TX('ofl_curPerDay', { currency: currency }) : TX('ofl_perDay')) + '</span></div>' +
           '<p class="ofd-hint" id="ofdBudgetHint">' + esc(budgetHint(p, b)) + '</p>' +
+          '<label class="ofd-check" id="ofdBudgetConfirmRow" hidden><input type="checkbox" id="ofdBudgetConfirm"> <span id="ofdBudgetConfirmText"></span></label>' +
           '<p class="ofd-err" id="ofdBudgetErr" role="alert" hidden></p>' +
         '</form>',
       actions: [
@@ -820,7 +842,7 @@
     var errEl = d.el.querySelector('#ofdBudgetErr');
     d.el.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); save(d); });
     F.account(p).then(function (acct) {
-      if (acct && acct.currency) { var u = d.el.querySelector('#ofdBudgetUnit'); if (u) u.textContent = TX('ofl_curPerDay', { currency: acct.currency }); }
+      if (acct && acct.currency) { currency = acct.currency; limits = P.budgetLimits(acct.currency); var u = d.el.querySelector('#ofdBudgetUnit'); if (u) u.textContent = TX('ofl_curPerDay', { currency: acct.currency }); }
       // TikTok's fixed minimum (more than 20) applies to USD/EUR/GBP accounts;
       // for other currencies TikTok sets its own minimum, checked when publishing.
       if (p === 'tiktok' && acct && acct.currency && ['USD', 'EUR', 'GBP'].indexOf(String(acct.currency).toUpperCase()) === -1) { rule = { min: 1 }; input.setAttribute('min', '1'); }
@@ -828,12 +850,24 @@
     function save(api) {
       var v = parseFloat(String(input.value).replace(',', '.'));
       var msg = null;
+      var cur = currency || TX('ofl_acctCurrency');
+      var high = isFinite(v) && v > limits.confirmAbove;
+      var confirmRow = d.el.querySelector('#ofdBudgetConfirmRow');
+      var confirmBox = d.el.querySelector('#ofdBudgetConfirm');
+      var confirmed = high && (confirmedAmount === Math.round(v * 100) / 100 || (confirmBox && confirmBox.checked && confirmRow.getAttribute('data-for') === String(v)));
       if (!isFinite(v) || v <= 0) msg = TX('ofl_budgetPositive');
       else if (v < rule.min) msg = TX('ofl_budgetMin', { platform: PLAT[p], min: rule.label ? TX(rule.label) : TX('ofl_atLeast', { n: rule.min }) });
-      if (msg) { errEl.textContent = msg; errEl.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      else if (v > limits.max) msg = TX('ofl_budgetTooHigh', { max: limits.max.toLocaleString() + ' ' + cur });
+      else if (high && !confirmed) {
+        // Show (or re-arm for a changed amount) the explicit confirmation.
+        confirmRow.hidden = false; confirmRow.setAttribute('data-for', String(v)); confirmBox.checked = false;
+        d.el.querySelector('#ofdBudgetConfirmText').textContent = TX('ofl_budgetConfirmHigh', { amount: v.toLocaleString() + ' ' + cur });
+        msg = TX('ofl_budgetHighNote', { limit: limits.confirmAbove.toLocaleString() + ' ' + cur });
+      }
+      if (msg) { errEl.textContent = msg; errEl.hidden = false; input.setAttribute('aria-invalid', 'true'); if (!(high && !confirmed)) input.focus(); return; }
       var fresh = F.findCampaign(campId);
       var pkg = clone(fresh.pkg);
-      P.setBudget(pkg, p, v, rule.min);
+      P.setBudget(pkg, p, v, rule.min, high ? true : undefined);
       F.savePackage(campId, pkg);
       api.close(true);
       toast(TX('ofl_budgetSaved', { amount: v }), 'ok');
@@ -1025,7 +1059,9 @@
         return '<div class="ofe-field"><label for="ofeUrl">' + esc(TX('ofl_destUrl')) + '</label>' +
           '<input id="ofeUrl" class="ofd-input" type="url" inputmode="url" placeholder="https://yourshop.com/offer" value="' + esc(u) + '" aria-describedby="ofeUrlHint ofeUrlErr"' + (err ? ' aria-invalid="true"' : '') + '>' +
           '<p class="ofe-note" id="ofeUrlHint">' + esc(TX('ofl_urlHint')) + '</p>' +
-          '<p class="ofd-err" id="ofeUrlErr" role="alert"' + (err ? '' : ' hidden') + '>' + esc(err || '') + '</p></div>' +
+          '<p class="ofd-err" id="ofeUrlErr" role="alert"' + (err ? '' : ' hidden') + '>' + esc(err || '') + '</p>' +
+          (P.urlSuggested(work, p) && !err ? '<p class="ofe-note" id="ofeUrlSug">' + esc(TX('ofl_urlSuggested')) + ' <button type="button" class="ofd-btn ofd-btn-ghost" id="ofeUrlUse">' + esc(TX('ofl_urlUseThis')) + '</button></p>' : '') +
+          '</div>' +
           '<p class="ofe-note">' + esc(TX('ofl_utmNote', { link: '\u0001' })).replace('\u0001', '<button type="button" class="ofd-btn ofd-btn-ghost ofe-inline" data-sec-go="settings">' + esc(TX('ofl_secSettings')) + '</button>') + '</p>';
       }
       if (k === 'readiness') {
@@ -1073,6 +1109,12 @@
         });
       });
       var url = d.body.querySelector('#ofeUrl');
+      var useUrl = d.body.querySelector('#ofeUrlUse');
+      if (useUrl && url) useUrl.addEventListener('click', function () {
+        strat(work, true).landingPageUrl = url.value.trim();
+        markEdited();
+        var sg = d.body.querySelector('#ofeUrlSug'); if (sg) sg.remove();
+      });
       if (url) {
         url.addEventListener('input', function () {
           strat(work, true).landingPageUrl = url.value.trim();

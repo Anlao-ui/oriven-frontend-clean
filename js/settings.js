@@ -3297,6 +3297,8 @@ async function renderPlanPanel(){
   } else if(hasAccess){
     html += '<div class="sub-access-name">' + (period ? period.name : 'CAMO') + (period ? ' <span class="sub-access-kind">' + orvPlanT(period.periodLabel) + '</span>' : '') + '</div>';
     html += '<div class="sub-renewal">Active until ' + _formatPlanDate(accessEnd) + '</div>';
+    var _bal = (typeof window.orvCreditBalance === 'function') ? window.orvCreditBalance() : null;
+    if(_bal != null) html += '<div class="sub-renewal" data-sub-credits>' + Number(_bal).toLocaleString() + ' credits left</div>';
     html += '<p class="sub-access-text">Your plan doesn’t renew automatically: nothing is charged when it ends. Buy another period below whenever you want to continue; its credits arrive right away and its time starts after ' + _formatPlanDate(accessEnd) + '. Unused credits expire when your access ends.</p>';
     html += '<div class="sub-access-actions"><button type="button" class="btn btn-g btn-sm sub-cancel-btn" id="planCancelBtn" onclick="_showPeriodCancelInfo()">Cancel plan</button></div>';
   } else {
@@ -4614,3 +4616,10 @@ async function confirmDeleteAccount(btn){
     if(btn){ btn.disabled = false; btn.textContent = originalText; }
   }
 }
+
+// Keep the credits line in Settings → Subscription in step with the live balance.
+document.addEventListener("orv:credits", function(e){
+  var el = document.querySelector("[data-sub-credits]");
+  var b = e && e.detail ? e.detail.balance : null;
+  if(el && b != null) el.textContent = Number(b).toLocaleString() + " credits left";
+});

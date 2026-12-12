@@ -94,6 +94,9 @@ textarea.ofd-input { resize: vertical; line-height: 1.5; }
 .ofd-money-unit { font-size: 13px; color: var(--ow-sub); }
 .ofd-hint { font-size: 12.5px; color: var(--ow-sub); margin: 4px 0 0 !important; }
 .ofd-err { font-size: 13px; color: var(--ow-coral); font-weight: 600; margin: 8px 0 !important; }
+.ofd-check { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--ow-ink, inherit); cursor: pointer; }
+.ofd-check[hidden] { display: none; }
+.ofd-check input { margin-top: 2px; accent-color: currentColor; }
 .ofd-err[hidden] { display: none; }
 .ofd-result { border-radius: 10px; padding: 12px 14px; border: 1px solid var(--ow-line); }
 .ofd-result strong { display: block; margin-bottom: 4px; }

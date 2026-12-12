@@ -214,12 +214,14 @@
       row(T('ocs_structure'), esc(structure), inCreate)
     ].join(''), goalLabel(spec.campaign.goal));
 
-    // Budget
+    // Budget (limits come from the server: services/campaignSpec.js budgetLimits)
+    var blim = res.budgetLimits || null;
     html += section('budget', T('ocs_secBudget'), [
       row(T('ocs_dailyBudget'), spec.budget.amount != null ? esc(T('ocs_perDayVal', { amount: money(spec.budget.amount, spec.budget.currency) })) : '<span class="ocs-miss">' + esc(T('ocs_notSet')) + '</span>' + (spec.budget.suggestion ? ' <span class="ocs-sugg">' + esc(T('ocs_aiSuggestion', { amount: money(spec.budget.suggestion, spec.budget.currency) })) + '</span>' : ''),
         badge(spec.sources.budget === 'user' ? 'user' : 'missing', /^budget/),
         fieldIssues(/^budget/) + editor('budget', '<label class="ocs-lbl">' + esc(T('ocs_amountPerDay')) + (spec.budget.currency ? ' (' + esc(spec.budget.currency) + ')' : '') +
-          '<input class="ofd-input" type="number" inputmode="decimal" min="' + (p === 'tiktok' && choices ? choices.tiktokMinDaily + 1 : p === 'snapchat' ? 5 : 1) + '" step="0.01" name="budget" value="' + esc(spec.budget.amount != null ? spec.budget.amount : (spec.budget.suggestion || '')) + '"></label>' +
+          '<input class="ofd-input" type="number" inputmode="decimal" min="' + (p === 'tiktok' && choices ? choices.tiktokMinDaily + 1 : p === 'snapchat' ? 5 : 1) + '" step="0.01" name="budget" value="' + esc(spec.budget.amount != null ? spec.budget.amount : '') + '"' + (spec.budget.amount == null && spec.budget.suggestion ? ' placeholder="' + esc(spec.budget.suggestion) + '"' : '') + (blim ? ' data-confirm-above="' + blim.confirmAbove + '"' : '') + '></label>' +
+          (blim ? '<label class="ofd-check" data-budget-confirm' + (spec.budget.amount != null && spec.budget.amount > blim.confirmAbove ? '' : ' hidden') + '><input type="checkbox" name="budgetConfirmed"' + (spec.budget.highConfirmed ? ' checked' : '') + '> <span>' + esc(T('ocs_budgetConfirmHigh', { limit: money(blim.confirmAbove, spec.budget.currency) })) + '</span></label>' : '') +
           '<p class="ocs-note">' + esc((p === 'tiktok' ? T('ocs_ttMin', { n: choices ? choices.tiktokMinDaily : 20 }) + ' ' : p === 'snapchat' ? T('ocs_snapMin', { n: (choices && choices.snapchatMinDaily) || 5 }) + ' ' : '') + T('ocs_budgetNote')) + '</p>', T('ocs_saveBudget'))),
       row(T('ocs_budgetLevel'), esc(T(spec.campaign.budgetLevel === 'AD_GROUP' ? 'ocs_lvlAdGroup' : spec.campaign.budgetLevel === 'AD_SET' ? 'ocs_lvlAdSet' : 'ocs_lvlCampaign')), autoBadge('auto')),
       row(T('ocs_schedule'), esc(T('ocs_runsContinuously')), autoBadge('auto'))
@@ -383,6 +385,15 @@
         var f = d.querySelector('details.ocs-ed[open] input, details.ocs-ed[open] select, details.ocs-ed[open] textarea, summary'); if (f) f.focus();
       });
     });
+    host.querySelectorAll('input[name="budget"][data-confirm-above]').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var row = inp.closest('.ocs-ed-body') && inp.closest('.ocs-ed-body').querySelector('[data-budget-confirm]');
+        if (!row) return;
+        var n = parseFloat(String(inp.value).replace(',', '.'));
+        row.hidden = !(isFinite(n) && n > Number(inp.getAttribute('data-confirm-above')));
+        var cb = row.querySelector('input'); if (cb) cb.checked = false;
+      });
+    });
     host.querySelectorAll('[data-chip-x]').forEach(function (x) {
       x.addEventListener('click', function () { var c = x.closest('.ocs-chip'); if (c) c.remove(); });
     });
@@ -396,7 +407,11 @@
         function v(n) { var el = box.querySelector('[name="' + n + '"]'); return el ? el.value : null; }
         var ch = {};
         if (id === 'goal') ch.goal = v('goal');
-        else if (id === 'budget') ch.budget = v('budget');
+        else if (id === 'budget') {
+          ch.budget = v('budget');
+          var cb = box.querySelector('[name="budgetConfirmed"]');
+          if (cb && cb.checked && !cb.closest('[hidden]')) ch.budgetConfirmed = true;
+        }
         else if (id === 'countries') {
           var list = Array.prototype.map.call(box.querySelectorAll('.ocs-chip'), function (c) { return c.getAttribute('data-v'); });
           if (v('countryAdd')) list.push(v('countryAdd'));

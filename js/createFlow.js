@@ -518,6 +518,16 @@
   };
 
   function lang() { var l = (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG) || 'en'; return STR[l] ? l : 'en'; }
+  // Ad brand + currency hints (tester report Dec 2026).
+  var _EXTRA = {
+    en: { brandNameL: 'Brand on this ad', brandHelp: 'The ad, image and text use only this brand. Change it when the ad is for another brand or a client.', brandOther: 'This ad is for another brand, so CAMO leaves out your own business name, logo, colours and website.', rvBrand: 'Brand', errBrand: 'Enter the brand this ad is for.', curWeb: 'Currency suggested from your website’s country — check it’s the one you sell in.', curDefault: 'Check the currency is the one you sell in.' },
+    nl: { brandNameL: 'Merk in deze advertentie', brandHelp: 'De advertentie, afbeelding en tekst gebruiken alleen dit merk. Pas het aan als de advertentie voor een ander merk of een klant is.', brandOther: 'Deze advertentie is voor een ander merk, dus CAMO laat je eigen bedrijfsnaam, logo, kleuren en website weg.', rvBrand: 'Merk', errBrand: 'Vul het merk in waarvoor deze advertentie is.', curWeb: 'Valuta voorgesteld op basis van het land van je website — controleer of je in deze valuta verkoopt.', curDefault: 'Controleer of je in deze valuta verkoopt.' },
+    de: { brandNameL: 'Marke in dieser Anzeige', brandHelp: 'Anzeige, Bild und Text verwenden nur diese Marke. Ändere sie, wenn die Anzeige für eine andere Marke oder einen Kunden ist.', brandOther: 'Diese Anzeige ist für eine andere Marke, daher lässt CAMO deinen eigenen Firmennamen, dein Logo, deine Farben und deine Website weg.', rvBrand: 'Marke', errBrand: 'Gib die Marke ein, für die diese Anzeige ist.', curWeb: 'Währung anhand des Landes deiner Website vorgeschlagen — prüfe, ob du in dieser Währung verkaufst.', curDefault: 'Prüfe, ob du in dieser Währung verkaufst.' },
+    fr: { brandNameL: 'Marque de cette annonce', brandHelp: 'L’annonce, l’image et le texte utilisent uniquement cette marque. Modifiez-la si l’annonce est pour une autre marque ou un client.', brandOther: 'Cette annonce est pour une autre marque : CAMO n’utilise pas le nom, le logo, les couleurs ni le site de votre entreprise.', rvBrand: 'Marque', errBrand: 'Saisissez la marque de cette annonce.', curWeb: 'Devise suggérée d’après le pays de votre site — vérifiez que c’est celle dans laquelle vous vendez.', curDefault: 'Vérifiez que c’est la devise dans laquelle vous vendez.' },
+    es: { brandNameL: 'Marca de este anuncio', brandHelp: 'El anuncio, la imagen y el texto usan solo esta marca. Cámbiala si el anuncio es para otra marca o un cliente.', brandOther: 'Este anuncio es para otra marca, así que CAMO no usa el nombre, el logo, los colores ni la web de tu empresa.', rvBrand: 'Marca', errBrand: 'Escribe la marca de este anuncio.', curWeb: 'Moneda sugerida según el país de tu web — comprueba que es la moneda en la que vendes.', curDefault: 'Comprueba que es la moneda en la que vendes.' },
+    pt: { brandNameL: 'Marca deste anúncio', brandHelp: 'O anúncio, a imagem e o texto usam apenas esta marca. Altere se o anúncio for para outra marca ou um cliente.', brandOther: 'Este anúncio é para outra marca, então a CAMO não usa o nome, o logo, as cores nem o site da sua empresa.', rvBrand: 'Marca', errBrand: 'Digite a marca deste anúncio.', curWeb: 'Moeda sugerida pelo país do seu site — confira se é a moeda em que você vende.', curDefault: 'Confira se é a moeda em que você vende.' },
+  };
+  Object.keys(_EXTRA).forEach(function (l) { if (STR[l]) Object.keys(_EXTRA[l]).forEach(function (k) { if (STR[l][k] == null) STR[l][k] = _EXTRA[l][k]; }); });
   function T(k, vars) {
     var s = (STR[lang()] && STR[lang()][k]) || STR.en[k];
     if (s == null) s = k;
@@ -539,6 +549,9 @@
   var S = {
     step: 1, maxStep: 1,
     productName: '', description: '', website: '', websiteRead: '', offer: '',
+    // The brand the ad is for; filled from the business profile until the
+    // user types their own (brandSource 'user').
+    brandName: '', brandSource: null,
     // price: exactly what the user typed ('' = no price, never 0).
     price: '', currency: null, currencySource: null,
     platform: null, goal: null, format: null, campaignType: null, objective: null,
@@ -563,7 +576,7 @@
   // interface-language pass in settings.js runs first on page load) would
   // otherwise overwrite the user's draft with the empty defaults.
   function save() { if (!mount._loaded) return; try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(persistable())); } catch (_) {} scheduleStage(); }
-  function load() { try { var d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); if (d && typeof d === 'object') Object.keys(S).forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); } catch (_) {} }
+  function load() { try { var d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); if (d && typeof d === 'object') Object.keys(S).forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); } catch (_) {} if (typeof S.brandName !== 'string') S.brandName = ''; }
 
   // ── Legacy globals the rest of the app reads ─────────────────────
   function syncLegacy() {
@@ -840,6 +853,7 @@
     var dl = $('cfReview'); if (!dl) return;
     var rows = [];
     var row = function (k, v, step) { if (!v) return; rows.push('<div class="cf-rv-row"><dt>' + esc(T(k)) + '</dt><dd>' + esc(v) + '</dd><dd class="cf-rv-edit"><button type="button" class="cf-link" data-go="' + step + '">' + esc(T('rvEdit')) + '</button></dd></div>'); };
+    row('rvBrand', S.brandName.trim(), 1);
     row('rvWhat', S.productName + (S.description ? ' — ' + (S.description.length > 110 ? S.description.slice(0, 110) + '…' : S.description) : ''), 1);
     var pp = priceParsed();
     row('rvPrice', pp.ok && pp.amount != null ? fmtPrice(pp.amount, S.currency) : '', 1);
@@ -913,13 +927,15 @@
   function renderPrice() {
     var sel = $('cfCurrency');
     if (sel) {
-      var cur = S.currency || 'USD';
+      var cur = S.currency || 'EUR';
       sel.innerHTML = CC.CURRENCIES.map(function (c) { var sym = curSymbol(c); return '<option value="' + c + '"' + (c === cur ? ' selected' : '') + '>' + esc(sym === c ? c : sym + ' ' + c) + '</option>'; }).join('');
     }
     var inp = $('cfPrice');
     if (inp) inp.placeholder = CC.currencyDecimals(S.currency) ? '0.00' : '0';
     var help = $('cfPriceHelp');
-    if (help) help.textContent = T('priceHelp') + (S.currencySource === 'country' ? ' ' + T('curSugg') : (S.currencySource === 'locale' || S.currencySource === 'default') ? ' ' + T('curLocale') : '');
+    if (help) help.textContent = T('priceHelp') + (S.currencySource === 'country' ? ' ' + T('curSugg') : S.currencySource === 'website' ? ' ' + T('curWeb') : S.currencySource === 'locale' ? ' ' + T('curLocale') : S.currencySource === 'default' ? ' ' + T('curDefault') : '');
+    // The price is valid again: the "enter the price" message goes away.
+    clearStaleError('cfPrice');
     var err = $('cfPriceErr');
     if (err) { var ok = priceParsed().ok; err.hidden = ok; err.textContent = ok ? '' : T('errPrice'); }
   }
@@ -955,6 +971,7 @@
   // ── Validation per step ───────────────────────────────────────────
   function stepError(n) {
     if (n === 1) {
+      if (!S.brandName.trim()) return { msg: T('errBrand'), focus: 'cfBrand' };
       if (!S.productName.trim()) return { msg: T('errName'), focus: 'cfName' };
       if (S.description.trim().length < 3) return { msg: T('errDesc'), focus: 'aicInput' };
       // Product price is required: a real price above zero (never invented).
@@ -1224,9 +1241,10 @@
     });
     root.addEventListener('input', function (ev) {
       var id = ev.target && ev.target.id;
-      if (id === 'cfName') S.productName = ev.target.value;
+      if (id === 'cfBrand') { S.brandName = ev.target.value; S.brandSource = 'user'; renderBrand(); }
+      else if (id === 'cfName') S.productName = ev.target.value;
       else if (id === 'aicInput') S.description = ev.target.value;
-      else if (id === 'cfWebsite') { S.website = ev.target.value; clearWebsiteContext(); var b = $('cfWebRead'); if (b && !b.disabled) b.textContent = T('webRead'); }
+      else if (id === 'cfWebsite') { S.website = ev.target.value; clearWebsiteContext(); var b = $('cfWebRead'); if (b && !b.disabled) b.textContent = T('webRead'); resuggestCurrency(); }
       else if (id === 'cfPrice') {
         // Digits and one decimal separator only, no more decimals than the
         // currency has; letters, minus signs and spaces never get in.
@@ -1242,6 +1260,7 @@
       else if (id === 'cfAudience') S.audience = ev.target.value;
       else if (id === 'cfNotes') { S.notes = ev.target.value; renderNoteConflicts(); }
       else return;
+      clearStaleError(id);
       if (S.step === 5) { var n = $('cfNext'); if (n) n.textContent = isCustomiseEmpty() ? T('skip') : T('next'); }
       save();
       scheduleStage();
@@ -1285,15 +1304,44 @@
   }
   function fillInputs() {
     var set = function (id, v) { var el = $(id); if (el && el.value !== v) el.value = v || ''; };
+    set('cfBrand', S.brandName); renderBrand();
     set('cfName', S.productName); set('aicInput', S.description); set('cfWebsite', S.website); set('cfPrice', S.price); set('cfOffer', S.offer); set('cfAudience', S.audience); set('cfNotes', S.notes);
     renderPrice();
     var ta = $('aicInput'); if (ta && typeof window.aicAutoResize === 'function') window.aicAutoResize(ta);
   }
 
   // ── Business profile (language default) ───────────────────────────
+  function accountBrand() {
+    var p = (window._orvLaunchBiz && window._orvLaunchBiz.profile) || {};
+    return String(p.company_name || '').trim();
+  }
+  // "Brand on this ad": shows when it differs from the account's own brand.
+  function renderBrand() {
+    var help = $('cfBrandHelp'); if (!help) return;
+    var a = accountBrand().toLowerCase().replace(/[^a-z0-9]/g, ''), b = S.brandName.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    var other = !!(a && b && a !== b && !(b.length >= 4 && a.indexOf(b) === 0) && !(a.length >= 4 && b.indexOf(a) === 0));
+    help.textContent = other ? T('brandOther') : T('brandHelp');
+    help.classList.toggle('cf-brand-other', other);
+  }
+  // A typed error message stays only while the problem does.
+  function clearStaleError(id) {
+    var msg = $('cfNavMsg'); if (!msg || msg.classList.contains('is-info') || !msg.textContent) return;
+    var e = stepError(S.step);
+    if (!e || e.msg !== msg.textContent) { msg.textContent = ''; var el = $(id); if (el) el.classList.remove('cf-inp-err'); }
+  }
+  function resuggestCurrency() {
+    if (S.currencySource === 'user') return;
+    var cs = CC.suggestCurrency((window._orvLaunchBiz && window._orvLaunchBiz.profile) || {}, navigator.language, { website: S.website });
+    if (cs.code !== S.currency || cs.source !== S.currencySource) { S.currency = cs.code; S.currencySource = cs.source; renderPrice(); }
+  }
   function onBusiness(biz) {
+    if (S.brandSource !== 'user') {
+      var nm = String((biz && biz.profile && biz.profile.company_name) || '').trim();
+      if (nm) { S.brandName = nm; S.brandSource = 'account'; var bi = $('cfBrand'); if (bi && bi.value !== nm) bi.value = nm; }
+      renderBrand();
+    }
     if (S.currencySource !== 'user') {
-      var cs = CC.suggestCurrency(biz && biz.profile, navigator.language);
+      var cs = CC.suggestCurrency(biz && biz.profile, navigator.language, { website: S.website });
       S.currency = cs.code; S.currencySource = cs.source;
       renderPrice();
     }
@@ -1308,7 +1356,7 @@
   // ── Generation (reuses the existing pipeline) ─────────────────────
   function brief() {
     var pp = priceParsed();
-    return { productName: S.productName.trim(), description: S.description.trim(), website: S.website.trim(),
+    return { brandName: S.brandName.trim(), productName: S.productName.trim(), description: S.description.trim(), website: S.website.trim(),
       price: pp.ok ? pp.amount : null, currency: pp.ok && pp.amount != null ? S.currency : null, offer: S.offer.trim(),
       imageSource: S.format === 'image' ? S.imageSource : null,
       audience: S.audience.trim(), language: S.language || 'en', languageSource: S.languageSource || 'default', tone: S.tone, styles: S.styles.slice(), notes: S.notes.trim() };
@@ -1360,6 +1408,7 @@
     if (!st || typeof st !== 'object') return;
     Object.keys(S).forEach(function (k) { if (st[k] !== undefined) S[k] = st[k]; });
     if (!Array.isArray(S.ownImages)) S.ownImages = [];
+    if (typeof S.brandName !== 'string') S.brandName = '';
     if (S.imageSource !== 'own') S.imageSource = 'ai';
     if (st.website !== undefined && st.website !== st.websiteRead) webStatus = null;
     reconcile('restore'); fillInputs(); render();

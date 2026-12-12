@@ -142,7 +142,10 @@
       return;
     }
     if (d.status === 'generating' || (d.status === 'none' && !(d.missing || []).length && d.period)) {
-      root.innerHTML = working('Preparing your marketing plan', 'We’re writing your plan' + (h ? ' for the next ' + h : '') + ' from your onboarding answers. This usually takes under a minute — you can leave this page and come back.');
+      // Longer plans are written month by month (services/onboardingFlow.js), so they take longer.
+      var days = d.horizon && d.horizon.days ? d.horizon.days : 30;
+      var takes = days > 100 ? 'This takes a few minutes for a plan this long' : days > 40 ? 'This usually takes one to two minutes' : 'This usually takes about a minute';
+      root.innerHTML = working('Preparing your marketing plan', 'We’re writing your plan' + (h ? ' for the next ' + h : '') + ' from your onboarding answers. ' + takes + ' — you can leave this page and come back.');
       S.poll = setTimeout(function () { if (isOpen('plan')) loadPlan(true); }, 4000);
       return;
     }
@@ -152,10 +155,15 @@
     }
     if (d.status === 'failed') {
       var left = d.attemptsLeft || 0;
+      // After several failed tries the next one opens after a short wait
+      // (retryAt) — never a dead end.
+      var at = d.retryAt ? new Date(d.retryAt) : null;
+      var when = at && !isNaN(at) ? at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
       root.innerHTML = empty('failed', 'Your marketing plan couldn’t be prepared',
-        (d.error === 'busy' ? 'CAMO was very busy. ' : 'Something went wrong while writing your plan. ') + 'Your answers are saved.',
+        (d.error === 'busy' ? 'CAMO was very busy. ' : 'Something went wrong on our side while writing your plan. ') + 'Your answers are saved, and no credits were used.',
         left > 0 ? '<button type="button" class="onv-btn onv-btn--primary" data-mpl-retry>Try again</button><p class="mpl-fine">' + left + ' attempt' + (left === 1 ? '' : 's') + ' left · no credits are used</p>'
-          : '<p class="mpl-fine">Email <a href="mailto:support@joincamo.com">support@joincamo.com</a> and we’ll prepare it for you.</p>');
+          : '<p class="mpl-fine">' + (when ? 'You can try again after ' + esc(when) + '. ' : '') + 'Or email <a href="mailto:support@joincamo.com">support@joincamo.com</a> and we’ll prepare it for you.</p>');
+      if (!left && at && !isNaN(at)) { var wait = Math.max(5000, at.getTime() - Date.now() + 2000); if (wait < 3600000) S.poll = setTimeout(function () { if (isOpen('plan')) loadPlan(true); }, wait); }
       return;
     }
     root.innerHTML = noPlanState();

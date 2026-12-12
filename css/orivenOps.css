@@ -142,8 +142,11 @@ body.dark-mode .op-tab[aria-selected="true"]::after { background: var(--ow-lime-
 .op-camp-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .op-acct { display: block; font-size: 11.5px; color: var(--ow-sub); font-weight: 400; margin-top: 2px; }
 .op-barcell { width: 18%; min-width: 80px; }
-.op-bar { display: block; height: 6px; border-radius: 3px; background: var(--ow-ink); opacity: .75; }
-body.dark-mode .op-bar { background: var(--ow-lime-fill); opacity: .8; }
+/* Scoped to the table cell: an unscoped .op-bar also painted the generation
+   progress track (js/orivenProgress.js, same class) solid, so it looked full
+   from the first second. */
+.op-barcell .op-bar { display: block; height: 6px; border-radius: 3px; background: var(--ow-ink); opacity: .75; }
+body.dark-mode .op-barcell .op-bar { background: var(--ow-lime-fill); opacity: .8; }
 .op-pager { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; font-size: 12.5px; color: var(--ow-sub); }
 
 /* ── Badges ───────────────────────────────────────────────────────── */

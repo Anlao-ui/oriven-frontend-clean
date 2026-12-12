@@ -136,11 +136,11 @@
   // are everywhere in the app; the rest follows Settings → Language, with the
   // same words the pages themselves use (Automations' page names, Campaigns).
   var L10N = {
-    nl: { 'Research': 'Onderzoek', 'Create': 'Maken', 'Campaigns': 'Campagnes', 'Automations': 'Automatiseringen', 'Marketing Plan': 'Marketingplan', 'Progress': 'Voortgang', 'Insights': 'Inzichten', 'My Content': 'Mijn content', 'Campaign Overview': 'Campagne-overzicht', 'Campaign Builder': 'Campagnebouwer', 'Overview': 'Overzicht', 'Scheduler': 'Planner', 'Rules': 'Regels', 'Activity': 'Activiteit', 'Ad Platforms': 'Advertentieplatforms', 'Account': 'Account', 'Settings': 'Instellingen', 'Your AI assistant': 'Je AI-assistent', 'Choose your assistant': 'Kies je assistent', 'Assistant': 'Assistent' },
-    de: { 'Research': 'Recherche', 'Create': 'Erstellen', 'Campaigns': 'Kampagnen', 'Automations': 'Automatisierungen', 'Marketing Plan': 'Marketingplan', 'Progress': 'Fortschritt', 'Insights': 'Erkenntnisse', 'My Content': 'Meine Inhalte', 'Campaign Overview': 'Kampagnenübersicht', 'Campaign Builder': 'Kampagnen-Builder', 'Overview': 'Übersicht', 'Scheduler': 'Planer', 'Rules': 'Regeln', 'Activity': 'Aktivität', 'Ad Platforms': 'Werbeplattformen', 'Account': 'Konto', 'Settings': 'Einstellungen', 'Your AI assistant': 'Dein KI-Assistent', 'Choose your assistant': 'Wähle deinen Assistenten', 'Assistant': 'Assistent' },
-    fr: { 'Research': 'Recherche', 'Create': 'Créer', 'Campaigns': 'Campagnes', 'Automations': 'Automatisations', 'Marketing Plan': 'Plan marketing', 'Progress': 'Progression', 'Insights': 'Enseignements', 'My Content': 'Mes contenus', 'Campaign Overview': 'Aperçu des campagnes', 'Campaign Builder': 'Création de campagne', 'Overview': 'Aperçu', 'Scheduler': 'Planificateur', 'Rules': 'Règles', 'Activity': 'Activité', 'Ad Platforms': 'Plateformes publicitaires', 'Account': 'Compte', 'Settings': 'Paramètres', 'Your AI assistant': 'Votre assistant IA', 'Choose your assistant': 'Choisissez votre assistant', 'Assistant': 'Assistant' },
-    es: { 'Research': 'Investigación', 'Create': 'Crear', 'Campaigns': 'Campañas', 'Automations': 'Automatizaciones', 'Marketing Plan': 'Plan de marketing', 'Progress': 'Progreso', 'Insights': 'Hallazgos', 'My Content': 'Mi contenido', 'Campaign Overview': 'Resumen de campañas', 'Campaign Builder': 'Creador de campañas', 'Overview': 'Resumen', 'Scheduler': 'Programador', 'Rules': 'Reglas', 'Activity': 'Actividad', 'Ad Platforms': 'Plataformas de anuncios', 'Account': 'Cuenta', 'Settings': 'Ajustes', 'Your AI assistant': 'Tu asistente de IA', 'Choose your assistant': 'Elige tu asistente', 'Assistant': 'Asistente' },
-    pt: { 'Research': 'Pesquisa', 'Create': 'Criar', 'Campaigns': 'Campanhas', 'Automations': 'Automações', 'Marketing Plan': 'Plano de marketing', 'Progress': 'Progresso', 'Insights': 'Descobertas', 'My Content': 'Meu conteúdo', 'Campaign Overview': 'Visão geral das campanhas', 'Campaign Builder': 'Criador de campanhas', 'Overview': 'Visão geral', 'Scheduler': 'Agendador', 'Rules': 'Regras', 'Activity': 'Atividade', 'Ad Platforms': 'Plataformas de anúncios', 'Account': 'Conta', 'Settings': 'Configurações', 'Your AI assistant': 'O seu assistente de IA', 'Choose your assistant': 'Escolha o seu assistente', 'Assistant': 'Assistente' },
+    nl: { 'Research': 'Onderzoek', 'Create': 'Maken', 'Campaigns': 'Campagnes', 'Automations': 'Automatiseringen', 'Marketing Plan': 'Marketingplan', 'Progress': 'Voortgang', 'Insights': 'Inzichten', 'My Content': 'Mijn content', 'Campaign Overview': 'Campagne-overzicht', 'Campaign Builder': 'Campagnebouwer', 'Overview': 'Overzicht', 'Scheduler': 'Planner', 'Rules': 'Regels', 'Activity': 'Activiteit', 'Ad Platforms': 'Advertentieplatforms', 'Account': 'Account', 'Settings': 'Instellingen', 'Your AI assistant': 'Je AI-assistent', 'Choose your assistant': 'Kies je assistent', 'Assistant': 'Assistent', 'Until': 'Tot', 'credit': 'credit', 'credits': 'credits', 'credit left': 'credit over', 'credits left': 'credits over' },
+    de: { 'Research': 'Recherche', 'Create': 'Erstellen', 'Campaigns': 'Kampagnen', 'Automations': 'Automatisierungen', 'Marketing Plan': 'Marketingplan', 'Progress': 'Fortschritt', 'Insights': 'Erkenntnisse', 'My Content': 'Meine Inhalte', 'Campaign Overview': 'Kampagnenübersicht', 'Campaign Builder': 'Kampagnen-Builder', 'Overview': 'Übersicht', 'Scheduler': 'Planer', 'Rules': 'Regeln', 'Activity': 'Aktivität', 'Ad Platforms': 'Werbeplattformen', 'Account': 'Konto', 'Settings': 'Einstellungen', 'Your AI assistant': 'Dein KI-Assistent', 'Choose your assistant': 'Wähle deinen Assistenten', 'Assistant': 'Assistent', 'Until': 'Bis', 'credit': 'Credit', 'credits': 'Credits', 'credit left': 'Credit übrig', 'credits left': 'Credits übrig' },
+    fr: { 'Research': 'Recherche', 'Create': 'Créer', 'Campaigns': 'Campagnes', 'Automations': 'Automatisations', 'Marketing Plan': 'Plan marketing', 'Progress': 'Progression', 'Insights': 'Enseignements', 'My Content': 'Mes contenus', 'Campaign Overview': 'Aperçu des campagnes', 'Campaign Builder': 'Création de campagne', 'Overview': 'Aperçu', 'Scheduler': 'Planificateur', 'Rules': 'Règles', 'Activity': 'Activité', 'Ad Platforms': 'Plateformes publicitaires', 'Account': 'Compte', 'Settings': 'Paramètres', 'Your AI assistant': 'Votre assistant IA', 'Choose your assistant': 'Choisissez votre assistant', 'Assistant': 'Assistant', 'Until': 'Jusqu’au', 'credit': 'crédit', 'credits': 'crédits', 'credit left': 'crédit restant', 'credits left': 'crédits restants' },
+    es: { 'Research': 'Investigación', 'Create': 'Crear', 'Campaigns': 'Campañas', 'Automations': 'Automatizaciones', 'Marketing Plan': 'Plan de marketing', 'Progress': 'Progreso', 'Insights': 'Hallazgos', 'My Content': 'Mi contenido', 'Campaign Overview': 'Resumen de campañas', 'Campaign Builder': 'Creador de campañas', 'Overview': 'Resumen', 'Scheduler': 'Programador', 'Rules': 'Reglas', 'Activity': 'Actividad', 'Ad Platforms': 'Plataformas de anuncios', 'Account': 'Cuenta', 'Settings': 'Ajustes', 'Your AI assistant': 'Tu asistente de IA', 'Choose your assistant': 'Elige tu asistente', 'Assistant': 'Asistente', 'Until': 'Hasta el', 'credit': 'crédito', 'credits': 'créditos', 'credit left': 'crédito restante', 'credits left': 'créditos restantes' },
+    pt: { 'Research': 'Pesquisa', 'Create': 'Criar', 'Campaigns': 'Campanhas', 'Automations': 'Automações', 'Marketing Plan': 'Plano de marketing', 'Progress': 'Progresso', 'Insights': 'Descobertas', 'My Content': 'Meu conteúdo', 'Campaign Overview': 'Visão geral das campanhas', 'Campaign Builder': 'Criador de campanhas', 'Overview': 'Visão geral', 'Scheduler': 'Agendador', 'Rules': 'Regras', 'Activity': 'Atividade', 'Ad Platforms': 'Plataformas de anúncios', 'Account': 'Conta', 'Settings': 'Configurações', 'Your AI assistant': 'O seu assistente de IA', 'Choose your assistant': 'Escolha o seu assistente', 'Assistant': 'Assistente', 'Until': 'Até', 'credit': 'crédito', 'credits': 'créditos', 'credit left': 'crédito restante', 'credits left': 'créditos restantes' },
   };
   // The workspace redesign's group and page names.
   var L10N2 = {
@@ -226,7 +226,7 @@
         '<span class="onv-mom__t"><b data-onv-mom-name>' + esc(tr('Assistant')) + '</b><small data-onv-t="Your AI assistant">' + esc(tr('Your AI assistant')) + '</small></span>' +
         '<span class="onv-mom__live" aria-hidden="true"></span></button>' +
       '<button type="button" class="onv-acct" data-onv-foot="account" data-onv-ta="Account" aria-label="' + esc(tr('Account')) + '"><span class="onv-acct__av" aria-hidden="true" data-onv-av>·</span>' +
-        '<span class="onv-acct__t"><b data-onv-name></b><span data-onv-plan></span></span>' +
+        '<span class="onv-acct__t"><span class="onv-acct__r1"><b data-onv-name></b><span data-onv-credits hidden></span></span><span data-onv-plan></span></span>' +
         '<svg class="onv-acct__chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       (d ? '<button type="button" id="orvSbWorkspace" hidden tabindex="-1"></button><span id="orvSbAvatar" hidden></span>' : '') +
     '</div>';
@@ -355,7 +355,11 @@
       var legacy = typeof ORIVEN_PLANS !== 'undefined' && ORIVEN_PLANS[acc.status] && acc.status !== 'paid' ? ORIVEN_PLANS[acc.status].name : null;
       var nm = (p && p.name) || legacy || 'Active plan';
       var until = acc.expiresAt ? new Date(acc.expiresAt) : null;
-      return nm + (until && !isNaN(until) ? ' · until ' + until.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '');
+      // The sidebar has room for one short line: the end date with its year
+      // (the plan's name is in the tooltip and in Settings → Subscription).
+      if (until && !isNaN(until)) { planLine.full = nm + ' · until ' + until.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); return tr('Until') + ' ' + until.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+      planLine.full = nm;
+      return nm;
     }
     if (!label || label === '—' || GENERIC.test(label)) return '';
     return /^no (plan|subscription)$/i.test(label) ? 'No active plan' : label;
@@ -390,13 +394,21 @@
     var planEl = document.getElementById('sbPlanLabel');
     var u = typeof window._getCurrentUser === 'function' ? window._getCurrentUser() : null;
     var name = firstName(u) || 'Your account';
+    planLine.full = null;
     var plan = planLine(planEl ? String(planEl.textContent || '').trim() : '');
+    var planFull = planLine.full || plan;
+    // Live credit balance (js/usage.js, from GET /api/credits/status).
+    var bal = typeof window.orvCreditBalance === 'function' ? window.orvCreditBalance() : null;
+    var credits = bal == null ? '' : bal.toLocaleString() + ' ' + tr(bal === 1 ? 'credit left' : 'credits left');
+    var creditsShort = bal == null ? '' : bal.toLocaleString() + ' ' + tr(bal === 1 ? 'credit' : 'credits');
     document.querySelectorAll('.onv-foot').forEach(function (f) {
       var n = f.querySelector('[data-onv-name]'), p = f.querySelector('[data-onv-plan]'), av = f.querySelector('[data-onv-av]'), main = f.querySelector('.onv-acct__main');
       if (n && n.textContent !== name) n.textContent = name;
       if (p && p.textContent !== plan) { p.textContent = plan; p.hidden = !plan; }
+      var cr = f.querySelector('[data-onv-credits]');
+      if (cr && cr.textContent !== creditsShort) { cr.textContent = creditsShort; cr.hidden = !creditsShort; }
       if (av) av.textContent = (name.replace(/[^\p{L}\p{N}]/gu, '').charAt(0) || '·').toUpperCase();
-      if (main) { main.setAttribute('aria-label', 'Account: ' + name + (plan ? ', ' + plan : '')); main.title = name; }
+      if (main) { main.setAttribute('aria-label', 'Account: ' + name + (planFull ? ', ' + planFull : '') + (credits ? ', ' + credits : '')); main.title = name + (planFull ? ' · ' + planFull : '') + (credits ? ' · ' + credits : ''); }
     });
   }
   window.orvAppNavAccount = paintAccount;
@@ -538,12 +550,18 @@
   // Payment returns (?success=, ?session_id=) and onboarding deep links keep
   // their own handling: a view is only used on a plain /app?view= address.
   var VIEWS = Object.keys(ITEMS).concat(['platforms', 'adsettings']);
+  // Settings is a dialog over the start page, not a page: /app?view=settings
+  // (or one of its sections) opens the start page, then Settings on top.
+  // These were ignored before (the deep link silently did nothing).
+  var SETTINGS_VIEWS = { settings: null, account: 'account', subscription: 'subscription', billing: 'subscription', notifications: 'notifications', security: 'security', language: 'general', general: 'general' };
+  function isSettingsView(v) { return Object.prototype.hasOwnProperty.call(SETTINGS_VIEWS, v); }
   var H = { ready: false, pop: null, initial: null, target: null, targetAt: 0 };
   (function () {
     try {
       var q = new URLSearchParams(location.search);
       var v = q.get('view');
-      if (v && VIEWS.indexOf(v) >= 0 && !q.get('success') && !q.get('session_id') && !q.get('canceled')) H.initial = v;
+      if (v) v = String(v).toLowerCase();
+      if (v && (VIEWS.indexOf(v) >= 0 || isSettingsView(v)) && !q.get('success') && !q.get('session_id') && !q.get('canceled')) H.initial = v;
     } catch (_) {}
   })();
   function viewId(id) {
@@ -554,6 +572,7 @@
     return pg && pg.id === 'page-business-brain' && tab === 'connections' ? 'platforms' : null;
   }
   function openView(v) {
+    if (isSettingsView(v)) { setTimeout(function () { openSettings(SETTINGS_VIEWS[v]); }, 250); return; }
     if (v === 'platforms') { if (typeof window._orvOpenPlatforms === 'function') window._orvOpenPlatforms(); setTimeout(sync, 0); return; }
     if (v === 'adsettings') { if (window.orvAdSettings) window.orvAdSettings.open(); setTimeout(sync, 0); return; }
     go(v);
@@ -591,6 +610,13 @@
     if (typeof orig !== 'function' || orig._onv) return;
     var wrapped = function () {
       var v = H.initial; H.initial = null;
+      if (v && isSettingsView(v) && !window._orvNavSinceSignIn) {
+        // The start page as usual, with Settings opened on top of it.
+        var rs = orig.apply(this, arguments);
+        openView(v);
+        setTimeout(function () { H.ready = true; var c = viewId(detect()); if (c) try { history.replaceState({ onv: c }, '', '/app?view=' + c); } catch (_) {} }, 0);
+        return rs;
+      }
       if (v && !window._orvNavSinceSignIn) {
         openView(v);
         setTimeout(function () { H.ready = true; try { history.replaceState({ onv: v }, '', '/app?view=' + v); } catch (_) {} }, 0);
