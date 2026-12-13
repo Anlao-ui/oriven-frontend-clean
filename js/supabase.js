@@ -142,6 +142,8 @@ async function apiFetch(path, options) {
   // The account is still in the mandatory onboarding (server-side gate,
   // server.js): whatever opened this request, bring the onboarding back.
   if (resp.status === 403 && data && data.code === "ONBOARDING_REQUIRED") _orvReopenOnboarding();
+  // Removed from (or archived) the open client workspace: back to the own business.
+  if (resp.status === 403 && data && data.code === "WORKSPACE_FORBIDDEN" && window.camoWorkspaces) window.camoWorkspaces.forbidden();
 
   return { ok: resp.ok, status: resp.status, data: data };
 }
@@ -169,6 +171,12 @@ function _orvReopenOnboarding(){
       init.headers = Object.assign({}, init.headers || {});
       if(!init.headers["Authorization"]){
         init.headers["Authorization"] = "Bearer " + _apiToken;
+      }
+      // The workspace this page works in (js/workspaces.js); the server
+      // checks membership and scopes every query to it.
+      var _wsId = window.camoWorkspaces && window.camoWorkspaces.id();
+      if(_wsId && !init.headers["X-Workspace-Id"]){
+        init.headers["X-Workspace-Id"] = _wsId;
       }
       // Raw fetch() callers of paid routes get an idempotency key too.
       var _p = url.slice(API_BASE_URL.length);

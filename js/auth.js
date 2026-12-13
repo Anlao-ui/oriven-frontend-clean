@@ -1246,11 +1246,10 @@ async function saveBCToDB(){
   if(!S.brandCore){ console.log("[DB] No BrandCore to save"); return; }
   console.log("[DB] Saving BrandCore to Supabase for user:", user.id, "brand:", S.brandCore.name);
   try {
-    var result = await SB.from("brand_cores").upsert(
-      { user_id: user.id, brand_data: S.brandCore },
-      { onConflict: "user_id" }
-    );
-    if(result.error) throw result.error;
+    // Through the backend: the brand identity belongs to the open workspace
+    // (own business or a client), never to the account as a whole.
+    var result = await apiFetch("/api/brand-core", { method: "PUT", body: JSON.stringify({ brandCore: S.brandCore }) });
+    if(!result.ok) throw new Error((result.data && result.data.error) || ("HTTP " + result.status));
     console.log("[DB] BrandCore saved successfully");
     toast("Brand Identity saved to cloud");
   } catch(err){
@@ -1270,13 +1269,10 @@ async function loadBrandCoreFromDB(user){
   if(!user) return;
   console.log("[DB] Loading BrandCore from Supabase for user:", user.id);
   try {
-    var result = await SB.from("brand_cores")
-      .select("brand_data")
-      .eq("user_id", user.id)
-      .maybeSingle();
-    if(result.error) throw result.error;
-    if(!result.data){ console.log("[DB] No BrandCore found for user"); return; }
-    S.brandCore = result.data.brand_data;
+    var result = await apiFetch("/api/brand-core");
+    if(!result.ok) throw new Error((result.data && result.data.error) || ("HTTP " + result.status));
+    if(!result.data || !result.data.brandCore){ console.log("[DB] No BrandCore found for this workspace"); return; }
+    S.brandCore = result.data.brandCore;
     console.log("[DB] BrandCore loaded:", S.brandCore.name);
     if(typeof refreshBC === "function") refreshBC();
     // Final Create Fix pass -- Create's Creative Stage reads S.brandCore
@@ -1300,8 +1296,8 @@ async function deleteBCFromDB(){
   if(!user) return;
   console.log("[DB] Deleting BrandCore from Supabase for user:", user.id);
   try {
-    var result = await SB.from("brand_cores").delete().eq("user_id", user.id);
-    if(result.error) throw result.error;
+    var result = await apiFetch("/api/brand-core", { method: "DELETE" });
+    if(!result.ok) throw new Error((result.data && result.data.error) || ("HTTP " + result.status));
     console.log("[DB] BrandCore deleted from cloud");
   } catch(err){
     console.error("[DB] Delete BrandCore error:", err.message);

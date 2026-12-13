@@ -13,6 +13,8 @@
      it (a rule for /demo-app/ also matches /demo-app; see tools/seo/prerender.js). -->
 <script>if(location.pathname==='/demo-app/'){location.replace('/demo-app'+location.search+location.hash);document.write('<plaintext style="display:none">');}</script>
 <script>if(/^\/demo-app\/?$/.test(location.pathname))document.write('<script src="/js/demo-data.js"><\/script><script src="/js/demo-mode.js"><\/script>');</script>
+<!-- Workspaces (own business / clients): first, before anything reads storage. -->
+<script src="js/workspaces.js"></script>
 <script src="js/consent.js"></script>
 <script>window.ORV_NO_PAGEVIEW = true;</script>
 <script src="js/site-analytics.js" defer></script>
@@ -73,6 +75,7 @@
 <link rel="stylesheet" href="css/orv-design.css">
 <!-- Ad Platforms cards (js/adPlatforms.js): compact, one colour per platform. -->
 <link rel="stylesheet" href="css/ad-platforms.css">
+<link rel="stylesheet" href="css/workspaces.css">
 
 
 
@@ -7076,6 +7079,7 @@
 <script src="js/needsAttention.js"></script>
 <script src="js/dashboardV2.js"></script>
 <script src="js/appNav.js"></script>
+<script src="js/workspaces-ui.js"></script>
 <script src="js/navHelp.js"></script>
 <script src="js/createCompat.js"></script>
 <script src="js/createFlow.js"></script>
@@ -11845,6 +11849,14 @@ window._orvMarkPublished = function(campId, d) {
     // integration) — never a value chosen in the browser.
     if (d.accountId) c.destinationAccountId = String(d.accountId);
     if (d.accountName) c.destinationAccountName = String(d.accountName);
+    // Workspaces (2026-12): the account + Page / Pixel / identity this
+    // campaign was published with, as the server recorded it. Pause, resume,
+    // edits and statistics always go through this account (server-side).
+    if (d.target && typeof d.target === 'object') {
+      c.target = d.target;
+      c.targets = Object.assign({}, c.targets || {});
+      c.targets[c.platform || d.target.platform] = { adAccountId: d.target.adAccountId || null, externalId: d.target.externalAccountId || null, name: d.target.accountName || null };
+    }
     if (d.adSetId) c.platformAdSetId = String(d.adSetId);
     if (Array.isArray(d.adSets)) c.platformAdSetIds = d.adSets.map(function(a){ return a.id; });
     else if (Array.isArray(d.adSetIds)) c.platformAdSetIds = d.adSetIds.map(String);

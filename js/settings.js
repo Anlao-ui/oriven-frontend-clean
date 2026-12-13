@@ -4460,7 +4460,8 @@ async function connectMetaAds(){
       if(btn){ btn.disabled = false; btn.textContent = "Connect"; }
       return;
     }
-    window.location.href = API_BASE_URL + '/auth/meta?token=' + session.access_token;
+    var _ws = window.camoWorkspaces && window.camoWorkspaces.id();
+    window.location.href = API_BASE_URL + '/auth/meta?token=' + session.access_token + (_ws ? '&workspace=' + encodeURIComponent(_ws) : '');
   } catch(err){
     toast("Connection error — please try again.", "err");
     if(btn){ btn.disabled = false; btn.textContent = "Connect"; }

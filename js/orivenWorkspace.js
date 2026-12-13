@@ -102,11 +102,13 @@
       var method = ((options && options.method) || 'GET').toUpperCase();
       if (method !== 'GET') { cache = {}; return orig.apply(this, arguments); }
       if (!ALLOW.test(String(path))) return orig.apply(this, arguments);
-      var hit = cache[path];
+      // Keyed per workspace too (a switch reloads the page anyway).
+      var ck = ((window.camoWorkspaces && window.camoWorkspaces.id()) || '') + '|' + path;
+      var hit = cache[ck];
       if (hit && Date.now() - hit.at < TTL) return hit.p;
       var p = orig.apply(this, arguments);
-      cache[path] = { at: Date.now(), p: p };
-      p.then(function (r) { if (!r || !r.ok) delete cache[path]; }, function () { delete cache[path]; });
+      cache[ck] = { at: Date.now(), p: p };
+      p.then(function (r) { if (!r || !r.ok) delete cache[ck]; }, function () { delete cache[ck]; });
       return p;
     };
     wrapped._owDedupe = true;
