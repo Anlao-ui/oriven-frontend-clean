@@ -25,6 +25,8 @@ function orvFormatCredits(n){
 }
 
 // ── Pricing (mirrors server/services/pricing.js) ─────────────────────────
+// teamSeats: people per workspace, the owner included (server TEAM_SEATS —
+// the server enforces it; the Team tab shows the server's count).
 // Prices are BEFORE VAT: Stripe Tax calculates the VAT for the customer's
 // location at checkout and adds it on top (e.g. 21 % in the Netherlands). credits = the period's total allowance; plans with
 // more than one instalment grant it in equal monthly parts, all within the
@@ -35,15 +37,15 @@ var ORIVEN_PRICING = {
   renewal: "manual",
   creditsExpireWithAccess: true,
   plans: [
-    { id: "flex",       name: "Flex",        priceInclVat: 17,  days: 14, months: 0,  credits: 1050,  instalments: 1,
+    { id: "flex",       name: "Flex",        priceInclVat: 17,  days: 14, months: 0,  credits: 1050,  instalments: 1,  teamSeats: 1,
       description: "Get full access to CAMO for 14 days. Explore AI-powered research, content creation, advertising and marketing automation." },
-    { id: "monthly",    name: "Monthly",     priceInclVat: 29,  days: 0,  months: 1,  credits: 1750,  instalments: 1,
+    { id: "monthly",    name: "Monthly",     priceInclVat: 29,  days: 0,  months: 1,  credits: 1750,  instalments: 1,  teamSeats: 10,
       description: "Get full access to CAMO for one month. Plan, research, create and manage your marketing from one workspace." },
-    { id: "quarterly",  name: "Quarterly",   priceInclVat: 78,  days: 0,  months: 3,  credits: 4800,  instalments: 3,
+    { id: "quarterly",  name: "Quarterly",   priceInclVat: 78,  days: 0,  months: 3,  credits: 4800,  instalments: 3,  teamSeats: 10,
       description: "Get full access to CAMO for three months. Build and improve your marketing strategy with AI-powered research, content creation and campaign tools." },
-    { id: "semiannual", name: "Semi-Annual", priceInclVat: 143, days: 0,  months: 6,  credits: 8850,  instalments: 6,
+    { id: "semiannual", name: "Semi-Annual", priceInclVat: 143, days: 0,  months: 6,  credits: 8850,  instalments: 6,  teamSeats: 10,
       description: "Get full access to CAMO for six months. Manage and improve your marketing with AI-powered tools for research, content creation, campaigns and automation." },
-    { id: "annual",     name: "Annual",      priceInclVat: 245, days: 0,  months: 12, credits: 15000, instalments: 12,
+    { id: "annual",     name: "Annual",      priceInclVat: 245, days: 0,  months: 12, credits: 15000, instalments: 12, teamSeats: 10,
       description: "Get full access to CAMO for twelve months. Get a complete year of AI-powered marketing tools to research, plan, create and manage your campaigns." }
   ],
   // Credit cost of every paid action (server: pricing.FEATURE_COSTS).
@@ -199,8 +201,8 @@ function _orvStatus(id, name, entitlements, extra){
   return o;
 }
 var ORIVEN_PLANS = {
-  free:         _orvStatus("free", "No active plan", _ORV_NONE, { credits: 0, desc: "Choose a plan to use CAMO." }),
-  paid:         _orvStatus("paid", "CAMO", _ORV_ALL, { desc: "The full CAMO advertising workflow." }),
+  free:         _orvStatus("free", "No active plan", _ORV_NONE, { credits: 0, teamMembers: 0, desc: "Choose a plan to use CAMO." }),
+  paid:         _orvStatus("paid", "CAMO", _ORV_ALL, { teamMembers: 10, desc: "The full CAMO advertising workflow." }),
   starter:      _orvStatus("starter", "Starter", _ORV_ALL, { legacy: true, credits: 1000, desc: "Your monthly subscription, honoured until it ends." }),
   creator:      _orvStatus("creator", "Creator", _ORV_ALL, { legacy: true, credits: 2500, desc: "Your monthly subscription, honoured until it ends." }),
   professional: _orvStatus("professional", "Professional", _ORV_ALL, { legacy: true, credits: 4000, teamMembers: 10, desc: "Your monthly subscription, honoured until it ends." })

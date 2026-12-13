@@ -87,6 +87,11 @@ function _optimisticSpend(amount){
 window.orvCreditBalance = function(){
   return _cachedCreditStatus && typeof _cachedCreditStatus.balance === "number" ? Math.max(0, _cachedCreditStatus.balance) : null;
 };
+// In a workspace someone else pays for (2026-12 teams) the balance above is
+// that owner's: { name } of the paying account, else null (own credits).
+window.orvCreditPayer = function(){
+  return _cachedCreditStatus && _cachedCreditStatus.shared ? (_cachedCreditStatus.payer || { name: null }) : null;
+};
 // Re-reads the balance from the server (after a paid action finished).
 window.orvRefreshCredits = function(){ return _getCreditStatus(true); };
 function _creditsChanged(){

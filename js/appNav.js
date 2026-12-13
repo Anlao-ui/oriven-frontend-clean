@@ -55,6 +55,7 @@
   IC.simulator = '<path d="M4 19h16"/><path class="i-draw" pathLength="1" d="M5 15.5l4-4 3 2.5 6.5-7"/><path d="M5 15.5l4-1.5 3 1 6.5-3" opacity=".45" stroke-dasharray="1.6 2.2"/><circle class="i-dot i-c" cx="18.5" cy="7" r="1.6"/>';
   IC.attention = '<path d="M12 4.5 3.5 19h17z"/><path class="i-a" d="M12 10v4"/><circle class="i-dot" cx="12" cy="16.6" r=".9"/>';
   IC.adsvsads = '<rect x="3.5" y="5" width="7" height="14" rx="1.6"/><rect class="i-b" x="13.5" y="5" width="7" height="14" rx="1.6"/><path d="M7 15h0M17 11h0" stroke-width="2.4"/>';
+  IC.workspace = '<rect x="3.5" y="6" width="17" height="13" rx="2.2"/><path d="M9 6V4.8A1.3 1.3 0 0 1 10.3 3.5h3.4A1.3 1.3 0 0 1 15 4.8V6"/><circle class="i-a" cx="9.5" cy="12.2" r="1.7"/><circle class="i-b" cx="14.5" cy="12.2" r="1.7"/><path d="M7 17c.5-1.4 1.4-2.1 2.5-2.1s2 .7 2.5 2.1M12 17c.5-1.4 1.4-2.1 2.5-2.1s2 .7 2.5 2.1"/>';
   IC.sliders = '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle class="i-a" cx="15" cy="7" r="2"/><circle class="i-b" cx="9" cy="17" r="2"/>';
   function svg(name) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + IC[name] + '</svg>'; }
 
@@ -150,6 +151,15 @@
     es: { 'AI Plans & Tasks': 'Planes de IA y tareas', 'Needs Attention': 'Requiere atención', 'Ads vs Ads': 'Anuncio contra anuncio', 'Audience Research': 'Investigación de audiencias', 'Competitive Research': 'Investigación competitiva', 'Overview': 'Resumen', 'AI Plans': 'Planes de IA', 'Tasks': 'Tareas', 'Campaign Management': 'Gestión de campañas', 'Campaigns': 'Campañas', 'Audiences': 'Audiencias', 'Ad Simulator': 'Simulador de anuncios', 'Create Ads': 'Crear anuncios', 'My Creatives': 'Mis creatividades', 'Analytics': 'Analítica', 'Performance Overview': 'Resumen de rendimiento', 'Cross-platform Comparison': 'Comparación de plataformas', 'Competitor Analysis': 'Análisis de competidores', 'Saved Research': 'Investigación guardada', 'Automation Overview': 'Resumen de automatizaciones', 'My Automations': 'Mis automatizaciones', 'Automation History': 'Historial de automatizaciones', 'Advertising Settings': 'Ajustes de publicidad', 'General settings': 'Ajustes generales', 'Advertising settings': 'Ajustes de publicidad', 'Your account, plan and preferences': 'Tu cuenta, tu plan y tus preferencias', 'Tracking and conversions for each platform': 'Seguimiento y conversiones por plataforma', 'Connect accounts in Ad Platforms': 'Conecta cuentas en Plataformas de anuncios', 'Tracking and conversions': 'Seguimiento y conversiones', 'Campaign Studio': 'Estudio de campañas', 'Open Advertising settings': 'Abrir ajustes de publicidad' },
     pt: { 'AI Plans & Tasks': 'Planos de IA e tarefas', 'Needs Attention': 'Precisa de atenção', 'Ads vs Ads': 'Anúncio contra anúncio', 'Audience Research': 'Pesquisa de público', 'Competitive Research': 'Pesquisa competitiva', 'Overview': 'Visão geral', 'AI Plans': 'Planos de IA', 'Tasks': 'Tarefas', 'Campaign Management': 'Gestão de campanhas', 'Campaigns': 'Campanhas', 'Audiences': 'Públicos', 'Ad Simulator': 'Simulador de anúncios', 'Create Ads': 'Criar anúncios', 'My Creatives': 'Meus criativos', 'Analytics': 'Análises', 'Performance Overview': 'Visão geral de desempenho', 'Cross-platform Comparison': 'Comparação de plataformas', 'Competitor Analysis': 'Análise de concorrentes', 'Saved Research': 'Pesquisas salvas', 'Automation Overview': 'Visão geral das automações', 'My Automations': 'Minhas automações', 'Automation History': 'Histórico de automações', 'Advertising Settings': 'Configurações de publicidade', 'General settings': 'Configurações gerais', 'Advertising settings': 'Configurações de publicidade', 'Your account, plan and preferences': 'A sua conta, plano e preferências', 'Tracking and conversions for each platform': 'Acompanhamento e conversões por plataforma', 'Connect accounts in Ad Platforms': 'Ligar contas em Plataformas de anúncios', 'Tracking and conversions': 'Acompanhamento e conversões', 'Campaign Studio': 'Estúdio de campanhas', 'Open Advertising settings': 'Abrir configurações de publicidade' },
   };
+  // Workspace page + profile block (2026-12).
+  var L10N3 = {
+    nl: { 'Workspace': 'Workspace', 'Until': 'Tot', 'until': 'tot', 'Profile and settings': 'Profiel en instellingen', 'Credits from': 'Credits van', 'the owner': 'de eigenaar', 'the owner of this workspace pays': 'de eigenaar van deze workspace betaalt' },
+    de: { 'Workspace': 'Workspace', 'Until': 'Bis', 'until': 'bis', 'Profile and settings': 'Profil und Einstellungen', 'Credits from': 'Credits von', 'the owner': 'dem Eigentümer', 'the owner of this workspace pays': 'der Eigentümer dieses Workspace zahlt' },
+    fr: { 'Workspace': 'Espace de travail', 'Until': 'Jusqu’au', 'until': 'jusqu’au', 'Profile and settings': 'Profil et paramètres', 'Credits from': 'Crédits de', 'the owner': 'le propriétaire', 'the owner of this workspace pays': 'le propriétaire de cet espace paie' },
+    es: { 'Workspace': 'Espacio de trabajo', 'Until': 'Hasta', 'until': 'hasta', 'Profile and settings': 'Perfil y ajustes', 'Credits from': 'Créditos de', 'the owner': 'el propietario', 'the owner of this workspace pays': 'paga el propietario de este espacio' },
+    pt: { 'Workspace': 'Espaço de trabalho', 'Until': 'Até', 'until': 'até', 'Profile and settings': 'Perfil e definições', 'Credits from': 'Créditos de', 'the owner': 'o proprietário', 'the owner of this workspace pays': 'o proprietário deste espaço paga' },
+  };
+  Object.keys(L10N3).forEach(function (l) { Object.keys(L10N3[l]).forEach(function (k) { if (!L10N2[l] || !L10N2[l][k]) (L10N2[l] = L10N2[l] || {})[k] = L10N3[l][k]; }); });
   Object.keys(L10N2).forEach(function (l) { Object.keys(L10N2[l]).forEach(function (k) { L10N[l][k] = L10N2[l][k]; }); });
   function tr(en) { var l = (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG) || 'en'; return (L10N[l] && L10N[l][en]) || en; }
   // Labels carry their English key (data-onv-t / data-onv-ta) so a language change relabels in place.
@@ -174,7 +184,10 @@
         '<h2 class="onv-sec__h" id="onvH-' + where + '-' + s.id + '"><span class="onv-sec__t" data-onv-t="' + esc(s.name) + '">' + esc(tr(s.name)) + '</span></h2>' +
         '<div class="onv-route" aria-hidden="true"><i></i></div>' +
         '<ul class="onv-list">' + s.shown.map(function (it) {
-          return '<li><button type="button" class="onv-item' + (it.dev ? ' is-dev' : '') + '" data-onv="' + it.id + '" title="' + esc(tr(it.label)) + '">' +
+          // Colour story: within a group the items run from CAMO purple (top)
+          // to CAMO green (bottom); css/app-nav.css uses --onv-t for the mix.
+          var t = s.shown.length > 1 ? Math.round(it.index / (s.shown.length - 1) * 100) : 0;
+          return '<li><button type="button" class="onv-item' + (it.dev ? ' is-dev' : '') + '" data-onv="' + it.id + '" style="--onv-t:' + t + '%" title="' + esc(tr(it.label)) + '">' +
             '<span class="onv-ic">' + svg(it.icon) + '</span><span class="onv-lbl" data-onv-t="' + esc(it.label) + '">' + esc(tr(it.label)) + '</span>' +
             (it.dev ? '<span class="onv-dev" aria-label="in development">Soon</span>' : '') + '</button>' + helpBtn(it.id, it.label) + '</li>';
         }).join('') + '</ul></section>';
@@ -206,26 +219,29 @@
   }
 
   // ── Footer: the workspace control area ─────────────────────────────────
-  // Settings · Ad Platforms · the assistant · the account (2026-11-26):
-  //   Settings      the one Settings surface (the existing modal), with General
-  //                 settings and the per-platform Advertising Settings inside it.
-  //   Ad Platforms  connecting accounts and choosing the ad account (unchanged).
+  // Workspace · Ad Platforms · the assistant · the profile (2026-12):
+  //   Workspace     the Workspace page (js/workspaces-ui.js): workspaces, team,
+  //                 invitations, chat. Shows the workspace you are in.
+  //   Ad Platforms  connecting accounts and choosing the ad account.
   //   Assistant     the user's own assistant (js/orivenAgent.js — the persona
   //                 chosen at onboarding, from GET /api/agent), opened as a full
   //                 chat workspace. It replaces the floating launcher.
-  //   Account       full-width row; opens Settings at Account.
-  // Ids other code relies on are kept: #orvNavSettingsBtn (tour step),
-  // #orvLauncherBtn, #orvSbWorkspace / #orvSbAvatar (written by settings.js).
+  //   Profile       full-width row: name, credits, plan and until when; opens
+  //                 the existing Settings (every setting is still there,
+  //                 including the per-platform Advertising Settings).
+  // Ids other code relies on are kept: #orvLauncherBtn, #orvSbWorkspace /
+  // #orvSbAvatar (written by settings.js); #orvNavSettingsBtn is now the
+  // profile row (Settings' way in).
   function footHtml(where) {
     var d = where === 'desktop';
     return '<div class="onv onv-foot" data-onv-root="foot-' + where + '">' +
-      '<div class="onv-fwrap"><button type="button" class="onv-item" data-onv-foot="settings"' + (d ? ' id="orvNavSettingsBtn"' : '') + ' title="' + esc(tr('Settings')) + '"><span class="onv-ic">' + svg('gear') + '</span><span class="onv-lbl" data-onv-t="Settings">' + esc(tr('Settings')) + '</span></button>' + helpBtn('settings', 'Settings') + '</div>' +
+      '<div class="onv-fwrap"><button type="button" class="onv-item onv-wsi" data-onv-foot="workspace"' + (d ? ' id="orvNavWorkspaceBtn"' : '') + ' title="' + esc(tr('Workspace')) + '"><span class="onv-ic">' + svg('workspace') + '</span><span class="onv-lbl" data-onv-t="Workspace">' + esc(tr('Workspace')) + '</span><span class="onv-wsi__nm" data-onv-wsname></span></button>' + helpBtn('workspace', 'Workspace') + '</div>' +
       '<div class="onv-fwrap"><button type="button" class="onv-item" data-onv-foot="platforms"' + (d ? ' id="orvLauncherBtn"' : '') + ' title="' + esc(tr('Ad Platforms')) + '"><span class="onv-ic">' + svg('platforms') + '</span><span class="onv-lbl" data-onv-t="Ad Platforms">' + esc(tr('Ad Platforms')) + '</span></button>' + helpBtn('platforms', 'Ad Platforms') + '</div>' +
       '<button type="button" class="onv-item onv-mom" data-onv-foot="assistant" aria-label="' + esc(tr('Your AI assistant')) + '">' +
         '<span class="onv-ic onv-mom__ic" data-onv-mom-ic aria-hidden="true"><span class="onv-mom__core"></span></span>' +
         '<span class="onv-mom__t"><b data-onv-mom-name>' + esc(tr('Assistant')) + '</b><small data-onv-t="Your AI assistant">' + esc(tr('Your AI assistant')) + '</small></span>' +
         '<span class="onv-mom__live" aria-hidden="true"></span></button>' +
-      '<button type="button" class="onv-acct" data-onv-foot="account" data-onv-ta="Account" aria-label="' + esc(tr('Account')) + '"><span class="onv-acct__av" aria-hidden="true" data-onv-av>·</span>' +
+      '<button type="button" class="onv-acct" data-onv-foot="account"' + (d ? ' id="orvNavSettingsBtn"' : '') + ' data-onv-ta="Profile and settings" aria-label="' + esc(tr('Profile and settings')) + '" title="' + esc(tr('Profile and settings')) + '"><span class="onv-acct__av" aria-hidden="true" data-onv-av>·</span>' +
         '<span class="onv-acct__t"><span class="onv-acct__r1"><b data-onv-name></b><span data-onv-credits hidden></span></span><span data-onv-plan></span></span>' +
         '<svg class="onv-acct__chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       (d ? '<button type="button" id="orvSbWorkspace" hidden tabindex="-1"></button><span id="orvSbAvatar" hidden></span>' : '') +
@@ -243,11 +259,14 @@
         if (k === 'assistant') { openAssistant(); return; }
         if (typeof window.orvCloseAi === 'function' && document.body.classList.contains('orv-ai-ws')) window.orvCloseAi();
         if (k === 'platforms') { H.ready = H.ready || !!(typeof _currentUser !== 'undefined' && _currentUser); if (typeof window._orvOpenPlatforms === 'function') window._orvOpenPlatforms(); setTimeout(sync, 0); return; }
+        if (k === 'workspace') { H.ready = H.ready || !!(typeof _currentUser !== 'undefined' && _currentUser); openWorkspace(); return; }
         openSettings(k === 'account' ? 'account' : null);
       });
     });
     paintAccount();
     paintAssistant();
+    paintWorkspace();
+    document.addEventListener('camo:workspace', paintWorkspace);
     // The legacy identity block (hidden) is what auth.js / settings.js keep
     // current: follow it.
     ['sbPlanLabel'].forEach(function (id) { var el = document.getElementById(id); if (el) new MutationObserver(paintAccount).observe(el, { childList: true, characterData: true, subtree: true }); });
@@ -303,6 +322,19 @@
     if (!isOpen) document.body.classList.remove('orv-ai-ws');
   }
   window.orvAppNavAssistant = { open: openAssistant, paint: paintAssistant };
+  // The Workspace page (js/workspaces-ui.js).
+  function openWorkspace(tab) {
+    if (window.camoWorkspacePage && typeof window.camoWorkspacePage.open === 'function') window.camoWorkspacePage.open(tab);
+    setTimeout(sync, 0);
+  }
+  // The workspace you are in, next to the Workspace item (js/workspaces.js).
+  function paintWorkspace() {
+    var W = window.camoWorkspaces, cur = W && W.current && typeof W.current === 'object' ? W.current : null;
+    var nm = cur && cur.name ? String(cur.name) : '';
+    document.querySelectorAll('.onv-foot [data-onv-wsname]').forEach(function (el) { if (el.textContent !== nm) el.textContent = nm; el.hidden = !nm; });
+    document.querySelectorAll('.onv-foot [data-onv-foot="workspace"]').forEach(function (b) { var t = tr('Workspace') + (nm ? ': ' + nm : ''); b.title = t; b.setAttribute('aria-label', t); });
+  }
+  window.orvAppNavWorkspace = paintWorkspace;
   // Settings → Advertising settings → a platform: the Advertising Settings
   // page on that platform. Settings → "Connect accounts": Ad Platforms.
   function leaveSettings() {
@@ -348,6 +380,13 @@
   // and until when, a legacy plan's name, or that there's no active plan.
   // Never the product name (the generic 'paid' plan is called CAMO).
   function planLine(label) {
+    // Working in someone else's workspace: its owner's credits are used.
+    var payer = typeof window.orvCreditPayer === 'function' ? window.orvCreditPayer() : null;
+    if (payer) {
+      var short = tr('Credits from') + ' ' + (payer.name || tr('the owner'));
+      planLine.full = short + ' · ' + tr('the owner of this workspace pays');
+      return short;
+    }
     var acc = typeof window.orvAccess === 'function' ? window.orvAccess() : null;
     if (acc) {
       if (!acc.active) return 'No active plan';
@@ -355,9 +394,12 @@
       var legacy = typeof ORIVEN_PLANS !== 'undefined' && ORIVEN_PLANS[acc.status] && acc.status !== 'paid' ? ORIVEN_PLANS[acc.status].name : null;
       var nm = (p && p.name) || legacy || 'Active plan';
       var until = acc.expiresAt ? new Date(acc.expiresAt) : null;
-      // The sidebar has room for one short line: the end date with its year
-      // (the plan's name is in the tooltip and in Settings → Subscription).
-      if (until && !isNaN(until)) { planLine.full = nm + ' · until ' + until.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); return tr('Until') + ' ' + until.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+      // One short line: the plan and until when it runs (the full date is in
+      // the tooltip and in Settings → Subscription).
+      if (until && !isNaN(until)) {
+        planLine.full = nm + ' · ' + tr('until') + ' ' + until.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+        return nm + ' · ' + tr('until') + ' ' + until.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+      }
       planLine.full = nm;
       return nm;
     }
@@ -409,6 +451,8 @@
       if (cr && cr.textContent !== creditsShort) { cr.textContent = creditsShort; cr.hidden = !creditsShort; }
       if (av) av.textContent = (name.replace(/[^\p{L}\p{N}]/gu, '').charAt(0) || '·').toUpperCase();
       if (main) { main.setAttribute('aria-label', 'Account: ' + name + (planFull ? ', ' + planFull : '') + (credits ? ', ' + credits : '')); main.title = name + (planFull ? ' · ' + planFull : '') + (credits ? ' · ' + credits : ''); }
+      var row = f.querySelector('.onv-acct');
+      if (row) { var lab = name + (planFull ? ' · ' + planFull : '') + (credits ? ' · ' + credits : '') + ' — ' + tr('Profile and settings'); row.title = lab; row.setAttribute('aria-label', lab); }
     });
   }
   window.orvAppNavAccount = paintAccount;
@@ -549,7 +593,7 @@
   // Back/Forward move between pages and a refresh stays on the page.
   // Payment returns (?success=, ?session_id=) and onboarding deep links keep
   // their own handling: a view is only used on a plain /app?view= address.
-  var VIEWS = Object.keys(ITEMS).concat(['platforms', 'adsettings']);
+  var VIEWS = Object.keys(ITEMS).concat(['platforms', 'adsettings', 'workspace']);
   // Settings is a dialog over the start page, not a page: /app?view=settings
   // (or one of its sections) opens the start page, then Settings on top.
   // These were ignored before (the deep link silently did nothing).
@@ -568,6 +612,7 @@
     if (id) return id;
     var pg = document.querySelector('.page.active');
     if (pg && pg.id === 'page-ad-settings') return 'adsettings';
+    if (pg && pg.id === 'page-workspace') return 'workspace';
     var tab = typeof window._bizActiveTab === 'string' ? window._bizActiveTab : (typeof _bizActiveTab !== 'undefined' ? _bizActiveTab : '');
     return pg && pg.id === 'page-business-brain' && tab === 'connections' ? 'platforms' : null;
   }
@@ -575,6 +620,7 @@
     if (isSettingsView(v)) { setTimeout(function () { openSettings(SETTINGS_VIEWS[v]); }, 250); return; }
     if (v === 'platforms') { if (typeof window._orvOpenPlatforms === 'function') window._orvOpenPlatforms(); setTimeout(sync, 0); return; }
     if (v === 'adsettings') { if (window.orvAdSettings) window.orvAdSettings.open(); setTimeout(sync, 0); return; }
+    if (v === 'workspace') { openWorkspace(); return; }
     go(v);
   }
   function record(v) {
@@ -645,8 +691,10 @@
     var pgAct = document.querySelector('.page.active');
     var onPlatforms = !!(pgAct && pgAct.id === 'page-business-brain' && (typeof window._bizActiveTab === 'string' ? window._bizActiveTab : (typeof _bizActiveTab !== 'undefined' ? _bizActiveTab : '')) === 'connections');
     var onAdSettings = !!(pgAct && pgAct.id === 'page-ad-settings');
-    // Advertising Settings lives inside Settings: on its page, Settings is the lit item.
-    document.querySelectorAll('.onv-foot [data-onv-foot="settings"]').forEach(function (b) { b.classList.toggle('is-on', onAdSettings); if (onAdSettings) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    var onWorkspace = !!(pgAct && pgAct.id === 'page-workspace');
+    document.querySelectorAll('.onv-foot [data-onv-foot="workspace"]').forEach(function (b) { b.classList.toggle('is-on', onWorkspace); if (onWorkspace) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    // Advertising Settings lives inside Settings: on its page, the profile row (Settings' way in) is lit.
+    document.querySelectorAll('.onv-foot [data-onv-foot="account"]').forEach(function (b) { b.classList.toggle('is-on', onAdSettings); });
     document.querySelectorAll('.onv-foot [data-onv-foot="platforms"]').forEach(function (b) { b.classList.toggle('is-on', onPlatforms); if (onPlatforms) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     S.roots.forEach(function (root) {
       var shownId = navTarget(id);
@@ -715,9 +763,10 @@
     var id = detect(); if (id) return id;
     var pg = document.querySelector('.page.active');
     var tab = typeof window._bizActiveTab === 'string' ? window._bizActiveTab : (typeof _bizActiveTab !== 'undefined' ? _bizActiveTab : '');
+    if (pg && pg.id === 'page-workspace') return 'workspace';
     return pg && pg.id === 'page-business-brain' && tab === 'connections' ? 'platforms' : null;
   }
-  function viewLabel(id) { return id === 'adsettings' ? tr('Advertising Settings') : id === 'platforms' ? tr('Ad Platforms') : (ITEMS[id] ? tr(ITEMS[id].label) : ''); }
+  function viewLabel(id) { return id === 'adsettings' ? tr('Advertising Settings') : id === 'platforms' ? tr('Ad Platforms') : id === 'workspace' ? tr('Workspace') : (ITEMS[id] ? tr(ITEMS[id].label) : ''); }
   window.orvAppNav = { go: go, sync: sync, sections: SECTIONS, view: view, viewLabel: viewLabel, _detect: detect, _history: H };
   window.orvAppNavSync = schedule;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

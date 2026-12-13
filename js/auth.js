@@ -588,6 +588,13 @@ async function _loadUserProfile(user){
         // Supabase that the server just recorded): read the fresh row.
         try { var _fresh = await SB.from("profiles").select("*").eq("id", user.id).maybeSingle(); if(_fresh && _fresh.data){ data = _fresh.data; _orvSetAccess(data); } } catch(_){}
       }
+      // A team member without a plan of their own (2026-12): the app opens in
+      // a workspace someone else pays for — never the onboarding or plans.
+      window._orvTeamAccess = _entry && _entry.access && _entry.access.via === "team" ? _entry.access : null;
+      if(window._orvTeamAccess && window.camoWorkspaces && typeof window.camoWorkspaces.ensureTeam === "function" && window.camoWorkspaces.ensureTeam(window._orvTeamAccess)){
+        console.log("[ACCESS] team member — opening the team workspace");
+        return; // reloading into it
+      }
       if(_entry && _entry.access && _entry.access.route !== "app" && _orvOpenPlanScreen(_entry)){
         _dbSubscriptionStatus = "free";
         S.currentPlan = "free";
@@ -600,6 +607,11 @@ async function _loadUserProfile(user){
       // server's answer wins when there is one.
       var _dbPlan = data ? orvEffectiveStatus(data) : "";
       if(_entry && _entry.access){ if(!_entry.access.active) _dbPlan = ""; else if(!_dbPlan || _dbPlan === "free") _dbPlan = "paid"; }
+      // Team member without a plan of their own, inside a workspace whose owner
+      // pays: the app works on that plan (every paid action is still checked on
+      // the server against the owner's access and credits). Settings →
+      // Subscription keeps showing the person's OWN account (window.orvAccess).
+      if(window._orvTeamAccess && window.camoWorkspaces && window.camoWorkspaces.isClient()) _dbPlan = "paid";
       _dbSubscriptionStatus = _dbPlan || "free"; // authoritative value — ONLY set from Supabase
       var _isPaid = _dbSubscriptionStatus !== "free";
       var _statusSource = _dbPlan ? ("Supabase profiles.subscription_status = '" + _dbPlan + "'") : ("no DB value — defaulting to 'free'");

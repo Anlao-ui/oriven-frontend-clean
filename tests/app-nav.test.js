@@ -179,10 +179,10 @@ const server = app.listen(PORT, async () => {
       const items = Array.from(f.querySelectorAll('[data-onv-foot]')).map((b) => b.getAttribute('data-onv-foot'));
       const cs = (sel) => getComputedStyle(f.querySelector(sel));
       const fw = f.getBoundingClientRect().width, aw = f.querySelector('[data-onv-foot="account"]').getBoundingClientRect().width;
-      return { items, name: f.querySelector('[data-onv-name]').textContent, plan: f.querySelector('[data-onv-plan]').textContent, platIc: !!f.querySelector('[data-onv-foot="platforms"] .onv-ic svg'), setIc: !!f.querySelector('[data-onv-foot="settings"] .onv-ic svg') && f.querySelector('[data-onv-foot="settings"] .onv-lbl').textContent === 'Settings', sameItem: f.querySelector('[data-onv-foot="platforms"]').className.indexOf('onv-item') >= 0 && f.querySelector('[data-onv-foot="settings"]').className.indexOf('onv-item') >= 0, tourId: document.getElementById('orvNavSettingsBtn') === f.querySelector('[data-onv-foot="settings"]'), oldRow: !!document.querySelector('.orv-sb .orv-launcher-dots'), noGear: !f.querySelector('.onv-acct__gear'), acctFull: aw >= fw - 2, asst: f.querySelector('[data-onv-foot="assistant"] small').textContent };
+      return { items, name: f.querySelector('[data-onv-name]').textContent, plan: f.querySelector('[data-onv-plan]').textContent, platIc: !!f.querySelector('[data-onv-foot="platforms"] .onv-ic svg'), setIc: !!f.querySelector('[data-onv-foot="workspace"] .onv-ic svg') && f.querySelector('[data-onv-foot="workspace"] .onv-lbl').textContent === 'Workspace', sameItem: f.querySelector('[data-onv-foot="platforms"]').className.indexOf('onv-item') >= 0 && f.querySelector('[data-onv-foot="workspace"]').className.indexOf('onv-item') >= 0, tourId: document.getElementById('orvNavSettingsBtn') === f.querySelector('[data-onv-foot="account"]'), oldRow: !!document.querySelector('.orv-sb .orv-launcher-dots'), noGear: !f.querySelector('.onv-acct__gear'), acctFull: aw >= fw - 2, asst: f.querySelector('[data-onv-foot="assistant"] small').textContent };
     });
-    // 2026-11-26: Settings · Ad Platforms · the assistant · a full-width account row (no separate gear, no Advertising Settings item).
-    check('1.9 the bottom area: Settings, Ad Platforms, the assistant, then one full-width account row (no extra gear)', ft && JSON.stringify(ft.items) === '["settings","platforms","assistant","account"]' && ft.platIc && ft.setIc && ft.sameItem && ft.tourId && !ft.oldRow && ft.noGear && ft.acctFull && ft.asst === 'Your AI assistant', ft);
+    // 2026-12: Workspace · Ad Platforms · the assistant · a full-width profile row that opens Settings (no separate Settings item, no gear).
+    check('1.9 the bottom area: Workspace, Ad Platforms, the assistant, then one full-width profile row that opens Settings (no extra gear)', ft && JSON.stringify(ft.items) === '["workspace","platforms","assistant","account"]' && ft.platIc && ft.setIc && ft.sameItem && ft.tourId && !ft.oldRow && ft.noGear && ft.acctFull && ft.asst === 'Your AI assistant', ft);
     check('1.10 the account row shows the first name only (“Alexandra”): no surname, no email, never “OrivenAI”', ft && ft.name === 'Alexandra' && !/van Dijk|@|oriven/i.test(ft.name + ' ' + ft.plan) && !/existing@example/.test(await page.textContent('.orv-sb .onv-foot')), ft);
     await page.evaluate(() => { document.getElementById('sidebarUserName').textContent = 'OrivenAI'; });
     await page.waitForTimeout(200);
@@ -204,10 +204,10 @@ const server = app.listen(PORT, async () => {
     check('1.13 the account row opens the existing Settings at Account', acc.open && acc.sec === 'account', acc);
     await page.evaluate(() => { if (typeof closeModal === 'function') closeModal('modal-settings'); });
     await page.waitForTimeout(300);
-    await page.click('.orv-sb [data-onv-foot="settings"]'); await page.waitForTimeout(500);
-    const set = await page.evaluate(() => { const m = document.getElementById('modal-settings'); const on = document.querySelector('.smd-ni.active'); return { open: !!m && getComputedStyle(m).display !== 'none', sec: on && on.dataset.smd }; });
-    check('1.14 the Settings button opens the same Settings at General (no second settings page)', set.open && set.sec === 'general', set);
-    await page.evaluate(() => { if (typeof closeModal === 'function') closeModal('modal-settings'); });
+    await page.click('.orv-sb [data-onv-foot="workspace"]'); await page.waitForTimeout(500);
+    const set = await page.evaluate(() => { const m = document.getElementById('modal-settings'); return { page: (document.querySelector('.page.active') || {}).id, on: document.querySelector('.orv-sb [data-onv-foot="workspace"]').classList.contains('is-on'), modal: !!m && m.classList.contains('open') }; });
+    check('1.14 the Workspace item opens the Workspace page (a page, not a popup) and is highlighted', set.page === 'page-workspace' && set.on && !set.modal, set);
+    await page.evaluate(() => window.orvAppNav.go('dashboard'));
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(SHOTS, 'sidebar-footer-1440.png'), clip: { x: 0, y: 560, width: 300, height: 340 } });
 
@@ -326,7 +326,7 @@ const server = app.listen(PORT, async () => {
       await signIn(p2);
       if (w <= 1024) { // the app's drawer breakpoint (styles.css: .orv-sb hidden at <=1024px)
         await p2.click('#orvMobToggle'); await p2.waitForTimeout(400);
-        const d = await p2.evaluate(() => ({ secs: document.querySelectorAll('.orv-mob-drawer .onv-sec').length, items: document.querySelectorAll('.orv-mob-drawer .orv-mob-drawer-nav .onv-item').length, small: Array.from(document.querySelectorAll('.orv-mob-drawer .onv-item, .orv-mob-drawer .onv-acct__main')).filter((b) => b.getBoundingClientRect().height < 44).length, foot: !!document.querySelector('.orv-mob-drawer [data-onv-foot="platforms"]') && !!document.querySelector('.orv-mob-drawer [data-onv-foot="account"]') && (function () { const dr = document.getElementById('orvMobDrawer').getBoundingClientRect(), g = document.querySelector('.orv-mob-drawer [data-onv-foot="settings"]').getBoundingClientRect(); return g.right <= dr.right && g.left >= dr.left; })() && document.querySelector('.orv-mob-drawer [data-onv-name]').textContent === 'Alexandra' }));
+        const d = await p2.evaluate(() => ({ secs: document.querySelectorAll('.orv-mob-drawer .onv-sec').length, items: document.querySelectorAll('.orv-mob-drawer .orv-mob-drawer-nav .onv-item').length, small: Array.from(document.querySelectorAll('.orv-mob-drawer .onv-item, .orv-mob-drawer .onv-acct__main')).filter((b) => b.getBoundingClientRect().height < 44).length, foot: !!document.querySelector('.orv-mob-drawer [data-onv-foot="platforms"]') && !!document.querySelector('.orv-mob-drawer [data-onv-foot="account"]') && (function () { const dr = document.getElementById('orvMobDrawer').getBoundingClientRect(), g = document.querySelector('.orv-mob-drawer [data-onv-foot="workspace"]').getBoundingClientRect(); return g.right <= dr.right && g.left >= dr.left; })() && document.querySelector('.orv-mob-drawer [data-onv-name]').textContent === 'Alexandra' }));
         await p2.screenshot({ path: path.join(SHOTS, 'drawer-' + w + '.png') });
         await p2.click('.orv-mob-drawer .onv-item[data-onv="auto-activity"]'); await p2.waitForTimeout(900);
         const after = await p2.evaluate(() => ({ open: document.getElementById('orvMobDrawer').classList.contains('open') || document.getElementById('orvMobDrawer').getAttribute('aria-hidden') === 'false', on: (document.querySelector('.orv-mob-drawer .onv-item.is-on') || {}).dataset, page: document.querySelector('.page.active').id, ov: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
@@ -579,17 +579,17 @@ const server = app.listen(PORT, async () => {
         ins: document.querySelector('.orv-sb .onv-item[data-onv="insights"] .onv-lbl').textContent,
         insTitle: document.querySelector('.orv-sb .onv-item[data-onv="insights"]').getAttribute('title'),
         plat: document.querySelector('.orv-sb [data-onv-foot="platforms"] .onv-lbl').textContent,
-        gear: document.querySelector('.orv-sb [data-onv-foot="settings"] .onv-lbl').textContent,
+        gear: document.querySelector('.orv-sb [data-onv-foot="workspace"] .onv-lbl').textContent,
         asst: document.querySelector('.orv-sb [data-onv-foot="assistant"] small').textContent,
       }));
       await p8.evaluate(() => { CURRENT_LANG = 'nl'; applyLanguage(); }); await p8.waitForTimeout(150);
       const nl = await labels();
-      check('13.1 Dutch: sections, links, tooltips and footer translated (product names kept)', JSON.stringify(nl.sec) === JSON.stringify(['Overzicht', 'Campagnes', 'Creative Studio', 'Analyse', 'Onderzoek', 'Autopilot']) && nl.ins === 'Opgeslagen onderzoek' && nl.insTitle === 'Opgeslagen onderzoek' && nl.plat === 'Advertentieplatforms' && nl.gear === 'Instellingen' && nl.asst === 'Je AI-assistent', nl);
+      check('13.1 Dutch: sections, links, tooltips and footer translated (product names kept)', JSON.stringify(nl.sec) === JSON.stringify(['Overzicht', 'Campagnes', 'Creative Studio', 'Analyse', 'Onderzoek', 'Autopilot']) && nl.ins === 'Opgeslagen onderzoek' && nl.insTitle === 'Opgeslagen onderzoek' && nl.plat === 'Advertentieplatforms' && nl.gear === 'Workspace' && nl.asst === 'Je AI-assistent', nl);
       await p8.click('.orv-sb .onv-item[data-onv="insights"]'); await p8.waitForTimeout(400);
       check('13.2 a translated link still opens its page', await p8.evaluate(() => document.querySelector('.page.active').id === 'page-insights'));
       await p8.evaluate(() => { CURRENT_LANG = 'en'; applyLanguage(); }); await p8.waitForTimeout(150);
       const en = await labels();
-      check('13.3 back to English', en.sec[1] === 'Campaigns' && en.ins === 'Saved Research' && en.plat === 'Ad Platforms' && en.gear === 'Settings' && en.asst === 'Your AI assistant', en);
+      check('13.3 back to English', en.sec[1] === 'Campaigns' && en.ins === 'Saved Research' && en.plat === 'Ad Platforms' && en.gear === 'Workspace' && en.asst === 'Your AI assistant', en);
       await c8.close();
     }
 

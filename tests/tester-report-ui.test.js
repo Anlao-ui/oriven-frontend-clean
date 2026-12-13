@@ -220,7 +220,7 @@ async function main() {
     // ── 9. Sidebar in Dutch ──
     console.log('\n9. Sidebar language');
     const nl = await p1.evaluate(() => { const prev = window.CURRENT_LANG; window.CURRENT_LANG = 'nl'; try { CURRENT_LANG = 'nl'; } catch (_) {} window.orvAppNavAccount(); const el = document.querySelector('.orv-sb [data-onv-credits]'); const pl = document.querySelector('.orv-sb [data-onv-plan]'); const r = { credits: el && el.textContent, plan: pl && pl.textContent }; try { CURRENT_LANG = prev || 'en'; } catch (_) {} window.CURRENT_LANG = prev; window.orvAppNavAccount(); return r; });
-    check('9.1 credits and the end date follow the app language (nl)', nl.credits === '137 credits' && /^Tot /.test(nl.plan || ''), nl);
+    check('9.1 credits and the end date follow the app language (nl)', nl.credits === '137 credits' && / · tot \d/.test(nl.plan || ''), nl);
     await c1.close();
 
     // ── 2. Deep links to Settings ──

@@ -521,7 +521,98 @@
     if (!L || (!L.live && !L.loading && !L.error)) { st.liveLoaded[cur] = true; loadList(p, cur); }
   }
   var _render = render;
-  render = function (p, keepFocus) { _render(p, keepFocus); if (S[p].phase === 'on') setTimeout(function () { ensureStepList(p); }, 0); };
+  render = function (p, keepFocus) { _render(p, keepFocus); paintTile(p); if (S[p].phase === 'on') setTimeout(function () { ensureStepList(p); }, 0); };
+
+  // ── Overview + detail (2026-12) ──
+  // The page shows five equal, neutral tiles (logo in the platform's own
+  // colours, status, the ad account in use). A tile opens that platform's
+  // detail: the step card above (ad account / Page / Pixel / identity —
+  // unchanged) and, from js/workspaces-ui.js, its logins and ad accounts with
+  // their workspace, default, link / unlink and connect another login.
+  // #bizPanelConnections[data-adp-view] = 'grid' | '<platform>' (css/ad-platforms.css).
+  var V = { open: null };
+  function panelEl() { return document.getElementById('bizPanelConnections'); }
+  function ensureShell() {
+    var panel = panelEl(); if (!panel) return null;
+    var grid = document.getElementById('adpGrid');
+    if (!grid) {
+      grid = document.createElement('div');
+      grid.id = 'adpGrid'; grid.className = 'adp-grid'; grid.setAttribute('role', 'list'); grid.setAttribute('aria-label', 'Ad platforms');
+      grid.innerHTML = ORDER.map(function (p) { return '<div role="listitem" class="adp-grid__i"><button type="button" class="adp-tile adp-tile--' + p + '" data-adp-open="' + p + '" aria-label="' + esc(NAME[p]) + '"></button></div>'; }).join('');
+      var crumb = document.createElement('div');
+      crumb.className = 'adp-crumb'; crumb.id = 'adpCrumb';
+      crumb.innerHTML = '<button type="button" class="adp-crumb__back" data-adp-back><span aria-hidden="true">←</span> Ad Platforms</button><span class="adp-crumb__sep" aria-hidden="true">/</span><span class="adp-crumb__here" id="adpCrumbHere"></span>';
+      var wrap = panel.querySelector('.con-wrap');
+      panel.insertBefore(grid, wrap || null);
+      panel.insertBefore(crumb, wrap || null);
+      panel.addEventListener('click', function (e) {
+        var o = e.target.closest('[data-adp-open]'); if (o) { openDetail(o.getAttribute('data-adp-open')); return; }
+        if (e.target.closest('[data-adp-back]')) showGrid(true);
+      });
+      if (!panel.hasAttribute('data-adp-view')) panel.setAttribute('data-adp-view', 'grid');
+    }
+    return grid;
+  }
+  function tileLine(p) {
+    var st = S[p];
+    if (st.phase === 'loading') return 'Checking…';
+    if (st.phase === 'off') return 'Not connected';
+    if (st.phase === 'unknown') return 'Status unavailable — open to retry';
+    if (st.phase === 'unavailable') return 'Not available yet';
+    var acc = selection(p, 'account');
+    if (st.phase === 'reauth') return 'Reconnect to keep managing campaigns';
+    if (!acc) return 'Choose the ad account to use';
+    return acc.name + (isReady(p) ? '' : ' · setup needed');
+  }
+  function paintTile(p) {
+    if (!ensureShell()) return;
+    var b = document.querySelector('#adpGrid [data-adp-open="' + p + '"]'); if (!b) return;
+    var st = S[p];
+    var extra = typeof window._camoAccSummary === 'function' ? window._camoAccSummary(p) : '';
+    var map = { loading: ['is-loading', 'Checking…'], off: ['is-off', 'Not connected'], on: isReady(p) ? ['is-on', 'Connected'] : ['is-setup', 'Setup needed'], reauth: ['is-warn', 'Reconnect required'], unknown: ['is-off', 'Status unavailable'], unavailable: ['is-off', 'Not available yet'] };
+    var m = map[st.phase] || map.loading;
+    var acc = (st.phase === 'on' || st.phase === 'reauth') && selection(p, 'account');
+    b.className = 'adp-tile adp-tile--' + p + ' is-' + st.phase;
+    b.setAttribute('aria-label', NAME[p] + ': ' + m[1] + '. ' + tileLine(p) + (extra ? '. ' + extra : '') + '. Open');
+    b.innerHTML =
+      '<span class="adp-tile__top"><span class="adp-tile__logo adp-tile__logo--' + p + '" aria-hidden="true">' + LOGO[p] + '</span>' +
+      '<span class="adp-pill ' + m[0] + '"><span class="adp-pill__dot" aria-hidden="true"></span>' + esc(m[1]) + '</span></span>' +
+      '<span class="adp-tile__name">' + esc(NAME[p]) + '</span>' +
+      '<span class="adp-tile__k">' + (acc ? 'Ad account in use' : '&nbsp;') + '</span>' +
+      '<span class="adp-tile__v">' + esc(tileLine(p)) + '</span>' +
+      '<span class="adp-tile__x">' + esc(extra || '') + '</span>' +
+      '<span class="adp-tile__go">' + (st.phase === 'off' ? 'Connect' : 'Manage') + ' <span aria-hidden="true">→</span></span>';
+  }
+  function paintGrid() { ORDER.forEach(paintTile); }
+  function setView(p) {
+    var panel = panelEl(); if (!panel) return;
+    ensureShell();
+    V.open = p || null;
+    panel.setAttribute('data-adp-view', p || 'grid');
+    var here = document.getElementById('adpCrumbHere'); if (here) here.textContent = p ? NAME[p] : '';
+    try { document.dispatchEvent(new CustomEvent('adp:view', { detail: { platform: V.open } })); } catch (_) {}
+  }
+  function openDetail(p) {
+    if (!S[p]) return;
+    setView(p);
+    S[p].editing = null;
+    render(p);
+    // Fetch only what isn't known yet: a refetch here would replace a live
+    // list (or its error, e.g. a rate limit) with the stored one.
+    if (S[p].phase !== 'loading' && !S[p].d) fetchStatus(p, { quiet: false });
+    var c = document.getElementById('adpCrumb'); if (c && c.scrollIntoView) try { c.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+    var back = document.querySelector('#adpCrumb [data-adp-back]'); if (back) try { back.focus({ preventScroll: true }); } catch (_) {}
+  }
+  function showGrid(focusTile) {
+    var was = V.open;
+    setView(null);
+    paintGrid();
+    if (focusTile && was) { var t = document.querySelector('#adpGrid [data-adp-open="' + was + '"]'); if (t) t.focus(); }
+  }
+  window.orvAdpOpen = openDetail;
+  window.orvAdpGrid = function () { showGrid(false); };
+  window.orvAdpView = function () { return V.open; };
+  window._adpPaintGrid = paintGrid;
 
   // ── public API (names other code already calls) ──
   window._conFetchStatus = function (p) { if (S[p]) return fetchStatus(p, { quiet: !!S[p].d }); };
@@ -570,11 +661,14 @@
         }
       }, 200);
     }
+    // A new visit starts on the overview; back from a platform's sign-in it
+    // opens that platform (to choose the ad account right away).
+    if (oar && oar.provider && S[oar.provider]) setView(oar.provider); else setView(null);
     ORDER.forEach(function (p) {
       var st = S[p];
       // A new visit re-checks the saved choices against the live lists.
       st.liveLoaded = {}; st.editing = null; st.createOpen = false;
-      if (!st.d) render(p);
+      if (!st.d) render(p); else paintTile(p);
       fetchStatus(p, { quiet: !!st.d });
     });
   };

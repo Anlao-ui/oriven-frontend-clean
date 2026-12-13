@@ -92,7 +92,9 @@ const srv = http.createServer((q, r) => {
   // ── 3. Advertising Settings ──────────────────────────────────
   // Since 2026-11-26 Advertising Settings lives inside Settings (Settings → Advertising settings → a platform).
   check('no separate Advertising Settings item in the sidebar', await p.evaluate(() => !document.querySelector('.orv-sb [data-onv-foot="adsettings"]')));
-  await p.click('.orv-sb [data-onv-foot="settings"]'); await p.waitForTimeout(700);
+  // Since 2026-12 Settings opens from the profile row at the bottom of the sidebar (no separate Settings item).
+  check('no separate Settings item; the profile row opens Settings', await p.evaluate(() => !document.querySelector('.orv-sb [data-onv-foot="settings"]') && !!document.querySelector('.orv-sb .onv-acct[data-onv-foot="account"]')));
+  await p.click('.orv-sb .onv-acct'); await p.waitForTimeout(700);
   check('Settings shows two groups: General settings (with Your assistant, 2026-12) and Advertising settings (Meta, Google, TikTok, Pinterest, Snapchat)', await p.evaluate(() => {
     const h = [...document.querySelectorAll('#modal-settings .smd-grp-h')].map((e) => e.textContent.trim());
     const gen = [...document.querySelectorAll('#modal-settings .smd-grp:first-child .smd-ni')].map((e) => e.getAttribute('data-smd'));
@@ -183,9 +185,9 @@ const srv = http.createServer((q, r) => {
   const helpIds = await p.evaluate(() => {
     const items = [...document.querySelectorAll('.orv-sb .onv-item[data-onv]')].map((b) => b.getAttribute('data-onv'));
     const helps = [...document.querySelectorAll('.orv-sb .onv-help[data-onv-help]')].map((b) => b.getAttribute('data-onv-help'));
-    return { items, helps, missing: items.filter((x) => helps.indexOf(x) < 0 || !window.orvNavHelp.text(x)), foot: ['settings', 'platforms'].every((x) => helps.indexOf(x) >= 0 && window.orvNavHelp.text(x)), nested: !!document.querySelector('.onv-item .onv-help') };
+    return { items, helps, missing: items.filter((x) => helps.indexOf(x) < 0 || !window.orvNavHelp.text(x)), foot: ['workspace', 'platforms'].every((x) => helps.indexOf(x) >= 0 && window.orvNavHelp.text(x)), nested: !!document.querySelector('.onv-item .onv-help') };
   });
-  check('every sidebar destination (and Settings, Ad Platforms) has a “?” with its own explanation — never inside the link itself', helpIds.items.length === 17 && !helpIds.missing.length && helpIds.foot && !helpIds.nested, helpIds);
+  check('every sidebar destination has a “?” with its own explanation (Workspace and Ad Platforms too) — never inside the link itself', helpIds.items.length === 17 && !helpIds.missing.length && helpIds.foot && !helpIds.nested, helpIds);
   const calm = await p.evaluate(() => getComputedStyle(document.querySelector('.orv-sb .onv-help[data-onv-help="simulator"]')).opacity);
   check('the “?” stays out of sight until its row is hovered or focused (no clutter)', calm === '0', calm);
   await p.hover('.orv-sb .onv-item[data-onv="simulator"]'); await p.waitForTimeout(250);

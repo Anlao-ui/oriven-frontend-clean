@@ -178,9 +178,9 @@ const server = app.listen(PORT, async () => {
       const d = await p2.evaluate(() => ({ ov: document.documentElement.scrollWidth - document.documentElement.clientWidth, n: document.querySelectorAll('#mclRoot .mcl-item').length }));
       await p2.screenshot({ path: path.join(SHOTS, 'library-' + w + '.png') });
       await p2.click('#orvMobToggle'); await p2.waitForTimeout(400);
-      const foot = await p2.evaluate(() => ({ plat: !!document.querySelector('.orv-mob-drawer [data-onv-foot="platforms"]'), acct: !!document.querySelector('.orv-mob-drawer [data-onv-foot="account"]'), set: !!document.querySelector('.orv-mob-drawer [data-onv-foot="settings"]') }));
+      const foot = await p2.evaluate(() => ({ plat: !!document.querySelector('.orv-mob-drawer [data-onv-foot="platforms"]'), acct: !!document.querySelector('.orv-mob-drawer [data-onv-foot="account"]'), ws: !!document.querySelector('.orv-mob-drawer [data-onv-foot="workspace"]') }));
       await p2.screenshot({ path: path.join(SHOTS, 'drawer-' + w + '.png') });
-      check(`5.${w} My Content fits (no horizontal overflow); the menu has Ad Platforms, the account and Settings`, d.ov <= 1 && d.n === 4 && foot.plat && foot.acct && foot.set, { d, foot });
+      check(`5.${w} My Content fits (no horizontal overflow); the menu has Workspace, Ad Platforms and the profile row (Settings)`, d.ov <= 1 && d.n === 4 && foot.plat && foot.acct && foot.ws, { d, foot });
       await c2.close();
     }
     check('Z. no JavaScript errors from My Content or the navigation', errors.filter((e) => /myContent|mcl|appNav|onv/i.test(e)).length === 0, errors);

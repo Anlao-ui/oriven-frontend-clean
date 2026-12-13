@@ -22,7 +22,8 @@
 @media (max-width: 1200px) { .con-cards.adp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .adp-card {
-  --adp-bg: #F2F2FA; --adp-ink: #171725; --adp-ink-2: rgba(23, 23, 37, .72);
+  --adp-bg: #F2F2FA;
+  border: 1px solid var(--og-card-line, rgba(112, 65, 200, .15)); --adp-ink: #171725; --adp-ink-2: rgba(23, 23, 37, .72);
   --adp-btn: #171725; --adp-btn-ink: #FFFFFF; --adp-tile: #FFFFFF; --adp-line: rgba(23, 23, 37, .14);
   background: var(--adp-bg);
   color: var(--adp-ink);
@@ -37,12 +38,12 @@
   font-family: var(--camo-font, 'Geist', system-ui, sans-serif);
   box-shadow: 0 1px 2px rgba(23, 23, 37, .08);
 }
-.adp-card--google    { --adp-bg: #FBBC04; --adp-ink: #1C1A12; --adp-ink-2: rgba(28, 26, 18, .78); --adp-btn: #1C1A12; --adp-btn-ink: #FFFFFF; --adp-tile: #FFFFFF; --adp-line: rgba(28, 26, 18, .22); }
-.adp-card--meta      { --adp-bg: #0866FF; --adp-ink: #FFFFFF; --adp-ink-2: rgba(255, 255, 255, .86); --adp-btn: #FFFFFF; --adp-btn-ink: #0A3D99; --adp-tile: #FFFFFF; --adp-line: rgba(255, 255, 255, .4); }
-.adp-card--tiktok    { --adp-bg: #111114; --adp-ink: #FFFFFF; --adp-ink-2: rgba(255, 255, 255, .78); --adp-btn: #FFFFFF; --adp-btn-ink: #111114; --adp-tile: rgba(255, 255, 255, .12); --adp-line: rgba(255, 255, 255, .3); }
-.adp-card--pinterest { --adp-bg: #E60023; --adp-ink: #FFFFFF; --adp-ink-2: rgba(255, 255, 255, .9); --adp-btn: #FFFFFF; --adp-btn-ink: #9E0018; --adp-tile: rgba(255, 255, 255, .16); --adp-line: rgba(255, 255, 255, .45); }
-.adp-card--snapchat  { --adp-bg: #FFFC00; --adp-ink: #111114; --adp-ink-2: rgba(17, 17, 20, .78); --adp-btn: #111114; --adp-btn-ink: #FFFFFF; --adp-tile: rgba(17, 17, 20, .1); --adp-line: rgba(17, 17, 20, .22); }
-
+/* 2026-12: every card is the same neutral app card (like the Dashboard's
+   Performance / Top campaigns); only the logo keeps the platform's colours. */
+.adp-card--google, .adp-card--meta, .adp-card--tiktok, .adp-card--pinterest, .adp-card--snapchat {
+  --adp-bg: var(--og-card, #F2F2FA); --adp-ink: #171725; --adp-ink-2: rgba(23, 23, 37, .66);
+  --adp-btn: #7041C8; --adp-btn-ink: #FFFFFF; --adp-tile: #FFFFFF; --adp-line: rgba(112, 65, 200, .22);
+}
 /* Header */
 .adp-card__head { flex: none; display: flex; align-items: center; gap: 12px; min-height: 40px; }
 .adp-card__logo { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--adp-tile); display: grid; place-items: center; }
@@ -148,3 +149,71 @@
 }
 @media (prefers-reduced-motion: reduce) { .adp-card * { transition: none !important; } }
 @media (forced-colors: active) { .adp-card { border: 1px solid CanvasText; } .adp-pill { border: 1px solid CanvasText; } }
+
+/* ════════════════════════════════════════════════════════════════
+   Overview tiles + detail view (2026-12, js/adPlatforms.js).
+   #bizPanelConnections[data-adp-view="grid"]       five tiles
+   #bizPanelConnections[data-adp-view="<platform>"]  that platform's card +
+                                                     its logins (js/workspaces-ui.js)
+   ════════════════════════════════════════════════════════════════ */
+.adp-card { border-radius: var(--app-card-r, 18px); box-shadow: var(--og-shadow, 0 1px 2px rgba(23, 23, 37, .08)); }
+.adp-card__logo, .adp-tile__logo { box-shadow: inset 0 0 0 1px rgba(23, 23, 37, .08); }
+.adp-card--tiktok .adp-card__logo { background: #111114; }
+.adp-card--pinterest .adp-card__logo { background: #E60023; }
+.adp-card--snapchat .adp-card__logo { background: #FFFC00; }
+.adp-card__open:hover, .adp-btn:hover:not(:disabled) { background: rgba(112, 65, 200, .08); }
+.adp-btn--primary:hover:not(:disabled) { background: #5D3AA8; filter: none; }
+
+.adp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 4px; }
+.adp-grid__i { display: flex; min-width: 0; }
+.adp-tile {
+  all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; min-height: 188px;
+  padding: 20px 22px; border-radius: var(--app-card-r, 18px); border: 1px solid var(--og-card-line, rgba(112, 65, 200, .15));
+  background: var(--og-card, #F2F2FA); box-shadow: var(--og-shadow, 0 1px 2px rgba(23, 23, 37, .08)); color: #171725; cursor: pointer;
+  font-family: var(--camo-font, 'Geist', system-ui, sans-serif);
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.adp-tile:hover { border-color: rgba(112, 65, 200, .4); transform: translateY(-1px); }
+.adp-tile:focus-visible { outline: 2px solid #7041C8; outline-offset: 2px; }
+.adp-tile__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.adp-tile__logo { flex: none; width: 40px; height: 40px; border-radius: 11px; background: #FFFFFF; display: grid; place-items: center; }
+.adp-tile__logo svg { width: 22px; height: 22px; }
+.adp-tile__logo--tiktok { background: #111114; }
+.adp-tile__logo--pinterest { background: #E60023; }
+.adp-tile__logo--snapchat { background: #FFFC00; }
+.adp-tile .adp-pill { box-shadow: inset 0 0 0 1px rgba(23, 23, 37, .08); }
+.adp-tile__name { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.adp-tile__k { margin-top: 6px; font-size: 11px; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: rgba(23, 23, 37, .55); }
+.adp-tile__v { font-size: 13px; line-height: 1.4; color: rgba(23, 23, 37, .82); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.adp-tile__x { font-size: 12px; line-height: 1.35; color: rgba(23, 23, 37, .58); }
+.adp-tile__x:empty { display: none; }
+.adp-tile__go { margin-top: auto; padding-top: 12px; font-size: 12.5px; font-weight: 600; color: #5D3AA8; }
+
+.adp-crumb { display: none; align-items: center; gap: 8px; margin: 4px 0 14px; font-size: 13px; color: rgba(23, 23, 37, .6); }
+.adp-crumb__back { all: unset; cursor: pointer; font-weight: 600; color: #5D3AA8; border-radius: 6px; padding: 2px 4px; margin-left: -4px; }
+.adp-crumb__back:hover { text-decoration: underline; text-underline-offset: 2px; }
+.adp-crumb__back:focus-visible { outline: 2px solid #7041C8; outline-offset: 2px; }
+.adp-crumb__here { color: #171725; font-weight: 600; }
+
+/* Views */
+#bizPanelConnections[data-adp-view="grid"] .con-wrap,
+#bizPanelConnections[data-adp-view="grid"] #camoAccounts { display: none !important; }
+#bizPanelConnections:not([data-adp-view="grid"]) .adp-grid { display: none; }
+#bizPanelConnections[data-adp-view]:not([data-adp-view="grid"]) .adp-crumb { display: flex; }
+#bizPanelConnections:not([data-adp-view]) .adp-grid { display: grid; }
+#bizPanelConnections:not([data-adp-view]) .con-wrap { display: none !important; }
+#bizPanelConnections[data-adp-view]:not([data-adp-view="grid"]) .con-cards.adp-cards { display: block; }
+#bizPanelConnections[data-adp-view] .adp-card { display: none; }
+#bizPanelConnections[data-adp-view="google"] .adp-card--google,
+#bizPanelConnections[data-adp-view="meta"] .adp-card--meta,
+#bizPanelConnections[data-adp-view="tiktok"] .adp-card--tiktok,
+#bizPanelConnections[data-adp-view="pinterest"] .adp-card--pinterest,
+#bizPanelConnections[data-adp-view="snapchat"] .adp-card--snapchat { display: flex; height: auto; min-height: 0; max-width: 760px; }
+#bizPanelConnections[data-adp-view]:not([data-adp-view="grid"]) .adp-card__body { overflow: visible; }
+#bizPanelConnections[data-adp-view]:not([data-adp-view="grid"]) .adp-list { max-height: 340px; }
+
+@media (max-width: 1280px) { .adp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .adp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 520px) { .adp-grid { grid-template-columns: 1fr; } .adp-tile { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .adp-tile { transition: none; } .adp-tile:hover { transform: none; } }
+@media (forced-colors: active) { .adp-tile { border: 1px solid CanvasText; } }

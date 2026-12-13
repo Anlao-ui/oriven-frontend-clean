@@ -216,8 +216,10 @@ const RECORDER = () => {
     await sleep(700);
   }
   const st = (page, p) => page.evaluate((x) => window._adpState(x), p);
-  const card = (page, p) => page.evaluate((x) => { const c = document.getElementById('conCard' + x); return { text: c.innerText.replace(/\s+/g, ' '), h: Math.round(c.getBoundingClientRect().height), lists: c.querySelectorAll('.adp-list').length, steps: c.querySelectorAll('.adp-step').length, rows: [...c.querySelectorAll('.adp-row__n')].map((e) => e.textContent) }; }, { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat' }[p]);
-  const choose = async (page, p, step, id) => { await page.click('#conCard' + { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat' }[p] + ' [data-adp="choose"][data-step="' + step + '"][data-id="' + id + '"]'); await sleep(700); };
+  // Since 2026-12 Ad Platforms shows five neutral tiles; a tile opens that platform's detail (its card + accounts).
+  const show = async (page, p) => { if (await page.evaluate((x) => window.orvAdpView() === x, p)) return; await page.evaluate((x) => window.orvAdpOpen(x), p); await sleep(700); };
+  const card = async (page, p) => { await show(page, p); return page.evaluate((x) => { const c = document.getElementById('conCard' + x); return { text: c.innerText.replace(/\s+/g, ' '), h: Math.round(c.getBoundingClientRect().height), lists: c.querySelectorAll('.adp-list').length, steps: c.querySelectorAll('.adp-step').length, rows: [...c.querySelectorAll('.adp-row__n')].map((e) => e.textContent) }; }, { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat' }[p]); };
+  const choose = async (page, p, step, id) => { await show(page, p); await page.click('#conCard' + { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat' }[p] + ' [data-adp="choose"][data-step="' + step + '"][data-id="' + id + '"]'); await sleep(700); };
 
   // ── A. Loading: no sign-in form, no logo screen ──
   console.log('A. Signed-in reload: no logo-first screen');
@@ -252,25 +254,29 @@ const RECORDER = () => {
   {
     const { page, ctx } = await open(UA);
     await platforms(page);
-    const all = await page.evaluate(() => ['Google', 'Meta', 'Tiktok', 'Pinterest', 'Snapchat'].map((x) => { const c = document.getElementById('conCard' + x); const cs = getComputedStyle(c); return { x, bg: cs.backgroundColor, ink: getComputedStyle(c.querySelector('.adp-card__name')).color, h: Math.round(c.getBoundingClientRect().height), text: c.innerText.replace(/\s+/g, ' ') }; }));
-    const want = { Google: 'rgb(251, 188, 4)', Meta: 'rgb(8, 102, 255)', Tiktok: 'rgb(17, 17, 20)', Pinterest: 'rgb(230, 0, 35)', Snapchat: 'rgb(255, 252, 0)' };
-    check('B.1 colours: Google yellow, Meta blue, TikTok black, Pinterest red, Snapchat yellow', all.every((c) => c.bg === want[c.x]), all.map((c) => c.x + ' ' + c.bg));
+    // The overview: five equal, neutral tiles (like the Dashboard cards); only the logo keeps the platform's colour.
+    const all = await page.evaluate(() => ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'].map((x) => { const c = document.querySelector('#adpGrid [data-adp-open="' + x + '"]'); const r = c.getBoundingClientRect(); return { x, bg: getComputedStyle(c).backgroundColor, ink: getComputedStyle(c.querySelector('.adp-tile__name')).color, logo: getComputedStyle(c.querySelector('.adp-tile__logo')).backgroundColor, l: Math.round(r.left), t: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), text: c.innerText.replace(/\s+/g, ' ') }; }));
+    const logoWant = { tiktok: 'rgb(17, 17, 20)', pinterest: 'rgb(230, 0, 35)', snapchat: 'rgb(255, 252, 0)' };
+    check('B.1 one neutral card colour for every platform; only the logo keeps its brand colour', new Set(all.map((c) => c.bg)).size === 1 && !/251, 188, 4|8, 102, 255|230, 0, 35|255, 252, 0|17, 17, 20/.test(all[0].bg) && all.every((c) => !logoWant[c.x] || c.logo === logoWant[c.x]), all.map((c) => c.x + ' ' + c.bg + ' logo ' + c.logo));
     const lum = (rgb) => { const v = rgb.match(/\d+/g).slice(0, 3).map(Number).map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
     const ratios = all.map((c) => ({ x: c.x, r: +ratio(c.bg, c.ink).toFixed(2) }));
-    check('B.2 card text meets WCAG AA (≥ 4.5:1) on every colour', ratios.every((r) => r.r >= 4.5), ratios);
-    check('B.3 not connected: every card the same height, each with its steps outlined and one Connect button', new Set(all.map((c) => c.h)).size === 1 && all[0].h >= 400 && all.every((c) => /Not connected/.test(c.text) && /Connect/.test(c.text) && /Ad account|Advertiser account/.test(c.text)), all.map((c) => c.x + ' ' + c.h));
-    const grid = await page.evaluate(() => ['Google', 'Meta', 'Tiktok', 'Pinterest', 'Snapchat'].map((x) => { const r = document.getElementById('conCard' + x).getBoundingClientRect(); return { x, l: Math.round(r.left), t: Math.round(r.top), w: Math.round(r.width) }; }));
-    const [g, m, t, pi, sn] = grid;
-    check('B.5 desktop: three per row (Google, Meta, TikTok / Pinterest, Snapchat), equal widths, second row aligned under the first', g.t === m.t && m.t === t.t && pi.t === sn.t && pi.t > g.t && pi.l === g.l && sn.l === m.l && new Set(grid.map((c) => c.w)).size === 1 && sn.l + sn.w < t.l + t.w, grid);
+    check('B.2 card text meets WCAG AA (≥ 4.5:1)', ratios.every((r) => r.r >= 4.5), ratios);
+    check('B.3 not connected: every tile the same size, says “Not connected” and offers Connect', new Set(all.map((c) => c.w + 'x' + c.h)).size === 1 && all.every((c) => /Not connected/.test(c.text) && /Connect/.test(c.text)), all.map((c) => c.x + ' ' + c.w + 'x' + c.h));
+    const steps = [];
+    for (const x of ['google', 'meta', 'tiktok', 'pinterest', 'snapchat']) { const c = await card(page, x); steps.push({ x, ok: /Not connected/.test(c.text) && /Ad account|Advertiser account/.test(c.text) && (await page.evaluate(() => [...document.querySelectorAll('.adp-card')].filter((e) => getComputedStyle(e).display !== 'none').flatMap((e) => [...e.querySelectorAll('button')]).filter((btn) => /^Connect /.test(btn.textContent.trim())).length)) === 1, only: await page.evaluate(() => [...document.querySelectorAll('.adp-card')].filter((e) => getComputedStyle(e).display !== 'none').length) }); }
+    check('B.3b a tile opens that platform alone, with its steps outlined and one Connect button', steps.every((s) => s.ok && s.only === 1), steps);
+    await page.evaluate(() => window.orvAdpGrid()); await sleep(300);
+    check('B.5 desktop: the five tiles in one row, equal widths', new Set(all.map((c) => c.t)).size === 1 && new Set(all.map((c) => c.w)).size === 1 && all.every((c, i) => i === 0 || c.l > all[i - 1].l), all.map((c) => c.x + ' ' + c.l + ',' + c.t + ' w' + c.w));
     await page.setViewportSize({ width: 900, height: 1000 }); await sleep(400);
-    const tab = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].map((c) => Math.round(c.getBoundingClientRect().left)));
-    check('B.6 tablet (900 px): two columns', new Set(tab).size === 2, tab);
-    const ov = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].some((c) => [...c.querySelectorAll('*')].some((e) => { const a = e.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.width && (a.right > b.right + 1 || a.bottom > b.bottom + 1); })));
-    check('B.7 nothing spills outside a card', !ov);
+    const tab = await page.evaluate(() => [...document.querySelectorAll('#adpGrid .adp-tile')].map((c) => Math.round(c.getBoundingClientRect().left)));
+    const tw = await page.evaluate(() => [...document.querySelectorAll('#adpGrid .adp-tile')].map((c) => Math.round(c.getBoundingClientRect().width)));
+    check('B.6 tablet (900 px): the tiles wrap (three, then two) at equal widths', new Set(tab).size === 3 && new Set(tw).size === 1 && tw[0] >= 200, { tab, tw });
+    const ov = await page.evaluate(() => [...document.querySelectorAll('#adpGrid .adp-tile')].some((c) => [...c.querySelectorAll('*')].some((e) => { const a = e.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.width && (a.right > b.right + 1 || a.bottom > b.bottom + 1); })));
+    check('B.7 nothing spills outside a tile', !ov);
     try { fs.mkdirSync(path.join(__dirname, '_shots'), { recursive: true }); await page.screenshot({ path: path.join(__dirname, '_shots', 'ad-platforms-off.png') }); } catch (_) {}
-    const grad = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].some((c) => /gradient/.test(getComputedStyle(c).backgroundImage)));
-    check('B.4 no gradients on the cards', !grad);
+    const grad = await page.evaluate(() => [...document.querySelectorAll('.adp-card, .adp-tile')].some((c) => /gradient/.test(getComputedStyle(c).backgroundImage)));
+    check('B.4 no gradients on the tiles or cards', !grad);
     await ctx.close();
   }
 
@@ -295,8 +301,8 @@ const RECORDER = () => {
     await choose(page, 'meta', 'pixel', '900001');
     c = await card(page, 'meta'); s = await st(page, 'meta');
     check('C.7 all saved → summary only (account, Page, Pixel) and “Ready to advertise”', s.step === null && s.ready && c.lists === 0 && /Ad account Shop Meta/.test(c.text) && /Facebook Page Shop Page/.test(c.text) && /Pixel Shop pixel/.test(c.text) && /Ready to advertise/.test(c.text), c);
-    const hs = await page.evaluate(() => [...document.querySelectorAll('.adp-card')].map((x) => Math.round(x.getBoundingClientRect().height)));
-    check('C.8 fully set up, the Meta card is exactly as tall as the not-connected cards', new Set(hs).size === 1, hs);
+    const hs = await page.evaluate(() => { const b = document.querySelector('#conCardMeta .adp-card__body'); return { inner: b.scrollHeight - b.clientHeight, tile: !!document.querySelector('#adpGrid [data-adp-open="meta"] .adp-pill') }; });
+    check('C.8 fully set up, the Meta detail shows everything without an inner scroll', hs.inner <= 1, hs);
     // Reload with localStorage cleared: everything comes back from the server.
     await page.evaluate(() => { const keep = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-|orv_consent/.test(k)) keep[k] = localStorage.getItem(k); } localStorage.clear(); Object.keys(keep).forEach((k) => localStorage.setItem(k, keep[k])); });
     await page.reload({ waitUntil: 'domcontentloaded' });
@@ -400,7 +406,7 @@ const RECORDER = () => {
     c = await card(page, 'tiktok');
     check('E.5 a 401 from the platform list → Reconnect required (not a silent empty list)', /Reconnect required/.test(c.text) && /Reconnect TikTok Ads/.test(c.text), c.text);
     delete FAIL['/api/tiktok/accounts'];
-    await page.click('#conCardMeta #conBtnMeta'); await sleep(1200);
+    await show(page, 'meta'); await page.click('#conCardMeta #conBtnMeta'); await sleep(1200);
     const at = page.url();
     check('E.6 Reconnect goes through the existing OAuth start (auth-url) — no second OAuth system', /\/oauth-mock\?p=meta$/.test(at) && CALLS.some((x) => x.p === '/api/meta/auth-url'), at);
     await ctx.close();
@@ -427,6 +433,7 @@ const RECORDER = () => {
   {
     const { page, ctx } = await open(UA, { viewport: { width: 390, height: 844 } });
     await platforms(page);
+    await show(page, 'pinterest');
     const w = await page.evaluate(() => { const c = document.getElementById('conCardPinterest').getBoundingClientRect(); return { w: Math.round(c.width), over: document.documentElement.scrollWidth > window.innerWidth }; });
     check('G.1 phone: one column, no sideways scrolling', w.w <= 370 && !w.over, w);
     await page.click('#conBtnPinterestDisc'); await sleep(600);
