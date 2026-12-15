@@ -77,7 +77,7 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   const note = await page.evaluate(() => { const n = document.querySelector('#integrations .ik-demo-note'); return n && { t: n.textContent.trim(), h: n.querySelector('a').getAttribute('href') }; });
   check('Integrations: "Want to look around first? Try the demo, no account connection needed."', note && /Want to look around first\? Try the demo, no account connection needed\./.test(note.t) && note.h === '/demo', note);
   const fin = await page.evaluate(() => { const b = document.querySelector('.ik-final .ik-actions a'); return { b: b.textContent.trim(), lead: document.querySelector('.ik-final .ik-lead').textContent.trim() }; });
-  check('final call to action: "Get started", "Bring your advertising together." line, the €1 offer under it', fin.b === 'Get started' && /more organized way to manage/.test(fin.lead) && /2 weeks for €1/.test(await page.evaluate(() => document.querySelector('.ik-final__fine').textContent)), fin);
+  check('final call to action: "Get started", "Set up your first client." line, the €1 offer under it', fin.b === 'Get started' && /launch the first campaign/.test(fin.lead) && /2 weeks for €1/.test(await page.evaluate(() => document.querySelector('.ik-final__fine').textContent)), fin);
   const faq = await page.evaluate(() => Array.from(document.querySelectorAll('#faq summary, .ik-faq summary')).map((s) => s.textContent.trim()));
   check('homepage FAQ has "What if CAMO isn’t right for me?"', faq.some((q) => /What if CAMO isn’t right for me\?/.test(q)), faq);
   await page.screenshot({ path: path.join(SHOTS, 'home-hero.png') });

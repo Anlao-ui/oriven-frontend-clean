@@ -98,7 +98,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   check('index.html JSON-LD parses; Organization "CAMO" with the former names as alternates', idxLd.length === 3 && org.name === 'CAMO' && org.alternateName.includes('OrivenAI'));
   check('PAGE_SEO titles unique and branded CAMO', new Set(Object.values(pageSeo).map((s) => s.title)).size === Object.keys(pageSeo).length && Object.values(pageSeo).every((s) => /CAMO/.test(s.title)));
   check('Google/Meta product pages target their commercial intent', /Google Ads Generator/.test(pageSeo['product-google-ads'].title) && /Facebook & Instagram Ad Generator/.test(pageSeo['product-meta-ads'].title));
-  check('homepage: the workspace headline (2026-12 conversion spec), no eyebrow above it (CAMO final pass); the category is stated in the title', /<h1 class="ik-h1" id="ik-h1"><span>All your advertising\.<\/span> <span>One workspace\.<\/span><\/h1>/.test(idx) && !/ik-hero__eyebrow/.test(idx) && !/ik-eyebrow">AI marketing platform/.test(idx) && /content="AI Advertising Platform for Small Businesses \| CAMO" id="ovOgTitle"/.test(idx));
+  check('homepage: the workspace headline (2026-12 conversion spec), no eyebrow above it (CAMO final pass); the category is stated in the title', /<h1 class="ik-h1" id="ik-h1"><span>All your clients’ ads\.<\/span> <span>One place\.<\/span><\/h1>/.test(idx) && !/ik-hero__eyebrow/.test(idx) && !/ik-eyebrow">AI marketing platform/.test(idx) && /content="AI Ad Platform for Freelancers and Small Agencies \| CAMO" id="ovOgTitle"/.test(idx));
   // c_title: every indexed page's title, as rendered (suffix included), is 30–60
   // characters — long enough to say what the page is, short enough not to be cut.
   const tLen = (t) => [...String(t).replace(/&amp;/g, '&')].length;
@@ -118,7 +118,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   const byName = (n) => Object.values(P).find((p) => 'CAMO ' + p.name === n);
   check('SoftwareApplication offers in index.html = plans.js (all five, VAT-inclusive price)', app.offers.offers.length === Object.keys(P).length && app.offers.offers.every((o) => byName(o.name) && Number(byName(o.name).price) === Number(o.price)), app.offers.offers.map((o) => [o.name, o.price]));
   const allHtml = pages.map((p) => read(outFile(p))).join('\n');
-  check('pages never claim Autopilot on TikTok/Pinterest or team/agency features', !/autopilot[^.]{0,60}(tiktok|pinterest)[^.]{0,30}(yes|support)/i.test(text(allHtml)) && !/multi-client|agency dashboard|team seats|invite (your )?team/i.test(text(allHtml)));
+  check('pages never claim Autopilot on TikTok/Pinterest or features that don’t exist for agencies (workspaces and team seats are live since 2026-12-13; white label, client portal and client reports are not)', !/autopilot[^.]{0,60}(tiktok|pinterest)[^.]{0,30}(yes|support)/i.test(text(allHtml)) && !/white-label (reports )?included|your own branded|branded client reports|separate bill per client/i.test(text(allHtml)) && /CAMO doesn’t have white-label reports or a separate client portal/.test(text(read('home.html'))));
 
   console.log('\nE. sitemap.xml and robots.txt');
   const sm = read('sitemap.xml');

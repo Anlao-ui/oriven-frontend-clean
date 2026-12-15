@@ -54,7 +54,7 @@ const srv = http.createServer((q, r) => {
 
     console.log('\n4. Final call to action');
     const fin = await page.evaluate(() => { const s = document.getElementById('start'); return { h2: s.querySelector('h2').textContent, team: !!s.querySelector('.ik-team, [data-agent]'), h: Math.round(s.getBoundingClientRect().height), links: [...s.querySelectorAll('a')].map((a) => a.getAttribute('href')) }; });
-    check('4.1 "Bring your advertising together."; no list of agents; Get started and Log in stay', fin.h2 === 'Bring your advertising together.' && !fin.team && fin.links.join() === '/signup,/login', fin);
+    check('4.1 "Set up your first client."; no list of agents; Get started and Log in stay', fin.h2 === 'Set up your first client.' && !fin.team && fin.links.join() === '/signup,/login', fin);
     check('4.2 the section is shorter (under 640px at 1440 wide)', fin.h < 640, fin.h);
 
     console.log('\n5. Accuracy and layout');

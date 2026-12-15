@@ -110,6 +110,25 @@
     if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches) { userPaused = true; restart(); } });
   })();
 
+  // ── Clients: a tablist of example workspaces. Nothing is loaded or saved.
+  var ws = $('[data-lv-ws]');
+  if (ws) (function () {
+    var tabs = $$('[role="tab"]', ws), panels = $$('[role="tabpanel"]', ws);
+    var pick = function (k, focus) {
+      k = (k + tabs.length) % tabs.length;
+      tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === k)); t.tabIndex = i === k ? 0 : -1; });
+      panels.forEach(function (p, i) { p.classList.toggle('is-on', i === k); });
+      if (focus) tabs[k].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); pick(to, true); }
+      });
+    });
+  })();
+
   // ── AI Research: one circle at a time lights up, its line first, then the next
   var orbit = $('[data-lv-orbit]');
   if (orbit && !reduce.matches) (function () {

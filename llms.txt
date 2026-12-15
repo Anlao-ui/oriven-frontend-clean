@@ -1,6 +1,6 @@
 # CAMO
 
-> AI advertising platform for small businesses (formerly OrivenAI). Research your market, create ads with AI, and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns from one workspace.
+> AI advertising platform for freelance ad specialists and small agencies (formerly OrivenAI). Each client gets a separate workspace to research the market, create ads with AI and launch Google, Meta, TikTok, Pinterest and Snapchat campaigns. Also usable for a single business.
 
 ## Main pages
 

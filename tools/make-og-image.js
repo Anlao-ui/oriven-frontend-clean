@@ -39,7 +39,7 @@ const HTML = `<!doctype html><html><head><meta charset="utf-8">
   <div class="glow"></div>
   <div class="brand"><img src="${logo}" alt=""><span>CAMO</span></div>
   <p class="eyebrow">ADAPT. ANALYZE. PERFORM.</p>
-  <h1>All your advertising.<em>One workspace.</em></h1>
+  <h1>All your clients’ ads.<em>One place.</em></h1>
   <div class="chips"><span>Google Ads</span><span>Meta Ads</span><span>TikTok Ads</span><span>Pinterest Ads</span><span>Snapchat Ads</span></div>
   <img class="mark" src="${logo}" alt="">
 </body></html>`;
