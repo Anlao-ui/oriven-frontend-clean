@@ -262,28 +262,19 @@ const server = app.listen(PORT, async () => {
     check('"Ask Oriven" (the old chat page) opens the personal assistant instead', await panelOpen(page) && !(await page.evaluate(() => { const p = document.getElementById('page-aichat'); return p && p.classList.contains('active'); })));
     await page.keyboard.press('Escape');
 
-    console.log('\nF. Choosing an assistant (account that never chose)');
+    console.log('\nF. An account that never chose');
     M.agent = 'vector'; M.assigned = false;
     await page.evaluate(() => window.orvAgent.load(true)); await page.waitForTimeout(500);
     await openAsst(page); await page.waitForTimeout(300);
-    const un = await page.evaluate(() => ({ fab: document.querySelector('.orv-sb [data-onv-foot="assistant"] [data-onv-mom-name]').textContent.trim(), name: document.querySelector('.orv-ai-panel-name').textContent, agentAttr: document.getElementById('orvAiFab').getAttribute('data-agent'), input: document.getElementById('orvAiInput').disabled, text: document.getElementById('orvAiPanel').innerText }));
-    check('never chosen: the widget shows no assistant the user didn’t pick (not the default Vector) and asks for the choice', un.fab === 'Choose your assistant' && un.name === 'Your assistant' && !un.agentAttr && !/Vector, your|I’m Vector/.test(un.text), un);
-    const chats0 = M.chatBodies.length;
-    await page.evaluate(() => window.orvAiSend && window.orvAiSend()); await page.waitForTimeout(300);
-    check('…chat waits for the choice: input disabled and a send is not made', un.input && M.chatBodies.length === chats0);
-    check('…picker lists the six with name and specialisation', await page.locator('#orvAgentPicker [data-agent-pick]').count() === 6 && /Creative & Content/.test(await page.textContent('#orvAgentPicker')));
-    await page.click('#orvAgentPicker [data-agent-pick="nova"]'); await page.waitForTimeout(500);
-    const nova = await page.evaluate(() => ({ name: document.querySelector('.orv-ai-panel-name').textContent, color: document.getElementById('orvAiPanel').style.getPropertyValue('--orv-agent'), picker: !!document.getElementById('orvAgentPicker') }));
-    check('choosing Nova → PUT /api/agent {agentId:"nova"}; Nova’s name and colour everywhere; picker gone', M.puts.length === 1 && M.puts[0].agentId === 'nova' && nova.name === 'Nova' && nova.color.trim().toUpperCase() === '#FF6FA8' && !nova.picker, { puts: M.puts, nova });
-    await page.screenshot({ path: path.join(SHOTS, 'desktop-nova.png') });
+    const un = await page.evaluate(() => ({ fab: document.querySelector('.orv-sb [data-onv-foot="assistant"] [data-onv-mom-name]').textContent.trim(), name: document.querySelector('.orv-ai-panel-name').textContent, input: document.getElementById('orvAiInput').disabled }));
+    check('never chosen: there is always an assistant — the default (Vector), ready to chat', un.fab === 'Vector' && un.name === 'Vector' && !un.input && !M.puts.length, un);
     await page.keyboard.press('Escape');
 
     console.log('\nH. The saved assistant across refreshes, sign-outs and sessions');
     const hc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     let hp = await openApp(hc, 'ann');
-    check('H1 no saved choice: "Choose your assistant" — none assigned, nothing saved automatically', (await fabText(hp)) === 'Choose your assistant' && !ACC.puts.length && !ACC.store['tok-ann'], { fab: await fabText(hp), puts: ACC.puts });
-    await openAsst(hp); await hp.waitForTimeout(300);
-    await hp.click('#orvAgentPicker [data-agent-pick="scout"]'); await hp.waitForTimeout(500);
+    check('H1 no saved choice: the default assistant (Vector), nothing saved automatically', (await fabText(hp)) === 'Vector' && !ACC.puts.length && !ACC.store['tok-ann'], { fab: await fabText(hp), puts: ACC.puts });
+    await hp.evaluate(() => window.orvAgent.choose('scout')); await hp.waitForTimeout(500);
     check('H2 choosing Scout saves it to the account (PUT /api/agent); the widget shows Scout', ACC.store['tok-ann'] === 'scout' && (await fabText(hp)) === 'Scout', { store: ACC.store, fab: await fabText(hp) });
     await hp.keyboard.press('Escape');
     await hp.goto(BASE + '/app.html', { waitUntil: 'domcontentloaded' }); // a refresh (the app's /app route is app.html)
@@ -412,14 +403,14 @@ const server = app.listen(PORT, async () => {
       await ic.close();
     }
     {
-      // Never chosen: no starting points (the choice comes first).
+      // Never chosen: the default assistant with its starting points.
       const uc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const up = await uc.newPage(); await fence(up);
       M.agent = 'vector'; M.assigned = false;
       await signIn(up);
       await openAsst(up); await up.waitForTimeout(400);
-      const un = await up.evaluate(() => ({ about: !document.getElementById('orvAgentAboutBtn') || document.getElementById('orvAgentAboutBtn').hidden, starters: document.getElementById('orvAgentStarters').hidden, picker: !!document.getElementById('orvAgentPicker'), name: document.querySelector('#orvAiPanel .orv-ai-panel-name').textContent }));
-      check('I18 an account that never chose sees the choice, not the starting points or a default assistant', un.starters && un.picker && un.name === 'Your assistant' && un.about, un);
+      const un = await up.evaluate(() => ({ starters: document.getElementById('orvAgentStarters').hidden, name: document.querySelector('#orvAiPanel .orv-ai-panel-name').textContent }));
+      check('I18 an account that never chose gets the default assistant with its starting points', !un.starters && un.name === 'Vector', un);
       M.assigned = true; M.agent = 'scout';
       await uc.close();
     }
@@ -435,6 +426,16 @@ const server = app.listen(PORT, async () => {
       await jp.waitForTimeout(8500); // retries after 2 s and 5 s
       check('J2 the retry loads the saved assistant (Momentum) once the server answers', (await fabText(jp)) === 'Momentum' && ACC.fail['tok-zed'] === 0, { fab: await fabText(jp), left: ACC.fail['tok-zed'] });
       check('J3 nothing was written for the account while it failed (no PUT)', !ACC.puts.some((x) => x[0] === 'tok-zed') && ACC.store['tok-zed'] === 'momentum', ACC.puts);
+      // The same account later, the server asleep for long: its assistant stays visible.
+      ACC.fail['tok-zed'] = 99;
+      await jp.goto(BASE + '/app.html', { waitUntil: 'domcontentloaded' });
+      await jp.waitForFunction(() => !!window.orvAgent && !!window.orvAppNav, null, { timeout: 15000 });
+      await signInAs(jp, 'zed');
+      check('J4 server unreachable on a later visit: the account’s own assistant (Momentum) is shown at once', (await fabText(jp)) === 'Momentum', await fabText(jp));
+      ACC.store['tok-yan'] = 'nova'; ACC.fail['tok-yan'] = 99;
+      await signOut(jp); await signInAs(jp, 'yan');
+      check('J5 … but never to another account on the same browser', !/Momentum/.test(await fabText(jp)), await fabText(jp));
+      ACC.fail = {};
       await jc.close();
     }
 

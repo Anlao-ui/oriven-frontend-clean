@@ -33,26 +33,11 @@
 
   var SEL_KEY = 'camo_ws_sel_v1';
   var NOTICE_KEY = 'camo_ws_notice_v1';
-  // An invitation link (/app?invite=<token>) is remembered until it is
-  // handled: sign-in, sign-up and email verification can happen in between
-  // (and in another tab), and sign-in rewrites the address to /app.
-  var INVITE_KEY = 'camo_ws_invite';
   // Account-level keys: the same in every workspace.
-  var SHARED = /^(sb-|camo_ws_|orv_consent|orv_display_currency|orv_fx_rates|orv_first_touch|orv_tag_debug|orv_ai_tucked|orv_flex_prompt_|oriven_settings|oriven_tz_sent|oriven_checkout_plan|oriven_selected_plan|oriven_post_payment|oriven_plans_offered|oriven_needs_onboarding|oriven_free_campaign_used|oriven_fcused|session_id)/;
+  var SHARED = /^(sb-|camo_ws_|orv_consent|orv_display_currency|orv_fx_rates|orv_first_touch|orv_tag_debug|orv_ai_tucked|orv_agent_known_v1:|orv_flex_prompt_|oriven_settings|oriven_tz_sent|oriven_checkout_plan|oriven_selected_plan|oriven_post_payment|oriven_plans_offered|oriven_needs_onboarding|oriven_free_campaign_used|oriven_fcused|session_id)/;
   // CAMO's own keys (third-party SDK keys are left alone).
   var OWN = /^(oriven|orv|_orv|camo|_prf)/i;
   var ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
-
-  (function captureInvite() {
-    try {
-      var q = new URLSearchParams(location.search), t = q.get('invite');
-      if (!t) return;
-      if (/^[A-Za-z0-9_-]{20,128}$/.test(t)) localStorage.setItem(INVITE_KEY, JSON.stringify({ t: t, at: Date.now() }));
-      q.delete('invite');
-      var rest = q.toString();
-      history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
-    } catch (_) {}
-  })();
 
   var P = Storage.prototype;
   var nGet = P.getItem, nSet = P.setItem, nRemove = P.removeItem;
@@ -161,23 +146,9 @@
     });
   };
   // The new name comes back from the server (cleaned there) and replaces the
-  // old one everywhere the app shows it (sidebar, Workspace page, pickers).
+  // old one everywhere the app shows it (sidebar, workspace menu, pickers).
   W.rename = function (id, name) { return api('/api/workspaces/' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ name: name }) }).then(function (r) { if (r.ok) { var nm = (r.data && r.data.workspace && r.data.workspace.name) || name; W.list.forEach(function (w) { if (w.id === id) w.name = nm; }); if (W.current && W.current.id === id) W.current.name = nm; emit(); } return r; }); };
   W.refresh = function () { W._loading = null; return W.load(); };
-  // A remembered invitation (see captureInvite above); expires locally after 14 days.
-  W.pendingInvite = function () {
-    try { var v = JSON.parse(nGet.call(localStorage, INVITE_KEY) || 'null'); if (v && v.t && Date.now() - (v.at || 0) < 14 * 864e5) return v.t; if (v) nRemove.call(localStorage, INVITE_KEY); } catch (_) {}
-    return null;
-  };
-  W.clearInvite = function () { try { nRemove.call(localStorage, INVITE_KEY); } catch (_) {} };
-  // Switch to a workspace the list doesn't have yet (just joined).
-  W.switchToId = function (id, name) {
-    if (!ID_RE.test(String(id || ''))) return;
-    var uid = sessionUid() || (window._currentUser && window._currentUser.id);
-    writeSel({ u: uid, id: String(id) });
-    try { nSet.call(sessionStorage, NOTICE_KEY, name ? 'Welcome to ' + name + '.' : 'Switched workspace.'); } catch (_) {}
-    window.location.reload();
-  };
   // Team member without a plan of their own (server: access.via 'team',
   // access.teams = workspaces whose owner pays): work in one of those. true
   // when switching (the page reloads); false when already in one.

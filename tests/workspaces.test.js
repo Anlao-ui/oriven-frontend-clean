@@ -39,9 +39,9 @@ const userOf = (id) => ({ id, aud: 'authenticated', role: 'authenticated', email
 function jwt(sub) { const b = (o) => Buffer.from(JSON.stringify(o)).toString('base64url'); return b({ alg: 'HS256', typ: 'JWT' }) + '.' + b({ sub, role: 'authenticated', aud: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 }) + '.c2ln'; }
 
 // ── mock server state ──
-let CALLS, BRAND, FORBID, LINKED, CUR_UID, INVITES, MSGS, TEAM = false, SEATS = null, INVITE_FULL = null; // TEAM: signed in as a member without a plan of their own
+let CALLS, BRAND, FORBID, LINKED, CUR_UID, EXTRA = [], TEAM = false; // TEAM: signed in as a member without a plan of their own
 function reset() {
-  CALLS = []; FORBID = {}; INVITES = []; MSGS = [{ id: 'm1', body: 'Welcome to the team', createdAt: iso(Date.now() - 6e5), author: 'Cas', mine: false }];
+  CALLS = []; FORBID = {};
   BRAND = { [WS_OWN]: { tagline: 'Own brand' }, [WS_BAKERY]: { tagline: 'Fresh every morning' } };
   LINKED = { [WS_OWN]: ['acc-111'], [WS_BAKERY]: ['acc-222', 'acc-333'], [WS_VIEW]: [] };
 }
@@ -62,7 +62,7 @@ function wsList() {
     { id: WS_OWN, name: WSNAME[WS_OWN], kind: 'business', isDefault: true, ownBusiness: true, role: 'owner', isOwner: true, canManage: true, memberCount: 1 },
     { id: WS_BAKERY, name: WSNAME[WS_BAKERY], kind: 'client', isDefault: false, ownBusiness: false, role: 'owner', isOwner: true, canManage: true, memberCount: 3 },
     { id: WS_VIEW, name: WSNAME[WS_VIEW], kind: 'client', isDefault: false, ownBusiness: false, role: 'viewer', isOwner: false, canManage: false, memberCount: 2 },
-  ];
+  ].concat(EXTRA);
 }
 function whereOf(accId, cur) { for (const w of Object.keys(LINKED)) if (LINKED[w].includes(accId)) return { id: w, name: WSNAME[w], isDefault: w === WS_OWN, current: w === cur }; return null; }
 function accountsBody(ws) {
@@ -94,33 +94,10 @@ async function apiRoute(route) {
   if (p0 === '/api/credits/status') return json(200, { balance: 240, plan: 'monthly' });
   if (p0 === '/api/workspaces' && m === 'GET') return json(200, { workspaces: wsList(), current: ws });
   if (p0 === '/api/accounts') return json(200, accountsBody(ws));
-  // ── team (2026-12): members, invitations, chat, accepting ──
   let tm;
+  if (p0 === '/api/workspaces' && m === 'POST') { const w = { id: 'ws-new', name: String(body.name).trim(), kind: 'client', isDefault: false, ownBusiness: false, role: 'owner', isOwner: true, canManage: true, memberCount: 1 }; EXTRA.push(w); return json(201, { workspace: w }); }
   if ((tm = p0.match(/^\/api\/workspaces\/([^/]+)$/)) && m === 'PATCH') { WSNAME[tm[1]] = String(body.name).trim(); return json(200, { workspace: { id: tm[1], name: WSNAME[tm[1]] } }); }
-  if ((tm = p0.match(/^\/api\/workspaces\/([^/]+)\/members$/)) && m === 'GET') {
-    const viewer = tm[1] === WS_VIEW;
-    return json(200, { seats: SEATS || { max: 10, members: 2, pending: INVITES.filter((i) => i.status === 'pending').length, used: 2 + INVITES.filter((i) => i.status === 'pending').length, available: 8 - INVITES.filter((i) => i.status === 'pending').length, active: true, planId: 'monthly', planName: 'Monthly' }, members: [
-      { userId: UA, email: 'aa@example.invalid', name: 'Ann Owner', role: viewer ? 'viewer' : 'owner', you: true, isPrimaryOwner: !viewer, joinedAt: iso(Date.now() - 9e8), canChangeRole: false, canRemove: viewer },
-      { userId: 'u-cas', email: 'cas@example.invalid', name: 'Cas Editor', role: 'editor', you: false, isPrimaryOwner: viewer, joinedAt: iso(Date.now() - 3e8), canChangeRole: !viewer, canRemove: !viewer },
-    ] });
-  }
-  if ((tm = p0.match(/^\/api\/workspaces\/([^/]+)\/members\/([^/]+)$/)) && m === 'PATCH') return json(200, { member: { userId: tm[2], role: body.role } });
-  if ((tm = p0.match(/^\/api\/workspaces\/([^/]+)\/invitations$/))) {
-    if (m === 'GET') return json(200, { invitations: INVITES });
-    if (INVITE_FULL) return json(409, { error: 'All 10 seats in this workspace are taken (9 people, 1 open invitation). Remove someone or revoke an invitation first.', code: 'TEAM_LIMIT_REACHED', seats: INVITE_FULL });
-    const sent = /sent/.test(body.email);
-    const inv = { id: 'inv' + (INVITES.length + 1), email: body.email, role: body.role, status: 'pending', createdAt: iso(Date.now()), expiresAt: iso(Date.now() + 7 * 864e5), lastSentAt: iso(Date.now()), sendCount: 1, delivery: sent ? 'sent:resend' : 'not_sent:email_off' };
-    INVITES.unshift(inv);
-    return json(201, Object.assign({ invitation: inv, emailSent: sent, delivery: sent ? 'resend' : 'email_off' }, sent ? {} : { acceptUrl: BASE + '/app?invite=TOKEN_' + inv.id + '_abcdefghijklmnopqrstuvwxyz' }));
-  }
-  if ((tm = p0.match(/^\/api\/workspaces\/([^/]+)\/invitations\/([^/]+)$/)) && m === 'DELETE') { INVITES.forEach((i) => { if (i.id === tm[2]) i.status = 'revoked'; }); return json(200, { id: tm[2], status: 'revoked' }); }
-  if ((tm = p0.match(/^\/api\/workspaces\/([^/]+)\/messages$/))) {
-    if (m === 'GET') return json(200, { messages: MSGS });
-    const msg = { id: 'm' + (MSGS.length + 1), body: body.body, createdAt: iso(Date.now()), author: 'Ann Owner', mine: true };
-    MSGS.push(msg); return json(201, { message: msg });
-  }
-  if (p0.startsWith('/api/invitations/') && m === 'GET') return json(200, { invitation: { status: 'pending', role: 'editor', workspaceName: 'Bakery Bros', inviterName: 'Bea', expiresAt: iso(Date.now() + 864e5), email: 'aa@example.invalid', emailMatches: true, alreadyMember: false } });
-  if (p0 === '/api/invitations/accept' && m === 'POST') return json(200, { workspace: { id: WS_BAKERY, name: 'Bakery Bros' }, role: 'editor' });
+  if ((tm = p0.match(/^\/api\/workspaces\/([^/]+)$/)) && m === 'DELETE') { EXTRA = EXTRA.filter((w) => w.id !== tm[1]); return json(200, { ok: true }); }
   if (p0 === '/api/accounts/link' && m === 'POST') { if (ws === WS_VIEW) return json(403, { code: 'WORKSPACE_READ_ONLY', error: 'read only' }); LINKED[ws] = (LINKED[ws] || []).concat([body.adAccountId]); return json(200, { ok: true }); }
   if (p0 === '/api/brand-core') {
     if (m === 'GET') return json(200, { brandCore: BRAND[ws] || null });
@@ -178,14 +155,14 @@ async function sbRoute(route) {
   const apiCalls = (ws) => CALLS.filter((c) => c.p.startsWith('/api/') && (ws === undefined || c.ws === ws));
   let page, ctx;
   const shot = async (n, sel) => { if (!process.env.SHOTS) return; if (sel) { const h = await page.$(sel); if (h) return h.screenshot({ path: path.join(process.env.SHOTS, n + '.png') }); } return page.screenshot({ path: path.join(process.env.SHOTS, n + '.png') }); };
-  async function openWorkspacePage(tab) {
+  async function openWsMenu() {
     await page.click('.orv-sb [data-onv-foot="workspace"]');
-    await page.waitForSelector('#page-workspace.active .cwp-ws', { timeout: 10000 });
-    if (tab) { await page.click('#page-workspace [data-cwp-tab="' + tab + '"]'); await sleep(250); }
+    await page.waitForSelector('#camoWsMenu .cwm-row', { timeout: 10000 });
+    await sleep(350);
   }
   async function switchVia(id) {
-    await openWorkspacePage();
-    await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.click('#page-workspace [data-cwp-switch="' + id + '"]')]);
+    await openWsMenu();
+    await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.click('#camoWsMenu [data-cwm-go="' + id + '"]')]);
     await ready(page);
   }
 
@@ -214,16 +191,30 @@ async function sbRoute(route) {
   check('A.8 brand identity loaded through /api/brand-core, never from the brand_cores table', CALLS.some((c) => c.p === '/api/brand-core' && c.m === 'GET') && !CALLS.some((c) => c.p === 'SB/rest/v1/brand_cores'), CALLS.filter((c) => /brand/.test(c.p)));
   await shot('ws-0-sidebar', '.orv-sb');
 
-  // ── B. Workspace page ──
-  console.log('\nB. Workspace page');
-  await openWorkspacePage();
-  await sleep(300);
-  r = await page.evaluate(() => ({ url: location.search, rows: Array.from(document.querySelectorAll('#page-workspace .cwp-ws')).map((x) => x.textContent), lit: document.querySelector('.orv-sb [data-onv-foot="workspace"]').classList.contains('is-on'), modal: !!document.querySelector('.cws-modal') }));
-  check('B.1 opens as a full page (no popup), /app?view=workspace, item lit', r.url === '?view=workspace' && r.lit && !r.modal, r);
-  check('B.2 lists every workspace: own business marked, where you are, roles, people', r.rows.length === 3 && /Own business/.test(r.rows[0]) && /You’re here/.test(r.rows[0]) && /Viewer/.test(r.rows[2]) && /3 people/.test(r.rows[1]), r.rows);
-  await shot('ws-1-page');
+  // ── B. Workspace menu ──
+  console.log('\nB. Workspace menu');
+  EXTRA = Array.from({ length: 18 }, (_, i) => ({ id: 'ws-x' + i, name: 'Client ' + (i + 1), kind: 'client', isDefault: false, ownBusiness: false, role: 'owner', isOwner: true, canManage: true, memberCount: 1 }));
+  const pageBefore = await page.evaluate(() => (document.querySelector('.page.active') || {}).id);
+  await openWsMenu();
+  r = await page.evaluate(() => { const m = document.getElementById('camoWsMenu').getBoundingClientRect(), s = document.querySelector('.orv-sb').getBoundingClientRect(), l = document.querySelector('.cwm-list'); const on = document.querySelector('.orv-sb [data-onv-foot="workspace"]'); return { page: (document.querySelector('.page.active') || {}).id, gap: m.left - s.right, top: m.top, bottom: innerHeight - m.bottom, rows: l.children.length, scrolls: l.scrollHeight > l.clientHeight + 50, lit: on.classList.contains('is-on') && on.getAttribute('aria-expanded') === 'true', cur: (document.querySelector('.cwm-row.is-on') || {}).textContent, text: document.getElementById('camoWsMenu').textContent, oldPage: !!document.getElementById('page-workspace') }; });
+  check('B.1 a small menu right of the sidebar, inside the screen; the page behind it stays', r.page === pageBefore && r.gap >= 0 && r.gap < 30 && r.top >= 0 && r.bottom >= 0 && r.lit && !r.oldPage, r);
+  check('B.2 lists every workspace, scrolls when there are many, marks the open one', r.rows === 21 && r.scrolls && /Ann Agency/.test(r.cur || ''), r);
+  check('B.2b no Team, Chat, roles or invitations', !/Team|Chat|Invite|Viewer|Editor|people/i.test(r.text), r.text);
+  await shot('ws-1-menu');
+  await page.keyboard.press('Escape');
+  check('B.2c Escape closes it and returns the focus to the item', await page.evaluate(() => !document.getElementById('camoWsMenu') && document.activeElement.getAttribute('data-onv-foot') === 'workspace'));
+  await openWsMenu(); await page.mouse.click(1000, 400); await sleep(100);
+  check('B.2d a click outside closes it', await page.evaluate(() => !document.getElementById('camoWsMenu')));
+  EXTRA = [];
+  await openWsMenu();
+  await page.click('#camoWsMenu [data-cwm-new]');
+  await page.fill('#camoWsMenu [data-cwm-create] input', 'New Client');
+  await page.keyboard.press('Enter'); await sleep(500);
+  check('B.2e a new workspace can be added from the menu', CALLS.some((c) => c.m === 'POST' && c.p === '/api/workspaces' && c.body.name === 'New Client') && await page.evaluate(() => /New Client/.test(document.getElementById('camoWsMenu').textContent)));
+  await page.click('#camoWsMenu [data-cwm-edit="ws-new"]'); await page.click('#camoWsMenu [data-cwm-archive="ws-new"]'); await sleep(400);
+  check('B.2f … and archived while editing it', CALLS.some((c) => c.m === 'DELETE' && c.p === '/api/workspaces/ws-new') && await page.evaluate(() => !/New Client/.test(document.getElementById('camoWsMenu').textContent)));
   CALLS = [];
-  await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.click('#page-workspace [data-cwp-switch="' + WS_BAKERY + '"]')]);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.click('#camoWsMenu [data-cwm-go="' + WS_BAKERY + '"]')]);
   await ready(page);
   await sleep(500);
   r = await page.evaluate(() => ({ ws: document.querySelector('.orv-sb [data-onv-foot="workspace"]').textContent, attr: document.documentElement.getAttribute('data-camo-ws') }));
@@ -237,125 +228,18 @@ async function sbRoute(route) {
   r = await page.evaluate(() => Object.keys(localStorage).filter((k) => /oriven_campaigns_1/.test(k)).sort());
   check('B.7 Bakery’s copy is stored under its own key', r.length === 2 && r[1] === 'ws:ws-bakery:oriven_campaigns_11111111-2222-4333-8444-5555555555aa', r);
   // Rename
-  await openWorkspacePage();
+  await openWsMenu();
   CALLS = [];
-  await page.click('#page-workspace [data-cwp-rename="' + WS_BAKERY + '"]');
-  await page.fill('#page-workspace [data-cwp-renameform] input', 'Bakery Brothers');
-  await page.click('#page-workspace [data-cwp-renameform] button[type="submit"]');
+  await page.click('#camoWsMenu [data-cwm-edit="' + WS_BAKERY + '"]');
+  await shot('ws-2-rename');
+  await page.fill('#camoWsMenu [data-cwm-rename] input', 'Bakery Brothers');
+  await page.click('#camoWsMenu [data-cwm-rename] button[type="submit"]');
   await page.waitForFunction(() => /Bakery Brothers/.test(document.querySelector('.orv-sb [data-onv-foot="workspace"]').textContent), null, { timeout: 5000 }).catch(() => {});
-  r = await page.evaluate(() => ({ side: document.querySelector('.orv-sb [data-onv-foot="workspace"]').textContent, h1: document.querySelector('#page-workspace h1').textContent, row: (document.querySelector('#page-workspace .cwp-ws.is-on') || {}).textContent }));
+  r = await page.evaluate(() => ({ side: document.querySelector('.orv-sb [data-onv-foot="workspace"]').textContent, row: (document.querySelector('#camoWsMenu .cwm-row.is-on') || {}).textContent }));
   const ren = CALLS.find((c) => c.m === 'PATCH' && c.p === '/api/workspaces/' + WS_BAKERY);
-  check('B.8 rename is sent to the server and the new name shows everywhere (sidebar, title, list)', ren && ren.body.name === 'Bakery Brothers' && /Bakery Brothers/.test(r.side) && r.h1 === 'Bakery Brothers' && /Bakery Brothers/.test(r.row), { ren: ren && ren.body, r });
+  check('B.8 rename is sent to the server and the new name shows in the sidebar and the list', ren && ren.body.name === 'Bakery Brothers' && /Bakery Brothers/.test(r.side) && /Bakery Brothers/.test(r.row || ''), { ren: ren && ren.body, r });
+  await page.keyboard.press('Escape');
   WSNAME[WS_BAKERY] = 'Bakery Bros';
-
-  // ── C. Team: members, roles, invitations, chat ──
-  console.log('\nC. Team');
-  await page.click('#page-workspace [data-cwp-tab="team"]');
-  await page.waitForSelector('#page-workspace [data-cwp-invite]', { timeout: 8000 });
-  r = await page.evaluate(() => ({ rows: Array.from(document.querySelectorAll('#page-workspace .cwp-row')).map((x) => x.textContent), selects: Array.from(document.querySelectorAll('#page-workspace [data-cwp-role]')).map((s) => s.getAttribute('data-cwp-role')), roleOpts: Array.from(document.querySelectorAll('#page-workspace [data-cwp-invite] select option')).map((o) => o.value) }));
-  check('C.1 members: name, email, role and status; only others get a role menu', r.rows.length >= 2 && /Ann Owner/.test(r.rows[0]) && /cas@example\.invalid/.test(r.rows[1]) && /Active/.test(r.rows[1]) && r.selects.join() === 'u-cas', r);
-  check('C.1b seats: “2 of 10 seats used” under the team (owner counted, from the server)', /^2 of 10 seats used$/.test(await page.evaluate(() => (document.querySelector('#page-workspace [data-cwp-seats]') || {}).textContent)));
-  check('C.2 invite form offers Owner, Editor and Viewer', ['owner', 'editor', 'viewer'].every((x) => r.roleOpts.includes(x)), r.roleOpts);
-  CALLS = [];
-  await page.selectOption('#page-workspace [data-cwp-role="u-cas"]', 'viewer');
-  await sleep(400);
-  const rc = CALLS.find((c) => c.m === 'PATCH' && /\/members\/u-cas$/.test(c.p));
-  check('C.3 changing a role sends it to the server for this workspace', rc && rc.body.role === 'viewer' && rc.p.includes(WS_BAKERY), rc);
-  await page.waitForSelector('#page-workspace [data-cwp-invite] input[name="email"]');
-  await page.fill('#page-workspace [data-cwp-invite] input[name="email"]', 'new.person@example.invalid');
-  await page.selectOption('#page-workspace [data-cwp-invite] select', 'viewer');
-  CALLS = [];
-  await page.click('#page-workspace [data-cwp-invite] button[type="submit"]');
-  await page.waitForSelector('#page-workspace .cwp-link', { timeout: 8000 });
-  await sleep(300);
-  const ic = CALLS.find((c) => c.m === 'POST' && /\/invitations$/.test(c.p));
-  r = await page.evaluate(() => ({ link: document.querySelector('#page-workspace [data-cwp-linkin]').value, note: document.querySelector('#page-workspace .cwp-link').textContent, list: Array.from(document.querySelectorAll('#page-workspace [aria-label="Invitations"] .cwp-row')).map((x) => x.textContent) }));
-  check('C.4 invitation sent with email + role', ic && ic.body.email === 'new.person@example.invalid' && ic.body.role === 'viewer', ic);
-  check('C.5 email not available → says so honestly and gives the link to share', /could not be sent/.test(r.note) && /invite=/.test(r.link), r.note);
-  check('C.6 the invitation is listed as waiting, with “not emailed”', r.list.length === 1 && /Waiting/.test(r.list[0]) && /Not emailed/.test(r.list[0]), r.list);
-  await shot('ws-2-team');
-  await page.fill('#page-workspace [data-cwp-invite] input[name="email"]', 'sent.person@example.invalid');
-  await page.click('#page-workspace [data-cwp-invite] button[type="submit"]');
-  await sleep(700);
-  r = await page.evaluate(() => ({ link: !!document.querySelector('#page-workspace .cwp-link'), list: Array.from(document.querySelectorAll('#page-workspace [aria-label="Invitations"] .cwp-row')).map((x) => x.textContent) }));
-  check('C.7 when the email went out: no link box, listed as “Email sent”', !r.link && /Email sent/.test(r.list[0] || ''), r);
-  CALLS = [];
-  await page.click('#page-workspace [data-cwp-revoke="inv1"]');
-  await sleep(600);
-  r = await page.evaluate(() => Array.from(document.querySelectorAll('#page-workspace [aria-label="Invitations"] .cwp-row')).map((x) => x.textContent));
-  check('C.8 revoke: server called, shown as revoked', CALLS.some((c) => c.m === 'DELETE' && /\/invitations\/inv1$/.test(c.p)) && r.some((t) => /new\.person/.test(t) && /Revoked/.test(t)), r);
-  // Supabase Realtime is replaced by a fake channel the test drives (no socket leaves the browser)
-  await page.evaluate(() => {
-    const RT = window.__rt = { subs: [], removed: 0, auto: true };
-    const sb = window.SB || (window.SB = {});
-    sb.channel = (name) => ({ name, hs: [], on(type, filter, fn) { this.hs.push({ type, filter, fn }); return this; }, subscribe(cb) { this.cb = cb; RT.subs.push(this); if (RT.auto) setTimeout(() => cb('SUBSCRIBED'), 50); return this; } });
-    sb.removeChannel = () => { RT.removed++; };
-  });
-  await page.click('#page-workspace [data-cwp-tab="chat"]');
-  await page.waitForSelector('#cwpChatList .cwp-msg', { timeout: 8000 });
-  CALLS = [];
-  await page.fill('#cwpChatIn', 'Campaign is live');
-  await page.click('#page-workspace [data-cwp-chat] button[type="submit"]');
-  await sleep(500);
-  r = await page.evaluate(() => Array.from(document.querySelectorAll('#cwpChatList .cwp-msg')).map((x) => x.textContent));
-  check('C.9 team chat: messages of this workspace, and sending one', r.length === 2 && /Welcome to the team/.test(r[0]) && /Campaign is live/.test(r[1]) && CALLS.some((c) => c.m === 'POST' && c.p === '/api/workspaces/' + WS_BAKERY + '/messages'), r);
-  await sleep(200);
-  r = await page.evaluate(() => { const c = window.__rt.subs[window.__rt.subs.length - 1] || {}; const h = (c.hs || [])[0] || {}; return { n: window.__rt.subs.length, type: h.type, f: h.filter, state: (document.getElementById('cwpChatState') || {}).textContent, mine: Array.from(document.querySelectorAll('#cwpChatList .cwp-msg')).map((x) => x.classList.contains('is-mine')), pending: /server is updated/i.test(document.getElementById('page-workspace').textContent) }; });
-  check('C.10 realtime: one subscription to new messages of THIS workspace only; status says Live', r.n === 1 && r.type === 'postgres_changes' && r.f.table === 'workspace_messages' && r.f.event === 'INSERT' && r.f.filter === 'workspace_id=eq.' + WS_BAKERY && /Live/.test(r.state), r);
-  check('C.11 own messages are set apart from others; no “once the server is updated” message', r.mine.join() === 'false,true' && !r.pending, r);
-  MSGS.push({ id: 'm9', body: 'New price list is up', createdAt: iso(Date.now()), author: 'Cas', mine: false });
-  CALLS = [];
-  const t0 = Date.now();
-  await page.evaluate(() => { const c = window.__rt.subs[window.__rt.subs.length - 1]; c.hs[0].fn({ eventType: 'INSERT', new: { id: 'm9' } }); });
-  await page.waitForFunction(() => /New price list is up/.test(document.getElementById('cwpChatList').textContent), null, { timeout: 3000 }).catch(() => {});
-  r = await page.evaluate(() => Array.from(document.querySelectorAll('#cwpChatList .cwp-msg')).map((x) => x.textContent));
-  const got = CALLS.find((c) => c.m === 'GET' && c.p === '/api/workspaces/' + WS_BAKERY + '/messages');
-  check('C.12 a colleague’s message appears at once on the realtime event (fetched through the server, no duplicates)', r.length === 3 && /New price list is up/.test(r[2]) && !!got && Date.now() - t0 < 3000, { r, calls: CALLS.slice(0, 4) });
-  CALLS = [];
-  await sleep(9000);
-  check('C.13 no polling: nothing fetched while no message arrives (the 8-second timer is gone)', !CALLS.some((c) => /\/messages/.test(c.p)), CALLS.slice(0, 4));
-  MSGS.push({ id: 'm10', body: 'Missed while offline', createdAt: iso(Date.now()), author: 'Cas', mine: false });
-  await page.evaluate(() => { window.__rt.auto = false; const c = window.__rt.subs[window.__rt.subs.length - 1]; c.cb('CHANNEL_ERROR'); });
-  await sleep(150);
-  r = await page.evaluate(() => (document.getElementById('cwpChatState') || {}).textContent);
-  check('C.14 connection drops → says so honestly, reconnecting automatically', /Connection lost/.test(r) && /reconnecting automatically/.test(r), r);
-  await page.waitForFunction(() => window.__rt.subs.length === 2, null, { timeout: 5000 }).catch(() => {});
-  await page.evaluate(() => { const c = window.__rt.subs[window.__rt.subs.length - 1]; if (c) c.cb('SUBSCRIBED'); });
-  await page.waitForFunction(() => /Missed while offline/.test(document.getElementById('cwpChatList').textContent), null, { timeout: 3000 }).catch(() => {});
-  r = await page.evaluate(() => ({ n: window.__rt.subs.length, removed: window.__rt.removed, state: document.getElementById('cwpChatState').textContent, list: document.getElementById('cwpChatList').textContent }));
-  check('C.15 reconnects by itself (old channel removed), Live again, and fetches what was missed', r.n === 2 && r.removed >= 1 && /Live/.test(r.state) && /Missed while offline/.test(r.list), r);
-  await shot('ws-3-chat');
-
-  // ── L. Team seats: full, Flex, plan ended ──
-  console.log('\nL. Team seats');
-  const reopenTeam = async () => { await page.click('#page-workspace [data-cwp-tab="workspaces"]'); await sleep(150); await page.click('#page-workspace [data-cwp-tab="team"]'); await page.waitForSelector('#page-workspace [data-cwp-seats]', { timeout: 8000 }); await sleep(250); };
-  const teamView = () => page.evaluate(() => { const f = document.querySelector('#page-workspace [data-cwp-invite]'); const full = document.querySelector('#page-workspace [data-cwp-full]'); return { seats: (document.querySelector('#page-workspace [data-cwp-seats]') || {}).textContent, form: !!f && !f.hidden, full: full ? full.textContent : null, plans: !!(full && full.querySelector('[data-cwp-plans]')) }; });
-  await page.evaluate(() => { window.__toasts = []; const t = window.toast; window.toast = function (m, k) { window.__toasts.push(String(m)); if (t) return t.apply(this, arguments); }; });
-  SEATS = { max: 10, members: 9, pending: 0, used: 9, available: 1, active: true, planId: 'monthly', planName: 'Monthly' };
-  INVITE_FULL = { max: 10, members: 9, pending: 1, used: 10, available: 0, active: true, planId: 'monthly', planName: 'Monthly' };
-  await reopenTeam();
-  r = await teamView();
-  check('L.1 one seat left: “9 of 10 seats used”, invite form available', r.seats === '9 of 10 seats used' && r.form && !r.full, r);
-  await page.fill('#page-workspace [data-cwp-invite] input[name="email"]', 'late.person@example.invalid');
-  await page.click('#page-workspace [data-cwp-invite] button[type="submit"]');
-  await sleep(600);
-  r = Object.assign(await teamView(), { toasts: await page.evaluate(() => window.__toasts) });
-  check('L.2 someone took the last seat meanwhile: the server’s refusal is shown, the count updates and the form closes', r.toasts.some((t) => /All 10 seats/.test(t)) && /^10 of 10 seats used/.test(r.seats) && !r.form && /All 10 seats are taken/.test(r.full || ''), r);
-  INVITE_FULL = null;
-  SEATS = { max: 1, members: 1, pending: 0, used: 1, available: 0, active: true, planId: 'flex', planName: 'Flex' };
-  await reopenTeam();
-  r = await teamView();
-  check('L.3 Flex: “1 of 1 seats used”, no invite form, says Flex is for one person + See plans', r.seats === '1 of 1 seats used' && !r.form && /Flex plan is for one person/.test(r.full || '') && r.plans, r);
-  SEATS = { max: 0, members: 4, pending: 0, used: 4, available: 0, active: false, planId: 'monthly', planName: 'Monthly' };
-  await reopenTeam();
-  r = await teamView();
-  check('L.4 plan ended: people stay listed, says nobody is removed, inviting waits for a renewal', /4 people · the owner’s plan has ended/.test(r.seats) && !r.form && /keeps their seat/.test(r.full || '') && /Extend your plan/.test(r.full || ''), r);
-  SEATS = { max: 1, members: 4, pending: 0, used: 4, available: 0, active: true, planId: 'flex', planName: 'Flex' };
-  await reopenTeam();
-  r = await teamView();
-  check('L.5 more people than the plan allows (after a change): “4 of 1”, nobody removed, no inviting', r.seats === '4 of 1 seats used' && !r.form && !!r.full, r);
-  await shot('ws-8-seats');
-  SEATS = null;
 
   // ── D. Ad Platforms ──
   console.log('\nD. Ad Platforms: five tiles, a detail per platform');
@@ -426,13 +310,10 @@ async function sbRoute(route) {
   await sleep(400);
   r = await page.evaluate(() => ({ actions: document.querySelectorAll('#camoAccounts [data-cws-link], #camoAccounts [data-cws-connect], #camoAccounts [data-cws-disconnect], #camoAccounts [data-cws-default], #camoAccounts [data-cws-unlink]').length, note: document.getElementById('camoAccounts').textContent }));
   check('F.1 a viewer sees no account actions (and why)', r.actions === 0 && /only owners and editors/.test(r.note), r.actions);
-  await openWorkspacePage('team');
-  await page.waitForSelector('#page-workspace .cwp-row', { timeout: 8000 });
-  r = await page.evaluate(() => ({ form: !!document.querySelector('#page-workspace [data-cwp-invite]'), selects: document.querySelectorAll('#page-workspace [data-cwp-role]').length, note: document.getElementById('page-workspace').textContent }));
-  check('F.2 a viewer can’t invite or change roles (no form, no role menus, told why)', !r.form && r.selects === 0 && /Only an owner/.test(r.note), r);
-  await page.click('#page-workspace [data-cwp-tab="workspaces"]');
-  r = await page.evaluate(() => !!document.querySelector('#page-workspace [data-cwp-rename="ws-viewonly"]'));
-  check('F.3 … and can’t rename it', r === false);
+  await openWsMenu();
+  r = await page.evaluate(() => ({ own: !!document.querySelector('#camoWsMenu [data-cwm-edit="ws-own-a"]'), view: !!document.querySelector('#camoWsMenu [data-cwm-edit="ws-viewonly"]') }));
+  check('F.3 a viewer can’t rename the workspace', r.own && !r.view, r);
+  await page.keyboard.press('Escape');
 
   // ── G. Back to own business; separation holds ──
   console.log('\nG. Back to the own business');
@@ -440,23 +321,6 @@ async function sbRoute(route) {
   r = await page.evaluate(() => JSON.parse(localStorage.getItem('oriven_campaigns_11111111-2222-4333-8444-5555555555aa') || 'null'));
   check('G.1 the own business’s campaigns are back, Bakery’s are not there', Array.isArray(r) && r.length === 1 && r[0].id === 'own-1', r);
   check('G.2 no workspace header again', apiCalls().slice(-5).every((c) => c.ws === null));
-  await ctx.close();
-
-  // ── H. Invitation link ──
-  console.log('\nH. Accepting an invitation link');
-  CALLS = [];
-  ({ page, ctx } = await open(UA, null, '/app?invite=TOKEN_inv_abcdefghijklmnopqrstuvwxyz0123'));
-  r = await page.evaluate(() => ({ url: location.search, kept: JSON.parse(Storage.prototype.getItem.call(localStorage, 'camo_ws_invite') || 'null') }));
-  check('H.1 the token is taken out of the address and kept through sign-in', !/invite=/.test(r.url) && r.kept && r.kept.t === 'TOKEN_inv_abcdefghijklmnopqrstuvwxyz0123', r);
-  await page.waitForSelector('.cws-modal--top', { timeout: 10000 });
-  r = await page.evaluate(() => document.querySelector('.cws-modal--top').textContent);
-  check('H.2 after sign-in: “Join Bakery Bros?” with the role', /Join Bakery Bros/.test(r) && /Editor/.test(r), r);
-  await shot('ws-6-invite');
-  await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.click('.cws-modal--top [data-ok]')]);
-  await ready(page);
-  const acc = CALLS.find((c) => c.p === '/api/invitations/accept');
-  r = await page.evaluate(() => ({ id: window.camoWorkspaces.id(), kept: Storage.prototype.getItem.call(localStorage, 'camo_ws_invite') }));
-  check('H.3 accepting sends the token and opens the workspace; the token is forgotten', acc && acc.body.token === 'TOKEN_inv_abcdefghijklmnopqrstuvwxyz0123' && r.id === WS_BAKERY && r.kept === null, { acc, r });
   await ctx.close();
 
   // ── I. Removed from a workspace / another account on this browser ──
@@ -477,6 +341,10 @@ async function sbRoute(route) {
   await page.setViewportSize({ width: 390, height: 844 });
   r = await page.evaluate(() => ({ sw: document.querySelectorAll('.cws-sw').length, ws: !!document.querySelector('.orv-mob-drawer [data-onv-foot="workspace"]'), set: document.querySelectorAll('.orv-mob-drawer [data-onv-foot="settings"]').length }));
   check('I.4 mobile drawer: Workspace item, no switcher, no Settings item', r.sw === 0 && r.ws && r.set === 0, r);
+  await page.evaluate(() => document.querySelector('.orv-mob-drawer [data-onv-foot="workspace"]').click()); await sleep(500);
+  r = await page.evaluate(() => { const m = document.getElementById('camoWsMenu'), b = m && m.getBoundingClientRect(); return b && { l: b.left, r: innerWidth - b.right, b: innerHeight - b.bottom, sheet: m.classList.contains('is-sheet'), rows: m.querySelectorAll('.cwm-row').length }; });
+  check('I.5 on a phone the menu is a sheet inside the screen', r && r.sheet && r.l >= 0 && r.r >= 0 && r.b >= 0 && r.rows === 3, r);
+  await shot('ws-9-mobile');
   await ctx.close();
 
   // ── K. A team member without a plan of their own ──
@@ -491,12 +359,6 @@ async function sbRoute(route) {
   const fromTeam = apiCalls().slice(apiCalls().findIndex((c) => c.ws === WS_BAKERY));
   check('K.2 from then on every API call is in that workspace', fromTeam.length > 2 && fromTeam.every((c) => c.ws === WS_BAKERY), fromTeam.filter((c) => c.ws !== WS_BAKERY).slice(0, 3));
   check('K.3 profile row: credits come from the owner (by name)', /Credits from Bea/.test(r.acct || '') && /880/.test(r.acct || ''), r.acct);
-  await openWorkspacePage();
-  await sleep(300);
-  r = await page.evaluate(() => ({ head: document.querySelector('#page-workspace header p').textContent, rows: Array.from(document.querySelectorAll('#page-workspace .cwp-ws')).map((x) => x.textContent), add: !!document.querySelector('#page-workspace [data-cwp-new]'), plans: !!document.querySelector('#page-workspace [data-cwp-plans]') }));
-  check('K.4 the page says whose workspace it is and who pays', /You’re an editor in Bea’s workspace\. Bea’s plan and credits pay for what you do here\./.test(r.head), r.head);
-  check('K.5 own workspace: “Needs your own plan” + Choose a plan; no “New workspace” button', r.rows.some((t) => /Max Studio/.test(t) && /Needs your own plan/.test(t)) && r.rows.some((t) => /Bakery Bros/.test(t) && /Bea’s workspace/.test(t)) && r.plans && !r.add, r);
-  await shot('ws-7-team-member');
   await ctx.close();
   TEAM = false;
 

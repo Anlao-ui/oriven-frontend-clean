@@ -80,7 +80,7 @@ module.exports = {
     ['What happens when my plan ends?', '<p>Your access and any unused credits end. Your campaigns keep running in your own ad accounts, because they live on the ad platforms, not in CAMO. You can buy a new plan at any time.</p>'],
     ['Can I get a refund?', '<p>Regular plans (Monthly, Quarterly, Semi-Annual and Annual) have a 14-day money-back guarantee if no more than 20% of the plan’s credits have been used. The ' + flex.name + ' plan isn’t eligible for a refund. The full terms are in the Refund Policy.</p>'],
     ['Is there a free plan or free trial?', '<p>There is no free plan. The ' + flex.name + ' plan, ' + F.euro(flex.price) + ' for ' + flex.period + ' with ' + flex.credits + ', is the low-cost way to try the full product.</p>'],
-    ['Do all plans include the same features?', '<p>Yes. Every plan includes Research, Create, Launch, Campaigns, Automations and CAMO Chat. Plans differ in how long they last, how many credits they include and whether you can invite people: up to 10 per workspace, you included, on every plan except Flex.</p>'],
+    ['Do all plans include the same features?', '<p>Yes. Every plan includes Research, Create, Launch, Campaigns, Automations and CAMO Chat. Plans differ only in how long they last and how many credits they include.</p>'],
   ],
   related: ['/pricing', '/ai-ad-generator/', '/cross-platform-ad-management/', '/learn/best-ai-advertising-tools-for-small-business/', '/learn/what-is-an-ai-advertising-platform/', '/faq'],
   relatedTitle: 'Related',

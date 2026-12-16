@@ -41,10 +41,25 @@
       dots.map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" fill="currentColor" fill-opacity="' + d[3] + '"/>'; }).join('') + '</svg>';
   }
 
+  // ── The last answer of the server, per account ──────────────────────
+  // While the server wakes up or can't be reached, the account's own
+  // assistant is shown from its last answer on this device, so it never
+  // disappears. Only a choice the server confirmed is kept, under the
+  // account's id; the server's next answer always replaces it.
+  var KNOWN_KEY = 'orv_agent_known_v1:';
+  function remember(who) { if (!who || !S.agent || !S.assigned) return; try { localStorage.setItem(KNOWN_KEY + who, JSON.stringify({ agent: S.agent, agents: S.agents })); } catch (_) {} }
+  function showKnown(who) {
+    if (!who) return;
+    try {
+      var v = JSON.parse(localStorage.getItem(KNOWN_KEY + who) || 'null');
+      if (v && v.agent && v.agent.id && v.agent.name) { S.agent = v.agent; S.assigned = true; S.agents = v.agents || []; apply(); }
+    } catch (_) {}
+  }
+
   // ── Identity ────────────────────────────────────────────────────────
   // The account's assistant comes only from the server (GET /api/agent →
-  // profiles.preferences.assistant). Nothing in this browser — storage, an
-  // earlier account, a default — decides it.
+  // profiles.preferences.assistant). Nothing in this browser — an earlier
+  // account, a default — decides it (its last answer is only shown meanwhile).
   function load(force) {
     var who = uid();
     if (S.loading && !force && S.forUid === who) return S.loading;
@@ -54,6 +69,7 @@
     // slow or failed lookup can never leave the previous account's on screen.
     if (S.forUid && S.forUid !== who && S.agent) { S.agent = null; S.assigned = true; S.agents = []; S.retry = 0; resetLook(); }
     S.forUid = who;
+    if (!S.agent) showKnown(who);
     // A failed lookup (server waking up, network) changes nothing on screen —
     // never another assistant, never the picker — and is retried a few times
     // for the same account (the server answers 503, not a default).
@@ -61,14 +77,18 @@
       if (S.loading === p) S.loading = null;
       var n = (S.retryFor === who ? S.retry : 0) + 1;
       S.retryFor = who; S.retry = n;
-      if (n <= 4) setTimeout(function () { if (uid() === who && seq === S.seq) load(true); }, [2e3, 5e3, 10e3, 20e3][n - 1]);
+      // Never given up while signed in: the server can take minutes to wake.
+      if (who) setTimeout(function () { if (uid() === who && seq === S.seq) load(true); }, [2e3, 5e3, 10e3, 20e3][n - 1] || 30e3);
       return null;
     }
     var p = apiFetch('/api/agent').then(function (r) {
       if (seq !== S.seq || uid() !== who) return null; // superseded, or another account by now
       if (!r || !r.ok || !r.data || !r.data.agent) return retryLater();
       S.retry = 0;
-      S.agent = r.data.agent; S.assigned = r.data.assigned !== false; S.agents = r.data.agents || [];
+      // Everyone always has an assistant: an account that never chose one
+      // works with the server's default (changed in Settings → Your assistant).
+      S.agent = r.data.agent; S.assigned = true; S.agents = r.data.agents || [];
+      remember(who);
       apply();
       return S.agent;
     }).catch(function () { return (seq === S.seq && uid() === who) ? retryLater() : null; });
@@ -281,58 +301,14 @@
     el.textContent = n ? n + ' credits per message' + (step ? ' (up to ' + (n + 2 * step) + ' when it carries out steps)' : '') + ' · changes to live campaigns wait for your confirmation' : '';
   }
 
-  // No assistant chosen yet: the widget doesn't wear the server's default
-  // (that would show an assistant the user never picked). It asks for the
-  // choice, and chat waits until one is made.
-  function applyUnchosen() {
-    var fab = document.getElementById('orvAiFab');
-    if (fab) {
-      fab.classList.remove('orv-agent-on'); fab.removeAttribute('data-agent'); fab.style.removeProperty('--orv-agent'); fab.style.removeProperty('--orv-agent-rgb');
-      fab.innerHTML = '<span class="orv-ai-fab-dot"></span><span class="orv-ai-fab-label">Choose your assistant</span>';
-      fab.setAttribute('aria-label', 'Choose your personal assistant'); fab.title = 'Choose your personal assistant';
-    }
-    var panel = document.getElementById('orvAiPanel');
-    if (panel) {
-      panel.classList.remove('orv-agent-on'); panel.removeAttribute('data-agent');
-      panel.style.removeProperty('--orv-agent'); panel.style.removeProperty('--orv-agent-rgb');
-      panel.setAttribute('aria-label', 'Choose your CAMO assistant');
-      var left = panel.querySelector('.orv-ai-panel-head-left');
-      if (left) left.innerHTML = '<div class="orv-agent-id"><div class="orv-agent-id-text"><div class="orv-ai-panel-name">Your assistant</div><div class="orv-agent-role">Choose one to start</div></div></div>';
-      hello(null);
-      var eb = document.getElementById('orvAgentEyebrow'); if (eb) eb.textContent = '';
-      var div = panel.querySelector('.orv-ai-section-divider span'); if (div) div.textContent = 'Choose your assistant first';
-      lockInput(true);
-      renderPicker();
-      renderStarters();
-      ensureAboutUI();
-    }
-  }
   function lockInput(on) {
     var inp = document.getElementById('orvAiInput'), btn = document.getElementById('orvAiSendBtn');
     if (inp) { inp.disabled = on; if (on) inp.placeholder = 'Choose your assistant above to start chatting'; }
     if (btn) btn.disabled = on;
     if (!on) syncSend();
   }
-  // Sends (typed, or prefilled by "Ask" buttons) wait for the choice too.
-  function guardSend() {
-    var orig = window.orvAiSend;
-    if (typeof orig !== 'function' || orig._orvAgentGuard) return;
-    var g = function () {
-      if (!S.assigned && S.agents.length) {
-        var p = document.getElementById('orvAgentPicker');
-        if (p) { p.classList.add('is-asking'); var f = p.querySelector('[data-agent-pick]'); if (f) f.focus(); setTimeout(function () { p.classList.remove('is-asking'); }, 1600); }
-        return;
-      }
-      return orig.apply(this, arguments);
-    };
-    g._orvAgentGuard = true;
-    window.orvAiSend = g;
-  }
-
   function apply() {
     var a = S.agent; if (!a) return;
-    guardSend();
-    if (!S.assigned && S.agents.length) { applyUnchosen(); return; }
     lockInput(false);
     var vars = function (el) { if (!el) return; el.style.setProperty('--orv-agent', a.color); el.style.setProperty('--orv-agent-rgb', rgb(a.color)); el.setAttribute('data-agent', a.id); el.classList.add('orv-agent-on'); };
     var fab = document.getElementById('orvAiFab');
@@ -360,7 +336,6 @@
       if (div) div.textContent = 'Ask ' + a.name;
       var inp = document.getElementById('orvAiInput');
       if (inp) inp.placeholder = 'Message ' + a.name + '…';
-      renderPicker();
       renderStarters();
       where();
       cost();
@@ -369,26 +344,6 @@
     }
   }
 
-  // Accounts that never chose: the six are offered once. The choice is
-  // permanent — there is no way to switch afterwards (the server refuses it).
-  function renderPicker() {
-    var g = document.getElementById('orvAiGreeting'); if (!g) return;
-    var old = document.getElementById('orvAgentPicker'); if (old) old.remove();
-    if (S.assigned || !S.agents.length) return;
-    var box = document.createElement('div');
-    box.id = 'orvAgentPicker'; box.className = 'orv-agent-picker';
-    box.innerHTML = '<p class="orv-agent-picker-q">Choose your personal assistant. It stays with you everywhere in CAMO — choose the one that suits you, it can’t be changed later.</p><div class="orv-agent-picker-list" role="list">' +
-      S.agents.map(function (x) { return '<button type="button" role="listitem" class="orv-agent-pick" data-agent-pick="' + esc(x.id) + '" style="--orv-agent:' + esc(x.color) + '">' + glyph(x.id, 'orv-agent-pick-glyph') + '<span><b>' + esc(x.name) + '</b><small>' + esc(x.role) + '</small></span></button>'; }).join('') + '</div>';
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-agent-pick]'); if (!b) return;
-      choose(b.getAttribute('data-agent-pick'), b);
-    });
-    var anchor = document.getElementById('orvAiRecList');
-    g.insertBefore(box, anchor || g.firstChild.nextSibling);
-  }
-  // The first (and only) choice: PUT /api/agent, stored on the account by the
-  // server. If the account already has an assistant (chosen in another tab
-  // or the onboarding), the server answers 409 with it and that one is shown.
   function choose(id, btn) {
     if (btn) btn.disabled = true;
     var who = uid();
@@ -396,7 +351,7 @@
       if (uid() !== who) return;
       var saved = r && r.data && r.data.agent && (r.ok || r.status === 409) ? r.data.agent : null;
       if (saved) {
-        S.seq++; S.agent = saved; S.assigned = true; S.loading = Promise.resolve(S.agent); S.forUid = who; apply();
+        S.seq++; S.agent = saved; S.assigned = true; S.loading = Promise.resolve(S.agent); S.forUid = who; remember(who); apply();
         if (typeof toast === 'function') toast(r.ok ? S.agent.name + ' is now your personal assistant.' : (r.data.error || S.agent.name + ' is already your personal assistant.'));
       } else { if (btn) btn.disabled = false; if (typeof toast === 'function') toast((r && r.data && r.data.error) || 'Couldn’t save your choice. Please try again.', 'err'); }
     });

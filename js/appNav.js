@@ -220,8 +220,8 @@
 
   // ── Footer: the workspace control area ─────────────────────────────────
   // Workspace · Ad Platforms · the assistant · the profile (2026-12):
-  //   Workspace     the Workspace page (js/workspaces-ui.js): workspaces, team,
-  //                 invitations, chat. Shows the workspace you are in.
+  //   Workspace     shows the workspace you are in; opens the workspace menu
+  //                 next to the sidebar (js/workspaces-ui.js): switch, rename, new.
   //   Ad Platforms  connecting accounts and choosing the ad account.
   //   Assistant     the user's own assistant (js/orivenAgent.js — the persona
   //                 chosen at onboarding, from GET /api/agent), opened as a full
@@ -235,7 +235,7 @@
   function footHtml(where) {
     var d = where === 'desktop';
     return '<div class="onv onv-foot" data-onv-root="foot-' + where + '">' +
-      '<div class="onv-fwrap"><button type="button" class="onv-item onv-wsi" data-onv-foot="workspace"' + (d ? ' id="orvNavWorkspaceBtn"' : '') + ' title="' + esc(tr('Workspace')) + '"><span class="onv-ic">' + svg('workspace') + '</span><span class="onv-lbl" data-onv-t="Workspace">' + esc(tr('Workspace')) + '</span><span class="onv-wsi__nm" data-onv-wsname></span></button>' + helpBtn('workspace', 'Workspace') + '</div>' +
+      '<div class="onv-fwrap"><button type="button" class="onv-item onv-wsi" data-onv-foot="workspace" aria-haspopup="dialog" aria-expanded="false"' + (d ? ' id="orvNavWorkspaceBtn"' : '') + ' title="' + esc(tr('Workspace')) + '"><span class="onv-ic">' + svg('workspace') + '</span><span class="onv-lbl" data-onv-t="Workspace">' + esc(tr('Workspace')) + '</span><span class="onv-wsi__nm" data-onv-wsname></span></button>' + helpBtn('workspace', 'Workspace') + '</div>' +
       '<div class="onv-fwrap"><button type="button" class="onv-item" data-onv-foot="platforms"' + (d ? ' id="orvLauncherBtn"' : '') + ' title="' + esc(tr('Ad Platforms')) + '"><span class="onv-ic">' + svg('platforms') + '</span><span class="onv-lbl" data-onv-t="Ad Platforms">' + esc(tr('Ad Platforms')) + '</span></button>' + helpBtn('platforms', 'Ad Platforms') + '</div>' +
       '<button type="button" class="onv-item onv-mom" data-onv-foot="assistant" aria-label="' + esc(tr('Your AI assistant')) + '">' +
         '<span class="onv-ic onv-mom__ic" data-onv-mom-ic aria-hidden="true"><span class="onv-mom__core"></span></span>' +
@@ -257,9 +257,9 @@
         var k = b.getAttribute('data-onv-foot');
         if (t[0] === 'mobile' && typeof window._orvDrawerClose === 'function') window._orvDrawerClose();
         if (k === 'assistant') { openAssistant(); return; }
+        if (k === 'workspace') { if (window.camoWorkspaceMenu) window.camoWorkspaceMenu.toggle(); return; }
         if (typeof window.orvCloseAi === 'function' && document.body.classList.contains('orv-ai-ws')) window.orvCloseAi();
         if (k === 'platforms') { H.ready = H.ready || !!(typeof _currentUser !== 'undefined' && _currentUser); if (typeof window._orvOpenPlatforms === 'function') window._orvOpenPlatforms(); setTimeout(sync, 0); return; }
-        if (k === 'workspace') { H.ready = H.ready || !!(typeof _currentUser !== 'undefined' && _currentUser); openWorkspace(); return; }
         openSettings(k === 'account' ? 'account' : null);
       });
     });
@@ -322,11 +322,6 @@
     if (!isOpen) document.body.classList.remove('orv-ai-ws');
   }
   window.orvAppNavAssistant = { open: openAssistant, paint: paintAssistant };
-  // The Workspace page (js/workspaces-ui.js).
-  function openWorkspace(tab) {
-    if (window.camoWorkspacePage && typeof window.camoWorkspacePage.open === 'function') window.camoWorkspacePage.open(tab);
-    setTimeout(sync, 0);
-  }
   // The workspace you are in, next to the Workspace item (js/workspaces.js).
   function paintWorkspace() {
     var W = window.camoWorkspaces, cur = W && W.current && typeof W.current === 'object' ? W.current : null;
@@ -593,7 +588,7 @@
   // Back/Forward move between pages and a refresh stays on the page.
   // Payment returns (?success=, ?session_id=) and onboarding deep links keep
   // their own handling: a view is only used on a plain /app?view= address.
-  var VIEWS = Object.keys(ITEMS).concat(['platforms', 'adsettings', 'workspace']);
+  var VIEWS = Object.keys(ITEMS).concat(['platforms', 'adsettings']);
   // Settings is a dialog over the start page, not a page: /app?view=settings
   // (or one of its sections) opens the start page, then Settings on top.
   // These were ignored before (the deep link silently did nothing).
@@ -612,7 +607,6 @@
     if (id) return id;
     var pg = document.querySelector('.page.active');
     if (pg && pg.id === 'page-ad-settings') return 'adsettings';
-    if (pg && pg.id === 'page-workspace') return 'workspace';
     var tab = typeof window._bizActiveTab === 'string' ? window._bizActiveTab : (typeof _bizActiveTab !== 'undefined' ? _bizActiveTab : '');
     return pg && pg.id === 'page-business-brain' && tab === 'connections' ? 'platforms' : null;
   }
@@ -620,7 +614,6 @@
     if (isSettingsView(v)) { setTimeout(function () { openSettings(SETTINGS_VIEWS[v]); }, 250); return; }
     if (v === 'platforms') { if (typeof window._orvOpenPlatforms === 'function') window._orvOpenPlatforms(); setTimeout(sync, 0); return; }
     if (v === 'adsettings') { if (window.orvAdSettings) window.orvAdSettings.open(); setTimeout(sync, 0); return; }
-    if (v === 'workspace') { openWorkspace(); return; }
     go(v);
   }
   function record(v) {
@@ -691,8 +684,6 @@
     var pgAct = document.querySelector('.page.active');
     var onPlatforms = !!(pgAct && pgAct.id === 'page-business-brain' && (typeof window._bizActiveTab === 'string' ? window._bizActiveTab : (typeof _bizActiveTab !== 'undefined' ? _bizActiveTab : '')) === 'connections');
     var onAdSettings = !!(pgAct && pgAct.id === 'page-ad-settings');
-    var onWorkspace = !!(pgAct && pgAct.id === 'page-workspace');
-    document.querySelectorAll('.onv-foot [data-onv-foot="workspace"]').forEach(function (b) { b.classList.toggle('is-on', onWorkspace); if (onWorkspace) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     // Advertising Settings lives inside Settings: on its page, the profile row (Settings' way in) is lit.
     document.querySelectorAll('.onv-foot [data-onv-foot="account"]').forEach(function (b) { b.classList.toggle('is-on', onAdSettings); });
     document.querySelectorAll('.onv-foot [data-onv-foot="platforms"]').forEach(function (b) { b.classList.toggle('is-on', onPlatforms); if (onPlatforms) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -763,10 +754,9 @@
     var id = detect(); if (id) return id;
     var pg = document.querySelector('.page.active');
     var tab = typeof window._bizActiveTab === 'string' ? window._bizActiveTab : (typeof _bizActiveTab !== 'undefined' ? _bizActiveTab : '');
-    if (pg && pg.id === 'page-workspace') return 'workspace';
     return pg && pg.id === 'page-business-brain' && tab === 'connections' ? 'platforms' : null;
   }
-  function viewLabel(id) { return id === 'adsettings' ? tr('Advertising Settings') : id === 'platforms' ? tr('Ad Platforms') : id === 'workspace' ? tr('Workspace') : (ITEMS[id] ? tr(ITEMS[id].label) : ''); }
+  function viewLabel(id) { return id === 'adsettings' ? tr('Advertising Settings') : id === 'platforms' ? tr('Ad Platforms') : (ITEMS[id] ? tr(ITEMS[id].label) : ''); }
   window.orvAppNav = { go: go, sync: sync, sections: SECTIONS, view: view, viewLabel: viewLabel, _detect: detect, _history: H };
   window.orvAppNavSync = schedule;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

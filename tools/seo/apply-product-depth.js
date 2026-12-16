@@ -62,12 +62,12 @@ for (const [key, data] of Object.entries(D)) {
     <div class="ov-sp-section-inner">
       <div class="ov-sp-tag">Compare plans</div>
       <h2 class="ov-sp-h2" id="price-detail-h">The same product, five periods</h2>
-      <p class="ov-deep-intro">The tools are the same in every plan. Plans differ in how long your access runs, what it costs, how many credits it includes and how many people can work in a workspace: up to 10, you included, or one on Flex. You don’t pay per client or per workspace. Prices are in euros and exclude VAT; the VAT for your location is calculated and added at checkout, before you pay. You pay once; nothing renews automatically.</p>
+      <p class="ov-deep-intro">The tools are the same in every plan. Plans differ only in how long your access runs, what it costs and how many credits it includes. You don’t pay per client or per workspace. Prices are in euros and exclude VAT; the VAT for your location is calculated and added at checkout, before you pay. You pay once; nothing renews automatically.</p>
 
       <div class="ov-pd-part" aria-labelledby="pd-plans-h">
         <h3 id="pd-plans-h">Plans side by side</h3>
         <div class="ov-pd-table-wrap"><table class="ov-pd-table"><thead><tr><th scope="col">Plan</th><th scope="col">Access</th><th scope="col" class="ov-pd-num">Price</th><th scope="col" class="ov-pd-num">Credits</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="ov-pd-shared"><span>Every plan</span>Every feature (Research, Create, Launch, Campaigns, Automations, CAMO Chat, Priority Support), and a separate workspace per client. Inviting people: every plan except Flex · Renews automatically: no</p>
+        <p class="ov-pd-shared"><span>Every plan</span>Every feature (Research, Create, Launch, Campaigns, Automations, CAMO Chat, Priority Support), and a separate workspace per client · Renews automatically: no</p>
       </div>
 
       <div class="ov-pd-part ov-pd-credits" aria-labelledby="pd-credits-h">

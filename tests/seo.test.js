@@ -118,7 +118,7 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&q
   const byName = (n) => Object.values(P).find((p) => 'CAMO ' + p.name === n);
   check('SoftwareApplication offers in index.html = plans.js (all five, VAT-inclusive price)', app.offers.offers.length === Object.keys(P).length && app.offers.offers.every((o) => byName(o.name) && Number(byName(o.name).price) === Number(o.price)), app.offers.offers.map((o) => [o.name, o.price]));
   const allHtml = pages.map((p) => read(outFile(p))).join('\n');
-  check('pages never claim Autopilot on TikTok/Pinterest or features that don’t exist for agencies (workspaces and team seats are live since 2026-12-13; white label, client portal and client reports are not)', !/autopilot[^.]{0,60}(tiktok|pinterest)[^.]{0,30}(yes|support)/i.test(text(allHtml)) && !/white-label (reports )?included|your own branded|branded client reports|separate bill per client/i.test(text(allHtml)) && /CAMO doesn’t have white-label reports or a separate client portal/.test(text(read('home.html'))));
+  check('pages never claim Autopilot on TikTok/Pinterest or features that don’t exist for agencies (workspaces are live; team seats left the app 2026-12-16; white label, client portal and client reports do not exist)', !/autopilot[^.]{0,60}(tiktok|pinterest)[^.]{0,30}(yes|support)/i.test(text(allHtml)) && !/white-label (reports )?included|your own branded|branded client reports|separate bill per client/i.test(text(allHtml)) && /doesn’t have white-label reports or a separate client portal/.test(text(read('home.html'))));
 
   console.log('\nE. sitemap.xml and robots.txt');
   const sm = read('sitemap.xml');

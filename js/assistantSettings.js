@@ -15,7 +15,7 @@
     var el = panel(); if (!el) return;
     var head = '<div class="smd-panel-hd"><div class="smd-panel-title">Your assistant</div></div>';
     if (!S.data) { el.innerHTML = head + '<p class="orv-ast__m" role="status">' + esc(S.msg || 'Loading your assistant…') + '</p>'; return; }
-    var cur = S.data.assigned ? S.data.agent.id : null, pick = S.pick || cur;
+    var cur = S.data.agent.id, pick = S.pick || cur;
     el.innerHTML = head +
       '<p class="orv-ast__lede">' + (cur ? 'Your personal assistant is <b>' + esc(S.data.agent.name) + '</b>. All six can do everything in CAMO; they differ in focus and voice. You can switch at any time — your conversations and work stay.' : 'You haven’t chosen an assistant yet. Pick the one that suits you.') + '</p>' +
       '<div class="orv-ast__list" role="radiogroup" aria-label="Assistants">' + (S.data.agents || []).map(function (a) {

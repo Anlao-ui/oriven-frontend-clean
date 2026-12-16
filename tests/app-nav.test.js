@@ -206,7 +206,8 @@ const server = app.listen(PORT, async () => {
     await page.waitForTimeout(300);
     await page.click('.orv-sb [data-onv-foot="workspace"]'); await page.waitForTimeout(500);
     const set = await page.evaluate(() => { const m = document.getElementById('modal-settings'); return { page: (document.querySelector('.page.active') || {}).id, on: document.querySelector('.orv-sb [data-onv-foot="workspace"]').classList.contains('is-on'), modal: !!m && m.classList.contains('open') }; });
-    check('1.14 the Workspace item opens the Workspace page (a page, not a popup) and is highlighted', set.page === 'page-workspace' && set.on && !set.modal, set);
+    check('1.14 the Workspace item opens the workspace menu next to the sidebar and is highlighted', set.page !== 'page-workspace' && set.on && !set.modal && await page.evaluate(() => !!document.getElementById('camoWsMenu')), set);
+    await page.keyboard.press('Escape');
     await page.evaluate(() => window.orvAppNav.go('dashboard'));
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(SHOTS, 'sidebar-footer-1440.png'), clip: { x: 0, y: 560, width: 300, height: 340 } });

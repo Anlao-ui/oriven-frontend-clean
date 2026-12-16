@@ -33,7 +33,7 @@
       'auto-rules': 'Rules that watch your campaigns and notify you, ask first, or act within limits you set.',
       'auto-activity': 'Everything your automations did, with the reason and the result.',
       settings: 'Your account, plan, notifications and security, plus tracking settings for each ad platform.',
-      workspace: 'Your workspaces, the people in them and their roles, invitations and the team chat.',
+      workspace: 'Switch between your workspaces, rename them or add a new one.',
       platforms: 'Connect your ad accounts and choose which account CAMO works with.',
       _about: 'About {x}'
     },
@@ -56,7 +56,7 @@
       'auto-rules': 'Regels die je campagnes bewaken en je waarschuwen, eerst vragen of handelen binnen grenzen die jij stelt.',
       'auto-activity': 'Alles wat je automatiseringen deden, met de reden en het resultaat.',
       settings: 'Je account, abonnement, meldingen en beveiliging, plus de trackinginstellingen per advertentieplatform.',
-      workspace: 'Je workspaces, de mensen erin en hun rollen, uitnodigingen en de teamchat.',
+      workspace: 'Wissel tussen je workspaces, geef ze een andere naam of maak een nieuwe.',
       platforms: 'Koppel je advertentieaccounts en kies met welk account CAMO werkt.',
       _about: 'Over {x}'
     },
@@ -79,7 +79,7 @@
       'auto-rules': 'Regeln, die deine Kampagnen beobachten und dich benachrichtigen, erst fragen oder innerhalb deiner Grenzen handeln.',
       'auto-activity': 'Alles, was deine Automatisierungen getan haben, mit Grund und Ergebnis.',
       settings: 'Dein Konto, Tarif, Benachrichtigungen und Sicherheit sowie die Tracking-Einstellungen je Werbeplattform.',
-      workspace: 'Deine Workspaces, die Personen darin und ihre Rollen, Einladungen und der Team-Chat.',
+      workspace: 'Zwischen deinen Workspaces wechseln, sie umbenennen oder einen neuen anlegen.',
       platforms: 'Verbinde deine Werbekonten und wähle, mit welchem Konto CAMO arbeitet.',
       _about: 'Über {x}'
     },
@@ -102,7 +102,7 @@
       'auto-rules': 'Des règles qui surveillent vos campagnes et vous préviennent, demandent d’abord ou agissent dans vos limites.',
       'auto-activity': 'Tout ce que vos automatisations ont fait, avec la raison et le résultat.',
       settings: 'Votre compte, offre, notifications et sécurité, ainsi que les réglages de suivi pour chaque plateforme.',
-      workspace: 'Vos espaces de travail, les personnes qui y participent et leurs rôles, les invitations et le chat d’équipe.',
+      workspace: 'Changez d’espace de travail, renommez-le ou créez-en un nouveau.',
       platforms: 'Connectez vos comptes publicitaires et choisissez celui avec lequel CAMO travaille.',
       _about: 'À propos de {x}'
     },
@@ -125,7 +125,7 @@
       'auto-rules': 'Reglas que vigilan tus campañas y te avisan, preguntan antes o actúan dentro de los límites que fijes.',
       'auto-activity': 'Todo lo que hicieron tus automatizaciones, con el motivo y el resultado.',
       settings: 'Tu cuenta, plan, notificaciones y seguridad, más los ajustes de seguimiento de cada plataforma publicitaria.',
-      workspace: 'Tus espacios de trabajo, las personas que hay en ellos y sus roles, las invitaciones y el chat del equipo.',
+      workspace: 'Cambia de espacio de trabajo, renómbralo o crea uno nuevo.',
       platforms: 'Conecta tus cuentas publicitarias y elige con qué cuenta trabaja CAMO.',
       _about: 'Acerca de {x}'
     },
@@ -148,7 +148,7 @@
       'auto-rules': 'Regras que vigiam as suas campanhas e o avisam, perguntam primeiro ou agem dentro dos limites que definir.',
       'auto-activity': 'Tudo o que as suas automações fizeram, com o motivo e o resultado.',
       settings: 'A sua conta, plano, notificações e segurança, mais as definições de acompanhamento de cada plataforma.',
-      workspace: 'Os seus espaços de trabalho, as pessoas neles e as suas funções, convites e o chat da equipa.',
+      workspace: 'Mude de espaço de trabalho, altere o nome ou crie um novo.',
       platforms: 'Ligue as suas contas de anúncios e escolha com que conta a CAMO trabalha.',
       _about: 'Sobre {x}'
     }
