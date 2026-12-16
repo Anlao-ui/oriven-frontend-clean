@@ -4,7 +4,9 @@
    1. Workspace menu   sidebar → Workspace opens a small panel next to the
                        navigation (2026-12-16; it replaced the Workspace page
                        with its Team and Chat tabs): every workspace, scroll,
-                       click one to open it, rename, archive, new.
+                       click one to open it, rename, archive, new, and
+                       Report: the advertising report of that workspace as a
+                       PDF (GET /api/report.pdf), without opening it first.
    2. Ad Platforms     the open platform's logins and ad accounts (from GET
                        /api/accounts), shown under its card in the detail
                        view (js/adPlatforms.js): which workspace each account
@@ -38,7 +40,9 @@
   function canManage(w) { return !!(w && (w.canManage || w.isOwner || w.role === 'owner')); }
 
   // ══ 1. Workspace menu ═════════════════════════════════════════════
-  var P = { el: null, trigger: null, renaming: null, creating: false, busy: false };
+  var P = { el: null, trigger: null, renaming: null, creating: false, busy: false, report: null, making: {}, period: 'last_month', lang: null };
+  var PERIODS = [['last_month', 'Last month'], ['this_month', 'This month so far'], ['last_7', 'Last 7 days'], ['last_30', 'Last 30 days'], ['last_90', 'Last 90 days']];
+  var LANGS = [['en', 'English'], ['nl', 'Nederlands'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'], ['pt', 'Português']];
   var IC_EDIT = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.7l2.5 2.5L5.6 12.9l-3.2.7.7-3.2z"/></svg>';
   var IC_ON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 
@@ -59,7 +63,7 @@
   }
   function closeMenu(focusBack) {
     if (!P.el) return;
-    P.el.remove(); P.el = null; P.renaming = null; P.creating = false;
+    P.el.remove(); P.el = null; P.renaming = null; P.creating = false; P.report = null;
     triggers(false);
     document.removeEventListener('pointerdown', onOutside, true);
     document.removeEventListener('keydown', onKey, true);
@@ -72,7 +76,7 @@
   function onKey(e) {
     if (e.key !== 'Escape') return;
     e.stopPropagation();
-    if (P.renaming || P.creating) { P.renaming = null; P.creating = false; renderMenu(); focusCurrent(); } else closeMenu(true);
+    if (P.renaming || P.creating || P.report) { P.renaming = null; P.creating = false; P.report = null; renderMenu(); focusCurrent(); } else closeMenu(true);
   }
   function focusCurrent() { var f = P.el && (P.el.querySelector('.cwm-row.is-on .cwm-go') || P.el.querySelector('button')); if (f) f.focus(); }
   function openMenu() {
@@ -87,7 +91,7 @@
     document.addEventListener('keydown', onKey, true);
     window.addEventListener('resize', place);
     renderMenu(); place(); focusCurrent();
-    (WS.loaded ? WS.refresh() : WS.load()).then(function () { if (!P.renaming && !P.creating) renderMenu(); });
+    (WS.loaded ? WS.refresh() : WS.load()).then(function () { if (!P.renaming && !P.creating && !P.report) renderMenu(); });
   }
   function renderMenu() {
     if (!P.el) return;
@@ -100,9 +104,11 @@
           '<div class="cwm-acts"><button class="cws-btn cws-btn--pri" type="submit">Save</button><button class="cws-btn cws-btn--ghost" type="button" data-cwm-cancel>Cancel</button>' +
           (w.isOwner && !w.isDefault ? '<button class="cwm-arch" type="button" data-cwm-archive="' + esc(w.id) + '" data-name="' + esc(w.name) + '">Archive</button>' : '') + '</div></form></li>';
       }
+      if (P.report === w.id) return reportRow(w);
       var on = cur.id === w.id;
       return '<li class="cwm-row' + (on ? ' is-on' : '') + '"><button type="button" class="cwm-go" data-cwm-go="' + esc(w.id) + '"' + (on ? ' aria-current="true"' : '') + '>' +
         '<span class="cws-av cws-av--' + (w.isDefault || w.ownBusiness ? 'own' : 'client') + '" aria-hidden="true">' + esc(initials(w.name)) + '</span><span class="cwm-n">' + esc(w.name) + '</span>' + (on ? '<span class="cwm-tick">' + IC_ON + '</span>' : '') + '</button>' +
+        '<button type="button" class="cwm-rep" data-cwm-report="' + esc(w.id) + '" aria-label="' + (P.making[w.id] ? 'Making the PDF report of ' : 'PDF report of ') + esc(w.name) + '" title="Download a PDF report">' + (P.making[w.id] ? 'Making…' : 'Report') + '</button>' +
         (canManage(w) ? '<button type="button" class="cwm-edit" data-cwm-edit="' + esc(w.id) + '" aria-label="Rename ' + esc(w.name) + '" title="Rename">' + IC_EDIT + '</button>' : '') + '</li>';
     }).join('');
     var foot = WS.teamOnly ? '' : P.creating
@@ -111,15 +117,16 @@
     P.el.innerHTML = '<p class="cwm-h">Workspaces</p>' + (list.length ? '<ul class="cwm-list">' + rows + '</ul>' : '<p class="cwm-empty" role="status">Loading workspaces…</p>') + '<div class="cwm-foot">' + foot + '</div>';
     var ul = P.el.querySelector('.cwm-list'), on = P.el.querySelector('.cwm-row.is-on');
     if (ul) { if (top !== null) ul.scrollTop = top; else if (on) ul.scrollTop = Math.max(0, on.offsetTop - ul.clientHeight / 2); }
-    var inp = P.el.querySelector('form input');
-    if (inp) { inp.focus(); inp.select(); } else if (hadFocus) focusCurrent();
+    var inp = P.el.querySelector('form input, form select');
+    if (inp) { inp.focus(); if (inp.select) inp.select(); } else if (hadFocus) focusCurrent();
   }
   function onMenuClick(e) {
     var b = e.target.closest('button'); if (!b) return;
     var g = function (a) { return b.getAttribute(a); };
-    if (b.hasAttribute('data-cwm-new')) { P.creating = true; P.renaming = null; return renderMenu(); }
-    if (b.hasAttribute('data-cwm-cancel')) { P.creating = false; P.renaming = null; renderMenu(); return focusCurrent(); }
-    if (g('data-cwm-edit')) { P.renaming = g('data-cwm-edit'); P.creating = false; return renderMenu(); }
+    if (b.hasAttribute('data-cwm-new')) { P.creating = true; P.renaming = null; P.report = null; return renderMenu(); }
+    if (b.hasAttribute('data-cwm-cancel')) { P.creating = false; P.renaming = null; P.report = null; renderMenu(); return focusCurrent(); }
+    if (g('data-cwm-report')) { P.report = g('data-cwm-report'); P.renaming = null; P.creating = false; return renderMenu(); }
+    if (g('data-cwm-edit')) { P.renaming = g('data-cwm-edit'); P.creating = false; P.report = null; return renderMenu(); }
     if (g('data-cwm-go')) { if (WS.current && WS.current.id === g('data-cwm-go')) return closeMenu(true); return WS.switchTo(g('data-cwm-go')); }
     if (g('data-cwm-archive')) {
       if (!confirmBox('Archive “' + g('data-name') + '”?\n\nIt disappears from your workspaces and its ad accounts are released for other workspaces. Its data is kept, not deleted.')) return;
@@ -128,6 +135,7 @@
   }
   function onMenuSubmit(e) {
     var f = e.target; e.preventDefault();
+    if (f.hasAttribute('data-cwm-make')) return makeReport(f.getAttribute('data-cwm-make'), f.period.value, f.lang.value);
     var name = f.n.value.trim(); if (!name || P.busy) return;
     var id = f.getAttribute('data-cwm-rename');
     P.busy = true;
@@ -140,6 +148,38 @@
       renderMenu();
       if (!id) WS.refresh().then(renderMenu);
     });
+  }
+  // ── PDF report of one workspace ──
+  function options(list, sel) { return list.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sel ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
+  function reportRow(w) {
+    var busy = !!P.making[w.id], lang = P.lang || (typeof CURRENT_LANG === 'string' ? CURRENT_LANG : 'en');
+    return '<li class="cwm-row cwm-row--edit"><form data-cwm-make="' + esc(w.id) + '"><p class="cwm-rt">Report for ' + esc(w.name) + '</p>' +
+      '<div class="cwm-2"><label>Period<select class="cws-in" name="period"' + (busy ? ' disabled' : '') + '>' + options(PERIODS, P.period) + '</select></label>' +
+      '<label>Language<select class="cws-in" name="lang"' + (busy ? ' disabled' : '') + '>' + options(LANGS, lang) + '</select></label></div>' +
+      '<p class="cwm-note" role="status">' + (busy ? 'Reading the figures from the ad accounts. This can take a minute; you can keep working.' : 'Spend, revenue, ROAS, conversions and campaigns of every ad account in this workspace.') + '</p>' +
+      '<div class="cwm-acts"><button class="cws-btn cws-btn--pri" type="submit"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Making the PDF…' : 'Download PDF') + '</button><button class="cws-btn cws-btn--ghost" type="button" data-cwm-cancel>Close</button></div></form></li>';
+  }
+  function makeReport(id, period, lang) {
+    var w = wsById(id); if (!w || P.making[id]) return;
+    P.period = period; P.lang = lang; P.making[id] = true; renderMenu();
+    var missing = 0, file = '';
+    // The workspace of the report, not the one that is open.
+    fetch(API_BASE_URL + '/api/report.pdf?period=' + encodeURIComponent(period) + '&lang=' + encodeURIComponent(lang), { headers: { 'X-Workspace-Id': id } }).then(function (r) {
+      if (r.ok && /application\/pdf/.test(r.headers.get('content-type') || '')) {
+        missing = +r.headers.get('X-Report-Missing') || 0;
+        file = (/filename="([^"]+)"/.exec(r.headers.get('Content-Disposition') || '') || [])[1] || 'ad-report.pdf';
+        return r.blob();
+      }
+      return r.json().catch(function () { return {}; }).then(function (d) { throw { shown: d.error || 'The report couldn’t be made right now. Try again in a minute.' }; });
+    }).then(function (blob) {
+      var a = document.createElement('a'), url = URL.createObjectURL(blob);
+      a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      if (P.report === id) P.report = null;
+      toastMsg(missing ? 'Report downloaded, but ' + missing + (missing === 1 ? ' ad account' : ' ad accounts') + ' couldn’t be read. The PDF says which.' : 'Report for ' + w.name + ' downloaded.', missing ? 'err' : 'ok');
+    }).catch(function (e) {
+      toastMsg((e && e.shown) || 'CAMO couldn’t be reached. Try again in a minute.', 'err');
+    }).then(function () { delete P.making[id]; if (!P.renaming && !P.creating) renderMenu(); });
   }
   window.camoWorkspaceMenu = { toggle: openMenu, close: closeMenu, isOpen: isOpen };
 

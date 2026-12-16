@@ -33,7 +33,7 @@
       'auto-rules': 'Rules that watch your campaigns and notify you, ask first, or act within limits you set.',
       'auto-activity': 'Everything your automations did, with the reason and the result.',
       settings: 'Your account, plan, notifications and security, plus tracking settings for each ad platform.',
-      workspace: 'Switch between your workspaces, rename them or add a new one.',
+      workspace: 'Switch between your workspaces, download a PDF report per workspace, or add a new one.',
       platforms: 'Connect your ad accounts and choose which account CAMO works with.',
       _about: 'About {x}'
     },
@@ -56,7 +56,7 @@
       'auto-rules': 'Regels die je campagnes bewaken en je waarschuwen, eerst vragen of handelen binnen grenzen die jij stelt.',
       'auto-activity': 'Alles wat je automatiseringen deden, met de reden en het resultaat.',
       settings: 'Je account, abonnement, meldingen en beveiliging, plus de trackinginstellingen per advertentieplatform.',
-      workspace: 'Wissel tussen je workspaces, geef ze een andere naam of maak een nieuwe.',
+      workspace: 'Wissel tussen je workspaces, download per workspace een PDF-rapport of maak een nieuwe.',
       platforms: 'Koppel je advertentieaccounts en kies met welk account CAMO werkt.',
       _about: 'Over {x}'
     },
@@ -79,7 +79,7 @@
       'auto-rules': 'Regeln, die deine Kampagnen beobachten und dich benachrichtigen, erst fragen oder innerhalb deiner Grenzen handeln.',
       'auto-activity': 'Alles, was deine Automatisierungen getan haben, mit Grund und Ergebnis.',
       settings: 'Dein Konto, Tarif, Benachrichtigungen und Sicherheit sowie die Tracking-Einstellungen je Werbeplattform.',
-      workspace: 'Zwischen deinen Workspaces wechseln, sie umbenennen oder einen neuen anlegen.',
+      workspace: 'Zwischen deinen Workspaces wechseln, pro Workspace einen PDF-Bericht laden oder einen neuen anlegen.',
       platforms: 'Verbinde deine Werbekonten und wähle, mit welchem Konto CAMO arbeitet.',
       _about: 'Über {x}'
     },
@@ -102,7 +102,7 @@
       'auto-rules': 'Des règles qui surveillent vos campagnes et vous préviennent, demandent d’abord ou agissent dans vos limites.',
       'auto-activity': 'Tout ce que vos automatisations ont fait, avec la raison et le résultat.',
       settings: 'Votre compte, offre, notifications et sécurité, ainsi que les réglages de suivi pour chaque plateforme.',
-      workspace: 'Changez d’espace de travail, renommez-le ou créez-en un nouveau.',
+      workspace: 'Changez d’espace de travail, téléchargez un rapport PDF par espace ou créez-en un nouveau.',
       platforms: 'Connectez vos comptes publicitaires et choisissez celui avec lequel CAMO travaille.',
       _about: 'À propos de {x}'
     },
@@ -125,7 +125,7 @@
       'auto-rules': 'Reglas que vigilan tus campañas y te avisan, preguntan antes o actúan dentro de los límites que fijes.',
       'auto-activity': 'Todo lo que hicieron tus automatizaciones, con el motivo y el resultado.',
       settings: 'Tu cuenta, plan, notificaciones y seguridad, más los ajustes de seguimiento de cada plataforma publicitaria.',
-      workspace: 'Cambia de espacio de trabajo, renómbralo o crea uno nuevo.',
+      workspace: 'Cambia de espacio de trabajo, descarga un informe PDF de cada uno o crea uno nuevo.',
       platforms: 'Conecta tus cuentas publicitarias y elige con qué cuenta trabaja CAMO.',
       _about: 'Acerca de {x}'
     },
@@ -148,7 +148,7 @@
       'auto-rules': 'Regras que vigiam as suas campanhas e o avisam, perguntam primeiro ou agem dentro dos limites que definir.',
       'auto-activity': 'Tudo o que as suas automações fizeram, com o motivo e o resultado.',
       settings: 'A sua conta, plano, notificações e segurança, mais as definições de acompanhamento de cada plataforma.',
-      workspace: 'Mude de espaço de trabalho, altere o nome ou crie um novo.',
+      workspace: 'Mude de espaço de trabalho, descarregue um relatório PDF de cada um ou crie um novo.',
       platforms: 'Ligue as suas contas de anúncios e escolha com que conta a CAMO trabalha.',
       _about: 'Sobre {x}'
     }

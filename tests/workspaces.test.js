@@ -39,6 +39,7 @@ const userOf = (id) => ({ id, aud: 'authenticated', role: 'authenticated', email
 function jwt(sub) { const b = (o) => Buffer.from(JSON.stringify(o)).toString('base64url'); return b({ alg: 'HS256', typ: 'JWT' }) + '.' + b({ sub, role: 'authenticated', aud: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 }) + '.c2ln'; }
 
 // ── mock server state ──
+let REPORT = [], REPORT_FAIL = false;
 let CALLS, BRAND, FORBID, LINKED, CUR_UID, EXTRA = [], TEAM = false; // TEAM: signed in as a member without a plan of their own
 function reset() {
   CALLS = []; FORBID = {};
@@ -86,6 +87,7 @@ async function apiRoute(route) {
   let body = null; try { body = req.postData() ? JSON.parse(req.postData()) : null; } catch (_) {}
   const p0 = u.pathname;
   CALLS.push({ m, p: p0, ws: h['x-workspace-id'] || null, body });
+  if (p0 === '/api/report.pdf') { REPORT.push({ ws: h['x-workspace-id'], q: u.search, auth: !!h.authorization }); await sleep(250); return REPORT_FAIL ? json(422, { error: 'This workspace has no ad account yet. Connect one in Ad Platforms first.', code: 'NO_AD_ACCOUNTS' }) : route.fulfill({ status: 200, contentType: 'application/pdf', headers: Object.assign({ 'content-disposition': 'attachment; filename="Bakery-Bros-ad-report-2026-11-01-2026-11-30.pdf"', 'x-report-missing': '1', 'access-control-expose-headers': 'Content-Disposition, X-Report-Missing' }, cors), body: '%PDF-1.3 test' }); }
   if (h['x-workspace-id'] && (FORBID[h['x-workspace-id']] || ![WS_BAKERY, WS_VIEW].includes(h['x-workspace-id']))) return json(403, { error: 'You don’t have access to this workspace (anymore).', code: 'WORKSPACE_FORBIDDEN' });
   if (p0 === '/api/onboarding/state' && TEAM) return json(200, { eligible: false, stage: 'done', completed: true, flow: { enabled: false }, access: { active: false, state: 'none', route: 'app', planRequired: false, via: 'team', ownPlan: false, teams: [{ id: WS_BAKERY, name: 'Bakery Bros', role: 'editor' }] } });
   if (p0 === '/api/credits/status' && TEAM && ws === WS_BAKERY) return json(200, { balance: 880, plan: 'annual', shared: true, payer: { self: false, name: 'Bea' } });
@@ -213,6 +215,21 @@ async function sbRoute(route) {
   check('B.2e a new workspace can be added from the menu', CALLS.some((c) => c.m === 'POST' && c.p === '/api/workspaces' && c.body.name === 'New Client') && await page.evaluate(() => /New Client/.test(document.getElementById('camoWsMenu').textContent)));
   await page.click('#camoWsMenu [data-cwm-edit="ws-new"]'); await page.click('#camoWsMenu [data-cwm-archive="ws-new"]'); await sleep(400);
   check('B.2f … and archived while editing it', CALLS.some((c) => c.m === 'DELETE' && c.p === '/api/workspaces/ws-new') && await page.evaluate(() => !/New Client/.test(document.getElementById('camoWsMenu').textContent)));
+  // PDF report of a workspace that isn't open
+  await page.click('#camoWsMenu [data-cwm-report="' + WS_BAKERY + '"]');
+  r = await page.evaluate(() => { const f = document.querySelector('#camoWsMenu [data-cwm-make]'); return { t: f.textContent, p: f.period.value, l: f.lang.value, n: f.period.options.length, over: f.scrollWidth > f.clientWidth }; });
+  check('B.2g Report opens in the row: period (last month first) and language', /Report for Bakery Bros/.test(r.t) && r.p === 'last_month' && r.l === 'en' && r.n === 5 && !r.over, r);
+  await shot('ws-1b-report');
+  await page.selectOption('#camoWsMenu select[name="lang"]', 'nl');
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }), page.click('#camoWsMenu [data-cwm-make] button[type="submit"]')]);
+  check('B.2h Download PDF: the file comes in, for that workspace, signed in, without switching', dl.suggestedFilename() === 'Bakery-Bros-ad-report-2026-11-01-2026-11-30.pdf' && REPORT.length === 1 && REPORT[0].ws === WS_BAKERY && REPORT[0].auth && /period=last_month&lang=nl/.test(REPORT[0].q), { f: dl.suggestedFilename(), REPORT });
+  await sleep(200);
+  check('B.2i an ad account that couldn’t be read is said out loud', await page.evaluate(() => /1 ad account couldn’t be read/.test(document.body.textContent)));
+  REPORT_FAIL = true;
+  await page.click('#camoWsMenu [data-cwm-report="' + WS_VIEW + '"]'); await page.click('#camoWsMenu [data-cwm-make] button[type="submit"]'); await sleep(700);
+  check('B.2j no ad account → the reason is shown and nothing downloads; viewers may ask too', await page.evaluate(() => /no ad account yet/.test(document.body.textContent) && !!document.querySelector('#camoWsMenu [data-cwm-make] button[type="submit"]:not([disabled])')));
+  REPORT_FAIL = false;
+  await page.click('#camoWsMenu [data-cwm-cancel]');
   CALLS = [];
   await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.click('#camoWsMenu [data-cwm-go="' + WS_BAKERY + '"]')]);
   await ready(page);

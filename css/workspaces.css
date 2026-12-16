@@ -96,7 +96,7 @@
 
 /* ── 4. Workspace menu (#camoWsMenu), next to the sidebar ── */
 .cwm {
-  position: fixed; z-index: 9300; box-sizing: border-box; width: 300px; max-width: calc(100vw - 24px); max-height: min(520px, calc(100vh - 24px));
+  position: fixed; z-index: 9300; box-sizing: border-box; width: 340px; max-width: calc(100vw - 24px); max-height: min(520px, calc(100vh - 24px));
   display: flex; flex-direction: column; padding: 12px; border-radius: 16px; background: #FFFFFF; color: #171725;
   border: 1px solid #E6E5ED; box-shadow: 0 1px 2px rgba(23,23,37,.06), 0 24px 56px -16px rgba(44,26,92,.34);
   font: 400 14px/1.45 var(--camo-font, 'Geist', system-ui); animation: cwmIn .16s ease-out;
@@ -112,8 +112,15 @@
 .cwm-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
 .cwm-tick { display: grid; color: #7041C8; }
 .cwm-edit { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-right: 4px; border-radius: 9px; color: #6B6B7D; cursor: pointer; }
+.cwm-rep { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; min-height: 36px; padding: 0 9px; border-radius: 9px; font-size: 13px; font-weight: 600; color: #7041C8; cursor: pointer; }
+.cwm-rep:hover { background: rgba(112,65,200,.1); }
+.cwm-rep:last-child { margin-right: 4px; }
+.cwm-rt { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.cwm-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cwm-2 label { display: grid; gap: 4px; min-width: 0; font-size: 12.5px; color: #5C5C6E; }
+.cwm-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: #5C5C6E; }
 .cwm-edit:hover { color: #7041C8; background: rgba(112,65,200,.1); }
-.cwm-go:focus-visible, .cwm-edit:focus-visible, .cwm-add:focus-visible, .cwm-arch:focus-visible { outline: 2px solid #7041C8; outline-offset: 1px; }
+.cwm-go:focus-visible, .cwm-edit:focus-visible, .cwm-rep:focus-visible, .cwm-add:focus-visible, .cwm-arch:focus-visible { outline: 2px solid #7041C8; outline-offset: 1px; }
 .cwm-row--edit { padding: 8px; background: #F2F2FA; }
 .cwm form { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .cwm .cws-in { width: 100%; min-height: 38px; font-size: 14px; }
