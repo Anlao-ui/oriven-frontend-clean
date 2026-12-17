@@ -48,12 +48,18 @@ module.exports = {
   <div class="sp-hub-group"><h2 id="g3">Meta Ads</h2><div class="sp-related">
     <a href="/learn/meta-pixel-vs-conversions-api/"><strong>Meta Pixel vs Conversions API</strong><span>Browser vs server tracking, deduplication, and why to use both.</span></a>
   </div></div>
+  <div class="sp-hub-group"><h2 id="g9">Running ads for clients</h2><div class="sp-related">
+    <a href="/learn/how-to-run-ads-for-clients/"><strong>How to run ads for clients</strong><span>From onboarding and access to tracking, launch and the monthly report.</span></a>
+    <a href="/learn/how-to-manage-multiple-ad-accounts/"><strong>How to manage multiple ad accounts</strong><span>Partner access per platform, keeping clients apart, and one daily check.</span></a>
+    <a href="/learn/ad-report-template-for-clients/"><strong>Ad report template for clients</strong><span>The sections, the figures that matter, and the mistakes to avoid.</span></a>
+  </div></div>
   <div class="sp-hub-group"><h2 id="g4">Cross-platform advertising</h2><div class="sp-related">
     <a href="/learn/google-ads-vs-meta-ads/"><strong>Google Ads vs Meta Ads</strong><span>Search intent vs discovery: how the two platforms differ and when to use each.</span></a>
     <a href="/learn/how-to-manage-multiple-ad-platforms/"><strong>How to manage multiple ad platforms</strong><span>Shared briefs, naming and UTMs, honest reporting and budget decisions.</span></a>
   </div></div>
   <div class="sp-hub-group"><h2 id="g5">CAMO solutions</h2><div class="sp-related">
     <a href="/ppc-automation-software/"><strong>PPC automation software</strong><span>Rules that pause, resume, adjust budgets or ask first, on Google Ads and Meta Ads.</span></a>
+    <a href="/ad-management-software-for-agencies/"><strong>For freelancers and small agencies</strong><span>A separate workspace per client, up to 50, with no extra cost per client.</span></a>
     <a href="/cross-platform-ad-management/"><strong>Cross-platform ad management</strong><span>One brief, adapted per platform, launched and followed from one workspace.</span></a>
     <a href="/pricing"><strong>Pricing</strong><span>Five plans from 14 days to a year, the same product in each.</span></a>
   </div></div>
@@ -67,7 +73,7 @@ module.exports = {
   faq: [
     ['What is CAMO?', `<p>${F.canonical}</p>`],
     ['How does CAMO work?', '<p>You describe your business once in Control Center. In Create, you write a short brief and choose a platform; CAMO builds a campaign in that platform’s structure, with ad copy, targeting and image or video creative. Launch shows whether each draft is ready and publishes it to your own ad account when you choose. Campaigns tracks results, and Automations can schedule campaigns and apply rules you set.</p>'],
-    ['Who is CAMO designed for?', '<p>Small businesses, founders and marketers who run ads on Google, Meta, TikTok, Pinterest or Snapchat and want to research, create, launch and follow campaigns in one place, without stitching together separate tools.</p>'],
+    ['Who is CAMO designed for?', '<p>Freelance ad specialists and small agencies who run ads for several clients on Google, Meta, TikTok, Pinterest or Snapchat. Each client gets a separate workspace, up to 50, with no extra cost per client. Businesses that advertise for themselves use it too, with one workspace.</p>'],
     ['Can CAMO create image and video ads?', `<p>Yes. Create generates image ads and video ads in each platform’s formats. A complete image ad uses ${F.costs.imageAd} credits and a video ad ${F.costs.videoAd} credits.</p>`],
     ['Which ad platforms does CAMO support?', '<p>Google Ads (Search, Performance Max and Demand Gen), Meta Ads (Facebook and Instagram), TikTok Ads and Pinterest Ads. Campaigns are created and published through each platform’s official API. Automations work with campaigns in your connected ad accounts; what they can change depends on the platform and how the campaign is set up.</p>'],
     ['Does CAMO have a free plan?', '<p>No. CAMO is paid-only. ' + F.planLine.replace('Every plan includes the full product: ', 'Every plan includes the full product (') .replace('CAMO Chat. ', 'CAMO Chat). ') + ' The shortest plan, Flex, is ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],

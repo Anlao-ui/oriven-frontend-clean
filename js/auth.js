@@ -1710,7 +1710,7 @@ function _orvOfferPlansOnce(){
     if(!ended){
       var t = document.querySelector("#modal-paywall .pw-title"), s2 = document.querySelector("#modal-paywall .pw-sub");
       if(t) t.textContent = "Choose how long you want CAMO.";
-      if(s2) s2.textContent = "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically.";
+      if(s2) s2.textContent = "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically.";
     }
   }, 900);
 }

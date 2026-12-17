@@ -165,9 +165,9 @@ window.openActionPaywall = openActionPaywall;
 //   first ad; it is kept so an old saved stage still opens the plans.)
 // ════════════════════════════════════════════════════════════════
 var _PW_ONBOARDING_COPY = {
-  create:   { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
-  explore:  { eyebrow: "Your workspace",  title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." },
-  first_ad: { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ only in period, price and credits. You pay once, and nothing renews automatically." }
+  create:   { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically." },
+  explore:  { eyebrow: "Your workspace",  title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically." },
+  first_ad: { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically." }
 };
 
 function openOnboardingPlans(goal){

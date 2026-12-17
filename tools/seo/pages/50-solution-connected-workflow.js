@@ -20,7 +20,7 @@ module.exports = {
   h1: 'One advertising workflow instead of a tool for every step',
   lede: 'Research in one tab, a plan in a document, ads in another tool and results in a fourth: every step starts from scratch. CAMO keeps the whole advertising workflow in six sections that share the same business context.',
   secondary: { href: '/product', label: 'See the six sections' },
-  heroNote: 'Every plan includes all six sections; plans differ only in period, price and credits.',
+  heroNote: 'Every plan includes all six sections; plans differ in period, price and credits, and every plan except Flex lets you invite people.',
   body: `
 <section class="sp-section" aria-labelledby="problem-h"><div class="sp-wrap">
   <h2 id="problem-h">The problem: every step lives somewhere else</h2>

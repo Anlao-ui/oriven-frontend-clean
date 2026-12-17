@@ -84,7 +84,7 @@ module.exports = {
     ['Does CAMO combine conversions from different platforms into one number?', '<p>No. Google, Meta, TikTok, Pinterest and Snapchat each attribute conversions in their own way, so adding them up would double-count. CAMO shows each platform’s reported results side by side instead.</p>'],
     ['Do I need an existing ad account on each platform?', '<p>You connect your own ad accounts through each platform’s sign-in. Campaigns are published to, and billed by, those accounts. CAMO charges only for its own plan and credits.</p>'],
     ['Does CAMO publish campaigns automatically?', '<p>No. Launching is always a manual step. Each draft shows its readiness, and you choose when to publish.</p>'],
-    ['Is cross-platform management included in every plan?', '<p>Yes. Every plan includes Control Center, Research, Create, Launch, Campaigns and Automations; plans differ only in period, price and credits.</p>'],
+    ['Is cross-platform management included in every plan?', '<p>Yes. Every plan includes Control Center, Research, Create, Launch, Campaigns and Automations; plans differ in period, price and credits, and every plan except Flex lets you invite people.</p>'],
   ],
   related: ['/learn/how-to-manage-multiple-ad-platforms/', '/campaigns', '/ppc-automation-software/', '/learn/smartly-io-alternatives/', '/product/google-ads', '/pricing'],
   relatedTitle: 'Related',
