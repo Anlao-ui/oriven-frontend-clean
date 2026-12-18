@@ -35,7 +35,7 @@ module.exports = {
     <tr><td>Madgicx</td><td>AI ads management and analytics for Meta</td><td>Meta (Google and TikTok in reports)</td><td>Self-serve trial</td></tr>
     <tr><td>Birch</td><td>Automation rules and bulk launch for paid social</td><td>Meta, Google Ads, TikTok, Snapchat</td><td>Self-serve trial</td></tr>
     <tr><td>Optmyzr</td><td>PPC management, search first</td><td>Google Ads, Microsoft, Amazon, Meta, LinkedIn, TikTok</td><td>Self-serve trial</td></tr>
-    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat</td><td>Self-serve, paid once</td></tr>
+    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat</td><td>Self-serve, monthly or yearly</td></tr>
   </tbody>
 </table></div>
 
@@ -66,7 +66,7 @@ module.exports = {
 
 <h2>5. CAMO: when you want one workspace for five platforms</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CAMO Create screen: a brief, the four ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
-<p>CAMO is an AI advertising platform for small teams. It covers the steps Smartly splits across suites, at a smaller scale: <a href="/research">research</a> your market and competitors, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, follow results in <a href="/campaigns">one ads dashboard</a>, and let <a href="/ppc-automation-software/">rules you control</a> handle routine changes. It is self-serve, with plans from ${F.fromPrice} for 14 days, paid once without automatic renewal.</p>
+<p>CAMO is an AI advertising platform for small teams. It covers the steps Smartly splits across suites, at a smaller scale: <a href="/research">research</a> your market and competitors, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, follow results in <a href="/campaigns">one ads dashboard</a>, and let <a href="/ppc-automation-software/">rules you control</a> handle routine changes. It is self-serve, starting at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time.</p>
 <p><strong>Consider it if</strong> you want the create-launch-follow loop on several platforms without assembling separate tools. <strong>Keep in mind</strong> what it doesn’t do: no Amazon, LinkedIn, connected TV or programmatic channels; no creative services or account team; Meta ads are published as image ads (not video yet) and TikTok campaigns for traffic and awareness; and no attribution model of its own.</p>
 
 <h2>How to decide</h2>
@@ -83,5 +83,5 @@ module.exports = {
     ['Is CAMO a full replacement for Smartly?', '<p>Not for a large advertiser. CAMO covers five ad platforms and the core loop of research, creating, launching, following and automating campaigns for small teams. It doesn’t offer Smartly’s wider channel list, creative services or enterprise support.</p>'],
   ],
   related: ['/learn/madgicx-alternatives/', '/cross-platform-ad-management/', '/learn/how-to-manage-multiple-ad-platforms/'],
-  cta: { title: 'Create, launch and follow ads on five platforms', text: 'Try CAMO, from ' + F.fromPrice + ' for 14 days, paid once.', label: 'Get started' },
+  cta: { title: 'Create, launch and follow ads on five platforms', text: 'Try CAMO, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

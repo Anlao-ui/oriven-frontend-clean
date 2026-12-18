@@ -29,7 +29,7 @@ module.exports = {
   heroNote: 'Free, up to 3 checks a day. We read only the public page you enter and store nothing. <a href="#how-h">How it works</a>',
   styles: ['/css/ad-check.css'],
   scripts: ['/js/ad-check.js'],
-  cta: { title: 'Turn the ideas into real ads', text: 'In CAMO you research your market, create image and video ads, and launch them on Google, Meta, TikTok, Pinterest and Snapchat from one workspace. New customers can try it for 2 weeks for €1, paid once.', label: 'Try 2 weeks for €1' },
+  cta: { title: 'Turn the ideas into real ads', text: 'In CAMO you research your market, create image and video ads, and launch them on Google, Meta, TikTok, Pinterest and Snapchat from one workspace. New customers can try it for 14 days for €1, then €29 a month; cancel any time.', label: 'Try 14 days for €1' },
   ctaSecondary: ['/demo', 'See the live demo'],
   body: `
 <section class="ac-results" id="acResults" aria-live="polite" hidden></section>
@@ -61,7 +61,7 @@ module.exports = {
     ['Why does it only look at one page?', '<p>Your ad sends people to one page, usually your homepage or a product page, so that is the page that has to do the work. To check another page, enter its address.</p>'],
     ['Can I use the ad ideas as they are?', '<p>Use them as a starting point. They are written from your page, but AI can make mistakes: check every claim, price and promise before an ad goes live, and follow each platform’s advertising rules.</p>'],
     ['It says my website couldn’t be read. Why?', '<p>Some websites block automated visits, show a bot check, or build all their text with JavaScript. Try a different page of your site, such as a product or service page.</p>'],
-    ['What does CAMO do beyond this check?', '<p>CAMO is one workspace for paid advertising: research your market, create image and video ads, launch campaigns on Google, Meta, TikTok, Pinterest and Snapchat, and follow and automate the results. New customers can try it for 2 weeks for €1, paid once. See the <a href="/pricing">pricing</a> or the <a href="/demo">live demo</a>.</p>'],
+    ['What does CAMO do beyond this check?', '<p>CAMO is one workspace for paid advertising: research your market, create image and video ads, launch campaigns on Google, Meta, TikTok, Pinterest and Snapchat, and follow and automate the results. New customers can try it for 14 days for €1, then €29 a month; cancel any time. See the <a href="/pricing">pricing</a> or the <a href="/demo">live demo</a>.</p>'],
   ],
   related: ['/ai-ad-generator/', '/ai-ad-copy-generator/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/'],
 };

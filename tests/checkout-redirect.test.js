@@ -24,7 +24,9 @@ const express = require(require.resolve('express', { paths: [BE, ROOT] }));
 const { chromium } = require('playwright');
 const CHROME = process.env.CHROME_PATH || 'C:/Users/Aleck/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe';
 const PORT = 8963, BASE = 'http://127.0.0.1:' + PORT, DEV_API = 'http://localhost:5500';
-const PLANS = [['flex', 'Flex', '17'], ['monthly', 'Monthly', '29'], ['quarterly', 'Quarterly', '78'], ['semiannual', 'Semi-Annual', '143'], ['annual', 'Annual', '245']];
+// The plans for sale since 2026-12-18. A new account starts Monthly at €1 for its first 14 days.
+const PLANS = [['monthly', 'Monthly', '1'], ['annual', 'Annual', '245']];
+const CARD_BTN = { monthly: 'Try for €1', annual: 'Choose Annual' };
 const stripeUrl = (plan) => 'https://checkout.stripe.com/c/pay/cs_test_' + plan + '#fid';
 let pass = 0, fail = 0;
 function check(name, ok, info) { ok ? pass++ : fail++; console.log((ok ? 'PASS — ' : 'FAIL — ') + name + (ok || info === undefined ? '' : ' | ' + JSON.stringify(info).slice(0, 700))); }
@@ -106,7 +108,7 @@ const ckCalls = () => M.calls.filter((c) => c.p === '/api/create-checkout-sessio
   const newPage = async () => { const p = await browser.newPage({ viewport: { width: 1440, height: 1000 } }); p.on('pageerror', (e) => errors.push(e.message)); return p; };
 
   // ── A. Onboarding plans step: every plan opens Stripe ────────────
-  console.log('\nA. Onboarding plans step → Stripe (all five plans)');
+  console.log('\nA. Onboarding plans step → Stripe (Monthly and Annual)');
   for (const [id, name, price] of PLANS) {
     const page = await newPage(); await boot(page); await openPaywall(page);
     script(['ok'], 600);
@@ -116,7 +118,7 @@ const ckCalls = () => M.calls.filter((c) => c.p === '/api/create-checkout-sessio
     const before = await dialog(page);
     const cardBtn = await page.evaluate((pid) => document.querySelector('#onx [data-buy="' + pid + '"]').textContent.trim(), id);
     const vatText = await page.evaluate(() => { const d = document.getElementById('orvPlanConfirm'); return { price: d.querySelector('.pcf__price').textContent, vat: (d.querySelector('[data-fact="vat"]') || {}).textContent || '' }; });
-    const NL = { flex: '€17 + €3.57 = €20.57', monthly: '€29 + €6.09 = €35.09', quarterly: '€78 + €16.38 = €94.38', semiannual: '€143 + €30.03 = €173.03', annual: '€245 + €51.45 = €296.45' }[id];
+    const NL = { monthly: '€1 + €0.21 = €1.21', annual: '€245 + €51.45 = €296.45' }[id];
     check('A.' + id + ' VAT shown on top of the plan price: "+ VAT", Dutch example ' + NL + ', no "incl. VAT"', /\+ VAT/.test(vatText.price) && vatText.vat.replace(/\s+/g, ' ').includes(NL) && !/incl\. VAT/.test(vatText.price + vatText.vat), vatText);
     const nav = page.waitForURL(/checkout\.stripe\.com\/c\/pay\/cs_test_/, { timeout: 8000 }).then(() => true).catch(() => false);
     await page.click('#orvPlanConfirm [data-pcf="go"]');
@@ -125,7 +127,7 @@ const ckCalls = () => M.calls.filter((c) => c.p === '/api/create-checkout-sessio
     const reached = await nav;
     const ck = ckCalls(); const put = M.calls.find((c) => c.p === '/api/onboarding/session' && c.m === 'PUT');
     check('A.' + id + ' ' + name + ': dialog shows ' + name + ' €' + price + '; while the server answers the button keeps its size with the spinner inside; the plan card button is untouched',
-      before && before.name === name && before.price.includes(price) && during && during.busy && during.disabled && during.backDisabled && during.spinner && during.spinnerInside && /Opening secure checkout/.test(during.label) && Math.abs(during.goW - before.goW) <= 1 && Math.abs(during.goH - before.goH) <= 1 && during.inside && !during.overflow && cardBtn === 'Choose ' + name,
+      before && before.name === name && before.price.includes(price) && during && during.busy && during.disabled && during.backDisabled && during.spinner && during.spinnerInside && /Opening secure checkout/.test(during.label) && Math.abs(during.goW - before.goW) <= 1 && Math.abs(during.goH - before.goH) <= 1 && during.inside && !during.overflow && cardBtn === CARD_BTN[id],
       { before, during, cardBtn });
     check('A.' + id + ' one request {plan:"' + id + '", source:"onboarding"} after the answers were saved (step paywall) → the browser opens the URL Stripe returned',
       reached && ck.length === 1 && ck[0].body.plan === id && ck[0].body.source === 'onboarding' && Object.keys(ck[0].body).every((k) => ['plan', 'source'].includes(k)) && put && put.body.step === 'paywall' && put.at <= ck[0].at && page.url() === stripeUrl(id),
@@ -170,7 +172,7 @@ const ckCalls = () => M.calls.filter((c) => c.p === '/api/create-checkout-sessio
     const page = await newPage(); await boot(page); await openPaywall(page);
     await page.evaluate(() => { ORV_CHECKOUT_TIMEOUT_MS = 800; });
     script(['hang']);
-    await page.click('#onx [data-buy="quarterly"]'); await page.waitForSelector('#orvPlanConfirm');
+    await page.click('#onx [data-buy="annual"]'); await page.waitForSelector('#orvPlanConfirm');
     await page.click('#orvPlanConfirm [data-pcf="go"]'); await sleep(1300);
     const d = await dialog(page);
     check('B.timeout a server that doesn\'t answer → "taking longer than usual", retry possible (no endless spinner)', d && /taking longer than usual/.test(d.error || '') && d.label === 'Try again' && !d.busy, d);
@@ -208,12 +210,12 @@ const ckCalls = () => M.calls.filter((c) => c.p === '/api/create-checkout-sessio
     const page = await newPage(); await boot(page); await openPaywall(page);
     await page.evaluate(() => { window.orvConfirmPlan = undefined; });
     script(['503'], 700);
-    await page.click('#onx [data-buy="semiannual"]'); await sleep(150);
-    const busy = await page.evaluate(() => { const b = document.querySelector('#onx [data-buy="semiannual"]'), c = b.closest('.onx-plan'); const br = b.getBoundingClientRect(), cr = c.getBoundingClientRect(); return { text: b.textContent.trim(), disabled: b.disabled, spin: !!b.querySelector('.orv-ck-spin'), inside: br.left >= cr.left - 0.5 && br.right <= cr.right + 0.5, overflow: b.scrollWidth > b.clientWidth + 1 }; });
+    await page.click('#onx [data-buy="annual"]'); await sleep(150);
+    const busy = await page.evaluate(() => { const b = document.querySelector('#onx [data-buy="annual"]'), c = b.closest('.onx-plan'); const br = b.getBoundingClientRect(), cr = c.getBoundingClientRect(); return { text: b.textContent.trim(), disabled: b.disabled, spin: !!b.querySelector('.orv-ck-spin'), inside: br.left >= cr.left - 0.5 && br.right <= cr.right + 0.5, overflow: b.scrollWidth > b.clientWidth + 1 }; });
     await sleep(900);
-    const after = await page.evaluate(() => { const t = document.getElementById('toast'), b = document.querySelector('#onx [data-buy="semiannual"]'); return { toast: t.textContent, shown: t.classList.contains('show'), z: +getComputedStyle(t).zIndex, onx: +getComputedStyle(document.getElementById('onx')).zIndex, btn: b.textContent.trim(), disabled: b.disabled }; });
+    const after = await page.evaluate(() => { const t = document.getElementById('toast'), b = document.querySelector('#onx [data-buy="annual"]'); return { toast: t.textContent, shown: t.classList.contains('show'), z: +getComputedStyle(t).zIndex, onx: +getComputedStyle(document.getElementById('onx')).zIndex, btn: b.textContent.trim(), disabled: b.disabled }; });
     check('C.fallback no dialog: the plan button shows the spinner inside its card while opening; on failure a toast ABOVE the onboarding and the button is restored',
-      busy.disabled && busy.spin && /Opening secure checkout/.test(busy.text) && busy.inside && !busy.overflow && after.shown && /aren’t available/.test(after.toast) && after.z > after.onx && after.btn === 'Choose Semi-Annual' && !after.disabled, { busy, after });
+      busy.disabled && busy.spin && /Opening secure checkout/.test(busy.text) && busy.inside && !busy.overflow && after.shown && /aren’t available/.test(after.toast) && after.z > after.onx && after.btn === 'Choose Annual' && !after.disabled, { busy, after });
     await page.close();
   }
 
@@ -224,7 +226,7 @@ const ckCalls = () => M.calls.filter((c) => c.p === '/api/create-checkout-sessio
     const cards = await page.evaluate(() => Array.from(document.querySelectorAll('#onx [data-buy]')).map((b) => { const c = b.closest('.onx-plan'); const br = b.getBoundingClientRect(), cr = c.getBoundingClientRect(); return { id: b.getAttribute('data-buy'), ok: br.left >= cr.left - 0.5 && br.right <= cr.right + 0.5 && b.scrollWidth <= b.clientWidth + 1 }; }));
     check('D.' + vp.width + ' every plan button stays inside its card', cards.every((c) => c.ok), cards);
     script(['ok'], 1500);
-    await page.click('#onx [data-buy="semiannual"]'); await page.waitForSelector('#orvPlanConfirm');
+    await page.click('#onx [data-buy="annual"]'); await page.waitForSelector('#orvPlanConfirm');
     await page.click('#orvPlanConfirm [data-pcf="go"]'); await sleep(200);
     const d = await dialog(page);
     const noHScroll = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);

@@ -61,7 +61,7 @@ module.exports = {
     <a href="/ppc-automation-software/"><strong>PPC automation software</strong><span>Rules that pause, resume, adjust budgets or ask first, on Google Ads and Meta Ads.</span></a>
     <a href="/ad-management-software-for-agencies/"><strong>For freelancers and small agencies</strong><span>A separate workspace per client, up to 50, with no extra cost per client.</span></a>
     <a href="/cross-platform-ad-management/"><strong>Cross-platform ad management</strong><span>One brief, adapted per platform, launched and followed from one workspace.</span></a>
-    <a href="/pricing"><strong>Pricing</strong><span>Five plans from 14 days to a year, the same product in each.</span></a>
+    <a href="/pricing"><strong>Pricing</strong><span>Monthly or Annual, the same product in each.</span></a>
   </div></div>
   <div class="sp-hub-group"><h2 id="g7">From the CAMO blog</h2><div class="sp-related">
     <a href="/blog/what-you-can-do-with-camo"><strong>What you can do with CAMO</strong><span>A walkthrough of Control Center, Research, Create, Launch, Campaigns and Automations.</span></a>
@@ -76,9 +76,9 @@ module.exports = {
     ['Who is CAMO designed for?', '<p>Freelance ad specialists and small agencies who run ads for several clients on Google, Meta, TikTok, Pinterest or Snapchat. Each client gets a separate workspace, up to 50, with no extra cost per client. Businesses that advertise for themselves use it too, with one workspace.</p>'],
     ['Can CAMO create image and video ads?', `<p>Yes. Create generates image ads and video ads in each platform’s formats. A complete image ad uses ${F.costs.imageAd} credits and a video ad ${F.costs.videoAd} credits.</p>`],
     ['Which ad platforms does CAMO support?', '<p>Google Ads (Search, Performance Max and Demand Gen), Meta Ads (Facebook and Instagram), TikTok Ads and Pinterest Ads. Campaigns are created and published through each platform’s official API. Automations work with campaigns in your connected ad accounts; what they can change depends on the platform and how the campaign is set up.</p>'],
-    ['Does CAMO have a free plan?', '<p>No. CAMO is paid-only. ' + F.planLine.replace('Every plan includes the full product: ', 'Every plan includes the full product (') .replace('CAMO Chat. ', 'CAMO Chat). ') + ' The shortest plan, Flex, is ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],
+    ['Does CAMO have a free plan?', '<p>No. CAMO is paid-only. ' + F.planLine.replace('Every plan includes the full product: ', 'Every plan includes the full product (') .replace('CAMO Chat. ', 'CAMO Chat). ') + '</p>'],
     ['Is CAMO the same product as OrivenAI?', '<p>Yes. CAMO is the new name of the AI advertising platform previously called OrivenAI, now at joincamo.com, operated from the Netherlands (KVK 42039993). It isn’t affiliated with other businesses that use the name Oriven.</p>'],
   ],
   related: [],
-  cta: { title: 'Try what you’ve read about', text: 'Build your first campaign with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'Try what you’ve read about', text: 'Build your first campaign with any plan, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

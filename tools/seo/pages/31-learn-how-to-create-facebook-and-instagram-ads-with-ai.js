@@ -98,7 +98,7 @@ module.exports = {
 </ol>
 <p>See <a href="/product/meta-ads">CAMO for Meta Ads</a> for details.</p>`,
   faq: [
-    ['Can AI create Facebook ads for free?', '<p>Meta includes some generative features in Ads Manager at no extra cost. Separate tools vary; CAMO is paid-only, from ' + F.fromPrice + ' for 14 days with ' + F.plans[0].credits + '.</p>'],
+    ['Can AI create Facebook ads for free?', '<p>Meta includes some generative features in Ads Manager at no extra cost. Separate tools vary; CAMO is paid-only, from ' + F.fromPrice + ' for your first 14 days with ' + F.plans[0].credits + '.</p>'],
     ['Do Facebook and Instagram need separate ads?', '<p>No. One Meta campaign can run on both. You do need creative in the right shapes: square or 4:5 for feeds, 9:16 for Stories and Reels.</p>'],
     ['Is it allowed to use AI-generated images in Meta ads?', '<p>Yes, as long as the ad follows Meta’s advertising standards. Meta may label some AI-generated or AI-edited content, and ads about social issues, elections or politics have additional disclosure rules.</p>'],
   ],

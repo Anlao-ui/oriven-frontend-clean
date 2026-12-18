@@ -149,7 +149,7 @@ async function run() {
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           pricing: document.querySelectorAll('#lpPricingGrid > *').length,
         }));
-        const okP = errs.length === 0 && st.h1 === 1 && st.overflow <= 1 && (p !== '/pricing' || st.pricing >= 4);
+        const okP = errs.length === 0 && st.h1 === 1 && st.overflow <= 1 && (p !== '/pricing' || st.pricing >= 2);
         check(`${tag} ${p}: no errors, one visible H1, no horizontal overflow${p === '/pricing' ? ', plan cards rendered' : ''}; images ${Math.round(imgBytes / 1024)} KB`, okP, { errs, st });
         await page.close();
       }
@@ -172,7 +172,7 @@ async function run() {
     const home = await page.evaluate(() => ({ views: 1 + ['pricing', 'signup', 'login', 'faq', 'product-create'].filter((k) => document.getElementById('view-' + k)).length, landing: !!document.getElementById('view-landing') && getComputedStyle(document.getElementById('view-landing')).display !== 'none', h1: (document.querySelector('#view-landing h1') || {}).textContent || '' }));
     check('homepage: only the landing view, visible, no script errors', home.views === 1 && home.landing && home.h1.length > 5 && homeErrs.length === 0, { home, homeErrs });
     await Promise.all([page.waitForNavigation({ timeout: 8000 }).catch(() => {}), page.evaluate(() => window.lpNavigate('/pricing'))]);
-    check('homepage → /pricing loads the pricing page with plan cards', /\/pricing$/.test(page.url()) && (await page.evaluate(() => document.querySelectorAll('#lpPricingGrid > *').length)) >= 4, page.url());
+    check('homepage → /pricing loads the pricing page with plan cards', /\/pricing$/.test(page.url()) && (await page.evaluate(() => document.querySelectorAll('#lpPricingGrid > *').length)) >= 2, page.url());
     await page.goto(BASE + '/', { waitUntil: 'load' });
     await Promise.all([page.waitForNavigation({ timeout: 8000 }).catch(() => {}), page.evaluate(() => window.lpGetStarted())]);
     check('homepage "Get started" opens /signup', /\/signup$/.test(page.url()) && (await page.evaluate(() => getComputedStyle(document.getElementById('view-signup')).display !== 'none')), page.url());
@@ -186,7 +186,7 @@ async function run() {
     for (const p of ['/create', '/pricing', '/product/tiktok-ads']) {
       await page.goto(BASE + p, { waitUntil: 'load' });
       const vis = await page.evaluate(() => { const h = document.querySelector('h1'); const r = h && h.getBoundingClientRect(); return { h1: h && h.textContent.trim().slice(0, 50), visible: !!(r && r.width && r.height), steps: document.querySelectorAll('.ov-deep-steps li, .ov-price-table tr, .ov-pd-table tbody tr').length }; });
-      check(`no JavaScript: ${p} shows its H1 and in-depth content`, vis.visible && vis.steps >= 3, vis);
+      check(`no JavaScript: ${p} shows its H1 and in-depth content`, vis.visible && vis.steps >= (p === '/pricing' ? 2 : 3), vis);
     }
     await ctx.close();
     // Character counter tool.

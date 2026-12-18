@@ -385,7 +385,7 @@
     var acc = typeof window.orvAccess === 'function' ? window.orvAccess() : null;
     if (acc) {
       if (!acc.active) return 'No active plan';
-      var p = acc.plan && typeof window.orvPeriodPlan === 'function' ? window.orvPeriodPlan(acc.plan) : null;
+      var p = acc.plan && typeof window.orvAnyPlan === 'function' ? window.orvAnyPlan(acc.plan) : null;
       var legacy = typeof ORIVEN_PLANS !== 'undefined' && ORIVEN_PLANS[acc.status] && acc.status !== 'paid' ? ORIVEN_PLANS[acc.status].name : null;
       var nm = (p && p.name) || legacy || 'Active plan';
       var until = acc.expiresAt ? new Date(acc.expiresAt) : null;

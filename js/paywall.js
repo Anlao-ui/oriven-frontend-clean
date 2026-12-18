@@ -24,13 +24,11 @@ function openPaywall(actionCtx){
 }
 
 function _renderPaywallCards(){
-  // The five access periods, the same for everyone (plans.js). An account
-  // that already has access can buy another period: its credits arrive now
-  // and its time is added after the current access ends.
+  // The plans for sale, the same for everyone (plans.js): Monthly and Annual.
   var grid = document.getElementById("pwPlanGrid");
   if(grid && typeof renderPWPricingCards === "function") renderPWPricingCards(grid, ORIVEN_PERIOD_PLANS);
   _pwRenderAccessNote();
-  // The money-back sentence under the plans (regular plans only, never Flex).
+  // The cancel / money-back sentence under the plans.
   if(grid && typeof ORIVEN_GUARANTEE_TEXT !== "undefined"){
     var g = grid.parentNode.querySelector(".pw-guarantee");
     if(!g){ g = document.createElement("p"); g.className = "pw-guarantee"; grid.parentNode.insertBefore(g, grid.nextSibling); }
@@ -101,7 +99,7 @@ function _pwActionCopy(ctx){
   }
   if(noAccess){
     return { title: "You’re ready to create your ad.",
-      sub: "Creating ads is part of every CAMO plan. Choose how long you want access; nothing renews automatically. Your brief is saved." };
+      sub: "Creating ads is part of every CAMO plan. Monthly can be cancelled any time; Annual is one payment. Your brief is saved." };
   }
   return { title: "You’re ready to create your ad.",
     sub: "Building a campaign uses " + C.campaign + " credits" + have + ". Your brief is saved." };
@@ -157,7 +155,7 @@ window.openActionPaywall = openActionPaywall;
 // ════════════════════════════════════════════════════════════════
 // ONBOARDING PLAN STEP — the same modal, opened from the welcome tour
 // (onboarding.js) when a new account without a plan picks what to do first.
-// The five plans use the normal Stripe checkout (selectPlan); "Explore
+// The plans use the normal Stripe checkout (selectPlan); "Explore
 // first" (continueWithoutPlan) finishes onboarding without a plan. For
 // Create each card also says what its credits cover. "Back" returns to the
 // welcome.
@@ -165,9 +163,9 @@ window.openActionPaywall = openActionPaywall;
 //   first ad; it is kept so an old saved stage still opens the plans.)
 // ════════════════════════════════════════════════════════════════
 var _PW_ONBOARDING_COPY = {
-  create:   { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically." },
-  explore:  { eyebrow: "Your workspace",  title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically." },
-  first_ad: { eyebrow: "Your first ad",   title: "Choose how long you want CAMO.", sub: "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically." }
+  create:   { eyebrow: "Your first ad",   title: "Choose your plan.", sub: "Every plan includes the full product. Monthly starts with 14 days for €1, then renews each month until you cancel; Annual is one payment for a year." },
+  explore:  { eyebrow: "Your workspace",  title: "Choose your plan.", sub: "Every plan includes the full product. Monthly starts with 14 days for €1, then renews each month until you cancel; Annual is one payment for a year." },
+  first_ad: { eyebrow: "Your first ad",   title: "Choose your plan.", sub: "Every plan includes the full product. Monthly starts with 14 days for €1, then renews each month until you cancel; Annual is one payment for a year." }
 };
 
 function openOnboardingPlans(goal){
@@ -289,11 +287,11 @@ var _LIMIT_MSGS = {
   website:    { title: "Website limit reached.",    sub: "Remove a website you no longer monitor to add another." },
   credits:    { title: "Your credits are used.",    sub: "Another plan adds its credits right away; its time starts when your current access ends." },
   access:     { title: "Your access has ended.",    sub: "Choose a plan to continue. Your work is still in your account." },
-  autopilot:  { title: "Automations are part of every plan.", sub: "Choose how long you want access; nothing renews automatically." },
-  research:   { title: "Research is part of every plan.",     sub: "Choose how long you want access; nothing renews automatically." },
-  chat:       { title: "Your personal assistant is part of every plan.",  sub: "Choose how long you want access; nothing renews automatically." },
+  autopilot:  { title: "Automations are part of every plan.", sub: "Monthly can be cancelled any time; Annual is one payment." },
+  research:   { title: "Research is part of every plan.",     sub: "Monthly can be cancelled any time; Annual is one payment." },
+  chat:       { title: "Your personal assistant is part of every plan.",  sub: "Monthly can be cancelled any time; Annual is one payment." },
   autopilot_creator: { title: "Automation limit reached.", sub: "Pause or delete an automation you no longer need to add another." },
-  intelligence: { title: "AI analysis is part of every plan.", sub: "Choose how long you want access; each analysis uses credits from your plan." }
+  intelligence: { title: "AI analysis is part of every plan.", sub: "Choose a plan; each analysis uses credits from your plan." }
 };
 
 function openLimitReached(type){

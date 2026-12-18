@@ -68,5 +68,5 @@ module.exports = {
     ['Which platform should I start with for a new client?', '<p>The one where their customers already are. If people search for the product, start with Google Search. For most consumer products, Meta is a common start. Add a second platform once the first one works.</p>'],
   ],
   related: ['/ad-management-software-for-agencies/', '/learn/how-to-manage-multiple-ad-accounts/', '/learn/ad-report-template-for-clients/', '/learn/google-ads-vs-meta-ads/'],
-  cta: { title: 'Run every client from one place', text: 'A separate workspace per client, five ad platforms and a PDF report per client. New customers can try CAMO for 2 weeks for €1.', label: 'Try 2 weeks for €1' },
+  cta: { title: 'Run every client from one place', text: 'A separate workspace per client, five ad platforms and a PDF report per client. New customers can try CAMO for 14 days for €1.', label: 'Try 14 days for €1' },
 };

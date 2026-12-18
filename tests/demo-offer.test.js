@@ -1,12 +1,12 @@
 // ════════════════════════════════════════════════════════════════
-// Try 2 weeks for €1 (the first Flex purchase), the 14-day money-back
-// guarantee on the regular plans, the end-of-Flex prompt, and /demo.
+// Try 14 days for €1 (a new customer's first 14 days on Monthly), the 14-day money-back
+// guarantee on Annual, the prompt when an older Flex plan ends, and /demo.
 //
 // A. Public site: navbar order (Product, Solutions, Resources, Demo,
 //    Pricing) on desktop and in the mobile menu, hero CTA + "View live demo"
 //    + refund line, the demo note under Integrations, the pricing cards
-//    (Flex €1 with €17 struck through, "Try 2 weeks for €1"; the 14-day line on the
-//    four regular plans, not on Flex; the regular plans keep their price; a
+//    (Monthly €1 with €29 struck through, "Try 14 days for €1"; the 14-day line on
+//    Annual, not on Monthly; Annual keeps its price; a
 //    refund line under every button, the refund block), FAQ, no sideways
 //    scroll; and the kill switch (ORIVEN_INTRO_OFFER.enabled = false brings
 //    back the old copy).
@@ -77,7 +77,7 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   const note = await page.evaluate(() => { const n = document.querySelector('#integrations .ik-demo-note'); return n && { t: n.textContent.trim(), h: n.querySelector('a').getAttribute('href') }; });
   check('Integrations: "Want to look around first? Try the demo, no account connection needed."', note && /Want to look around first\? Try the demo, no account connection needed\./.test(note.t) && note.h === '/demo', note);
   const fin = await page.evaluate(() => { const b = document.querySelector('.ik-final .ik-actions a'); return { b: b.textContent.trim(), lead: document.querySelector('.ik-final .ik-lead').textContent.trim() }; });
-  check('final call to action: "Get started", "Set up your first client." line, the €1 offer under it', fin.b === 'Get started' && /launch the first campaign/.test(fin.lead) && /2 weeks for €1/.test(await page.evaluate(() => document.querySelector('.ik-final__fine').textContent)), fin);
+  check('final call to action: "Get started", "Set up your first client." line, the €1 offer under it', fin.b === 'Get started' && /launch the first campaign/.test(fin.lead) && /14 days for €1/.test(await page.evaluate(() => document.querySelector('.ik-final__fine').textContent)), fin);
   const faq = await page.evaluate(() => Array.from(document.querySelectorAll('#faq summary, .ik-faq summary')).map((s) => s.textContent.trim()));
   check('homepage FAQ has "What if CAMO isn’t right for me?"', faq.some((q) => /What if CAMO isn’t right for me\?/.test(q)), faq);
   await page.screenshot({ path: path.join(SHOTS, 'home-hero.png') });
@@ -88,24 +88,23 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
     const pc = await page.evaluate(() => {
       const cards = Array.from(document.querySelectorAll('#lpPricingGrid .ov-pc'));
       const by = (id) => cards.find((c) => c.dataset.plan === id);
-      const x = by('flex'), mo = by('monthly');
+      const x = by('monthly'), an = by('annual');
       return {
-        n: cards.length,
+        n: cards.length, ids: cards.map((c) => c.dataset.plan).join(),
         fPrice: x.querySelector('.ov-pc-price-num').textContent, fWas: (x.querySelector('.ov-pc-was') || {}).textContent, fPeriod: (x.querySelector('.ov-pc-period') || {}).textContent, fBtn: x.querySelector('.ov-pc-btn').textContent.trim(), fHref: x.querySelector('.ov-pc-btn').getAttribute('href'),
-        fNote: x.querySelector('.ov-pc-duration').textContent, fRefund: (x.querySelector('.ov-pc-refund') || {}).textContent.trim(),
-        mPrice: mo.querySelector('.ov-pc-price-num').textContent, mBtn: mo.querySelector('.ov-pc-btn').textContent.trim(), mLine: mo.querySelector('.ov-pc-duration').textContent,
-        others: cards.filter((c) => c !== x).map((c) => ({ id: c.dataset.plan, was: !!c.querySelector('.ov-pc-was'), refund: (c.querySelector('.ov-pc-refund') || {}).textContent.trim(), btn: c.querySelector('.ov-pc-btn').textContent.trim() })),
+        fNote: x.querySelector('.ov-pc-duration').textContent, fRefund: ((x.querySelector('.ov-pc-refund') || {}).textContent || '').trim(), fPay: (x.querySelector('.ov-pc-pay') || {}).textContent || '',
+        aPrice: an.querySelector('.ov-pc-price-num').textContent, aBtn: an.querySelector('.ov-pc-btn').textContent.trim(), aWas: !!an.querySelector('.ov-pc-was'), aRefund: ((an.querySelector('.ov-pc-refund') || {}).textContent || '').trim(), aPay: (an.querySelector('.ov-pc-pay') || {}).textContent || '',
         offerLines: document.querySelectorAll('#lpPricingGrid .ov-pc-offer').length,
         block: (document.querySelector('.ov-refund') || {}).textContent || '',
-        flexBadge: (by('flex').querySelector('.ov-pc-badge') || {}).textContent || '',
+        flexBadge: (x.querySelector('.ov-pc-badge') || {}).textContent || '',
         overflow: document.documentElement.scrollWidth - innerWidth,
       };
     });
     if (vp.width === 1440) {
-      check('pricing: Flex shows €1 with €17 struck through, "for 2 weeks", "€1 applies to your first Flex purchase." and "Try 2 weeks for €1"', pc.n === 5 && pc.fPrice === '€1' && /€17/.test(pc.fWas || '') && /for 2 weeks/.test(pc.fPeriod || '') && /€1 applies to your first Flex purchase\./.test(pc.fNote) && pc.fBtn === 'Try 2 weeks for €1' && pc.fHref === '/app?plan=flex', pc);
-      check('pricing: the regular plans keep their normal price and button (no €1 anywhere else)', pc.mPrice === '€29' && pc.mBtn === 'Choose Monthly' && /€29 per month/.test(pc.mLine) && pc.others.every((o) => !o.was && /^Choose /.test(o.btn)) && pc.offerLines === 0, pc);
-      check('pricing: "14-day money-back guarantee" under the four regular plans, not under Flex; the block explains it (Flex not covered) + demo link', pc.others.length === 4 && pc.others.every((o) => o.refund === '14-day money-back guarantee') && !/money-back/.test(pc.fRefund) && /14-day money-back guarantee/.test(pc.block) && /20% of its credits/.test(pc.block) && /€1 Flex trial isn’t covered/.test(pc.block) && /View the live demo/.test(pc.block), pc);
-      check('pricing: Flex badge "Try for €1"', pc.flexBadge === 'Try for €1', pc.flexBadge);
+      check('pricing: two cards; Monthly shows €1 with €29 struck through, "for your first 14 days", "Then €29 a month. Cancel any time." and "Try 14 days for €1"', pc.n === 2 && pc.ids === 'monthly,annual' && pc.fPrice === '€1' && /€29/.test(pc.fWas || '') && /first 14 days/.test(pc.fPeriod || '') && /Then €29 a month\. Cancel any time\./.test(pc.fNote) && pc.fBtn === 'Try 14 days for €1' && pc.fHref === '/app?plan=monthly' && /renews automatically · cancel any time/.test(pc.fPay), pc);
+      check('pricing: Annual keeps its normal price and button, paid once (no €1 anywhere else)', pc.aPrice === '€245' && pc.aBtn === 'Choose Annual' && !pc.aWas && /One payment · no automatic renewal/.test(pc.aPay) && pc.offerLines === 0, pc);
+      check('pricing: "14-day money-back guarantee" under Annual, not under Monthly; the block says Monthly can be cancelled any time + demo link', pc.aRefund === '14-day money-back guarantee' && !/money-back/.test(pc.fRefund) && /Monthly: cancel any time/.test(pc.block) && /14-day money-back guarantee/.test(pc.block) && /20% of its credits/.test(pc.block) && /View the live demo/.test(pc.block), pc);
+      check('pricing: Monthly badge "Try for €1"', pc.flexBadge === 'Try for €1', pc.flexBadge);
     }
     check(vp.width + 'px pricing: nothing scrolls sideways', pc.overflow <= 0, pc.overflow);
     await page.screenshot({ path: path.join(SHOTS, 'pricing-' + vp.width + '.png'), fullPage: false });
@@ -119,8 +118,8 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   const off = await page.evaluate(() => ({ hero: document.querySelector('.ik-hero .ik-actions a').textContent.trim(), fin: document.querySelector('.ik-final__fine [data-orv-intro-text]').textContent.trim() }));
   await ctx.close();
   ({ ctx, page } = await open('/pricing'));
-  const offCards = await page.evaluate(() => { const x = document.querySelector('#lpPricingGrid .ov-pc[data-plan="flex"]'); return { m: x.querySelector('.ov-pc-price-num').textContent, offers: document.querySelectorAll('#lpPricingGrid .ov-pc-was').length, btn: x.querySelector('.ov-pc-btn').textContent.trim(), flex: (x.querySelector('.ov-pc-badge') || {}).textContent, refunds: document.querySelectorAll('#lpPricingGrid .ov-pc-refund:not(.ov-pc-refund--none)').length }; });
-  check('offer switched off: hero "Get started", final line back to "Plans from €17…", Flex €17 "Choose Flex" "Introductory", nothing struck through, money-back line on the four regular plans only (never Flex: Refund Policy §3)', off.hero === 'Get started' && /^Plans from €17/.test(off.fin) && offCards.m === '€17' && offCards.offers === 0 && offCards.btn === 'Choose Flex' && offCards.flex === 'Introductory' && offCards.refunds === 4, { off, offCards });
+  const offCards = await page.evaluate(() => { const x = document.querySelector('#lpPricingGrid .ov-pc[data-plan="monthly"]'); return { m: x.querySelector('.ov-pc-price-num').textContent, offers: document.querySelectorAll('#lpPricingGrid .ov-pc-was').length, btn: x.querySelector('.ov-pc-btn').textContent.trim(), flex: (x.querySelector('.ov-pc-badge') || {}).textContent, refunds: document.querySelectorAll('#lpPricingGrid .ov-pc-refund:not(.ov-pc-refund--none)').length }; });
+  check('offer switched off: hero "Get started", final line "€29 a month, cancel any time.", Monthly €29 "Choose Monthly" without badge, nothing struck through, money-back line on Annual only', off.hero === 'Get started' && /^€29 a month, cancel any time/.test(off.fin) && offCards.m === '€29' && offCards.offers === 0 && offCards.btn === 'Choose Monthly' && !offCards.flex && offCards.refunds === 1, { off, offCards });
   await ctx.close();
   plansOverride = null;
 
@@ -131,7 +130,7 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   // Refund Policy matches the money-back copy
   ({ ctx, page } = await open('/refund-policy'));
   const rp = await page.evaluate(() => document.body.innerText);
-  check('Refund Policy: 14-day money-back on the regular plans (≤20% credits), Flex €1 not eligible; no 7-day window left', /Regular plans \(Monthly, Quarterly, Semi-Annual and Annual\) come with a 14-day money-back guarantee/.test(rp) && /no more than 20% of the plan’s credits/.test(rp) && /The Flex introductory offer \(€1\) is not eligible for a refund/.test(rp) && /more than 14 days after the first purchase of a regular plan, renewals or repeat purchases, and the €1 Flex introductory offer/.test(rp) && !/7 days|7-day/.test(rp), rp.slice(rp.indexOf('Refund Eligibility'), rp.indexOf('Refund Eligibility') + 600));
+  check('Refund Policy: Annual 14-day money-back (≤20% credits); Monthly cancel any time, paid periods (and the €1 first 14 days) not refunded; no 7-day window', /Annual comes with a 14-day money-back guarantee/.test(rp) && /no more than 20% of its credits/.test(rp) && /Monthly renews automatically every month until you cancel/.test(rp) && /Monthly charges and the €1 first 14 days/.test(rp) && !/7 days|7-day/.test(rp), rp.slice(rp.indexOf('Refund Eligibility'), rp.indexOf('Refund Eligibility') + 600));
   await ctx.close();
 
   // ── C. In the app: who sees the €1, and the end of the Flex trial ──
@@ -146,18 +145,18 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   const D = 864e5, now = Date.now();
   {
     const { c, pg } = await flexPage({ active: false, status: 'free', expiresAt: null, plan: null });
-    const r = await pg.evaluate(() => { renderPWPricingCards(document.getElementById('pw')); const x = document.querySelector('#pw .pw-card[data-plan="flex"]'); return { price: x.querySelector('.pw-price').textContent, btn: x.querySelector('button').textContent, prompt: !!document.querySelector('.orv-flex-prompt'), guar: document.querySelectorAll('#pw .orv-guarantee').length }; });
-    check('in-app plans, account that never paid: Flex €1 "Try 2 weeks for €1"; money-back line on the four regular plans; no end-of-Flex prompt', r.price === '€1' && r.btn === 'Try 2 weeks for €1' && r.guar === 4 && !r.prompt, r);
+    const r = await pg.evaluate(() => { renderPWPricingCards(document.getElementById('pw')); const x = document.querySelector('#pw .pw-card[data-plan="monthly"]'); return { price: x.querySelector('.pw-price').textContent, btn: x.querySelector('button').textContent, prompt: !!document.querySelector('.orv-flex-prompt'), guar: document.querySelectorAll('#pw .orv-guarantee').length }; });
+    check('in-app plans, account that never paid: Monthly €1 "Try 14 days for €1"; money-back line on Annual; no end-of-Flex prompt', r.price === '€1' && r.btn === 'Try 14 days for €1' && r.guar === 1 && !r.prompt, r);
     await c.close();
   }
   {
     const { c, pg } = await flexPage({ active: true, status: 'paid', expiresAt: new Date(now + 2 * D + 3600e3).toISOString(), plan: 'flex' });
     const p1 = await pg.evaluate(() => { const e = document.querySelector('.orv-flex-prompt'); return e && { t: e.querySelector('.orv-flex-prompt__t').textContent, d: e.querySelector('.orv-flex-prompt__d').textContent }; });
-    check('Flex ending in 2 days: "Your 2 weeks end in 3 days/2 days" prompt that names the cheaper longer plans', !!p1 && /^Your 2 weeks end in 2 days$/.test(p1.t) && /Longer plans cost less per month: Annual works out at €20\.42 a month/.test(p1.d), p1);
+    check('older Flex plan ending in 2 days: "Your 2 weeks end in 2 days" prompt that names Monthly and Annual', !!p1 && /^Your 2 weeks end in 2 days$/.test(p1.t) && /Monthly can be cancelled any time; Annual works out at €20\.42 a month/.test(p1.d), p1);
     await pg.screenshot({ path: path.join(SHOTS, 'flex-ending.png') });
     await pg.click('.orv-flex-prompt [data-flex-plans]'); await pg.waitForTimeout(300);
-    const p2 = await pg.evaluate(() => ({ pw: window.__pw, hl: window.ORV_PLANS_HIGHLIGHT_LONG, value: Array.from(document.querySelectorAll('#pw .orv-pw-value')).map((x) => x.dataset.plan), saves: Array.from(document.querySelectorAll('#pw .orv-pw-save')).map((x) => x.textContent), flexPrice: document.querySelector('#pw .pw-card[data-plan="flex"] .pw-price').textContent, gone: !document.querySelector('.orv-flex-prompt') }));
-    check('"See plans" opens the plans with Quarterly, Semi-Annual and Annual highlighted (savings vs Monthly); this account pays the normal Flex price', p2.pw === 1 && p2.hl === true && p2.value.join() === 'quarterly,semiannual,annual' && p2.saves.join() === 'Save €9 vs. Monthly,Save €31 vs. Monthly,Save €103 vs. Monthly' && p2.flexPrice === '€17' && p2.gone, p2);
+    const p2 = await pg.evaluate(() => ({ pw: window.__pw, hl: window.ORV_PLANS_HIGHLIGHT_LONG, value: Array.from(document.querySelectorAll('#pw .orv-pw-value')).map((x) => x.dataset.plan), saves: Array.from(document.querySelectorAll('#pw .orv-pw-save')).map((x) => x.textContent), flexPrice: document.querySelector('#pw .pw-card[data-plan="monthly"] .pw-price').textContent, gone: !document.querySelector('.orv-flex-prompt') }));
+    check('"See plans" opens the plans with Annual highlighted (saving vs 12 months of Monthly); this account pays the normal Monthly price', p2.pw === 1 && p2.hl === true && p2.value.join() === 'annual' && p2.saves.join() === 'Save €103 vs. 12 months of Monthly' && p2.flexPrice === '€29' && p2.gone, p2);
     await pg.reload(); await pg.waitForTimeout(2200);
     check('…the prompt is shown once a day (not again after a reload)', await pg.evaluate(() => !document.querySelector('.orv-flex-prompt')));
     await c.close();
@@ -192,7 +191,7 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   check('/demo is a normal page: landing navbar (Log in, Get started, Demo) and the footer after scrolling', pg1.url === '/demo' && pg1.nav && pg1.login && pg1.start && pg1.navDemo && pg1.foot && pg1.footTop >= pg1.vh, pg1);
   check('/demo: the demo sits in a contained workspace frame on the page: space under the navbar and at both sides, rounded, bordered, “sample workspace · read-only” strip, never touching the window’s top or bottom (no pop-up)', !pg1.modal && pg1.heroTop === pg1.navB && pg1.boxTop >= pg1.navB + 16 && pg1.boxL >= 16 && pg1.boxR >= 16 && pg1.barB < pg1.vh && pg1.radius >= 12 && pg1.border === '1px' && /sample workspace/.test(pg1.chrome) && /Read-only/.test(pg1.chrome) && pg1.frameH > pg1.vh * 0.55 && pg1.src === '/demo-app', pg1);
   check('/demo: sandboxed frame (it can’t move the page without a click)', /allow-scripts/.test(pg1.sandbox) && !/allow-top-navigation(\s|$)/.test(pg1.sandbox) && /allow-top-navigation-by-user-activation/.test(pg1.sandbox), pg1.sandbox);
-  check('/demo: a slim bar under the frame: the line and "Try 2 weeks for €1" (the money-back sentence once, in the section below, not twice)', /Explore CAMO with sample data/.test(pg1.bar) && !/money-back/.test(pg1.bar) && /Try 2 weeks for €1/.test(pg1.cta || '') && pg1.ctaHref === '/signup', pg1);
+  check('/demo: a slim bar under the frame: the line and "Try 14 days for €1" (the money-back sentence once, in the section below, not twice)', /Explore CAMO with sample data/.test(pg1.bar) && !/money-back/.test(pg1.bar) && /Try 14 days for €1/.test(pg1.cta || '') && pg1.ctaHref === '/signup', pg1);
   const fr = demo.frames().find((f) => /\/demo-app/.test(f.url()));
   const inside = fr && await fr.evaluate(() => ({ demo: window.ORV_DEMO === true, path: location.pathname, isolated: (function () { try { return window.localStorage.getItem('probe') === null; } catch (_) { return false; } })(), sampleUser: !!document.querySelector('.app') && getComputedStyle(document.querySelector('.app')).display !== 'none', ownBar: !!document.querySelector('.orv-demo-bar'), consent: !!document.querySelector('.orv-cc') }));
   check('inside the window: the demo app with the sample account, its own storage (not the visitor’s), no banner or cookie dialog of its own', !!inside && inside.demo && inside.path === '/demo-app' && inside.isolated && inside.sampleUser && !inside.ownBar && !inside.consent, inside);
@@ -273,7 +272,7 @@ const REJECT = { v: 1, ads: false, stats: true, hc: false, at: '2026-11-15T00:00
   // Scrolling down: what's in the demo, the €1 CTA, the money-back line, the footer
   await demo.evaluate(() => { const v = document.getElementById('view-demo'); v.scrollTop = v.scrollHeight; }); await demo.waitForTimeout(400);
   const below = await demo.evaluate(() => ({ text: document.querySelector('#view-demo .ov-demo').innerText, foot: document.querySelector('#view-demo .site-foot').getBoundingClientRect().top < innerHeight }));
-  check('below the demo: what’s inside, "Try 2 weeks for €1", "14-day money-back guarantee on regular plans.", then the footer', /What’s in the demo/i.test(below.text) && /Try 2 weeks for €1/.test(below.text) && /14-day money-back guarantee on regular plans\./.test(below.text) && below.foot, below);
+  check('below the demo: what’s inside, "Try 14 days for €1", "Then €29 a month. Cancel any time.", then the footer', /What’s in the demo/i.test(below.text) && /Try 14 days for €1/.test(below.text) && /Then €29 a month\. Cancel any time\./.test(below.text) && below.foot, below);
   await demo.screenshot({ path: path.join(SHOTS, 'demo-below.png') });
   await demo.close();
 

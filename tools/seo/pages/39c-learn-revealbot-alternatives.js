@@ -66,7 +66,7 @@ module.exports = {
 
 <h2>5. CAMO: when you need the ads made, not only automated</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The CAMO Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in CAMO: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
-<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, and follow results in <a href="/campaigns">one ads dashboard</a>. <a href="/ppc-automation-software/">Automations</a> pause, resume or adjust daily budgets within limits you set, notify you, or ask for approval first, with a log of every change. Plans are paid once, from ${F.fromPrice} for 14 days, without automatic renewal.</p>
+<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, and follow results in <a href="/campaigns">one ads dashboard</a>. <a href="/ppc-automation-software/">Automations</a> pause, resume or adjust daily budgets within limits you set, notify you, or ask for approval first, with a log of every change. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
 <p><strong>Consider it if</strong> you’re a small team that wants the whole loop in one place and a price that doesn’t grow with your ad spend. <strong>Keep in mind</strong> that it doesn’t match Birch for automation at volume: its rules work on Google Ads and Meta Ads, there’s no bulk launching from spreadsheets, and it doesn’t manage bids.</p>
 
 <h2>How to decide</h2>
@@ -80,8 +80,8 @@ module.exports = {
   faq: [
     ['Is Revealbot the same as Birch?', '<p>Yes. Birch’s own website calls itself “Birch (formerly Revealbot)”. The product is the same company’s ad automation platform under a new name.</p>'],
     ['Is there a free alternative to Revealbot?', '<p>Google Ads and Meta Ads Manager both have built-in automated rules at no extra cost. They are simpler than Birch’s rules and work on one platform at a time.</p>'],
-    ['Which Revealbot alternative doesn’t charge by ad spend?', '<p>CAMO’s plans are a fixed price paid once, from ' + F.fromPrice + ' for 14 days, without automatic renewal, whatever you spend on ads. Check each other vendor’s pricing page, because pricing models change.</p>'],
+    ['Which Revealbot alternative doesn’t charge by ad spend?', '<p>CAMO’s plans are a fixed price, whatever you spend on ads: ' + F.fromPrice + ' for your first 14 days, then ' + F.monthlyPrice + ' a month, or ' + F.annualPrice + ' once for a year. Check each other vendor’s pricing page, because pricing models change.</p>'],
   ],
   related: ['/learn/madgicx-alternatives/', '/learn/optmyzr-alternatives/', '/ppc-automation-software/'],
-  cta: { title: 'Create, launch and automate ads from one workspace', text: 'Try CAMO, from ' + F.fromPrice + ' for 14 days, paid once.', label: 'Get started' },
+  cta: { title: 'Create, launch and automate ads from one workspace', text: 'Try CAMO, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

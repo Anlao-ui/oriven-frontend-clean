@@ -118,7 +118,7 @@ async function main() {
       how: !!document.getElementById('how') || !!document.querySelector('.ik-step, [data-ik-loop]'),
       net: (() => { const n = document.querySelector('#integrations .ik-net-wrap'); if (!n) return null; const r = n.getBoundingClientRect(); return { shown: getComputedStyle(n).display !== 'none' && r.height > 0, inside: r.left >= 0 && r.right <= innerWidth }; })(),
     }));
-    check('one centred design language: every section head, platform row and price card centred; no arrow', calm.vsArrow === 'none' && calm.heads.length >= 8 && calm.heads.every((a) => a === 'center') && calm.cards.length >= 10 && calm.cards.every((a) => a === 'center'), calm);
+    check('one centred design language: every section head, platform row and price card centred; no arrow', calm.vsArrow === 'none' && calm.heads.length >= 8 && calm.heads.every((a) => a === 'center') && calm.cards.length >= 7 && calm.cards.every((a) => a === 'center'), calm);
     check('"Everything works together" is gone; the CAMO platform network fits the phone screen', !calm.how && calm.net && calm.net.shown && calm.net.inside, calm);
     await ctx.close();
   }

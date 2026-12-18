@@ -64,7 +64,7 @@ module.exports = {
   <h3>Which ad platforms does it cover?</h3>
   <p>Coverage differs a lot between tools. CAMO covers Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads. It doesn’t manage Microsoft Advertising, LinkedIn Ads or Amazon Ads; if those are central to your mix, choose a tool that does.</p>
   <h3>Who is it built for?</h3>
-  <p>Enterprise platforms are usually sold through a sales call and priced for large budgets. Tools for small teams should let you start on your own, explain what they’ll change and show their price. CAMO is self-serve, with <a href="/pricing">plans from ${F.fromPrice}</a> paid once, without automatic renewal.</p>
+  <p>Enterprise platforms are usually sold through a sales call and priced for large budgets. Tools for small teams should let you start on your own, explain what they’ll change and show their price. CAMO is self-serve, with <a href="/pricing">published prices</a>: ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month, cancel any time.</p>
   <h3>How does it handle measurement?</h3>
   <p>Each platform attributes conversions its own way. Be careful with a tool that adds them up into one “true” number without explaining how. CAMO shows each platform’s own figures side by side and flags tracking that isn’t verified; it doesn’t merge attribution across platforms.</p>
   <h3>How much control do you keep?</h3>
@@ -84,9 +84,9 @@ module.exports = {
     ['Does CAMO combine conversions from different platforms into one number?', '<p>No. Google, Meta, TikTok, Pinterest and Snapchat each attribute conversions in their own way, so adding them up would double-count. CAMO shows each platform’s reported results side by side instead.</p>'],
     ['Do I need an existing ad account on each platform?', '<p>You connect your own ad accounts through each platform’s sign-in. Campaigns are published to, and billed by, those accounts. CAMO charges only for its own plan and credits.</p>'],
     ['Does CAMO publish campaigns automatically?', '<p>No. Launching is always a manual step. Each draft shows its readiness, and you choose when to publish.</p>'],
-    ['Is cross-platform management included in every plan?', '<p>Yes. Every plan includes Control Center, Research, Create, Launch, Campaigns and Automations; plans differ in period, price and credits, and every plan except Flex lets you invite people.</p>'],
+    ['Is cross-platform management included in every plan?', '<p>Yes. Both plans include Control Center, Research, Create, Launch, Campaigns and Automations, and both let you invite people; Monthly renews until you cancel, Annual is paid once.</p>'],
   ],
   related: ['/learn/how-to-manage-multiple-ad-platforms/', '/campaigns', '/ppc-automation-software/', '/learn/smartly-io-alternatives/', '/product/google-ads', '/pricing'],
   relatedTitle: 'Related',
-  cta: { title: 'Run every platform from one workspace', text: 'Create, launch and track campaigns on every platform with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'Run every platform from one workspace', text: 'Create, launch and track campaigns on every platform with any plan, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

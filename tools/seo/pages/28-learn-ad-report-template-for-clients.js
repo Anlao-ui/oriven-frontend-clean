@@ -61,5 +61,5 @@ module.exports = {
     ['How long should a client ad report be?', '<p>For most small clients, one or two pages. Put the summary and key figures first; details can follow for clients who want them.</p>'],
   ],
   related: ['/ad-management-software-for-agencies/', '/learn/how-to-run-ads-for-clients/', '/learn/how-to-manage-multiple-ad-accounts/', '/learn/google-ads-vs-meta-ads/'],
-  cta: { title: 'A PDF report for every client', text: 'Each client workspace has its own report, read live from the ad platforms. New customers can try CAMO for 2 weeks for €1.', label: 'Try 2 weeks for €1' },
+  cta: { title: 'A PDF report for every client', text: 'Each client workspace has its own report, read live from the ad platforms. New customers can try CAMO for 14 days for €1.', label: 'Try 14 days for €1' },
 };

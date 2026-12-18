@@ -106,14 +106,14 @@ const server = app.listen(PORT, async () => {
     const annual = p.cards.find((c) => c.name === 'Annual');
     check('A1 the plan you have says "Current", is disabled and marked as yours', annual && annual.btn === 'Current' && annual.disabled === true && annual.current && /Your plan/i.test(annual.badge), annual);
     check('A2 it is the only highlighted card (the "popular" badge no longer highlights another plan)', p.cards.filter((c) => /sub-pcard-active/.test(c.cls)).map((c) => c.name).join() === 'Annual', p.cards.map((c) => c.name + ':' + c.cls));
-    check('A3 no "Add …" wording anywhere; the other plans say "Extend with …" and are enabled', !/\bAdd (Flex|Monthly|Quarterly|Semi-Annual|Annual)\b/.test(p.text) && p.cards.filter((c) => c.name !== 'Annual').every((c) => c.btn === 'Extend with ' + c.name && c.disabled === false), p.cards.map((c) => c.btn));
-    check('A4 it says what extending does (time after the end date, current plan not replaced or charged again)', /adds its time after/.test(p.text) && /isn’t replaced or charged again/.test(p.text));
+    check('A3 no "Add …" wording anywhere; Monthly says "Continue with Monthly" and is enabled', !/\bAdd (Flex|Monthly|Quarterly|Semi-Annual|Annual)\b/.test(p.text) && p.cards.length === 2 && p.cards.filter((c) => c.name !== 'Annual').every((c) => c.btn === 'Continue with ' + c.name && c.disabled === false), p.cards.map((c) => c.btn));
+    check('A4 it says what continuing does (a new plan starts after the end date, current plan not replaced or charged again)', /A new plan starts after/.test(p.text) && /isn’t replaced or charged again/.test(p.text));
     await page.click('#planPanelContent .sub-pcard-current .sub-pcard-btn', { force: true }).catch(() => {});
     await page.waitForTimeout(200);
     check('A5 clicking "Current" starts nothing (no purchase, no checkout)', (await page.evaluate(() => window.__picked.length)) === 0 && !M.calls.some((c) => /checkout/.test(c.p)));
-    await page.click('#planPanelContent .sub-pcard:not(.sub-pcard-current) .sub-pcard-btn >> nth=1');
+    await page.click('#planPanelContent .sub-pcard:not(.sub-pcard-current) .sub-pcard-btn >> nth=0');
     await page.waitForTimeout(200);
-    check('A6 "Extend with Monthly" goes through the existing confirm step (selectPlan), not straight to checkout', JSON.stringify(await page.evaluate(() => window.__picked)) === '["monthly"]' && !M.calls.some((c) => /checkout/.test(c.p)));
+    check('A6 "Continue with Monthly" goes through the existing confirm step (selectPlan), not straight to checkout', JSON.stringify(await page.evaluate(() => window.__picked)) === '["monthly"]' && !M.calls.some((c) => /checkout/.test(c.p)));
     await page.screenshot({ path: path.join(SHOTS, 'annual.png') });
 
     check('A7 "Cancel plan" is visible in Your access', p.cancel && /Cancel plan/.test(p.access));
@@ -129,12 +129,12 @@ const server = app.listen(PORT, async () => {
     console.log('\nB. Another period plan');
     await openSub(page, 'quarterly');
     p = await panel(page);
-    check('B1 the "Current" logic follows the account’s plan (Quarterly), not a fixed one', p.cards.find((c) => c.name === 'Quarterly').btn === 'Current' && p.cards.find((c) => c.name === 'Annual').btn === 'Extend with Annual' && p.cards.filter((c) => c.btn === 'Current').length === 1, p.cards.map((c) => c.btn));
+    check('B1 a retired plan (Quarterly) still running: no card says "Current"; Monthly and Annual say "Continue with …"', p.cards.length === 2 && p.cards.every((c) => c.btn === 'Continue with ' + c.name && !c.disabled) && /Quarterly/.test(p.access || p.text), p.cards.map((c) => c.btn));
 
     console.log('\nC. No active plan');
     await openSub(page, 'none');
     p = await panel(page);
-    check('C1 every plan says "Choose …", none is "Current", no "Cancel plan"', p.cards.every((c) => /^Choose /.test(c.btn) && !c.disabled) && !p.cancel, { btns: p.cards.map((c) => c.btn), cancel: p.cancel });
+    check('C1 no plan: Monthly "Try 14 days for €1", Annual "Choose Annual", none is "Current", no "Cancel plan"', p.cards.length === 2 && p.cards[0].btn === 'Try 14 days for €1' && p.cards[1].btn === 'Choose Annual' && p.cards.every((c) => !c.disabled) && !p.cancel, { btns: p.cards.map((c) => c.btn), cancel: p.cancel });
 
     console.log('\nD. Legacy monthly subscription (Stripe)');
     await openSub(page, 'legacy');

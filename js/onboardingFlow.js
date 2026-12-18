@@ -520,14 +520,14 @@
       var chosen = typeof orvRememberedPlanChoice === 'function' ? orvRememberedPlanChoice() : null;
       // Renewal (access ended): the same plans, a short heading; the account's
       // work and settings are kept.
-      // After the 2-week Flex trial: the longer plans first (lowest price a month).
+      // After an older 2-week Flex plan: Annual highlighted (lowest price a month).
       var accNow = typeof window.orvAccess === 'function' ? window.orvAccess() : null;
       var afterFlex = !!(S.renewal && accNow && accNow.plan === 'flex');
       var heading = afterFlex
-        ? head('Your 2 weeks have ended', 'Choose a plan to keep going.', 'Your campaigns, content and settings are kept. Longer plans cost less per month. You pay once; nothing renews automatically.')
+        ? head('Your 2 weeks have ended', 'Choose a plan to keep going.', 'Your campaigns, content and settings are kept. Monthly can be cancelled any time; Annual is one payment and costs less per month.')
         : S.renewal
-        ? head('Your access has ended', 'Choose a plan to continue with CAMO.', 'Your campaigns, content and settings are kept. Every plan includes every feature. You pay once; nothing renews automatically.')
-        : head('Choose your plan', 'Pick how long you want CAMO. Your full marketing plan is written for exactly that period.', 'Every plan includes every feature. Right after payment we turn your first version into your full marketing plan — priorities and weekly tasks for 14 days, 1, 3, 6 or 12 months, matching the plan you choose. You pay once; nothing renews automatically.');
+        ? head('Your access has ended', 'Choose a plan to continue with CAMO.', 'Your campaigns, content and settings are kept. Every plan includes every feature. Monthly can be cancelled any time; Annual is one payment for a year.')
+        : head('Choose your plan', 'Start with 14 days for €1, or take a full year.', 'Every plan includes every feature. Right after payment we turn your first version into your full marketing plan, with priorities and weekly tasks. Monthly renews each month until you cancel; Annual is one payment for 12 months.');
       return '<section class="onx-pay">' +
         '<div class="onx-pay__head">' + heading + '</div>' +
         // Only shown when a payment is still being processed after the silent check (no green banners).
@@ -535,18 +535,18 @@
         '<div class="onx-plans">' + plans.map(function (p) {
           var f = typeof orvPlanCardFacts === 'function' ? orvPlanCardFacts(p) : { price: '€' + p.price, period: p.periodLabel, credits: p.credits + ' credits' };
           var badge = PLAN_BADGES[p.id] || '', featured = p.id === (afterFlex ? 'annual' : FEATURED_PLAN);
-          if (afterFlex) badge = p.id === 'annual' ? 'Lowest Monthly Price' : p.id === 'semiannual' ? 'Best value' : '';
+          if (afterFlex) badge = p.id === 'annual' ? 'Lowest Monthly Price' : '';
           var saving = afterFlex && typeof orvPlanSaving === 'function' ? orvPlanSaving(p) : 0;
           // Every card has the same rows (badge, name, price, period, credits,
           // note, button), empty where a plan has nothing, so they line up.
           return '<div class="onx-plan' + (featured ? ' is-featured' : '') + (badge ? ' has-badge' : '') + (p.id === chosen ? ' is-chosen' : '') + '" data-plan="' + esc(p.id) + '"' + (p.id === chosen ? ' aria-label="' + esc(p.name + ' — your choice') + '"' : '') + '>' +
             '<span class="onx-plan__badge"' + (badge ? '' : ' aria-hidden="true"') + '>' + esc(badge) + '</span>' +
             '<h2 class="onx-plan__n">' + esc(p.name) + '</h2>' +
-            // The €1 first Flex purchase (plans.js ORIVEN_INTRO_OFFER); the server applies it.
+            // Monthly's €1 first 14 days (plans.js ORIVEN_INTRO_OFFER); the server applies it.
             (f.intro ? '<p class="onx-plan__p">' + esc(f.intro.price) + ' <s class="orv-was">' + esc(f.price) + '</s></p>' : '<p class="onx-plan__p">' + esc(f.price) + '</p>') +
-            '<p class="onx-plan__d">' + esc(f.intro ? f.intro.label : f.period) + '</p>' +
-            '<p class="onx-plan__c">' + esc(f.credits) + '</p>' +
-            '<p class="onx-plan__m">' + esc(f.intro ? f.intro.then : saving ? 'Save €' + saving + ' vs. Monthly' : (f.instalmentNote || '')) + '</p>' +
+            '<p class="onx-plan__d">' + esc(f.intro ? f.intro.label : f.per) + '</p>' +
+            '<p class="onx-plan__c">' + esc(f.credits + (p.renews ? ' ' + (typeof orvPlanT === 'function' ? orvPlanT('per month') : 'per month') : '')) + '</p>' +
+            '<p class="onx-plan__m">' + esc(f.intro ? f.intro.then : saving ? 'Save €' + saving + ' vs. 12 months of Monthly' : (f.renewal || '')) + '</p>' +
             '<button type="button" class="onx-btn ' + (featured || f.intro ? 'onx-btn--primary' : 'onx-btn--outline') + '" data-buy="' + esc(p.id) + '">' + esc(f.intro ? 'Try for ' + f.intro.price : 'Choose ' + p.name) + '</button></div>';
         }).join('') + '</div>' +
         '<p class="onx-pay__fine">' + esc(typeof ORIVEN_VAT_LINE !== 'undefined' ? ORIVEN_VAT_LINE : 'Excl. VAT — the VAT for your location is added at checkout.') + ' Secure payment by Stripe. ' + esc(typeof ORIVEN_GUARANTEE_TEXT !== 'undefined' ? ORIVEN_GUARANTEE_TEXT + ' ' : '') +
@@ -580,7 +580,7 @@
   }
   // Badges on the onboarding plan cards (labels only; prices, durations and
   // credits come from plans.js unchanged).
-  var PLAN_BADGES = { monthly: 'Most Popular', annual: 'Lowest Monthly Price' };
+  var PLAN_BADGES = { annual: 'Lowest Monthly Price' };
   var FEATURED_PLAN = 'monthly';
   function label(list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1]; return ''; }
   function statusWord(st) { return { invalid: 'address not usable', unreachable: 'not reachable', timeout: 'timed out', blocked: 'blocked automated reading', unreadable: 'not readable', incomplete: 'too little text', partial: 'nothing confirmed', ok: 'read' }[st] || 'not read'; }

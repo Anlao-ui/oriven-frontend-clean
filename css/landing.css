@@ -1229,3 +1229,7 @@ a.ik-chip:hover .ik-glyph { color: var(--ac, var(--silver)); }
 .ik-agents .ik-head__aside .ik-lead { font-size: clamp(16px, 1.25vw, 18px); }
 .ik-ai3__n { width: fit-content; padding-right: 14px; background: var(--ink); position: relative; z-index: 1; }
 @media (max-width: 400px) { .ik-price__cards { grid-template-columns: 1fr 1fr; } .ik-price__c { padding: 14px 12px; } .ik-price__p { font-size: 24px; } }
+
+/* Two plans (2026-12-18): Monthly and Annual side by side. */
+.ik-price__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; }
+@media (max-width: 520px) { .ik-price__cards { grid-template-columns: 1fr; } }

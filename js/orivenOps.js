@@ -1077,7 +1077,7 @@
         '<div class="orv-gate-eyebrow"><span class="orv-gate-step">' + g.step + '</span><span class="orv-gate-lock">' + LOCK_SVG + ' ' + name + '</span></div>' +
         '<h1 class="orv-gate-title" id="orvGateT_' + g.key + '">' + g.title + '</h1>' +
         '<p class="orv-gate-lead">' + g.lead + '</p>' +
-        '<p class="orv-gate-text">' + g.title + ' is part of every CAMO plan. Choose how long you want access to use it.</p>' +
+        '<p class="orv-gate-text">' + g.title + ' is part of every CAMO plan. Choose a plan to use it.</p>' +
         '<div class="orv-gate-actions"><button type="button" class="orv-gate-btn" onclick="orvOpenPlans()">View plans</button>' +
         (price ? '<span class="orv-gate-price">' + price + '</span>' : '') + '</div>' +
       '</div></section>';

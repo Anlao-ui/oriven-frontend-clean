@@ -53,10 +53,10 @@ module.exports = {
 <div class="sp-table-wrap"><table class="sp-table">
   <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Access</th><th scope="col">Credits</th><th scope="col">How credits arrive</th><th scope="col">Complete image ads, if credits went only to those</th></tr></thead>
   <tbody>
-${F.plans.map((p) => '    <tr><th scope="row">' + p.name + '</th><td>' + F.euro(p.price) + '</td><td>' + p.period + '</td><td>' + n(p.creditCount) + '</td><td>' + (p.instalments > 1 ? n(p.creditsPerInstalment) + ' a month' : 'All at once') + '</td><td>' + Math.floor(p.creditCount / F.costs.imageAd) + '</td></tr>').join('\n')}
+${F.plans.map((p) => '    <tr><th scope="row">' + p.name + '</th><td>' + F.euro(p.price) + (p.renews ? ' a month' : ' once') + '</td><td>' + (p.renews ? 'Monthly, until you cancel' : p.period) + '</td><td>' + n(p.creditCount) + (p.renews ? ' a month' : '') + '</td><td>' + (p.renews ? 'With each paid month' : n(p.creditsPerInstalment) + ' a month') + '</td><td>' + Math.floor(p.creditCount / F.costs.imageAd) + '</td></tr>').join('\n')}
   </tbody>
 </table></div>
-<p>Plans don’t renew by themselves, so nothing is charged when one ends; you buy another period if you want to continue. Unused credits expire when your access ends, so a longer plan isn’t a way to bank credits. The trade-off is simple: pay more per month for a shorter commitment, or less per month for a longer one.</p>
+<p>Since 18 December 2026 there are two plans. Monthly renews each month until you cancel, and new customers pay ${F.fromPrice} for their first 14 days. Annual is one payment for twelve months and doesn’t renew. Unused credits expire when your access ends, so a longer plan isn’t a way to bank credits. The trade-off is simple: pay more per month and stay free to stop, or less per month for a year.</p>
 
 <h2>What a month can look like</h2>
 <p>Here is one way to use the Monthly plan’s ${n(MONTHLY.creditCount)} credits. It’s an illustration of the arithmetic, not a recommendation or a promise of results.</p>
@@ -94,5 +94,5 @@ ${F.plans.map((p) => '    <tr><th scope="row">' + p.name + '</th><td>' + F.euro(
   faq: [],
   related: ['/blog/what-you-can-do-with-camo', '/blog/why-we-built-camo', '/learn/what-is-an-ai-advertising-platform/'],
   relatedTitle: 'Read next',
-  cta: { title: 'Try CAMO', text: 'Create your first campaign with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'Try CAMO', text: 'Create your first campaign with any plan, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

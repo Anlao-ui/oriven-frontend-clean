@@ -21,7 +21,7 @@ module.exports = {
   h1: 'PPC automation software that keeps you in control',
   lede: 'CAMO Automations schedule your campaigns and watch their performance, then act on the rules you write: pause what’s wasting budget, resume what recovers, adjust budget within limits, or simply tell you and wait for your approval.',
   secondary: { href: '/autopilot', label: 'See how Automations work' },
-  heroNote: 'Automations are included in every plan, from ' + F.fromPrice + ' for 14 days.',
+  heroNote: 'Automations are included in every plan, from ' + F.fromPrice + ' for your first 14 days.',
   body: `
 <section class="sp-section" aria-labelledby="why-h"><div class="sp-wrap">
   <h2 id="why-h">Why teams automate PPC, and where it goes wrong</h2>
@@ -83,5 +83,5 @@ module.exports = {
   ],
   related: ['/learn/what-is-ppc-automation/', '/learn/how-to-automate-google-ads-safely/', '/cross-platform-ad-management/', '/autopilot', '/pricing', '/learn/what-is-an-ai-advertising-platform/'],
   relatedTitle: 'Related',
-  cta: { title: 'Automate the routine, keep the decisions', text: 'Every plan includes Automations, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'Automate the routine, keep the decisions', text: 'Every plan includes Automations, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

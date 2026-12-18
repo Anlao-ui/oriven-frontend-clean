@@ -74,5 +74,5 @@ module.exports = {
   relatedTitle: 'Other solutions and guides',
   ctaEyebrow: 'Solutions',
   ctaSecondary: ['/autopilot', 'Explore Automations'],
-  cta: { title: 'Automate the routine, keep the decisions', text: 'Every plan includes Automations, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'Automate the routine, keep the decisions', text: 'Every plan includes Automations, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

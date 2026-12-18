@@ -83,10 +83,10 @@ module.exports = {
 </ol>
 <p>Still deciding which kind of tool you need at all? Our overview of <a href="/learn/best-ai-advertising-tools-for-small-business/">AI advertising tools for small businesses</a> covers the wider landscape.</p>`,
   faq: [
-    ['Is there a free alternative to AdCreative.ai?', '<p>Meta Ads Manager and Google Ads include generative features at no extra cost for their own platforms. Other tools price differently; CAMO is paid-only, from ' + F.fromPrice + ' for 14 days, so check each vendor for current terms.</p>'],
+    ['Is there a free alternative to AdCreative.ai?', '<p>Meta Ads Manager and Google Ads include generative features at no extra cost for their own platforms. Other tools price differently; CAMO is paid-only, from ' + F.fromPrice + ' for your first 14 days, so check each vendor for current terms.</p>'],
     ['What is the difference between an AI creative tool and an AI advertising platform?', '<p>A creative tool produces ad images, videos or copy. An AI advertising platform also helps set up the campaign, publish it to the ad networks and follow results. See <a href="/learn/what-is-an-ai-advertising-platform/">What is an AI advertising platform?</a></p>'],
     ['Can I use AI-generated ad creatives on every ad platform?', '<p>Generally yes, provided the ads follow each platform’s advertising policies. Some platforms label AI-generated content, and sensitive categories have extra rules.</p>'],
   ],
   related: ['/learn/best-ai-advertising-tools-for-small-business/', '/learn/madgicx-alternatives/', '/learn/how-to-test-ad-creatives/', '/ai-ad-generator/'],
-  cta: { title: 'Go from brief to live campaign', text: 'Try CAMO’s Create and Launch, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'Go from brief to live campaign', text: 'Try CAMO’s Create and Launch, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

@@ -63,7 +63,7 @@ module.exports = {
   <li><strong>There is no single blended number.</strong> Campaigns shows each platform’s figures as that platform reports them. A combined total would look tidier, but platforms count conversions by their own rules, so the same sale can appear twice.</li>
   <li><strong>Missing data stays missing.</strong> If a platform doesn’t report a metric, Campaign Comparison says “Not reported” instead of filling the gap, and AI explanations use only the figures on the page. Some tables look emptier as a result.</li>
   <li><strong>Research won’t show competitors’ results.</strong> That data isn’t public, so we don’t pretend to have it. Findings are labelled by where they came from, which makes some reports read less confidently than a tool that states everything as fact.</li>
-  <li><strong>Plans don’t renew on their own.</strong> You pay once for a period and nothing is charged when it ends. That’s easier to trust, though you have to remember to extend if you want to carry on.</li>
+  <li><strong>Prices are published, and cancelling is one click.</strong> Monthly can be cancelled in Settings at any time, and Annual is one payment that doesn’t renew. There are no sales calls and no per-client fees, which means fewer ways for us to charge more.</li>
   <li><strong>A finished task has to be finished.</strong> Progress ticks a task off only when the real result exists. Opening a page earns nothing, so the numbers can look slower than a checklist you tick yourself.</li>
 </ul>
 
@@ -86,5 +86,5 @@ module.exports = {
   faq: [],
   related: ['/blog/what-you-can-do-with-camo', '/blog/camo-is-now-live', '/learn/how-to-manage-multiple-ad-platforms/'],
   relatedTitle: 'Read next',
-  cta: { title: 'One workspace for your advertising', text: 'Try it with any plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'One workspace for your advertising', text: 'Try it with any plan, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

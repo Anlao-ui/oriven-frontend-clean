@@ -1456,7 +1456,7 @@ function openFreePaywall(){
   console.log("[PW-CHAIN] Title element:", titleEl ? "found" : "NOT FOUND");
   console.log("[PW-CHAIN] Sub element:", subEl ? "found" : "NOT FOUND");
   if(titleEl)  titleEl.textContent = "Choose your plan to continue.";
-  if(subEl)    subEl.textContent = "Creating, researching and launching are part of every CAMO plan. Pay once for the period you choose; nothing renews automatically.";
+  if(subEl)    subEl.textContent = "Creating, researching and launching are part of every CAMO plan. Monthly can be cancelled any time; Annual is one payment for a year.";
   if(eyeEl)    eyeEl.textContent = "Choose your plan";
 
   console.log("[PW-CHAIN] Calling openPaywall() | typeof openPaywall:", typeof openPaywall);
@@ -1709,8 +1709,8 @@ function _orvOfferPlansOnce(){
     if(typeof openLimitReached === "function") openLimitReached(ended ? "access" : "research");
     if(!ended){
       var t = document.querySelector("#modal-paywall .pw-title"), s2 = document.querySelector("#modal-paywall .pw-sub");
-      if(t) t.textContent = "Choose how long you want CAMO.";
-      if(s2) s2.textContent = "Every plan includes the full product; plans differ in period, price and credits, and every plan except Flex lets you invite people. You pay once, and nothing renews automatically.";
+      if(t) t.textContent = "Choose your CAMO plan.";
+      if(s2) s2.textContent = "Every plan includes the full product. Monthly starts with 14 days for €1, then renews each month until you cancel; Annual is one payment for a year.";
     }
   }, 900);
 }

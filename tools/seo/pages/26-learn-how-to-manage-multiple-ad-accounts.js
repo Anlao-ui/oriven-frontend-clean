@@ -66,5 +66,5 @@ module.exports = {
     ['Do I need a client’s password to run their ads?', '<p>No. Google, Meta, TikTok and Pinterest all have partner or manager access, so the client grants you access without sharing a password and can remove it any time.</p>'],
   ],
   related: ['/ad-management-software-for-agencies/', '/learn/how-to-run-ads-for-clients/', '/learn/ad-report-template-for-clients/', '/learn/how-to-manage-multiple-ad-platforms/'],
-  cta: { title: 'One workspace per client', text: 'Keep every client’s ad accounts, brand and campaigns apart, with no extra cost per client. New customers can try CAMO for 2 weeks for €1.', label: 'Try 2 weeks for €1' },
+  cta: { title: 'One workspace per client', text: 'Keep every client’s ad accounts, brand and campaigns apart, with no extra cost per client. New customers can try CAMO for 14 days for €1.', label: 'Try 14 days for €1' },
 };

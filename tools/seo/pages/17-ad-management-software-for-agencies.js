@@ -3,7 +3,7 @@
 // homepage audience: freelance ad specialists and small agencies).
 // Facts: a separate workspace per client, up to 50, sharing the plan's
 // credits (index.html, js/workspaces-ui.js); invites up to 10 people per
-// workspace as Owner/Editor/Viewer on every plan except Flex (js/plans.js
+// workspace as Owner/Editor/Viewer on both plans (js/plans.js
 // teamSeats); a PDF report per workspace (oriven-backend
 // routes/workspaceReport.js: periods last_month/this_month/last_7/30/90,
 // languages en/nl/de/fr/es/pt, no currencies mixed, no AI-made figures).
@@ -40,7 +40,7 @@ module.exports = {
     <div class="sp-card"><span class="sp-tag">Create</span><h3>Ads in each client’s voice</h3><p>Each workspace keeps its own business and brand context, so the image ads, video ads and copy CAMO makes fit that client, not the last one you worked on.</p></div>
     <div class="sp-card"><span class="sp-tag">Launch</span><h3>Five platforms, one workflow</h3><p>Build campaigns for Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads in each platform’s own structure. Campaigns are created paused; you choose when they go live.</p></div>
     <div class="sp-card"><span class="sp-tag">Reports</span><h3>A PDF report per client</h3><p>Download a report of a workspace for last month, this month, or the last 7, 30 or 90 days, in English, Dutch, German, French, Spanish or Portuguese. Figures come straight from the ad platforms.</p></div>
-    <div class="sp-card"><span class="sp-tag">Team</span><h3>Invite your team or your client</h3><p>On every plan except Flex, invite up to 10 people per workspace as Owner, Editor or Viewer. A Viewer can look but not change anything, which suits a client who wants to follow along.</p></div>
+    <div class="sp-card"><span class="sp-tag">Team</span><h3>Invite your team or your client</h3><p>On both plans, invite up to 10 people per workspace as Owner, Editor or Viewer. A Viewer can look but not change anything, which suits a client who wants to follow along.</p></div>
   </div>
 </div></section>
 
@@ -67,12 +67,12 @@ module.exports = {
   faq: [
     ['How many clients can I manage in CAMO?', '<p>Up to 50 workspaces, one per client, on every plan. You can archive the ones you no longer need.</p>'],
     ['Do I pay extra per client or per workspace?', '<p>No. All workspaces share the credits of your one plan. CAMO doesn’t charge per client, per workspace or per connected ad account.</p>'],
-    ['Can my client see their own workspace?', '<p>Yes, on every plan except Flex. Invite them as a Viewer: they can look at their workspace but not change anything, and they don’t see your other clients. People you invite need a CAMO account but no plan.</p>'],
+    ['Can my client see their own workspace?', '<p>Yes. Invite them as a Viewer: they can look at their workspace but not change anything, and they don’t see your other clients. People you invite need a CAMO account but no plan.</p>'],
     ['Can I send my client a report?', '<p>Yes. Each workspace has a PDF report you can download for a chosen period and language, with figures read live from the connected ad platforms.</p>'],
-    ['Whose ad account pays for the ads?', '<p>The client’s own ad accounts, which you connect through each platform’s sign-in. CAMO charges only for its own plan, from ' + F.fromPrice + ' for 14 days, paid once.</p>'],
+    ['Whose ad account pays for the ads?', '<p>The client’s own ad accounts, which you connect through each platform’s sign-in. CAMO charges only for its own plan, from ' + F.fromPrice + ' for your first 14 days, then ' + F.monthlyPrice + ' a month; cancel any time.</p>'],
     ['Does CAMO publish campaigns on its own?', '<p>No. Campaigns are created paused, and going live is always your decision. Automations only act within limits you set, and can ask before they do.</p>'],
   ],
   related: ['/learn/how-to-run-ads-for-clients/', '/learn/how-to-manage-multiple-ad-accounts/', '/learn/ad-report-template-for-clients/', '/cross-platform-ad-management/', '/pricing'],
   relatedTitle: 'Related',
-  cta: { title: 'Add your first client in minutes', text: 'New customers can try CAMO for 2 weeks for €1, paid once. Or explore the live demo first.', label: 'Try 2 weeks for €1' },
+  cta: { title: 'Add your first client in minutes', text: 'New customers can try CAMO for 14 days for €1, then €29 a month; cancel any time. Or explore the live demo first.', label: 'Try 14 days for €1' },
 };

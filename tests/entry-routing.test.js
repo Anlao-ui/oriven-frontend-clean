@@ -169,7 +169,7 @@ const RECORDER = () => {
     const { page, ctx } = await run({ profile: PROFILES.expired, session: { step: 'done', answers: {}, assistant: 'vector', missing: [] } });
     const on = await onxAt(page, 'paywall'); await sleep(400); const f = await fr(page);
     const head = on ? await page.textContent('#onx .onx-pay__head') : '';
-    check('4. expired paid access → straight to the plan selection ("Your access has ended"), no questions, no dashboard', on && /Your access has ended/.test(head) && f.flash === 0 && (await page.$$('#onx .onx-plan')).length === 5, { head, f });
+    check('4. expired paid access → straight to the plan selection ("Your access has ended"), no questions, no dashboard', on && /Your access has ended/.test(head) && f.flash === 0 && (await page.$$('#onx .onx-plan')).length === 2, { head, f });
     await ctx.close();
   }
   // 4b. Expired, an older customer without any onboarding answers: still the plans

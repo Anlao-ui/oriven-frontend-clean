@@ -25,15 +25,18 @@
   var BUSY_LABEL = 'Opening secure checkout…';
   var STALL_MS = 12000; // Stripe should have opened by now
 
-  function credits(p) {
+  function credits(p, intro) {
     var n = typeof orvFormatCredits === 'function' ? orvFormatCredits : function (x) { return x.toLocaleString('en-US'); };
+    if (p.renews) return intro && intro.credits
+      ? n(intro.credits) + ' credits for your first 14 days, then ' + n(p.credits) + ' with each paid month'
+      : n(p.credits) + ' credits with each paid month';
     if (p.instalments > 1) return n(p.credits) + ' credits in total — ' + n(p.creditsPerInstalment) + ' added each month for ' + p.instalments + ' months';
     return n(p.credits) + ' credits, available right after payment';
   }
   // Plan prices are before VAT; Stripe adds the VAT for the customer's
   // country at checkout. The Dutch total (21 %) is shown as the example.
-  function nlTotal(p) {
-    var cents = Math.round(p.price * 100), vat = Math.round(cents * 0.21);
+  function nlTotal(p, intro) {
+    var cents = Math.round((intro ? intro.price : p.price) * 100), vat = Math.round(cents * 0.21);
     var fmt = function (c) { return '€' + (c / 100).toFixed(2); };
     return { vat: fmt(vat), total: fmt(cents + vat) };
   }
@@ -46,7 +49,14 @@
     if (open) open.finish(false);
     return new Promise(function (resolve) {
       var f = typeof orvPlanCardFacts === 'function' ? orvPlanCardFacts(p) : { price: '€' + p.price };
-      var nl = nlTotal(p);
+      var intro = p.renews && f.intro ? (typeof orvIntroOffer === 'function' ? orvIntroOffer() : null) : null;
+      var nl = nlTotal(p, intro);
+      var nowPrice = intro ? intro.priceLabel : f.price;
+      var priceNote = p.renews ? (intro ? '+ VAT · your first 14 days' : '+ VAT · a month') : '+ VAT · one-time payment';
+      var periodText = p.renews ? (intro ? '14 days of full access, then month by month' : 'Full access, month by month') : period(p);
+      var renewalText = p.renews
+        ? (intro ? 'After 14 days, ' + f.price + ' + VAT a month is charged automatically until you cancel. Cancel any time in Settings → Plan.' : 'Renews every month until you cancel. Cancel any time in Settings → Plan.')
+        : 'No automatic renewal — buy again only if you want to';
       var prev = document.activeElement;
       var el = document.createElement('div');
       el.className = 'pcf'; el.id = 'orvPlanConfirm';
@@ -54,13 +64,13 @@
         '<div class="pcf__card" role="dialog" aria-modal="true" aria-labelledby="pcfH" aria-describedby="pcfD">' +
           '<p class="pcf__eyebrow">Your plan</p>' +
           '<h2 id="pcfH" class="pcf__name" data-plan="' + esc(p.id) + '">' + esc(p.name) + '</h2>' +
-          '<p class="pcf__price"><b>' + esc(f.price) + '</b><span>+ VAT · one-time payment</span></p>' +
-          '<p class="pcf__vat" data-fact="vat">VAT is added at checkout for your country — in the Netherlands 21 %: ' + esc(f.price) + ' + ' + esc(nl.vat) + ' = <b>' + esc(nl.total) + '</b>. EU businesses outside the Netherlands with a valid VAT ID are usually charged no VAT (reverse charge).</p>' +
+          '<p class="pcf__price"><b>' + esc(nowPrice) + '</b><span>' + esc(priceNote) + '</span></p>' +
+          '<p class="pcf__vat" data-fact="vat">VAT is added at checkout for your country — in the Netherlands 21 %: ' + esc(nowPrice) + ' + ' + esc(nl.vat) + ' = <b>' + esc(nl.total) + '</b>. EU businesses outside the Netherlands with a valid VAT ID are usually charged no VAT (reverse charge).</p>' +
           (p.description ? '<p class="pcf__desc" id="pcfD">' + esc(p.description) + '</p>' : '') +
           '<ul class="pcf__facts">' +
-            '<li data-fact="period">' + esc(period(p)) + '</li>' +
-            '<li data-fact="credits">' + esc(credits(p)) + '</li>' +
-            '<li data-fact="renewal">No automatic renewal — buy again only if you want to</li>' +
+            '<li data-fact="period">' + esc(periodText) + '</li>' +
+            '<li data-fact="credits">' + esc(credits(p, intro)) + '</li>' +
+            '<li data-fact="renewal">' + esc(renewalText) + '</li>' +
           '</ul>' +
           '<p class="pcf__err" role="alert" hidden></p>' +
           '<div class="pcf__acts"><button type="button" class="pcf__go" data-pcf="go"><span class="pcf__spin" aria-hidden="true"></span><span class="pcf__lbl">' + GO_LABEL + '</span></button>' +

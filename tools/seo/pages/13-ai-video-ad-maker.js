@@ -5,7 +5,7 @@
 // video Snap Ads) from the product pages. Meta publishing is image ads only.
 const F = require('../facts');
 const C = F.costs;
-const flex = F.plans[0];
+const M = F.monthly;
 module.exports = {
   path: '/ai-video-ad-maker/',
   kind: 'commercial',
@@ -19,14 +19,14 @@ module.exports = {
   h1: 'AI video ad maker for TikTok and Snapchat',
   lede: 'Short vertical video is what works on TikTok and Snapchat, and it is also the format small teams struggle to produce. CAMO makes the video ad from a short brief, writes the hook and the ad text, and creates the campaign on the platform, paused until you switch it on.',
   secondary: { href: '/product/tiktok-ads', label: 'See CAMO for TikTok Ads' },
-  heroNote: 'A complete video ad uses ' + C.videoAd + ' credits. Plans from ' + F.fromPrice + ' for 14 days, paid once.',
+  heroNote: 'A complete video ad uses ' + C.videoAd + ' credits. Plans from ' + F.fromPrice + ' for your first 14 days.',
   body: `
 <section class="sp-section" aria-labelledby="tldr-h"><div class="sp-wrap">
   <h2 id="tldr-h">In short</h2>
   <ul>
     <li><strong>What you get:</strong> a vertical video ad made with AI (or your own video), a hook, ad text and a call to action.</li>
     <li><strong>Where it goes:</strong> TikTok Ads and Snapchat Ads, published through their official APIs, created paused.</li>
-    <li><strong>What it costs:</strong> ${C.videoAd} credits for a complete video ad. The ${flex.name} plan includes ${flex.credits} for ${F.euro(flex.price)}.</li>
+    <li><strong>What it costs:</strong> ${C.videoAd} credits for a complete video ad. Monthly includes ${M.credits} a month for ${F.euro(M.price)}.</li>
     <li><strong>Honest limit:</strong> CAMO doesn’t publish video ads to Facebook or Instagram yet; on Meta it publishes image ads.</li>
   </ul>
 </div></section>
@@ -75,10 +75,10 @@ module.exports = {
   faq: [
     ['What is an AI video ad maker?', '<p>An AI video ad maker creates short video ads from a description of your product: the video, the hook, the ad text and the call to action. CAMO also builds the campaign and publishes it to TikTok or Snapchat, created paused.</p>'],
     ['Can CAMO make video ads for Facebook and Instagram?', '<p>Not yet. On Meta, CAMO publishes image ads. Video ads are published to TikTok and Snapchat. Videos you make are kept in My Creatives, where you can download them.</p>'],
-    ['How much does an AI video ad cost in CAMO?', '<p>A complete video ad uses ' + C.videoAd + ' credits. Credits come with your plan, from ' + F.euro(flex.price) + ' for ' + flex.period + ' with ' + flex.credits + ', paid once.</p>'],
+    ['How much does an AI video ad cost in CAMO?', '<p>A complete video ad uses ' + C.videoAd + ' credits. Credits come with your plan: Monthly is ' + F.euro(M.price) + ' a month with ' + M.credits + ' a month, and your first 14 days cost ' + F.fromPrice + '.</p>'],
     ['Can I use my own video instead?', '<p>Yes. You can upload your own video and let CAMO write the hook and ad text and build the campaign around it.</p>'],
   ],
   related: ['/ai-ad-generator/', '/product/tiktok-ads', '/product/snapchat-ads', '/learn/tiktok-ads-for-small-business/', '/learn/predis-ai-alternatives/', '/pricing'],
   relatedTitle: 'Related',
-  cta: { title: 'Make your first video ad with AI', text: 'TikTok and Snapchat video ads, from ' + F.fromPrice + ' for 14 days. Paid once.', label: 'Get started' },
+  cta: { title: 'Make your first video ad with AI', text: 'TikTok and Snapchat video ads, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

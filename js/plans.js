@@ -9,10 +9,14 @@
 // fails when the two disagree. Also loadable in Node (module.exports at the
 // bottom) for tools/seo and the tests.
 //
-// Business model (2026-10-30): one product, the same functionality for every
-// paying customer. Five access periods are bought once and renewed manually;
-// nothing renews automatically. They differ only in price, duration and
-// credits. Unused credits expire when access ends. There is no free plan.
+// Business model (2026-12-18): one product, the same functionality for every
+// paying customer, two plans for sale:
+//   • Monthly — a subscription: €29 a month, renews automatically, cancel any
+//     time. A new customer's first 14 days cost €1 (ORIVEN_INTRO_OFFER).
+//   • Annual — one payment for 12 months; it does not renew automatically.
+// Flex, Quarterly and Semi-Annual are retired (no longer sold); they stay in
+// ORIVEN_PRICING.plans so existing access and history keep their names.
+// Unused credits expire when access ends. There is no free plan.
 // ════════════════════════════════════════════════════════════════
 
 // ── Canonical number formatter — the ONE place credit/plan quantities
@@ -34,19 +38,19 @@ function orvFormatCredits(n){
 var ORIVEN_PRICING = {
   vatRate: 0.21,
   currency: "EUR",
-  renewal: "manual",
+  sellable: ["monthly", "annual"],
   creditsExpireWithAccess: true,
   plans: [
-    { id: "flex",       name: "Flex",        priceInclVat: 17,  days: 14, months: 0,  credits: 1050,  instalments: 1,  teamSeats: 1,
+    { id: "flex",       name: "Flex",        priceInclVat: 17,  days: 14, months: 0,  credits: 1050,  instalments: 1,  teamSeats: 1,  billing: "retired",
       description: "Get full access to CAMO for 14 days. Explore AI-powered research, content creation, advertising and marketing automation." },
-    { id: "monthly",    name: "Monthly",     priceInclVat: 29,  days: 0,  months: 1,  credits: 1750,  instalments: 1,  teamSeats: 10,
-      description: "Get full access to CAMO for one month. Plan, research, create and manage your marketing from one workspace." },
-    { id: "quarterly",  name: "Quarterly",   priceInclVat: 78,  days: 0,  months: 3,  credits: 4800,  instalments: 3,  teamSeats: 10,
+    { id: "monthly",    name: "Monthly",     priceInclVat: 29,  days: 0,  months: 1,  credits: 1750,  instalments: 1,  teamSeats: 10, billing: "subscription",
+      description: "Full access to CAMO, billed monthly. Renews automatically; cancel any time." },
+    { id: "quarterly",  name: "Quarterly",   priceInclVat: 78,  days: 0,  months: 3,  credits: 4800,  instalments: 3,  teamSeats: 10, billing: "retired",
       description: "Get full access to CAMO for three months. Build and improve your marketing strategy with AI-powered research, content creation and campaign tools." },
-    { id: "semiannual", name: "Semi-Annual", priceInclVat: 143, days: 0,  months: 6,  credits: 8850,  instalments: 6,  teamSeats: 10,
+    { id: "semiannual", name: "Semi-Annual", priceInclVat: 143, days: 0,  months: 6,  credits: 8850,  instalments: 6,  teamSeats: 10, billing: "retired",
       description: "Get full access to CAMO for six months. Manage and improve your marketing with AI-powered tools for research, content creation, campaigns and automation." },
-    { id: "annual",     name: "Annual",      priceInclVat: 245, days: 0,  months: 12, credits: 15000, instalments: 12, teamSeats: 10,
-      description: "Get full access to CAMO for twelve months. Get a complete year of AI-powered marketing tools to research, plan, create and manage your campaigns." }
+    { id: "annual",     name: "Annual",      priceInclVat: 245, days: 0,  months: 12, credits: 15000, instalments: 12, teamSeats: 10, billing: "once",
+      description: "Full access to CAMO for twelve months. One payment; it does not renew automatically." }
   ],
   // Credit cost of every paid action (server: pricing.FEATURE_COSTS).
   featureCosts: {
@@ -137,12 +141,13 @@ var ORIVEN_ENTITLEMENT_LABELS = {
   weeklyReport: "Weekly AI Performance Report"
 };
 
-// ── Period plans (what can be bought) ──────────────────────────────────
+// ── Plans (what can be bought: ORIVEN_PRICING.sellable) ─────────────────
 function _orvPeriodLabel(p){
   if(p.days) return p.days + " days";
   return p.months === 1 ? "1 month" : p.months + " months";
 }
-var ORIVEN_PERIOD_PLANS = ORIVEN_PRICING.plans.map(function(p){
+// Every plan, the retired ones included (names of existing access).
+var ORIVEN_ALL_PLANS = ORIVEN_PRICING.plans.map(function(p){
   var perMonth = p.months ? Math.round(p.priceInclVat / p.months * 100) / 100 : null;
   return {
     id: p.id,
@@ -161,13 +166,20 @@ var ORIVEN_PERIOD_PLANS = ORIVEN_PRICING.plans.map(function(p){
       imageAds: Math.floor(p.credits / CREDIT_COSTS.imageAdComplete),
       videoAds: Math.floor(p.credits / CREDIT_COSTS.videoAdComplete)
     },
+    billing: p.billing,
+    renews: p.billing === "subscription",
     // The lowest monthly price is a fact, not a popularity claim.
     badge: p.id === "annual" ? "Lowest monthly price" : ""
   };
 });
+// What can be bought, in display order: Monthly, Annual.
+var ORIVEN_PERIOD_PLANS = ORIVEN_PRICING.sellable.map(function(id){
+  for(var i = 0; i < ORIVEN_ALL_PLANS.length; i++){ if(ORIVEN_ALL_PLANS[i].id === id) return ORIVEN_ALL_PLANS[i]; }
+  return null;
+}).filter(Boolean);
 // The plan chosen on the public pricing page, kept for the plans step of
-// onboarding (7 days). Only one of the five plan ids is ever stored; the
-// server decides price, duration and credits from the id.
+// onboarding (7 days). Only a plan id that can be bought is ever stored;
+// the server decides price, duration and credits from the id.
 var ORV_PLAN_CHOICE_KEY = "oriven_selected_plan";
 function orvRememberPlanChoice(id){
   if(!orvPeriodPlan(id)) return;
@@ -227,7 +239,13 @@ function orvMinPlanFor(key){
 function orvPlanIdFrom(v){
   if(v == null) return null;
   var k = String(v).toLowerCase().replace(/[^a-z]/g, "");
-  return orvPeriodPlan(k) ? k : null;
+  for(var i = 0; i < ORIVEN_ALL_PLANS.length; i++){ if(ORIVEN_ALL_PLANS[i].id === k) return k; }
+  return null;
+}
+// Any plan by id, retired ones included (e.g. the name of running access).
+function orvAnyPlan(id){
+  for(var i = 0; i < ORIVEN_ALL_PLANS.length; i++){ if(ORIVEN_ALL_PLANS[i].id === id) return ORIVEN_ALL_PLANS[i]; }
+  return null;
 }
 function orvEffectiveStatus(row, now){
   if(!row) return "free";
@@ -239,7 +257,7 @@ function orvEffectiveStatus(row, now){
   return paidLabel ? s : "paid";
 }
 
-// Lists rendered by the paywall, onboarding and Settings: the five periods.
+// Lists rendered by the paywall, onboarding and Settings: the plans for sale.
 // (Kept under the old names for existing callers.)
 var ORIVEN_PLAN_LIST  = ORIVEN_PERIOD_PLANS;
 var ORIVEN_PAID_PLANS = ORIVEN_PERIOD_PLANS;
@@ -279,6 +297,14 @@ var ORIVEN_PLAN_I18N = {
   "credits": { nl: "credits", de: "Credits", fr: "crédits", es: "créditos", pt: "créditos" },
   "per month": { nl: "per maand", de: "pro Monat", fr: "par mois", es: "al mes", pt: "por mês" },
   "credits a month, added monthly": { nl: "credits per maand, maandelijks toegevoegd", de: "Credits pro Monat, monatlich gutgeschrieben", fr: "crédits par mois, ajoutés chaque mois", es: "créditos al mes, añadidos cada mes", pt: "créditos por mês, adicionados mensalmente" },
+  "Renews monthly. Cancel any time.": { nl: "Wordt maandelijks verlengd. Altijd opzegbaar.", de: "Verlängert sich monatlich. Jederzeit kündbar.", fr: "Renouvelé chaque mois. Résiliable à tout moment.", es: "Se renueva cada mes. Cancela cuando quieras.", pt: "Renova mensalmente. Cancele quando quiser." },
+  "Monthly: cancel any time. Annual: 14-day money-back guarantee.": { nl: "Maandelijks: altijd opzegbaar. Jaarlijks: 14 dagen niet-goed-geld-terug.", de: "Monatlich: jederzeit kündbar. Jährlich: 14 Tage Geld-zurück-Garantie.", fr: "Mensuel : résiliable à tout moment. Annuel : satisfait ou remboursé 14 jours.", es: "Mensual: cancela cuando quieras. Anual: garantía de devolución de 14 días.", pt: "Mensal: cancele quando quiser. Anual: garantia de reembolso de 14 dias." },
+  "month": { nl: "maand", de: "Monat", fr: "mois", es: "mes", pt: "mês" },
+  "per year": { nl: "per jaar", de: "pro Jahr", fr: "par an", es: "al año", pt: "por ano" },
+  "per month, billed monthly": { nl: "per maand, maandelijks gefactureerd", de: "pro Monat, monatlich abgerechnet", fr: "par mois, facturé chaque mois", es: "al mes, facturado mensualmente", pt: "por mês, faturado mensalmente" },
+  "for your first 14 days": { nl: "voor je eerste 14 dagen", de: "für deine ersten 14 Tage", fr: "pour vos 14 premiers jours", es: "por tus primeros 14 días", pt: "pelos seus primeiros 14 dias" },
+  "Then {price} a month. Cancel any time.": { nl: "Daarna {price} per maand. Altijd opzegbaar.", de: "Danach {price} pro Monat. Jederzeit kündbar.", fr: "Puis {price} par mois. Résiliable à tout moment.", es: "Después {price} al mes. Cancela cuando quieras.", pt: "Depois {price} por mês. Cancele quando quiser." },
+  "Try 14 days for": { nl: "Probeer 14 dagen voor", de: "Teste 14 Tage für", fr: "Essayez 14 jours pour", es: "Prueba 14 días por", pt: "Experimente 14 dias por" },
   "One payment. No automatic renewal.": { nl: "Eén betaling. Geen automatische verlenging.", de: "Eine Zahlung. Keine automatische Verlängerung.", fr: "Un seul paiement. Pas de renouvellement automatique.", es: "Un solo pago. Sin renovación automática.", pt: "Um pagamento. Sem renovação automática." },
   "Lowest monthly price": { nl: "Laagste prijs per maand", de: "Niedrigster Monatspreis", fr: "Prix mensuel le plus bas", es: "Precio mensual más bajo", pt: "Preço mensal mais baixo" },
   "Choose": { nl: "Kies", de: "Wählen", fr: "Choisir", es: "Elegir", pt: "Escolher" },
@@ -289,7 +315,7 @@ var ORIVEN_PLAN_I18N = {
   "Try 2 weeks for": { nl: "Probeer 2 weken voor", de: "Teste 2 Wochen für", fr: "Essayez 2 semaines pour", es: "Prueba 2 semanas por", pt: "Experimente 2 semanas por" },
   "Try for": { nl: "Probeer voor", de: "Teste für", fr: "Essayez pour", es: "Prueba por", pt: "Experimente por" },
   "for 2 weeks": { nl: "voor 2 weken", de: "für 2 Wochen", fr: "pour 2 semaines", es: "por 2 semanas", pt: "por 2 semanas" },
-  "{price} applies to your first Flex purchase.": { nl: "{price} geldt voor je eerste Flex-aankoop.", de: "{price} gilt für deinen ersten Flex-Kauf.", fr: "{price} s’applique à votre premier achat Flex.", es: "{price} se aplica a tu primera compra de Flex.", pt: "{price} aplica-se à sua primeira compra Flex." },
+
   "14-day money-back guarantee on regular plans.": { nl: "14 dagen niet-goed-geld-terug op reguliere abonnementen.", de: "14 Tage Geld-zurück-Garantie für reguläre Pläne.", fr: "Satisfait ou remboursé 14 jours sur les formules classiques.", es: "Garantía de devolución de 14 días en los planes regulares.", pt: "Garantia de reembolso de 14 dias nos planos regulares." },
   "14-day money-back guarantee": { nl: "14 dagen niet-goed-geld-terug", de: "14 Tage Geld-zurück-Garantie", fr: "Satisfait ou remboursé 14 jours", es: "Garantía de devolución de 14 días", pt: "Garantia de reembolso de 14 dias" },
   "Refund policy": { nl: "Terugbetalingsbeleid", de: "Erstattungsrichtlinie", fr: "Politique de remboursement", es: "Política de reembolso", pt: "Política de reembolso" }
@@ -300,20 +326,19 @@ function orvPlanT(str){
   return (row && row[lang]) || str;
 }
 
-// ── Introductory offer: the FIRST Flex purchase for €1 ──────────────────
+// ── Introductory offer: Monthly's first 14 days for €1 ──────────────────
 // One switch for every place a plan is shown (public pricing cards, landing
 // copy, in-app paywall, onboarding plan step, the demo banner). Mirrors the
 // backend's services/pricing.js INTRO_OFFER (its tests/pricing.test.js fails
-// when they differ): the server applies the €1 itself, through the Stripe
-// promotion code in STRIPE_FLEX_PROMO_ID, to an eligible customer's first
-// Flex checkout. The browser only ever sends the plan id.
-var ORIVEN_INTRO_OFFER = { enabled: true, planId: "flex", price: 1 };
-// The money-back promise, on every plan EXCEPT the €1 Flex trial.
-// Keep it in line with the Refund Policy (/refund-policy).
+// when they differ): the server starts a new customer's Monthly subscription
+// with a 14-day trial plus a one-time €1. The browser only sends the plan id.
+var ORIVEN_INTRO_OFFER = { enabled: true, planId: "monthly", price: 1, days: 14, credits: 1050 };
+// The money-back promise: Annual only (Monthly can be cancelled any time and
+// starts with 14 days for €1). Keep it in line with the Refund Policy.
 var ORIVEN_REFUND_LINE = "14-day money-back guarantee";
 // The same sentence wherever the plans are summed up (landing, pricing,
-// in-app plans, onboarding, end of Flex, demo, FAQ). Never on Flex itself.
-var ORIVEN_GUARANTEE_TEXT = "14-day money-back guarantee on regular plans.";
+// in-app plans, onboarding, demo, FAQ).
+var ORIVEN_GUARANTEE_TEXT = "Monthly: cancel any time. Annual: 14-day money-back guarantee.";
 function orvIntroOffer(){
   var o = ORIVEN_INTRO_OFFER;
   if(!o || !o.enabled) return null;
@@ -324,20 +349,18 @@ function orvIntroOffer(){
     var acc = window.orvAccess();
     if(acc && (acc.active || acc.expiresAt || (acc.status && acc.status !== "free"))) return null;
   }
-  var plan = null;
-  for(var i = 0; i < ORIVEN_PERIOD_PLANS.length; i++){ if(ORIVEN_PERIOD_PLANS[i].id === o.planId) plan = ORIVEN_PERIOD_PLANS[i]; }
-  return plan ? { planId: plan.id, plan: plan, price: o.price, priceLabel: _orvEuro(o.price), regular: plan.price, regularLabel: _orvEuro(plan.price) } : null;
+  var plan = orvPeriodPlan(o.planId);
+  return plan ? { planId: plan.id, plan: plan, price: o.price, days: o.days, credits: o.credits, priceLabel: _orvEuro(o.price), regular: plan.price, regularLabel: _orvEuro(plan.price) } : null;
 }
-// "Try 2 weeks for €1" (or null when the offer is off / not for this account).
+// "Try 14 days for €1" (or null when the offer is off / not for this account).
 function orvIntroCta(){
   var o = orvIntroOffer();
-  return o ? orvPlanT("Try 2 weeks for") + " " + o.priceLabel : null;
+  return o ? orvPlanT("Try 14 days for") + " " + o.priceLabel : null;
 }
-// Does a plan carry the money-back line? Every plan except the €1 trial plan.
-// The Refund Policy (§3) gives the 14-day money-back guarantee to the regular plans
-// (Monthly, Quarterly, Semi-Annual, Annual) only: never Flex, with or without the €1 offer.
+// Does a plan card carry the money-back line? Annual only (Monthly says
+// "cancel any time").
 function orvPlanHasGuarantee(plan){
-  return !!(plan && plan.id !== "flex");
+  return !!(plan && plan.id === "annual");
 }
 
 // Shared card facts, so the three card styles can't drift.
@@ -347,9 +370,10 @@ function orvPlanCardFacts(plan){
     price: _orvEuro(plan.price),
     period: orvPlanT(plan.periodLabel),
     perMonth: plan.perMonth && plan.months > 1 ? _orvEuro(plan.perMonth) + " " + orvPlanT("per month") : "",
+    per: plan.renews ? orvPlanT("per month") : plan.months === 12 ? orvPlanT("per year") : orvPlanT(plan.periodLabel),
     credits: orvFormatCredits(plan.credits) + " " + orvPlanT("credits"),
     instalmentNote: plan.instalments > 1 ? orvFormatCredits(plan.creditsPerInstalment) + " " + orvPlanT("credits a month, added monthly") : "",
-    renewal: orvPlanT("One payment. No automatic renewal."),
+    renewal: plan.renews ? orvPlanT("Renews monthly. Cancel any time.") : orvPlanT("One payment. No automatic renewal."),
     badge: plan.badge ? orvPlanT(plan.badge) : "",
     intro: _orvIntroFacts(plan)
   };
@@ -361,8 +385,8 @@ function _orvIntroFacts(plan){
   return {
     price: o.priceLabel,
     was: o.regularLabel,
-    label: orvPlanT("for 2 weeks"),
-    then: orvPlanT("{price} applies to your first Flex purchase.").replace("{price}", o.priceLabel),
+    label: orvPlanT("for your first 14 days"),
+    then: orvPlanT("Then {price} a month. Cancel any time.").replace("{price}", o.regularLabel),
     cta: orvIntroCta()
   };
 }
@@ -383,13 +407,10 @@ var ORIVEN_VAT_LINE = "Excl. VAT — the VAT for your location is added at check
 // Who each period is for (shown on the public cards). Same product in every
 // plan: only the period, the price and the credits differ.
 var ORIVEN_PLAN_FOR = {
-  flex:       "Try CAMO on a first campaign",
-  monthly:    "Work month by month; buy again when you need it",
-  quarterly:  "Plan, launch and improve over a quarter",
-  semiannual: "A longer-term advertising strategy",
-  annual:     "A year of advertising in one workspace"
+  monthly:    "Month by month, for as long as you need it",
+  annual:     "A year of advertising, paid once"
 };
-// Saving against buying Monthly for the same number of months (whole euros).
+// Saving against paying Monthly for the same number of months.
 // Only periods of more than one month; never shown when it isn't a saving.
 function orvPlanSaving(plan){
   var monthly = ORIVEN_PERIOD_PLANS.filter(function(p){ return p.id === "monthly"; })[0];
@@ -399,7 +420,8 @@ function orvPlanSaving(plan){
 }
 function renderLPPricingCards(containerEl){
   if(!containerEl) return;
-  containerEl.classList.add('ov-pc-five');
+  containerEl.classList.remove('ov-pc-five');
+  containerEl.classList.add('ov-pc-two');
   containerEl.innerHTML = ORIVEN_PERIOD_PLANS.map(function(plan, i){
     var f = orvPlanCardFacts(plan);
     var hi = !!plan.badge;
@@ -407,24 +429,24 @@ function renderLPPricingCards(containerEl){
     var delayAttr = delay ? ' style="transition-delay:' + delay + 's"' : '';
     var saving = orvPlanSaving(plan);
     var intro = f.intro, offer = orvIntroOffer();
-    var badge = intro ? orvPlanT('Try for') + ' ' + intro.price : hi ? f.badge : (plan.id === 'flex' ? 'Introductory' : '');
+    var badge = intro ? orvPlanT('Try for') + ' ' + intro.price : hi ? f.badge : '';
     // data-eur: the EUR amount, so the pricing page's currency selector can
     // show an approximate conversion (display only; checkout stays in EUR).
-    var monthLine = intro ? intro.then : plan.months >= 1
-      ? '<span data-eur="' + (plan.perMonth || plan.price) + '">' + _orvEuro(Math.round((plan.perMonth || plan.price) * 100) / 100) + '</span> ' + orvPlanT("per month")
-      : 'For 14 days';
-    var credits = f.credits + (plan.instalments > 1 ? '<span class="ov-pc-sub"> · ' + orvFormatCredits(plan.creditsPerInstalment) + ' a month</span>' : '');
+    var monthLine = intro ? intro.then : plan.renews
+      ? orvPlanT('Renews monthly. Cancel any time.')
+      : '<span data-eur="' + plan.perMonth + '">' + _orvEuro(Math.round(plan.perMonth * 100) / 100) + '</span> ' + orvPlanT("per month") + ', 12 months';
+    var credits = plan.renews ? orvFormatCredits(plan.credits) + ' credits a month' : f.credits + (plan.instalments > 1 ? '<span class="ov-pc-sub"> · ' + orvFormatCredits(plan.creditsPerInstalment) + ' a month</span>' : '');
     return [
       '<div class="ov-pc ov-pc--period ov-pc--ws' + (hi ? ' ov-pc-pro' : '') + (intro ? ' ov-pc-intro' : '') + '" data-observe data-plan="' + plan.id + '"' + delayAttr + '>',
         '<div class="ov-pc-head">' + '<div class="ov-pc-badge-slot">' + (badge ? '<div class="ov-pc-badge' + (hi ? '' : ' ov-pc-badge--quiet') + '">' + badge + '</div>' : '') + '</div>' + '<div class="ov-pc-tier">' + plan.name + '</div><p class="ov-pc-for">' + ORIVEN_PLAN_FOR[plan.id] + '</p></div>',
         intro
           ? '<div class="ov-pc-price ov-pc-price--intro"><span class="ov-pc-price-num" data-eur="' + offer.price + '">' + intro.price + '</span><s class="ov-pc-was" data-eur="' + plan.price + '"><span class="ov-sr">Regular price </span>' + f.price + '</s><span class="ov-pc-period">' + intro.label + '</span></div>'
-          : '<div class="ov-pc-price"><span class="ov-pc-price-num" data-eur="' + plan.price + '">' + f.price + '</span><span class="ov-pc-period">' + f.period + '</span></div>',
+          : '<div class="ov-pc-price"><span class="ov-pc-price-num" data-eur="' + plan.price + '">' + f.price + '</span><span class="ov-pc-period">' + f.per + '</span></div>',
         '<div class="ov-pc-facts">',
           '<p class="ov-pc-duration">' + monthLine + '</p>',
-          '<p class="ov-pc-save">' + (saving ? 'Save <span data-eur="' + saving + '">' + _orvEuro(saving) + '</span> vs. Monthly' : '&nbsp;') + '</p>',
+          '<p class="ov-pc-save">' + (saving ? 'Save <span data-eur="' + saving + '">' + _orvEuro(saving) + '</span> vs. 12 months of Monthly' : '&nbsp;') + '</p>',
           '<p class="ov-pc-credits">' + credits + '</p>',
-          '<p class="ov-pc-pay">One payment · no automatic renewal</p>',
+          '<p class="ov-pc-pay">' + (plan.renews ? 'Billed monthly · renews automatically · cancel any time' : 'One payment · no automatic renewal') + '</p>',
           '<p class="ov-pc-vat">' + ORIVEN_VAT_LINE + '</p>',
         '</div>',
         '<ul class="ov-pc-list ov-pc-benefits">' + ORIVEN_CARD_BENEFITS.map(function(b){ return '<li>' + b + '</li>'; }).join('') + '</ul>',
@@ -438,12 +460,12 @@ function renderLPPricingCards(containerEl){
 }
 
 // ── Render: Paywall modal (pw-card) ────────────────────────────
-// plansArr is accepted for older callers; the five periods are always shown.
+// plansArr is accepted for older callers; the plans for sale are always shown.
 function renderPWPricingCards(containerEl, plansArr){
   if(!containerEl) return;
   var list = (plansArr && plansArr.length && plansArr[0].credits != null && plansArr[0].periodLabel) ? plansArr : ORIVEN_PERIOD_PLANS;
-  // End of the Flex trial (js/flexReminder.js): the longer plans highlighted,
-  // with what they save against Monthly.
+  // End of an older Flex plan (js/flexReminder.js): Annual highlighted,
+  // with what it saves against Monthly.
   var longFirst = typeof window !== "undefined" && !!window.ORV_PLANS_HIGHLIGHT_LONG;
   containerEl.classList.toggle("orv-pw-long", longFirst);
   containerEl.innerHTML = list.map(function(plan){
@@ -454,16 +476,17 @@ function renderPWPricingCards(containerEl, plansArr){
     var btnLabel = f.intro ? f.intro.cta : orvPlanT("Choose") + " " + plan.name;
     return [
       '<div class="pw-card' + (hi ? ' pw-card-featured' : '') + (value ? ' orv-pw-value' : '') + '" data-plan="' + plan.id + '">',
-        value && saving ? '<div class="orv-pw-save">Save ' + _orvEuro(saving) + ' vs. Monthly</div>' : '',
+        value && saving ? '<div class="orv-pw-save">Save ' + _orvEuro(saving) + ' vs. 12 months of Monthly</div>' : '',
         hi ? '<div class="pw-featured-badge">' + f.badge + '</div>' : '',
         '<div class="pw-card-name">' + plan.name + '</div>',
         '<div class="pw-price-row">',
           f.intro ? '<span class="pw-price">' + f.intro.price + '</span><s class="orv-was">' + f.price + '</s>' : '<span class="pw-price">' + f.price + '</span>',
-          '<span class="pw-period">/ ' + (f.intro ? f.intro.label : f.period) + '</span>',
+          '<span class="pw-period">' + (f.intro ? f.intro.label : '/ ' + f.per) + '</span>',
         '</div>',
         f.intro ? '<div class="pw-card-desc orv-intro-then">' + f.intro.then + '</div>' : '',
         orvPlanHasGuarantee(plan) ? '<div class="pw-card-desc orv-guarantee">' + orvPlanT(ORIVEN_REFUND_LINE) + '</div>' : '',
-        '<div class="pw-credits-inline">' + f.credits + '</div>',
+        '<div class="pw-credits-inline">' + f.credits + (plan.renews ? ' ' + orvPlanT("per month") : '') + '</div>',
+        '<div class="pw-card-desc orv-renewal">' + f.renewal + '</div>',
         f.perMonth ? '<div class="pw-card-desc">' + f.perMonth + '</div>' : '',
         f.instalmentNote ? '<div class="pw-card-desc">' + f.instalmentNote + '</div>' : '',
         '<button id="paywall-btn-' + plan.id + '" class="pw-btn ' + (hi ? 'pw-btn-primary' : 'pw-btn-outline') + '" onclick="selectPlan(\'' + plan.id + '\')" data-label="' + btnLabel + '">' + btnLabel + '</button>',
@@ -478,14 +501,14 @@ function renderPLPricingCards(containerEl){
   containerEl.innerHTML = ORIVEN_PERIOD_PLANS.map(function(plan){
     var f = orvPlanCardFacts(plan);
     var hi = !!plan.badge;
-    var lines = [f.credits + ' · ' + f.period, f.intro ? f.intro.then : '', f.instalmentNote, f.perMonth, f.renewal].filter(Boolean).map(function(t){
+    var lines = [f.credits + ' · ' + (plan.renews ? orvPlanT("per month") : f.period), f.intro ? f.intro.then : '', f.instalmentNote, f.perMonth, f.intro ? '' : f.renewal].filter(Boolean).map(function(t){
       return '<li class="pl-feat"><div class="pl-feat-chk">' + _PLAN_CHK_SVG + '</div><span>' + t + '</span></li>';
     }).join("");
     return [
       '<div class="pl-card' + (hi ? ' pl-popular' : '') + '" data-plan="' + plan.id + '">',
         hi ? '<div class="pl-tag">' + f.badge + '</div>' : '',
         '<div class="pl-card-name">' + plan.name + '</div>',
-        '<div class="pl-price"><span class="pl-price-num">' + (f.intro ? f.intro.price : f.price) + '</span>' + (f.intro ? '<s class="orv-was">' + f.price + '</s>' : '') + '<span class="pl-price-period">/ ' + (f.intro ? f.intro.label : f.period) + '</span></div>',
+        '<div class="pl-price"><span class="pl-price-num">' + (f.intro ? f.intro.price : f.price) + '</span>' + (f.intro ? '<s class="orv-was">' + f.price + '</s>' : '') + '<span class="pl-price-period">' + (f.intro ? f.intro.label : '/ ' + f.per) + '</span></div>',
         '<div class="pl-divider"></div>',
         '<ul class="pl-feats">' + lines + '</ul>',
         '<button class="pl-btn ' + (hi || f.intro ? 'pl-btn-primary' : 'pl-btn-outline') + '" onclick="selectPlan(\'' + plan.id + '\',this)">' + (f.intro ? f.intro.cta : orvPlanT("Choose") + ' ' + plan.name) + '</button>',
@@ -523,11 +546,11 @@ function orvRenderHomePricing(root){
   el.innerHTML = '<ul class="ik-price__cards">' + ORIVEN_PERIOD_PLANS.map(function(p){
     var f = orvPlanCardFacts(p);
     var price = f.intro ? '<b>' + esc(f.intro.price) + '</b> <s class="orv-was">' + esc(f.price) + '</s>' : '<b>' + esc(f.price) + '</b>';
-    return '<li class="ik-price__c' + (f.badge ? ' is-hl' : '') + '"><h3>' + esc(p.name) + '</h3>' +
+    return '<li class="ik-price__c' + (f.badge ? ' is-hl' : '') + '" data-plan="' + esc(p.id) + '"><h3>' + esc(p.name) + '</h3>' +
       (f.badge ? '<span class="ik-price__badge">' + esc(f.badge) + '</span>' : '') +
       '<p class="ik-price__p">' + price + '</p>' +
-      '<p class="ik-price__d">' + esc(f.intro ? f.intro.label : f.period) + (f.perMonth ? ' · ' + esc(f.perMonth) : '') + '</p>' +
-      '<p class="ik-price__cr">' + esc(f.credits) + '</p>' +
+      '<p class="ik-price__d">' + esc(f.intro ? f.intro.label : f.per) + (f.perMonth ? ' · ' + esc(f.perMonth) : '') + '</p>' +
+      '<p class="ik-price__cr">' + esc(f.credits) + (p.renews ? ' ' + esc(orvPlanT("per month")) : '') + '</p>' +
       (f.intro ? '<p class="ik-price__m">' + esc(f.intro.then) + '</p>' : '') + '</li>';
   }).join('') + '</ul>';
 }
@@ -540,7 +563,7 @@ if(typeof document !== "undefined"){
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     ORIVEN_PRICING: ORIVEN_PRICING, CREDIT_COSTS: CREDIT_COSTS, ORIVEN_CREDIT_ACTIONS: ORIVEN_CREDIT_ACTIONS,
-    ORIVEN_PERIOD_PLANS: ORIVEN_PERIOD_PLANS, ORIVEN_PLANS: ORIVEN_PLANS, ORIVEN_PAID_STATUSES: ORIVEN_PAID_STATUSES,
+    ORIVEN_PERIOD_PLANS: ORIVEN_PERIOD_PLANS, ORIVEN_ALL_PLANS: ORIVEN_ALL_PLANS, orvAnyPlan: orvAnyPlan, ORIVEN_PLANS: ORIVEN_PLANS, ORIVEN_PAID_STATUSES: ORIVEN_PAID_STATUSES,
     ORIVEN_INCLUDED_FEATURES: ORIVEN_INCLUDED_FEATURES, ORIVEN_WORKFLOW_STEPS: ORIVEN_WORKFLOW_STEPS,
     ORIVEN_WEEKLY_REPORT_LIVE: ORIVEN_WEEKLY_REPORT_LIVE, orvPlanHas: orvPlanHas, orvMinPlanFor: orvMinPlanFor, orvEffectiveStatus: orvEffectiveStatus,
     orvPeriodPlan: orvPeriodPlan, orvPlanCardFacts: orvPlanCardFacts, ORIVEN_CARD_BENEFITS: ORIVEN_CARD_BENEFITS, ORIVEN_VAT_LINE: ORIVEN_VAT_LINE, orvFormatCredits: orvFormatCredits,

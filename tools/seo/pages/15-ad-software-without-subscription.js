@@ -1,50 +1,52 @@
 // Commercial page — intent: "ad software without subscription" / "marketing
 // software no subscription" / "pay once advertising tool" / "affordable ad
-// management software". Facts: plans from js/plans.js via facts.js (paid
-// once, no automatic renewal, credits expire with access), refund terms from
-// the Refund Policy (14-day money-back guarantee on regular plans if no more
-// than 20% of credits are used; Flex not refundable).
+// management software". Facts: plans from js/plans.js via facts.js. Since
+// 2026-12-18: Annual is one payment for 12 months with no automatic renewal;
+// Monthly is a subscription you can cancel any time (first 14 days €1).
+// Refund terms from the Refund Policy (Annual: 14-day money-back guarantee
+// if no more than 20% of credits are used).
 const F = require('../facts');
 const C = F.costs;
-const flex = F.plans[0];
-const rows = F.plans.map((p) => `<tr><th scope="row">${p.name}</th><td>${F.euro(p.price)}</td><td>${p.period}</td><td>${p.credits}</td><td>${p.perMonth ? F.euro(p.perMonth) + ' a month' : '—'}</td></tr>`).join('\n      ');
+const A = F.annual, M = F.monthly;
+const saving = Math.round(M.price * 12 - A.price);
 module.exports = {
   path: '/ad-software-without-subscription/',
   kind: 'commercial',
-  lastmod: '2026-12-15',
-  title: 'Ad Software Without a Subscription: Pay Once | CAMO',
+  lastmod: '2026-12-18',
+  title: 'Ad Software Without a Subscription: Pay Once a Year | CAMO',
   ogTitle: 'Advertising software without a subscription',
-  description: 'AI advertising software without a subscription: pay once for 14 days up to a year, get the full product, and nothing renews automatically. Plans from ' + F.fromPrice + '.',
+  description: 'AI advertising software you can pay for once: ' + F.annualPrice + ' for a full year, the full product, and nothing renews automatically. Or go month by month and cancel any time.',
   crumb: 'No subscription',
-  teaser: 'Pay once for 14 days up to a year. The full product, and nothing renews automatically.',
+  teaser: 'Pay once for a year, or go month by month and cancel any time. The full product either way.',
   eyebrow: 'Pricing without a subscription',
   h1: 'Advertising software without a subscription',
-  lede: 'Most ad tools want a monthly subscription that keeps charging long after the campaign is over. CAMO works differently: you pay once for a period of access, from 14 days to a year, and it simply ends. No renewal, nothing to cancel, no surprise charge.',
-  secondary: { href: '/pricing', label: 'See all plans' },
-  heroNote: 'Plans from ' + F.fromPrice + ' for 14 days. Every plan includes the full product.',
+  lede: 'Many ad tools lock you into a subscription that keeps charging after the campaign is over. With CAMO you can pay once for a full year and nothing renews. Prefer to stay flexible? Monthly can be cancelled any time, in one click.',
+  secondary: { href: '/pricing', label: 'See both plans' },
+  heroNote: 'Annual: ' + F.annualPrice + ' once for 12 months. Monthly: ' + F.fromPrice + ' for your first 14 days, then ' + F.monthlyPrice + ' a month.',
   body: `
 <section class="sp-section" aria-labelledby="tldr-h"><div class="sp-wrap">
   <h2 id="tldr-h">In short</h2>
   <ul>
-    <li><strong>Pay once:</strong> one payment buys a fixed period of access. When it ends, it ends.</li>
-    <li><strong>Nothing to cancel:</strong> no automatic renewal, so no forgotten subscription and no cancellation hoops.</li>
-    <li><strong>The full product in every plan:</strong> Research, Create, Launch, Campaigns, Automations and CAMO Chat.</li>
-    <li><strong>Money-back guarantee:</strong> regular plans can be refunded in full within 14 days of your first purchase if you have used no more than 20% of the credits.</li>
+    <li><strong>Pay once:</strong> Annual is one payment of ${F.annualPrice} for twelve months. When the year ends, it ends.</li>
+    <li><strong>Nothing to cancel:</strong> Annual doesn’t renew, so there’s no forgotten subscription and no surprise charge.</li>
+    <li><strong>Or stay flexible:</strong> Monthly is ${F.monthlyPrice} a month and you cancel in Settings whenever you want.</li>
+    <li><strong>Money-back guarantee:</strong> Annual can be refunded in full within 14 days if you have used no more than 20% of its credits.</li>
   </ul>
 </div></section>
 
 <section class="sp-section" aria-labelledby="why-h"><div class="sp-wrap">
   <h2 id="why-h">Why pay once instead of monthly?</h2>
-  <p>Small businesses rarely advertise at the same intensity all year. There is a launch, a seasonal sale, a quiet month. A subscription charges the same in all of them, and it is easy to keep paying for a tool you stopped using in March.</p>
-  <p>With a one-time plan you buy access for the period you actually need: two weeks to try it or run a single campaign, a quarter for a season, a year if advertising is a constant. You always know the total cost in advance.</p>
+  <p>A one-time payment means you know the total cost up front and never have to think about cancelling. Over a year, Annual also costs ${F.euro(saving)} less than twelve months of Monthly.</p>
+  <p>If you don’t yet know whether you’ll advertise all year, start with Monthly: your first 14 days cost ${F.fromPrice}, and you can stop at the end of any month you paid for.</p>
 </div></section>
 
 <section class="sp-section" aria-labelledby="plans-h"><div class="sp-wrap">
   <h2 id="plans-h">The plans</h2>
   <div class="sp-table-wrap"><table class="sp-table">
-    <thead><tr><th scope="col">Plan</th><th scope="col">One payment</th><th scope="col">Access</th><th scope="col">Credits</th><th scope="col">Works out at</th></tr></thead>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">How you pay</th><th scope="col">Credits</th></tr></thead>
     <tbody>
-      ${rows}
+      <tr><th scope="row">${A.name}</th><td>${F.euro(A.price)}</td><td>Once, for 12 months; no automatic renewal</td><td>${A.credits}, in 12 monthly parts</td></tr>
+      <tr><th scope="row">${M.name}</th><td>${F.euro(M.price)} a month</td><td>Each month until you cancel${F.intro ? '; first 14 days ' + F.fromPrice : ''}</td><td>${M.credits} a month</td></tr>
     </tbody>
   </table></div>
   <p>Prices exclude VAT. Credits are the usage balance for AI features: a complete image ad uses ${C.imageAd} credits, a video ad ${C.videoAd}, a Research report ${C.researchRun} and a CAMO Chat message ${C.chatMessage}. Unused credits expire when your access ends. Details are on the <a href="/pricing">pricing page</a> and in the <a href="/refund-policy">Refund Policy</a>.</p>
@@ -63,26 +65,26 @@ module.exports = {
 </div></section>
 
 <section class="sp-section" aria-labelledby="cmp-h"><div class="sp-wrap">
-  <h2 id="cmp-h">One-time plan or subscription: the honest comparison</h2>
+  <h2 id="cmp-h">Annual or Monthly: the honest comparison</h2>
   <div class="sp-table-wrap"><table class="sp-table">
-    <thead><tr><th scope="col"></th><th scope="col">CAMO one-time plan</th><th scope="col">Typical monthly subscription</th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">Annual (one payment)</th><th scope="col">Monthly</th></tr></thead>
     <tbody>
       <tr><th scope="row">Charges again automatically</th><td class="sp-yes">Never</td><td>Every month until you cancel</td></tr>
-      <tr><th scope="row">Total cost known in advance</th><td class="sp-yes">Yes</td><td>Depends on when you cancel</td></tr>
-      <tr><th scope="row">Pause between campaigns</th><td class="sp-yes">Just don’t buy a new period</td><td>Cancel, then sign up again</td></tr>
-      <tr><th scope="row">Unused credits roll over</th><td>No, they end with your access</td><td>Varies by tool</td></tr>
+      <tr><th scope="row">Total cost known in advance</th><td class="sp-yes">Yes, ${F.annualPrice}</td><td>${F.monthlyPrice} for each month you keep it</td></tr>
+      <tr><th scope="row">Stop between campaigns</th><td>Access runs for the full year</td><td class="sp-yes">Cancel any time, in Settings</td></tr>
+      <tr><th scope="row">Unused credits roll over</th><td>No, they end with your access</td><td>No, they end with your access</td></tr>
     </tbody>
   </table></div>
-  <p>The trade-off: when your period ends, access and remaining credits end too, so pick a period that matches your plans. Starting small is fine; you can buy a longer plan whenever you need it.</p>
+  <p>The trade-off: Annual is cheaper per month but runs for a full year; Monthly costs more per month but you can stop whenever you want.</p>
 </div></section>`,
   faq: [
-    ['Is CAMO a subscription?', '<p>No. Every plan is paid once for a fixed period, from 14 days to a year, and ends on its own. Nothing renews automatically and there is nothing to cancel.</p>'],
-    ['What happens when my plan ends?', '<p>Your access and any unused credits end. Your campaigns keep running in your own ad accounts, because they live on the ad platforms, not in CAMO. You can buy a new plan at any time.</p>'],
-    ['Can I get a refund?', '<p>Regular plans (Monthly, Quarterly, Semi-Annual and Annual) have a 14-day money-back guarantee if no more than 20% of the plan’s credits have been used. The ' + flex.name + ' plan isn’t eligible for a refund. The full terms are in the Refund Policy.</p>'],
-    ['Is there a free plan or free trial?', '<p>There is no free plan. The ' + flex.name + ' plan, ' + F.euro(flex.price) + ' for ' + flex.period + ' with ' + flex.credits + ', is the low-cost way to try the full product.</p>'],
-    ['Do all plans include the same features?', '<p>Yes. Every plan includes Research, Create, Launch, Campaigns, Automations and CAMO Chat. Plans differ in how long they last, how many credits they include and whether you can invite people: up to 10 per workspace on every plan except Flex.</p>'],
+    ['Is CAMO a subscription?', '<p>You choose. Annual is one payment for twelve months and doesn’t renew. Monthly is a subscription you can cancel any time in Settings → Plan.</p>'],
+    ['What happens when Annual ends?', '<p>Your access and any unused credits end, and nothing is charged. Your campaigns keep running in your own ad accounts, because they live on the ad platforms, not in CAMO. You can choose a plan again at any time.</p>'],
+    ['Can I get a refund?', '<p>Annual has a 14-day money-back guarantee if no more than 20% of its credits have been used. Monthly can be cancelled any time, so you’re not charged for the next month. The full terms are in the Refund Policy.</p>'],
+    ['Is there a free plan or free trial?', '<p>There is no free plan. New customers pay ' + F.fromPrice + ' for their first 14 days on Monthly, with the full product, and can cancel before it renews.</p>'],
+    ['Do both plans include the same features?', '<p>Yes. Both include Research, Create, Launch, Campaigns, Automations and CAMO Chat, and both let you invite up to 10 people per workspace. They differ only in how you pay.</p>'],
   ],
   related: ['/pricing', '/ai-ad-generator/', '/cross-platform-ad-management/', '/learn/best-ai-advertising-tools-for-small-business/', '/learn/what-is-an-ai-advertising-platform/', '/faq'],
   relatedTitle: 'Related',
-  cta: { title: 'Pay once. Advertise everywhere.', text: 'The full product from ' + F.fromPrice + ' for 14 days. No subscription, no renewal.', label: 'Get started' },
+  cta: { title: 'Pay once. Advertise all year.', text: 'Annual is ' + F.annualPrice + ' once for twelve months, or start Monthly at ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

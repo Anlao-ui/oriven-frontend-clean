@@ -324,7 +324,7 @@ const server = app.listen(PORT, async () => {
     check('6.1 after the assistant: straight to the plans — no plan request, no "preparing" or "ready" screen before payment', (await step(page)) === 'paywall' && M.calls.filter((c) => c.m === 'POST' && c.p === '/api/onboarding/plan').length === plans0 && !(await page.$('#onx .onx-analyze')) && !/is ready/.test(await page.textContent('#onx')));
     check('6.2 the creature canvas was released when leaving the assistant screen', await page.evaluate(() => !document.querySelector('#onx .onx-asst') && window.IkDotField.fields.length <= 1));
     const ph = await page.textContent('#onx .onx-pay__head');
-    check('6.3 the plans say the marketing plan is written after payment, for the period chosen', /written for exactly that period/.test(ph) && /Right after payment/.test(ph) && /14 days, 1, 3, 6 or 12 months/.test(ph), ph);
+    check('6.3 the plans say the marketing plan is written right after payment; Monthly starts with 14 days for €1', /Right after payment/.test(ph) && /full marketing plan/.test(ph) && /14 days for €1/.test(ph), ph);
     for (const old of ['analyzing', 'ready']) {
       await page.evaluate(() => window.orvOnboardingFlow.close());
       await page.evaluate((s) => window.orvOnboardingFlow.open(s), Object.assign({}, M.session, { step: old }));
@@ -342,15 +342,15 @@ const server = app.listen(PORT, async () => {
     // ── 7. Paywall ─────────────────────────────────────────────────
     console.log('\n7. Paywall');
     const pw = await page.evaluate(() => ({ plans: Array.from(document.querySelectorAll('#onx .onx-plan')).map((p) => p.getAttribute('data-plan') + ':' + p.querySelector('.onx-plan__p').textContent), free: /free|trial|explore first/i.test(document.querySelector('#onx .onx-pay').innerText), close: !!document.querySelector('#onx [aria-label="Close"], #onx .onx-close') }));
-    check('7.1 five plans from plans.js (no free plan, trial, "explore first" or close button)', pw.plans.length === 5 && pw.plans[0] === 'flex:€1 €17' && pw.plans[4] === 'annual:€245' && !pw.free && !pw.close, pw);
+    check('7.1 two plans from plans.js (no free plan, "explore first" or close button): Monthly €1 (€29 struck through), Annual €245', pw.plans.length === 2 && pw.plans[0] === 'monthly:€1 €29' && pw.plans[1] === 'annual:€245' && !pw.free && !pw.close, pw);
     const cards = await page.evaluate(() => Array.from(document.querySelectorAll('#onx .onx-plan')).map((c) => {
       const top = (s) => Math.round(c.querySelector(s).getBoundingClientRect().top), r = c.getBoundingClientRect();
       return { id: c.dataset.plan, badge: c.querySelector('.onx-plan__badge').textContent, featured: c.classList.contains('is-featured'), n: top('.onx-plan__n'), p: top('.onx-plan__p'), d: top('.onx-plan__d'), c: top('.onx-plan__c'), b: top('[data-buy]'), h: Math.round(r.height), t: Math.round(r.top) };
     }));
     const same = (k) => new Set(cards.map((x) => x[k])).size === 1;
-    check('7.1b badges: Monthly "Most Popular", Annual "Lowest Monthly Price", no other badges', cards.find((x) => x.id === 'monthly').badge === 'Most Popular' && cards.find((x) => x.id === 'annual').badge === 'Lowest Monthly Price' && cards.filter((x) => x.badge).length === 2, cards.map((x) => x.id + ':' + x.badge));
-    check('7.1c the five cards line up: same top, height, name, price, period, credits and button rows', ['t', 'h', 'n', 'p', 'd', 'c', 'b'].every(same), cards);
-    check('7.1d prices, periods and credits unchanged (plans.js); Flex shows the €1 trial with €17 struck through (ORIVEN_INTRO_OFFER)', JSON.stringify(pw.plans) === JSON.stringify(['flex:€1 €17', 'monthly:€29', 'quarterly:€78', 'semiannual:€143', 'annual:€245']), pw.plans);
+    check('7.1b badges: only Annual "Lowest Monthly Price" (no popularity claim)', !cards.find((x) => x.id === 'monthly').badge && cards.find((x) => x.id === 'annual').badge === 'Lowest Monthly Price' && cards.filter((x) => x.badge).length === 1, cards.map((x) => x.id + ':' + x.badge));
+    check('7.1c the two cards line up: same top, height, name, price, period, credits and button rows', ['t', 'h', 'n', 'p', 'd', 'c', 'b'].every(same), cards);
+    check('7.1d prices from plans.js; Monthly shows the €1 first 14 days with €29 struck through (ORIVEN_INTRO_OFFER)', JSON.stringify(pw.plans) === JSON.stringify(['monthly:€1 €29', 'annual:€245']), pw.plans);
     await page.keyboard.press('Escape');
     check('7.2 Escape doesn’t dismiss the paywall', (await step(page)) === 'paywall');
     const html = await page.content();
@@ -365,22 +365,22 @@ const server = app.listen(PORT, async () => {
     await page.waitForTimeout(8500); // the forged "unlocked" session's short payment check ends
     await shot(page, 'paywall-1440');
     // A plan chosen on the public pricing page is marked at the plans.
-    await page.evaluate(() => { orvRememberPlanChoice('semiannual'); window.orvOnboardingFlow.close(); });
+    await page.evaluate(() => { orvRememberPlanChoice('annual'); window.orvOnboardingFlow.close(); });
     await page.evaluate((sess) => window.orvOnboardingFlow.open(sess), Object.assign({}, M.session, { step: 'paywall' }));
     await page.waitForSelector('#onx .onx-plans');
     const chosen = await page.evaluate(() => ({ marked: Array.from(document.querySelectorAll('#onx .onx-plan.is-chosen')).map((c) => c.dataset.plan), note: (document.querySelector('#onx .onx-pay__chosen') || {}).textContent }));
     chosen.text = await page.textContent('#onx .onx-pay');
-    check('7.4b the plan picked on the public pricing page (Semi-Annual) is marked at the plans, without an explanatory sentence — nothing is bought automatically', JSON.stringify(chosen.marked) === '["semiannual"]' && chosen.note === undefined && !/You picked|it’s marked below/.test(chosen.text) && !M.calls.some((c) => c.p === '/api/create-checkout-session'), chosen);
+    check('7.4b the plan picked on the public pricing page (Annual) is marked at the plans, without an explanatory sentence — nothing is bought automatically', JSON.stringify(chosen.marked) === '["annual"]' && chosen.note === undefined && !/You picked|it’s marked below/.test(chosen.text) && !M.calls.some((c) => c.p === '/api/create-checkout-session'), chosen);
     // Choosing a plan shows exactly that plan before Stripe (js/planConfirm.js).
-    await page.click('#onx [data-buy="quarterly"]'); await page.waitForTimeout(250);
+    await page.click('#onx [data-buy="annual"]'); await page.waitForTimeout(250);
     const cf = await page.evaluate(() => { const d = document.getElementById('orvPlanConfirm'); return d ? { name: d.querySelector('.pcf__name').textContent, price: d.querySelector('.pcf__price b').textContent, period: d.querySelector('[data-fact="period"]').textContent, credits: d.querySelector('[data-fact="credits"]').textContent, top: getComputedStyle(d).zIndex } : null; });
-    check('7.5a "Choose Quarterly" first shows the plan being bought: Quarterly, €78, 3 months, 4,800 credits (1,600 a month) — above the onboarding, no checkout yet', cf && cf.name === 'Quarterly' && /78/.test(cf.price) && /3 months/.test(cf.period) && /1[.,]600 added each month/.test(cf.credits) && +cf.top > 10050 && !M.calls.some((c) => c.p === '/api/create-checkout-session'), cf);
+    check('7.5a "Choose Annual" first shows the plan being bought: Annual, €245, 12 months, 15,000 credits (1,250 a month) — above the onboarding, no checkout yet', cf && cf.name === 'Annual' && /245/.test(cf.price) && /12 months/.test(cf.period) && /1[.,]250 added each month/.test(cf.credits) && +cf.top > 10050 && !M.calls.some((c) => c.p === '/api/create-checkout-session'), cf);
     await page.click('#orvPlanConfirm .pcf__back'); await page.waitForTimeout(200);
     check('7.5b "Choose a different plan": back at the plans, every button usable, nothing sent', !(await page.$('#orvPlanConfirm')) && await page.isEnabled('#onx [data-buy="monthly"]') && !M.calls.some((c) => c.p === '/api/create-checkout-session'));
-    await page.click('#onx [data-buy="quarterly"]'); await page.waitForTimeout(250);
+    await page.click('#onx [data-buy="annual"]'); await page.waitForTimeout(250);
     const [nav] = await Promise.all([page.waitForNavigation({ url: /checkout\.stripe\.com\/c\/pay\/cs_test_mock/, timeout: 8000 }).catch(() => null), page.click('#orvPlanConfirm [data-pcf="go"]')]);
     const ck = M.calls.find((c) => c.p === '/api/create-checkout-session');
-    check('7.5 confirming → the existing checkout endpoint with only the plan id ("quarterly") → redirect to Stripe', !!nav && ck && ck.body.plan === 'quarterly' && Object.keys(ck.body).every((k) => ['plan', 'source'].includes(k)), ck && ck.body);
+    check('7.5 confirming → the existing checkout endpoint with only the plan id ("annual") → redirect to Stripe', !!nav && ck && ck.body.plan === 'annual' && Object.keys(ck.body).every((k) => ['plan', 'source'].includes(k)), ck && ck.body);
 
     // Back from Stripe before the payment is confirmed: still locked.
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
@@ -406,10 +406,10 @@ const server = app.listen(PORT, async () => {
     await boot(page, '', { noFlow: true, keepUrl: true });
     await page.waitForTimeout(1500);
     const cc = await page.evaluate(() => ({ open: !!document.getElementById('onx'), lock: document.documentElement.classList.contains('onx-lock'), page: (document.querySelector('.page.active') || {}).id, text: (document.getElementById('page-marketing-plan') || {}).innerText || '' }));
-    check('8.4 in the app: no onboarding again; Control Center → Marketing Plan opens with the plan being written for 3 months', !cc.open && !cc.lock && cc.page === 'page-marketing-plan' && /Preparing your marketing plan/.test(cc.text) && /next 3 months/.test(cc.text), cc);
+    check('8.4 in the app: no onboarding again; Control Center → Marketing Plan opens with the plan being written for 12 months', !cc.open && !cc.lock && cc.page === 'page-marketing-plan' && /Preparing your marketing plan/.test(cc.text) && /next 12 months/.test(cc.text), cc);
     await page.waitForFunction(() => /SECRET-PLAN-SUMMARY/.test((document.getElementById('page-marketing-plan') || {}).innerText || ''), null, { timeout: 9000 }).catch(() => {});
     const cc2 = await page.evaluate(() => (document.getElementById('page-marketing-plan') || {}).innerText || '');
-    check('8.5 …and the plan appears there when it’s ready, labelled with its period', /SECRET-PLAN-SUMMARY/.test(cc2) && /Marketing plan · 3 months/i.test(cc2), cc2.slice(0, 200));
+    check('8.5 …and the plan appears there when it’s ready, labelled with its period', /SECRET-PLAN-SUMMARY/.test(cc2) && /Marketing plan · 12 months/i.test(cc2), cc2.slice(0, 200));
     await page.close();
 
     // ── 9. Resume, failure and retry ───────────────────────────────
@@ -516,7 +516,7 @@ const server = app.listen(PORT, async () => {
     reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova' });
     await boot(page);
     await page.waitForTimeout(300);
-    check('12.4 at the plans with no plan generated at all (the normal case now): the five plans are offered', (await step(page)) === 'paywall' && (await page.$$('#onx .onx-plan')).length === 5);
+    check('12.4 at the plans with no plan generated at all (the normal case now): the two plans are offered', (await step(page)) === 'paywall' && (await page.$$('#onx .onx-plan')).length === 2);
     M.paid = true; M.period = 'flex';
     const navs12 = []; page.on('request', (rq) => { if (rq.isNavigationRequest() && rq.frame() === page.mainFrame()) navs12.push(rq.url()); });
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));

@@ -66,7 +66,7 @@ module.exports = {
 
 <h2>5. CAMO: when you want the campaign, not just the creative</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CAMO Create screen: a brief, the ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
-<p>In CAMO’s <a href="/create">Create</a>, a short brief becomes a complete campaign in the chosen platform’s structure: ad copy, targeting, and image or video creative built from your business and brand context. <a href="/launch">Launch</a> checks it and publishes it to your own ad account on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, and <a href="/campaigns">Campaigns</a> follows the results. Plans are paid once, from ${F.fromPrice} for 14 days, without automatic renewal.</p>
+<p>In CAMO’s <a href="/create">Create</a>, a short brief becomes a complete campaign in the chosen platform’s structure: ad copy, targeting, and image or video creative built from your business and brand context. <a href="/launch">Launch</a> checks it and publishes it to your own ad account on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, and <a href="/campaigns">Campaigns</a> follows the results. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
 <p><strong>Consider it if</strong> the slow part is turning creatives into live campaigns on several platforms. <strong>Keep in mind</strong> that it offers less hands-on design editing than a dedicated design tool, and it isn’t built for hundreds of banner sizes or ad serving.</p>
 
 <h2>How to decide</h2>
@@ -78,8 +78,8 @@ module.exports = {
   faq: [
     ['Is Creatopy the same as The Brief?', '<p>Yes. Creatopy’s website redirects to The Brief, which describes itself as “The Brief, formerly Creatopy”.</p>'],
     ['Which Creatopy alternative also launches campaigns?', '<p>The ad platforms’ own tools publish within their platform. CAMO creates and publishes campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads. The Brief itself can publish to Meta and Google on its higher plans.</p>'],
-    ['Is there a free alternative to Creatopy?', '<p>Meta’s and Google’s built-in generative features cost nothing beyond your ad spend, and Canva has a free plan. CAMO is paid-only, from ' + F.fromPrice + ' for 14 days, paid once.</p>'],
+    ['Is there a free alternative to Creatopy?', '<p>Meta’s and Google’s built-in generative features cost nothing beyond your ad spend, and Canva has a free plan. CAMO is paid-only, from ' + F.fromPrice + ' for your first 14 days, then ' + F.monthlyPrice + ' a month; cancel any time.</p>'],
   ],
   related: ['/learn/adcreative-ai-alternatives/', '/learn/predis-ai-alternatives/', '/learn/how-to-test-ad-creatives/', '/ai-ad-generator/'],
-  cta: { title: 'Turn one brief into a live campaign', text: 'Try CAMO, from ' + F.fromPrice + ' for 14 days, paid once.', label: 'Get started' },
+  cta: { title: 'Turn one brief into a live campaign', text: 'Try CAMO, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

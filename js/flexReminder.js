@@ -1,5 +1,6 @@
 /* ════════════════════════════════════════════════════════════════
-   End of the 2-week Flex plan: a short prompt to choose a regular plan.
+   End of an older 2-week Flex plan (no longer sold since 2026-12-18):
+   a short prompt to choose Monthly or Annual.
 
    - 3 days or less before Flex access ends: "Your 2 weeks end in N days".
    - When it has ended (up to 30 days after): "Your 2 weeks have ended".
@@ -40,8 +41,8 @@
     var title = st.kind === 'ended' ? 'Your 2 weeks have ended' : 'Your 2 weeks end ' + when;
     var body = st.kind === 'ended'
       ? 'Your campaigns, research and plan are saved. Choose a plan to keep going.'
-      : 'Keep your campaigns, research and plan going with a regular plan.';
-    body += ' Longer plans cost less per month' + (pm ? ': Annual works out at ' + pm + ' a month.' : '.');
+      : 'Keep your campaigns, research and plan going with Monthly or Annual.';
+    body += ' Monthly can be cancelled any time' + (pm ? '; Annual works out at ' + pm + ' a month.' : '.');
     var el = document.createElement('div');
     el.className = 'orv-flex-prompt';
     el.setAttribute('role', 'dialog');

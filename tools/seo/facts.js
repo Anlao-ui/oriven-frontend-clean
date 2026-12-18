@@ -13,22 +13,31 @@
 const ORIGIN = 'https://joincamo.com';
 const P = require('../../js/plans.js');
 
-// The five access periods, with their facts written out for static pages.
+// The plans for sale (Monthly, Annual), with their facts written out for static pages.
 const plans = P.ORIVEN_PERIOD_PLANS.map((p) => ({
-  id: p.id, name: p.name, price: p.price, period: p.periodLabel, months: p.months, days: p.days,
+  id: p.id, name: p.name, price: p.price, period: p.periodLabel, months: p.months, days: p.days, renews: !!p.renews,
   perMonth: p.months > 1 ? p.perMonth : null, instalments: p.instalments, creditsPerInstalment: p.creditsPerInstalment,
   creditCount: p.credits, credits: p.credits.toLocaleString('en-US') + ' credits',
 }));
 const euro = (n) => '€' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+const monthly = plans.find((p) => p.id === 'monthly'), annual = plans.find((p) => p.id === 'annual');
+// Monthly's first 14 days for €1 (js/plans.js ORIVEN_INTRO_OFFER).
+const intro = P.ORIVEN_INTRO_OFFER && P.ORIVEN_INTRO_OFFER.enabled ? { price: P.ORIVEN_INTRO_OFFER.price, days: P.ORIVEN_INTRO_OFFER.days } : null;
 
 module.exports = {
   // The canonical one-line description, used verbatim wherever CAMO is defined.
   canonical: 'CAMO is an AI advertising platform that helps businesses research their market, create image and video ads, launch campaigns on Google Ads, Meta Ads, TikTok Ads and Pinterest Ads, and automate routine campaign decisions with rules they control.',
   tagline: 'The AI advertising platform. Research, create, launch and automate ads from one workspace.',
-  planLine: 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and CAMO Chat. Plans run from ' + euro(plans[0].price) + ' for ' + plans[0].period + ' to ' + euro(plans[plans.length - 1].price) + ' for a year, paid once, with no automatic renewal.',
+  planLine: 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and CAMO Chat. ' + (intro ? 'Start with 14 days for ' + euro(intro.price) + ', then ' : 'Monthly is ') + euro(monthly.price) + ' a month, cancel any time; or pay ' + euro(annual.price) + ' once for a year.',
   plans,
   euro,
-  fromPrice: euro(plans[0].price),
+  intro,
+  monthly,
+  annual,
+  // The lowest price a visitor pays to start: the €1 first 14 days, else Monthly.
+  fromPrice: euro(intro ? intro.price : monthly.price),
+  monthlyPrice: euro(monthly.price),
+  annualPrice: euro(annual.price),
   // The Weekly AI Performance Report is labelled "coming soon" until weekly
   // delivery is live in production (mirrors js/plans.js ORIVEN_WEEKLY_REPORT_LIVE).
   weeklyReportLive: false,
@@ -54,15 +63,18 @@ module.exports = {
     applicationCategory: 'BusinessApplication', applicationSubCategory: 'Advertising software', operatingSystem: 'Web browser',
     url: ORIGIN + '/',
     description: 'AI advertising platform for researching markets, creating image and video ads, launching campaigns on Google Ads, Meta Ads, TikTok Ads and Pinterest Ads, and automating campaign rules.',
-    offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: plans[0].price.toFixed(2), highPrice: plans[plans.length - 1].price.toFixed(2), offerCount: plans.length,
-      offers: plans.map((p) => ({ '@type': 'Offer', name: 'CAMO ' + p.name, price: p.price.toFixed(2), priceCurrency: 'EUR', description: p.period + ' of access, ' + p.credits + ', one payment (excl. VAT)', url: ORIGIN + '/pricing' })) },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: monthly.price.toFixed(2), highPrice: annual.price.toFixed(2), offerCount: plans.length,
+      offers: plans.map((p) => p.renews
+        ? { '@type': 'Offer', name: 'CAMO ' + p.name, price: p.price.toFixed(2), priceCurrency: 'EUR', description: 'Monthly subscription, ' + p.credits + ' a month, cancel any time' + (intro ? '; first 14 days ' + euro(intro.price) : '') + ' (excl. VAT)', url: ORIGIN + '/pricing',
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price.toFixed(2), priceCurrency: 'EUR', billingDuration: 'P1M', unitCode: 'MON' } }
+        : { '@type': 'Offer', name: 'CAMO ' + p.name, price: p.price.toFixed(2), priceCurrency: 'EUR', description: '12 months of access, ' + p.credits + ', one payment, no automatic renewal (excl. VAT)', url: ORIGIN + '/pricing' }) },
     publisher: { '@id': ORIGIN + '/#organization' },
   },
 
   // Existing (single-page-app) routes that generated pages may link to.
   sitePages: {
     '/': { name: 'CAMO home', description: 'The AI advertising platform: research, create, launch and automate ads.' },
-    '/pricing': { name: 'Pricing', description: 'Five plans from 14 days to a year: the same product, paid once, no automatic renewal.' },
+    '/pricing': { name: 'Pricing', description: 'Two plans, the same product: Monthly (first 14 days €1, cancel any time) or Annual, paid once.' },
     '/faq': { name: 'FAQ', description: 'Answers about credits, plans and connecting ad accounts.' },
     '/blog': { name: 'Blog', description: 'Product updates and the story behind CAMO.' },
     '/autopilot': { name: 'Automations', description: 'Schedules and rules that switch campaigns on or off, pause, resume or adjust budgets within limits you set.' },

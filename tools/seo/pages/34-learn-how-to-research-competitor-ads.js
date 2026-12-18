@@ -74,5 +74,5 @@ module.exports = {
     ['How often should I research competitor ads?', '<p>Monthly is enough for most small businesses, plus before major campaigns and seasonal peaks.</p>'],
   ],
   related: ['/learn/how-to-test-ad-creatives/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/learn/google-ads-vs-meta-ads/'],
-  cta: { title: 'Research your market before you spend', text: 'Research is included in every plan, from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'Research your market before you spend', text: 'Research is included in every plan, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

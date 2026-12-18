@@ -6,7 +6,7 @@
 // complete image ad = draft plus image).
 const F = require('../facts');
 const C = F.costs;
-const flex = F.plans[0];
+const M = F.monthly;
 module.exports = {
   path: '/ai-ad-copy-generator/',
   kind: 'commercial',
@@ -20,7 +20,7 @@ module.exports = {
   h1: 'AI ad copy generator that fits every platform',
   lede: 'Good ad copy is short, specific and different on every platform. CAMO writes headlines, primary text, descriptions and calls to action from what it knows about your business, keeps them within each platform’s character limits and puts them straight into a campaign you can launch.',
   secondary: { href: '/learn/ad-character-limits/', label: 'See the character limits' },
-  heroNote: 'An ad draft with AI copy uses ' + C.campaignDraft + ' credits. Plans from ' + F.fromPrice + ' for 14 days, paid once.',
+  heroNote: 'An ad draft with AI copy uses ' + C.campaignDraft + ' credits. Plans from ' + F.fromPrice + ' for your first 14 days.',
   body: `
 <section class="sp-section" aria-labelledby="tldr-h"><div class="sp-wrap">
   <h2 id="tldr-h">In short</h2>
@@ -65,7 +65,7 @@ module.exports = {
 
 <section class="sp-section" aria-labelledby="cost-h"><div class="sp-wrap">
   <h2 id="cost-h">What it costs</h2>
-  <p>An ad draft with AI-written copy and campaign structure uses ${C.campaignDraft} credits. Add an AI image and it becomes a complete image ad at ${C.imageAd} credits; a complete video ad uses ${C.videoAd}. Credits come with your plan: ${flex.credits} in the ${flex.name} plan (${F.euro(flex.price)} for ${flex.period}), paid once, with no automatic renewal. See <a href="/pricing">all plans</a>.</p>
+  <p>An ad draft with AI-written copy and campaign structure uses ${C.campaignDraft} credits. Add an AI image and it becomes a complete image ad at ${C.imageAd} credits; a complete video ad uses ${C.videoAd}. Credits come with your plan: ${M.credits} a month on Monthly (${F.euro(M.price)} a month, cancel any time). See <a href="/pricing">all plans</a>.</p>
 </div></section>`,
   faq: [
     ['What is an AI ad copy generator?', '<p>An AI ad copy generator writes the text of an ad, such as headlines, primary text, descriptions and calls to action, from a short description of your product. CAMO also keeps the copy within each platform’s character limits and puts it into a campaign you can launch.</p>'],
@@ -75,5 +75,5 @@ module.exports = {
   ],
   related: ['/ai-ad-generator/', '/learn/ad-character-limits/', '/learn/how-to-test-ad-creatives/', '/product/google-ads', '/product/meta-ads', '/free-ad-check/'],
   relatedTitle: 'Related',
-  cta: { title: 'Get ad copy you can launch today', text: 'AI copy, creative and campaigns, from ' + F.fromPrice + ' for 14 days. Paid once.', label: 'Get started' },
+  cta: { title: 'Get ad copy you can launch today', text: 'AI copy, creative and campaigns, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

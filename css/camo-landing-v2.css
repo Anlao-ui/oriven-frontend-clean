@@ -370,12 +370,9 @@
 }
 @keyframes lv-flow { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
 
-/* ── Pricing: each plan its own colour, green to purple ───────────── */
-#ik-home .ik-price__c { --pc: #1F7F50; background: var(--pc); border-color: var(--pc); color: #FFFFFF; }
-#ik-home .ik-price__c:nth-child(2) { --pc: #1C7366; }
-#ik-home .ik-price__c:nth-child(3) { --pc: #29667F; }
-#ik-home .ik-price__c:nth-child(4) { --pc: #4A54A6; }
-#ik-home .ik-price__c:nth-child(5) { --pc: #7041C8; }
+/* ── Pricing: the brand colours, Monthly purple and Annual green ───── */
+#ik-home .ik-price__c { --pc: #7041C8; background: var(--pc); border-color: var(--pc); color: #FFFFFF; }
+#ik-home .ik-price__c[data-plan="annual"] { --pc: #1F7F50; }
 #ik-home .ik-price__c.is-hl { border-color: var(--pc); box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--pc); }
 #ik-home .ik-price__c h3, #ik-home .ik-price__p, #ik-home .ik-price__p b { color: #FFFFFF; }
 #ik-home .ik-price__d, #ik-home .ik-price__cr { color: rgba(255, 255, 255, .9); }

@@ -49,8 +49,12 @@ for (const [key, data] of Object.entries(D)) {
   const best = F.plans.reduce((a, p) => (p.months && (!a || p.price / p.months < a.price / a.months) ? p : a), null);
   const rows = F.plans.map((p) => {
     const mark = best && p.id === best.id ? ' class="is-best"' : '';
-    return `<tr${mark}><th scope="row">${p.name}</th><td data-label="Access">${p.period}</td><td data-label="Price" class="ov-pd-num" data-eur="${p.price}">${F.euro(p.price)}</td><td data-label="Credits" class="ov-pd-num">${fmt(p.creditCount)}</td></tr>`;
+    const access = p.renews ? 'Monthly, until you cancel' : '12 months, paid once';
+    const price = p.renews ? `<span data-eur="${p.price}">${F.euro(p.price)}</span> a month` : `<span data-eur="${p.price}">${F.euro(p.price)}</span> once`;
+    const credits = p.renews ? fmt(p.creditCount) + ' a month' : fmt(p.creditCount);
+    return `<tr${mark}><th scope="row">${p.name}</th><td data-label="Access">${access}</td><td data-label="Price" class="ov-pd-num">${price}</td><td data-label="Credits" class="ov-pd-num">${credits}</td></tr>`;
   }).join('');
+  const introLine = F.intro ? ` New customers pay ${F.euro(F.intro.price)} for their first 14 days on Monthly.` : '';
   const groups = [
     ['Creating ads', [['Campaign draft (copy and structure)', C.campaignDraft], ['Image (per ad)', C.image], ['Video, 5 seconds', C.video], ['Video, 10 seconds', C.video10s]]],
     ['Research and analysis', [['Research report', C.researchRun], ['Analyze with AI', C.analysis], ['Website refresh', C.websiteRefresh]]],
@@ -61,19 +65,19 @@ for (const [key, data] of Object.entries(D)) {
   <section class="ov-sp-section ov-deep ov-price-detail" aria-labelledby="price-detail-h">
     <div class="ov-sp-section-inner">
       <div class="ov-sp-tag">Compare plans</div>
-      <h2 class="ov-sp-h2" id="price-detail-h">The same product, five periods</h2>
-      <p class="ov-deep-intro">The tools are the same in every plan. Plans differ in how long your access runs, what it costs and how many credits it includes, and every plan except Flex lets you invite up to 10 people per workspace. You don’t pay per client or per workspace. Prices are in euros and exclude VAT; the VAT for your location is calculated and added at checkout, before you pay. You pay once; nothing renews automatically.</p>
+      <h2 class="ov-sp-h2" id="price-detail-h">The same product, two ways to pay</h2>
+      <p class="ov-deep-intro">The tools are the same in both plans, and both let you invite up to 10 people per workspace. Monthly renews each month until you cancel; Annual is one payment for twelve months and doesn’t renew.${introLine} You don’t pay per client or per workspace. Prices are in euros and exclude VAT; the VAT for your location is calculated and added at checkout, before you pay.</p>
 
       <div class="ov-pd-part" aria-labelledby="pd-plans-h">
         <h3 id="pd-plans-h">Plans side by side</h3>
         <div class="ov-pd-table-wrap"><table class="ov-pd-table"><thead><tr><th scope="col">Plan</th><th scope="col">Access</th><th scope="col" class="ov-pd-num">Price</th><th scope="col" class="ov-pd-num">Credits</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="ov-pd-shared"><span>Every plan</span>Every feature (Research, Create, Launch, Campaigns, Automations, CAMO Chat, Priority Support), and a separate workspace per client · Renews automatically: no</p>
+        <p class="ov-pd-shared"><span>Every plan</span>Every feature (Research, Create, Launch, Campaigns, Automations, CAMO Chat, Priority Support), and a separate workspace per client</p>
       </div>
 
       <div class="ov-pd-part ov-pd-credits" aria-labelledby="pd-credits-h">
         <div class="ov-pd-rules">
           <h3 id="pd-credits-h">How credits work</h3>
-          <ul><li>An image ad typically uses ${C.imageAd} credits (draft plus one image); a video ad ${C.videoAd} (draft plus a 5-second video).</li><li>Plans of three months or longer add their credits in equal monthly parts, all within your access period.</li><li>Unused credits expire when your access ends. If a generation fails, its credits are returned.</li></ul>
+          <ul><li>An image ad typically uses ${C.imageAd} credits (draft plus one image); a video ad ${C.videoAd} (draft plus a 5-second video).</li><li>Monthly adds its credits with each paid month; Annual adds its credits in twelve equal monthly parts.</li><li>Unused credits expire when your access ends. If a generation fails, its credits are returned.</li></ul>
         </div>
         <div class="ov-pd-costs">
           <h3>What things cost in credits</h3>
@@ -83,7 +87,7 @@ for (const [key, data] of Object.entries(D)) {
 
       <div class="ov-pd-part ov-pd-know" aria-labelledby="pd-know-h">
         <h3 id="pd-know-h">Good to know</h3>
-        <ul><li><b>When your access ends</b>Nothing is charged: buy a new period whenever you want to continue. Your work stays in your account.</li><li><b>Before your access ends</b>Buying again adds the new period after the current one.</li><li><b>Your ad spend</b>Your ad spend is paid to the ad platforms directly; CAMO never charges ad budgets. Campaigns are created paused.</li></ul>
+        <ul><li><b>Cancelling Monthly</b>Cancel in Settings → Plan any time. You keep access until the end of the month you paid for and aren’t charged again.</li><li><b>When Annual ends</b>Nothing is charged: choose a plan again whenever you want to continue. Your work stays in your account.</li><li><b>Your ad spend</b>Your ad spend is paid to the ad platforms directly; CAMO never charges ad budgets. Campaigns are created paused.</li></ul>
       </div>
       <p class="ov-deep-links"><span>Questions</span><a href="/faq">Read the FAQ</a><a href="/refund-policy">Refund policy</a><a href="/contact">Contact us</a></p>
     </div>

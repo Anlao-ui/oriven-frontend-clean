@@ -65,7 +65,7 @@ module.exports = {
 
 <h2>5. CAMO: when you want the campaign, not just the creative</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-create-800.webp" alt="The CAMO Create screen: a brief, the ad platforms, campaign goals, campaign type and structure, and the creative stage" width="800" height="450" loading="lazy" decoding="async"><figcaption>Create in CAMO: one brief, a platform, a goal, and the campaign structure you want. (Screenshot from the product.)</figcaption></figure>
-<p>In CAMO’s <a href="/create">Create</a>, a short brief becomes a complete campaign in the chosen platform’s structure: ad copy, targeting, and image or video creative built from your business and brand context. <a href="/launch">Launch</a> checks it and publishes it to your own ad account on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, <a href="/campaigns">Campaigns</a> follows the results, and <a href="/ppc-automation-software/">Automations</a> handle routine changes. Plans are paid once, from ${F.fromPrice} for 14 days, without automatic renewal.</p>
+<p>In CAMO’s <a href="/create">Create</a>, a short brief becomes a complete campaign in the chosen platform’s structure: ad copy, targeting, and image or video creative built from your business and brand context. <a href="/launch">Launch</a> checks it and publishes it to your own ad account on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, <a href="/campaigns">Campaigns</a> follows the results, and <a href="/ppc-automation-software/">Automations</a> handle routine changes. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
 <p><strong>Consider it if</strong> the slow part is everything after the creative: setting up, launching and watching campaigns. <strong>Keep in mind</strong> that it has no AI actors or social post scheduling, and it publishes image ads on Meta (not video yet).</p>
 
 <h2>How to decide</h2>
@@ -77,8 +77,8 @@ module.exports = {
   faq: [
     ['Does Predis.ai launch ad campaigns?', '<p>Its website describes making ads that you download and upload to each ad platform, plus scheduling organic social posts. It doesn’t describe connecting to ad accounts to launch campaigns.</p>'],
     ['Which Predis.ai alternative also launches the ads?', '<p>The ad platforms’ own tools publish within their platform; The Brief publishes to Meta and Google on higher plans; CAMO creates and publishes campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads.</p>'],
-    ['Is there a free alternative to Predis.ai?', '<p>Meta’s and Google’s built-in generative features cost nothing beyond your ad spend, and Canva has a free plan. CAMO is paid-only, from ' + F.fromPrice + ' for 14 days, paid once.</p>'],
+    ['Is there a free alternative to Predis.ai?', '<p>Meta’s and Google’s built-in generative features cost nothing beyond your ad spend, and Canva has a free plan. CAMO is paid-only, from ' + F.fromPrice + ' for your first 14 days, then ' + F.monthlyPrice + ' a month; cancel any time.</p>'],
   ],
   related: ['/learn/adcreative-ai-alternatives/', '/learn/creatopy-alternatives/', '/learn/ai-ads-for-ecommerce/', '/ai-video-ad-maker/'],
-  cta: { title: 'Turn one brief into a live campaign', text: 'Try CAMO, from ' + F.fromPrice + ' for 14 days, paid once.', label: 'Get started' },
+  cta: { title: 'Turn one brief into a live campaign', text: 'Try CAMO, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

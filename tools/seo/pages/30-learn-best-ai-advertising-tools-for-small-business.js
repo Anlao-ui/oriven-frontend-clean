@@ -86,12 +86,12 @@ module.exports = {
 <p>Whatever you choose, judge it by one real campaign over a few weeks, compared with your own sales data rather than the tool’s own dashboard.</p>
 
 <h2>A sensible starting stack for a small business</h2>
-<p>For most small businesses, a lean setup looks like this: the platform’s own bidding and placements for delivery, one tool for creating ads, and a fixed weekly routine for checking results. Add automation once you have campaigns worth protecting, and a second platform once the first is working. If you’d rather have the creative, setup and publishing steps in one place, CAMO’s shortest <a href="/pricing">plan</a> gives 14 days of the full product for ${F.fromPrice}, with no automatic renewal.</p>`,
+<p>For most small businesses, a lean setup looks like this: the platform’s own bidding and placements for delivery, one tool for creating ads, and a fixed weekly routine for checking results. Add automation once you have campaigns worth protecting, and a second platform once the first is working. If you’d rather have the creative, setup and publishing steps in one place, CAMO’s <a href="/pricing">Monthly plan</a> gives your first 14 days of the full product for ${F.fromPrice}, then ${F.monthlyPrice} a month; you can cancel any time.</p>`,
   faq: [
-    ['What is the best free AI advertising tool for a small business?', '<p>The AI built into Google Ads and Meta Ads, such as smart bidding and Advantage+ options, comes with your ad account at no extra cost. Beyond that, tools vary; CAMO is paid-only, from ' + F.fromPrice + ' for 14 days of the full product, paid once.</p>'],
+    ['What is the best free AI advertising tool for a small business?', '<p>The AI built into Google Ads and Meta Ads, such as smart bidding and Advantage+ options, comes with your ad account at no extra cost. Beyond that, tools vary; CAMO is paid-only, from ' + F.fromPrice + ' for your first 14 days of the full product, then ' + F.monthlyPrice + ' a month; cancel any time.</p>'],
     ['Do I need an AI advertising tool if Google and Meta already use AI?', '<p>Not always. Platform AI handles delivery well. Separate tools earn their place when producing creative, setting up campaigns correctly or working across several platforms is what costs you time.</p>'],
     ['Can AI run my ads without me?', '<p>It shouldn’t. AI is good at producing drafts and applying rules, but you should approve what gets published, set budget limits and review results against your own sales data.</p>'],
   ],
   related: ['/learn/what-is-an-ai-advertising-platform/', '/learn/adcreative-ai-alternatives/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/', '/ad-software-without-subscription/'],
-  cta: { title: 'See what an all-in-one workflow feels like', text: 'Create and launch your first campaign, with any plan from ' + F.fromPrice + ' for 14 days.', label: 'Get started' },
+  cta: { title: 'See what an all-in-one workflow feels like', text: 'Create and launch your first campaign, with any plan from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

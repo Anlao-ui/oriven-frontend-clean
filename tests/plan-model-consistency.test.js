@@ -1,9 +1,11 @@
 /* ════════════════════════════════════════════════════════════════
    Plan model consistency — frontend vs backend, offline.
 
-   One product since 2026-10-30: five access periods (Flex, Monthly,
-   Quarterly, Semi-Annual, Annual), bought once, no automatic renewal, the
-   same features for every paying account. The frontend table (js/plans.js)
+   One product, the same features for every paying account. Since
+   2026-12-18 two plans are sold: Monthly (a subscription; a new customer's
+   first 14 days cost €1) and Annual (one payment, no automatic renewal).
+   Flex, Quarterly and Semi-Annual are retired but keep their facts for
+   access bought earlier. The frontend table (js/plans.js)
    and the backend (services/pricing.js, planEntitlements.js, creditManager
    FEATURE_COSTS, email PLAN_INTRO) and the public facts (tools/seo/facts.js)
    must describe the same plans. No browser, no network, no Supabase, no
@@ -26,7 +28,7 @@ if (!fs.existsSync(path.join(BACKEND, 'services', 'pricing.js'))) {
 const sandbox = { window: {}, document: { addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, getElementById() { return null; } }, console };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
-vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'plans.js'), 'utf8') + '\n;this.__P = { ORIVEN_PRICING, ORIVEN_PERIOD_PLANS, ORIVEN_PLANS, CREDIT_COSTS, ORIVEN_PAID_STATUSES, orvPlanHas, orvEffectiveStatus };', sandbox);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'plans.js'), 'utf8') + '\n;this.__P = { ORIVEN_PRICING, ORIVEN_PERIOD_PLANS, ORIVEN_ALL_PLANS, ORIVEN_INTRO_OFFER, ORIVEN_PLANS, CREDIT_COSTS, ORIVEN_PAID_STATUSES, orvPlanHas, orvEffectiveStatus };', sandbox);
 const F = sandbox.__P;
 
 const pricing = require(path.join(BACKEND, 'services', 'pricing.js'));
@@ -35,15 +37,18 @@ const cm = require(path.join(BACKEND, 'services', 'creditManager.js'));
 const tpl = require(path.join(BACKEND, 'services', 'email', 'templates.js'));
 const facts = require(path.join(__dirname, '..', 'tools', 'seo', 'facts.js'));
 
-// A. The same five plans everywhere.
-check('A1. Five plans in the same order: browser, backend, emails, public facts',
-  JSON.stringify(F.ORIVEN_PERIOD_PLANS.map((p) => p.id)) === JSON.stringify(pricing.PLAN_ORDER) &&
-  JSON.stringify(facts.plans.map((p) => p.id)) === JSON.stringify(pricing.PLAN_ORDER) &&
+// A. The same plans everywhere: for sale (Monthly, Annual) and all five for existing access.
+check('A1. Plans for sale in the same order: browser, backend, public facts; every plan known to browser and emails',
+  JSON.stringify(F.ORIVEN_PERIOD_PLANS.map((p) => p.id)) === JSON.stringify(pricing.SELLABLE) &&
+  JSON.stringify(facts.plans.map((p) => p.id)) === JSON.stringify(pricing.SELLABLE) &&
+  JSON.stringify(F.ORIVEN_ALL_PLANS.map((p) => p.id)) === JSON.stringify(pricing.PLAN_ORDER) &&
   pricing.PLAN_ORDER.every((id) => tpl.PLAN_INTRO[id]));
+check('A1b. Monthly is a subscription with the €1 first 14 days; Annual a one-time payment', pricing.PLANS.monthly.billing === 'subscription' && pricing.PLANS.annual.billing === 'once' &&
+  F.ORIVEN_INTRO_OFFER.planId === pricing.INTRO_OFFER.planId && F.ORIVEN_INTRO_OFFER.price === pricing.INTRO_OFFER.priceInclVat && F.ORIVEN_INTRO_OFFER.days === pricing.INTRO_OFFER.days && facts.intro && facts.intro.price === pricing.INTRO_OFFER.priceInclVat);
 for (const id of pricing.PLAN_ORDER) {
-  const be = pricing.PLANS[id], fe = F.ORIVEN_PERIOD_PLANS.find((p) => p.id === id), fa = facts.plans.find((p) => p.id === id), em = tpl.PLAN_INTRO[id];
+  const be = pricing.PLANS[id], fe = F.ORIVEN_ALL_PLANS.find((p) => p.id === id), fa = facts.plans.find((p) => p.id === id) || (pricing.isSellable(id) ? null : { price: be.priceInclVat, creditCount: be.credits }), em = tpl.PLAN_INTRO[id];
   check(`A2.${id} price €${be.priceInclVat}, ${pricing.periodLabel(be)}, ${be.credits} credits identical in plans.js, emails and public facts`,
-    fe.price === be.priceInclVat && fa.price === be.priceInclVat && em.price === pricing.priceLabel(be) &&
+    fa && fe.billing === be.billing && fe.price === be.priceInclVat && fa.price === be.priceInclVat && em.price === pricing.priceLabel(be) &&
     fe.credits === be.credits && fa.creditCount === be.credits && em.credits === be.credits &&
     fe.periodLabel === pricing.periodLabel(be) && em.period === pricing.periodLabel(be) && fe.instalments === be.instalments,
     { fe, fa, em: { price: em.price, credits: em.credits, period: em.period } });
@@ -74,7 +79,7 @@ const rows = [
 check('D1. orvEffectiveStatus (browser) agrees with pricing.hasAccess (server) on every case', rows.every((r) => (F.orvEffectiveStatus(r, now) !== 'free') === pricing.hasAccess(r, now)), rows.map((r) => [F.orvEffectiveStatus(r, now), pricing.hasAccess(r, now)]));
 
 // E. Renewal and VAT are stated the same way.
-check('E1. manual renewal, credits expire with access, 21% VAT', F.ORIVEN_PRICING.renewal === 'manual' && F.ORIVEN_PRICING.creditsExpireWithAccess === true && F.ORIVEN_PRICING.vatRate === pricing.VAT_RATE);
+check('E1. plans for sale match, credits expire with access, 21% VAT', JSON.stringify(F.ORIVEN_PRICING.sellable) === JSON.stringify(pricing.SELLABLE) && F.ORIVEN_PRICING.creditsExpireWithAccess === true && F.ORIVEN_PRICING.vatRate === pricing.VAT_RATE);
 
 console.log(`\n${pass + fail} checks run, ${pass} passed, ${fail} failed.`);
 process.exit(fail ? 1 : 0);

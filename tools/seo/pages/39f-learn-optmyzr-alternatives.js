@@ -60,7 +60,7 @@ module.exports = {
 
 <h2>4. CAMO: when you want the whole loop, not a specialist</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The CAMO Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in CAMO: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
-<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads, follow results in <a href="/campaigns">one ads dashboard</a>, and use <a href="/ppc-automation-software/">Automations</a> to pause, resume or adjust budgets on Google Ads and Meta Ads within limits you set. Plans are paid once, from ${F.fromPrice} for 14 days, without automatic renewal.</p>
+<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads, follow results in <a href="/campaigns">one ads dashboard</a>, and use <a href="/ppc-automation-software/">Automations</a> to pause, resume or adjust budgets on Google Ads and Meta Ads within limits you set. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
 <p><strong>Consider it if</strong> you want to make and launch ads on several platforms without being a PPC specialist. <strong>Keep in mind</strong> that it is far less deep on search than Optmyzr: no bid management, no Shopping feed tools, no Microsoft or Amazon Ads.</p>
 
 <h2>How to decide</h2>
@@ -76,5 +76,5 @@ module.exports = {
     ['Does CAMO replace Optmyzr for search campaigns?', '<p>Not for a search-heavy account. CAMO creates and launches Google Ads campaigns and runs rules on them, but it has no bid management, Shopping feed tools or Microsoft Ads support.</p>'],
   ],
   related: ['/learn/revealbot-alternatives/', '/ppc-automation-software/', '/learn/what-is-ppc-automation/'],
-  cta: { title: 'Create, launch and follow ads without a PPC specialist', text: 'Try CAMO, from ' + F.fromPrice + ' for 14 days, paid once.', label: 'Get started' },
+  cta: { title: 'Create, launch and follow ads without a PPC specialist', text: 'Try CAMO, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

@@ -3251,11 +3251,14 @@ async function renderPlanPanel(){
   var hasAccess = subInfo ? !!subInfo.has_access : (currentId && currentId !== "free");
   var accessEnd = subInfo ? subInfo.access_expires_at : null;
   var billing = subInfo ? subInfo.billing : null;          // 'purchase' | 'stripe' (legacy monthly) | 'none'
-  var period = subInfo && subInfo.access_plan && typeof orvPeriodPlan === "function" ? orvPeriodPlan(subInfo.access_plan) : null;
+  var period = subInfo && subInfo.access_plan && typeof orvAnyPlan === "function" ? orvAnyPlan(subInfo.access_plan) : null;
   var legacy = ORIVEN_PLANS[status] && ORIVEN_PLANS[status].legacy ? ORIVEN_PLANS[status] : null;
   var legacyRunning = !!(legacy && billing === "stripe" && hasAccess && !cancelScheduled);
   var purchases = (subInfo && subInfo.purchases) || [];
   var grants = (subInfo && subInfo.grants) || [];
+  // The account's own Monthly subscription (2026-12-18 model), from Stripe
+  // via the server: trial, renewal date, scheduled end.
+  var camoSub = (subInfo && subInfo.subscription) || null;
 
   _updateSidebarPlan(hasAccess ? currentId : "free");
 
@@ -3281,7 +3284,21 @@ async function renderPlanPanel(){
   // ── Your access ────────────────────────────────────────────────
   html += '<div class="sub-usage-card sub-access-card">';
   html += '<div class="sub-card-eyebrow">Your access</div>';
-  if(hasAccess && legacy){
+  if(camoSub && (hasAccess || camoSub.renews)){
+    var _subEnd = camoSub.endsAt || camoSub.periodEnd;
+    html += '<div class="sub-access-name">Monthly <span class="sub-access-kind">' + (camoSub.trial ? 'first 14 days' : 'monthly subscription') + '</span></div>';
+    if(camoSub.endsAt){
+      html += '<div class="sub-pending-notice" style="margin:10px 0 0"><strong>Cancellation scheduled.</strong> Your access stays until <strong>' + _formatPlanDate(camoSub.endsAt) + '</strong> and you won’t be charged again. <button class="sub-undo-btn" id="planResumeBtn" onclick="cancelPlanChange(this)">Keep plan</button></div>';
+    } else if(camoSub.periodEnd){
+      html += '<div class="sub-renewal">' + (camoSub.trial ? 'First 14 days end ' : 'Renews ') + _formatPlanDate(camoSub.periodEnd) + ' · €' + camoSub.price + ' a month plus VAT</div>';
+    }
+    var _bal2 = (typeof window.orvCreditBalance === 'function') ? window.orvCreditBalance() : null;
+    if(_bal2 != null) html += '<div class="sub-renewal" data-sub-credits>' + Number(_bal2).toLocaleString() + ' credits left</div>';
+    html += '<p class="sub-access-text">' + (camoSub.endsAt
+      ? 'Your plan ends by itself on ' + _formatPlanDate(camoSub.endsAt) + '. Changed your mind? Keep your plan and it renews as before.'
+      : 'Your plan renews automatically each month' + (_subEnd ? ', next on ' + _formatPlanDate(_subEnd) : '') + '. Cancel any time: you keep access until the end of what you paid for and aren’t charged again. Each paid month adds 1,750 credits; unused credits expire when your access ends.') + '</p>';
+    if(!camoSub.endsAt) html += '<div class="sub-access-actions"><button type="button" class="btn btn-g btn-sm sub-cancel-btn" id="planCancelBtn" onclick="_showCancelConfirm()">Cancel plan</button></div>';
+  } else if(hasAccess && legacy){
     html += '<div class="sub-access-name">' + legacy.name + ' <span class="sub-access-kind">monthly subscription</span></div>';
     if(cancelScheduled){
       html += '<div class="sub-pending-notice" style="margin:10px 0 0"><strong>Cancellation scheduled.</strong> '
@@ -3292,39 +3309,41 @@ async function renderPlanPanel(){
     } else if(accessEnd){
       html += '<div class="sub-renewal">Active until ' + _formatPlanDate(accessEnd) + '</div>';
     }
-    html += '<p class="sub-access-text">Monthly subscriptions are no longer sold, and yours keeps working as it is. When it ends you can choose one of the plans below; they don’t renew automatically.</p>';
+    html += '<p class="sub-access-text">This older subscription is no longer sold, and yours keeps working as it is. When it ends you can choose one of the plans below.</p>';
     if(billing === "stripe" && !cancelScheduled) html += '<div class="sub-access-actions"><button type="button" class="btn btn-g btn-sm sub-cancel-btn" id="planCancelBtn" onclick="_showCancelConfirm()">Cancel plan</button></div>';
   } else if(hasAccess){
     html += '<div class="sub-access-name">' + (period ? period.name : 'CAMO') + (period ? ' <span class="sub-access-kind">' + orvPlanT(period.periodLabel) + '</span>' : '') + '</div>';
     html += '<div class="sub-renewal">Active until ' + _formatPlanDate(accessEnd) + '</div>';
     var _bal = (typeof window.orvCreditBalance === 'function') ? window.orvCreditBalance() : null;
     if(_bal != null) html += '<div class="sub-renewal" data-sub-credits>' + Number(_bal).toLocaleString() + ' credits left</div>';
-    html += '<p class="sub-access-text">Your plan doesn’t renew automatically: nothing is charged when it ends. Buy another period below whenever you want to continue; its credits arrive right away and its time starts after ' + _formatPlanDate(accessEnd) + '. Unused credits expire when your access ends.</p>';
+    html += '<p class="sub-access-text">Your plan was paid once and doesn’t renew automatically: nothing is charged when it ends. To continue after ' + _formatPlanDate(accessEnd) + ', choose a plan below; a new plan starts when this one ends. Unused credits expire when your access ends.</p>';
     html += '<div class="sub-access-actions"><button type="button" class="btn btn-g btn-sm sub-cancel-btn" id="planCancelBtn" onclick="_showPeriodCancelInfo()">Cancel plan</button></div>';
   } else {
     var ended = ORIVEN_PAID_STATUSES.indexOf(status) !== -1 || purchases.length > 0;
     html += '<div class="sub-access-name">No active plan</div>';
     html += '<p class="sub-access-text">' + (ended && accessEnd
       ? 'Your access ended on ' + _formatPlanDate(accessEnd) + '. Your work, campaigns and connected accounts are still here. Choose a plan to continue creating, researching and launching.'
-      : 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and your personal AI assistant. Choose how long you want access; you pay once and nothing renews automatically.') + '</p>';
+      : 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and your personal AI assistant. Monthly renews each month and can be cancelled any time; Annual is one payment for a year.') + '</p>';
   }
   html += '</div>';
 
-  // ── Plans: the five periods ──────────────────────────────────────
-  // The plan the account has now (a period plan with current access).
-  var currentPeriod = hasAccess && !legacy && subInfo && subInfo.access_plan ? subInfo.access_plan : null;
-  html += '<div class="sub-card-eyebrow" style="margin:18px 0 4px">' + (hasAccess ? 'Extend your access' : 'Choose a plan') + '</div>';
-  if(hasAccess && !legacyRunning) html += '<p class="sub-plans-lead">Buying another period adds its time after ' + _formatPlanDate(accessEnd) + ' and its credits right away. Your current plan isn’t replaced or charged again.</p>';
-  html += '<div class="sub-plans-grid sub-plans-five">';
+  // ── Plans: Monthly and Annual ─────────────────────────────────────
+  var subRunning = !!(camoSub && camoSub.renews);
+  var currentPeriod = subRunning ? 'monthly' : hasAccess && !legacy && subInfo && subInfo.access_plan ? subInfo.access_plan : null;
+  html += '<div class="sub-card-eyebrow" style="margin:18px 0 4px">' + (hasAccess ? 'Your options' : 'Choose a plan') + '</div>';
+  if(subRunning) html += '<p class="sub-plans-lead">Switching to Annual? Its year starts after the month you already paid for, and your monthly plan then stops renewing.</p>';
+  else if(hasAccess && !legacyRunning) html += '<p class="sub-plans-lead">A new plan starts after ' + _formatPlanDate(accessEnd) + '. Your current plan isn’t replaced or charged again.</p>';
+  html += '<div class="sub-plans-grid sub-plans-two">';
   ORIVEN_PERIOD_PLANS.forEach(function(plan){
     var f = orvPlanCardFacts(plan);
     var isCurrent = plan.id === currentPeriod;
     html += '<div class="sub-pcard' + (isCurrent ? ' sub-pcard-active sub-pcard-current' : '') + '"' + (isCurrent ? ' aria-current="true"' : '') + '>';
     html += isCurrent ? '<div class="sub-pcard-badge sub-pcard-badge-current">Your plan</div>' : (plan.badge ? '<div class="sub-pcard-badge sub-pcard-badge-pop">' + f.badge + '</div>' : '<div class="sub-pcard-badge-gap"></div>');
     html += '<div class="sub-pcard-name">' + plan.name + '</div>';
-    html += '<div class="sub-pcard-price">' + f.price + '<span class="sub-pcard-per"> / ' + f.period + '</span></div>';
+    html += '<div class="sub-pcard-price">' + f.price + '<span class="sub-pcard-per"> / ' + (plan.renews ? orvPlanT('month') : f.period) + '</span></div>';
+    if(f.intro && !hasAccess) html += '<div class="sub-pcard-intro">' + f.intro.cta + '. ' + f.intro.then + '</div>';
     html += '<ul class="sub-pcard-feats">';
-    html += '<li><strong>' + orvFormatCredits(plan.credits) + '</strong> ' + orvPlanT('credits') + '</li>';
+    html += '<li><strong>' + orvFormatCredits(plan.credits) + '</strong> ' + orvPlanT('credits') + (plan.renews ? ' ' + orvPlanT('per month') : '') + '</li>';
     if(f.instalmentNote) html += '<li>' + f.instalmentNote + '</li>';
     if(f.perMonth) html += '<li>' + f.perMonth + '</li>';
     html += '<li>' + f.renewal + '</li>';
@@ -3335,7 +3354,8 @@ async function renderPlanPanel(){
       if(isCurrent){
         html += '<button type="button" class="sub-pcard-btn sub-pcard-btn-current" disabled aria-disabled="true" title="This is your current plan">Current</button>';
       } else {
-        html += '<button type="button" class="sub-pcard-btn ' + (!hasAccess && plan.badge ? 'sub-pcard-btn-up' : 'sub-pcard-btn-outline') + '" onclick="switchPlan(\'' + plan.id + '\')"' + (hasAccess ? ' title="Adds ' + plan.name + ' after ' + _formatPlanDate(accessEnd) + '"' : '') + '>' + (hasAccess ? 'Extend with ' : orvPlanT('Choose') + ' ') + plan.name + '</button>';
+        var _label = !hasAccess && f.intro ? f.intro.cta : hasAccess ? 'Continue with ' + plan.name : orvPlanT('Choose') + ' ' + plan.name;
+        html += '<button type="button" class="sub-pcard-btn ' + (!hasAccess && (plan.badge || f.intro) ? 'sub-pcard-btn-up' : 'sub-pcard-btn-outline') + '" onclick="switchPlan(\'' + plan.id + '\')"' + (hasAccess && accessEnd ? ' title="Starts after ' + _formatPlanDate(accessEnd) + '"' : '') + '>' + _label + '</button>';
       }
     }
     html += '</div>';
@@ -3356,7 +3376,7 @@ async function renderPlanPanel(){
       if(sched) next = { credits: sched.credits, at: sched.grant_at };
     }
     var sub = hasAccess
-      ? (legacy && billing === 'stripe' ? 'New credits with each paid month' : 'Expire ' + _formatPlanDate(accessEnd))
+      ? ((legacy && billing === 'stripe') || subRunning ? 'New credits with each paid month' : 'Expire ' + _formatPlanDate(accessEnd))
       : 'Choose a plan to get credits';
     if(hasAccess && next && (next.credits || next.amount)) sub += ' · next ' + orvFormatCredits(next.credits || next.amount) + ' on ' + _formatPlanDate(next.at || next.grant_at || next.grantAt);
     html += '<div class="sub-credit-hd-sub">' + sub + '</div>';
@@ -3371,7 +3391,7 @@ async function renderPlanPanel(){
   html += '<button class="btn btn-g btn-sm" onclick="if(typeof closeModal===\'function\')closeModal(\'modal-settings\');if(typeof _orvOpenPlatforms===\'function\')_orvOpenPlatforms();else navigate(\'integrations\')">Manage Ad Platforms</button>';
   // Stripe's customer portal: payment methods and receipts (and, for a legacy
   // monthly subscription, its billing). Only for accounts that paid before.
-  if(billing === 'stripe' || purchases.length){
+  if(billing === 'stripe' || billing === 'subscription' || purchases.length){
     html += '<button class="btn btn-g btn-sm" id="manageSubBtn" onclick="openBillingPortal(this)">Billing and receipts</button>';
   }
   html += '</div>';
@@ -3385,7 +3405,7 @@ async function renderPlanPanel(){
     html += '<div class="sub-card-eyebrow">Purchases</div>';
     html += '<div class="sub-usage-list">';
     purchases.forEach(function(p){
-      var pp = typeof orvPeriodPlan === 'function' ? orvPeriodPlan(p.plan_id) : null;
+      var pp = typeof orvAnyPlan === 'function' ? orvAnyPlan(p.plan_id) : null;
       var when = p.access_start && p.access_end ? _formatPlanDate(p.access_start) + ' – ' + _formatPlanDate(p.access_end) : _formatPlanDate(p.paid_at || p.created_at);
       html += _uRow((pp ? pp.name : p.plan_id) + ' · ' + euro(p.amount_total_cents || p.price_incl_vat_cents || 0), statusText[p.status] || p.status, when + ' · ' + orvFormatCredits(p.credits_total || 0) + ' credits');
     });
@@ -3441,6 +3461,7 @@ var _orvCancelBusy = false;
 var _orvCancelReturnFocus = null;
 
 function _cancelModalPlanName(){
+  if(window._orvSubInfo && window._orvSubInfo.subscription) return "Monthly";
   var id = (typeof _dbSubscriptionStatus !== "undefined" && _dbSubscriptionStatus) ? _dbSubscriptionStatus
     : (window._orvSubInfo && window._orvSubInfo.subscription_status) || (typeof S !== "undefined" && S && S.currentPlan) || "";
   var p = ORIVEN_PLANS[id];
@@ -3450,7 +3471,7 @@ function _cancelModalPlanName(){
 function _showPeriodCancelInfo(){
   if(document.getElementById("planCancelConfirm")) return;
   var info = window._orvSubInfo || {};
-  var period = info.access_plan && typeof orvPeriodPlan === "function" ? orvPeriodPlan(info.access_plan) : null;
+  var period = info.access_plan && typeof orvAnyPlan === "function" ? orvAnyPlan(info.access_plan) : null;
   var name = period ? period.name : "CAMO";
   var end = info.access_expires_at ? _formatPlanDate(info.access_expires_at) : null;
   var email = (typeof _currentUser !== "undefined" && _currentUser && _currentUser.email) || "";
@@ -3493,7 +3514,13 @@ function _showCancelConfirm(){
   var info = window._orvSubInfo || {};
   var name = _cancelModalPlanName();
   var text;
-  if(info.billing === "none"){
+  if(info.subscription){
+    var se = info.subscription.periodEnd ? _formatPlanDate(info.subscription.periodEnd) : null;
+    name = "Monthly";
+    text = se
+      ? 'Your plan stays active until <strong>' + se + '</strong>. You won’t be charged again after that. You can keep your plan any time before then.'
+      : 'Your plan stays active until the end of what you paid for. You won’t be charged again.';
+  } else if(info.billing === "none"){
     // A plan with no Stripe subscription behind it (e.g. granted manually)
     // has no billing period to run out -- say plainly what happens.
     text = 'Your ' + name + ' plan isn’t billed through a subscription, so cancelling ends its access right away.';
@@ -3561,9 +3588,10 @@ async function _confirmCancelPlan(){
       if(typeof invalidatePlanCache === "function") invalidatePlanCache();
       toast("Your plan was cancelled. You can choose one of the current plans anytime.");
     } else {
-      saveSettings({ pendingPlan: "free", pendingPlanDate: data.pending_plan_date || null });
-      toast(data.pending_plan_date
-        ? "Cancellation scheduled. " + name + " stays active until " + _formatPlanDate(data.pending_plan_date) + "."
+      var _endsAt = data.pending_plan_date || data.ends_at || null;
+      saveSettings({ pendingPlan: "free", pendingPlanDate: _endsAt });
+      toast(_endsAt
+        ? "Cancellation scheduled. " + name + " stays active until " + _formatPlanDate(_endsAt) + "."
         : "Cancellation scheduled. " + name + " stays active until the end of this billing period.");
     }
     _orvCancelBusy = false;
@@ -3650,7 +3678,7 @@ function _updateSidebarPlan(planId){
   // A period plan shows its own name (Flex … Annual); a legacy subscription
   // its old name; no access reads "No plan".
   var acc = typeof window.orvAccess === "function" ? window.orvAccess() : null;
-  var period = planId === "paid" && acc && acc.plan && typeof orvPeriodPlan === "function" ? orvPeriodPlan(acc.plan) : null;
+  var period = planId === "paid" && acc && acc.plan && typeof orvAnyPlan === "function" ? orvAnyPlan(acc.plan) : null;
   var plan = ORIVEN_PLANS[planId];
   var name = period ? period.name
     : (!planId || planId === "free") ? "No plan"
