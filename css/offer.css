@@ -140,9 +140,15 @@
 #ik-home #pricing-preview .ik-head { justify-items: center; text-align: center; }
 #ik-home #pricing-preview .ik-head .ik-lead { margin-inline: auto; }
 #ik-home #pricing-preview .orv-home-plans { margin-bottom: 0; }
-#ik-home #pricing-preview .ov-pc { text-align: center; }
-#ik-home #pricing-preview :is(.ov-pc-price, .ov-pc-badge-slot) { justify-content: center; }
-#ik-home #pricing-preview :is(.ov-pc-badge, .ov-pc-tier) { margin-inline: auto; }
-#ik-home #pricing-preview .ov-pc-list { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
-#ik-home #pricing-preview .ov-pc-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+/* The cards themselves: exactly as on /pricing (16px base, left-aligned on
+   desktop; centred below 760px like .ov-sub-page in site-chrome.css). */
+#ik-home #pricing-preview .orv-home-plans { font-size: 16px; line-height: 1.6; font-family: Geist, sans-serif; }
+@media (max-width: 760px) {
+  #ik-home #pricing-preview .ov-pc { text-align: center; }
+  #ik-home #pricing-preview :is(.ov-pc-price, .ov-pc-badge-slot) { justify-content: center; }
+  #ik-home #pricing-preview :is(.ov-pc-badge, .ov-pc-tier) { margin-inline: auto; }
+  #ik-home #pricing-preview .ov-pc-cta { align-self: stretch; width: 100%; }
+  #ik-home #pricing-preview .ov-pc-list { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+  #ik-home #pricing-preview .ov-pc-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+}
 #ik-home #pricing-preview .ik-price__foot { flex-direction: column; justify-content: center; align-items: center; text-align: center; }
