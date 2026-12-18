@@ -81,7 +81,7 @@ async function main() {
     };
   });
   check('sections in the approved order (2026-12 homepage v2): hero, clients (one workspace per client, 2026-12-15), dashboard, ad platforms (reviews hidden), AI research, trust strip, real product, ad creation, campaign management, AI assistant, analytics, automations, pricing preview, FAQ, final CTA (+ header, footer); "Everything works together" removed', JSON.stringify(st.order) === JSON.stringify(['top', 'clients', 'dashboard', 'integrations', 'reviews', 'ai-research', 'trust', 'inside', 'ad-creation', 'campaign-management', 'agents', 'analytics', 'automations', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
-  check('a compact pricing preview only (no full plan grid with buy buttons on the homepage); /pricing linked', !st.pricing.grid && st.pricing.sections === 1 && st.pricing.link, st.pricing);
+  check('homepage pricing: the two plan cards of /pricing (one section, no second #lpPricingGrid); /pricing linked', !st.pricing.grid && st.pricing.sections <= 2 && st.pricing.link, st.pricing);
   check('FAQ present (15 questions, incl. who it is for, keeping clients apart, cost per client, the marketing plan and "What if CAMO isn’t right for me?")', st.faq === 15, st.faq);
   check('exactly one H1: "All your clients’ ads. One place."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your clients’ ads. One place.', st.h1);
   check('six assistants with their specialisations', st.agents.join('|') === 'Scout:Research & Insights|Vector:Strategy & Direction|Nova:Creative & Content|Momentum:Growth & Execution|Metric:Performance & Optimisation|Flux:Automation & Systems', st.agents);

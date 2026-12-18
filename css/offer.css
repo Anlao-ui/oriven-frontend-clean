@@ -125,11 +125,24 @@
    pricing page and everywhere these period cards are shown. */
 .ov-pc--period[data-plan="monthly"] { --plan-c: #7041C8; --plan-dk: #5B33A8; --plan-tint: rgba(112, 65, 200, .06); --plan-line: rgba(112, 65, 200, .38); }
 .ov-pc--period[data-plan="annual"] { --plan-c: #1F7F50; --plan-dk: #196B43; --plan-tint: rgba(38, 155, 98, .07); --plan-line: rgba(31, 127, 80, .42); }
-.ov-pc.ov-pc--period[data-plan] { background: var(--plan-tint); background-image: none; border-color: var(--plan-line); box-shadow: inset 0 4px 0 var(--plan-c); }
-.ov-pc.ov-pc--period[data-plan]:hover { border-color: var(--plan-c); }
-.ov-pc--period[data-plan] .ov-pc-tier { color: var(--plan-c); }
-.ov-pc--period[data-plan] .ov-pc-badge, .ov-pc--period[data-plan] .ov-pc-badge.ov-pc-badge--quiet { background: var(--plan-c) !important; border-color: var(--plan-c); color: #FFFFFF !important; }
-.ov-pc--period[data-plan] .ov-pc-price-num { color: var(--plan-c); }
-.ov-pc--period[data-plan] .ov-pc-benefits li::before { color: var(--plan-c); }
-.ov-pc--period[data-plan] .ov-pc-btn, .ov-pc--period[data-plan] .ov-pc-btn-pro { background: var(--plan-c); border-color: var(--plan-c); color: #FFFFFF; }
-.ov-pc--period[data-plan] .ov-pc-btn:hover { background: var(--plan-dk); border-color: var(--plan-dk); }
+.ov-pc.ov-pc--period[data-plan] { background: var(--plan-c); background-image: none; border-color: var(--plan-c); box-shadow: none; color: #FFFFFF; }
+.ov-pc.ov-pc--period[data-plan]:hover { border-color: var(--plan-c); box-shadow: 0 18px 44px -22px var(--plan-c); }
+.ov-pc--period[data-plan] :is(.ov-pc-tier, .ov-pc-price-num, .ov-pc-period, .ov-pc-duration, .ov-pc-duration span, .ov-pc-save, .ov-pc-save span, .ov-pc-credits, .ov-pc-benefits li) { color: #FFFFFF !important; }
+.ov-pc--period[data-plan] :is(.ov-pc-for, .ov-pc-was, .ov-pc-sub, .ov-pc-pay, .ov-pc-vat, .ov-pc-refund) { color: rgba(255, 255, 255, .9) !important; }
+.ov-pc--period[data-plan] .ov-pc-benefits li { border-color: rgba(255, 255, 255, .22) !important; }
+.ov-pc--period[data-plan] .ov-pc-benefits li::before { color: #FFFFFF !important; }
+.ov-pc--period[data-plan] :is(.ov-pc-facts, .ov-pc-benefits, .ov-pc-cta) { border-color: rgba(255, 255, 255, .22) !important; }
+.ov-pc--period[data-plan] .ov-pc-badge, .ov-pc--period[data-plan] .ov-pc-badge.ov-pc-badge--quiet { background: #FFFFFF !important; border-color: #FFFFFF; color: var(--plan-c) !important; }
+.ov-pc--period[data-plan] .ov-pc-btn, .ov-pc--period[data-plan] .ov-pc-btn-pro { background: #FFFFFF; border-color: #FFFFFF; color: var(--plan-c); }
+.ov-pc--period[data-plan] .ov-pc-btn:hover { background: rgba(255, 255, 255, .9); border-color: rgba(255, 255, 255, .9); color: var(--plan-dk); }
+.ov-pc--period[data-plan] .ov-pc-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+/* Homepage: the pricing cards and their section centred, like /pricing. */
+#ik-home #pricing-preview .ik-head { justify-items: center; text-align: center; }
+#ik-home #pricing-preview .ik-head .ik-lead { margin-inline: auto; }
+#ik-home #pricing-preview .orv-home-plans { margin-bottom: 0; }
+#ik-home #pricing-preview .ov-pc { text-align: center; }
+#ik-home #pricing-preview :is(.ov-pc-price, .ov-pc-badge-slot) { justify-content: center; }
+#ik-home #pricing-preview :is(.ov-pc-badge, .ov-pc-tier) { margin-inline: auto; }
+#ik-home #pricing-preview .ov-pc-list { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+#ik-home #pricing-preview .ov-pc-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+#ik-home #pricing-preview .ik-price__foot { flex-direction: column; justify-content: center; align-items: center; text-align: center; }

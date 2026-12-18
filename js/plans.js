@@ -543,16 +543,13 @@ function orvRenderHomePricing(root){
   var scope = root || document; if(!scope || typeof scope.querySelector !== "function") return;
   var el = scope.querySelector("[data-orv-home-pricing]"); if(!el) return;
   var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  el.innerHTML = '<ul class="ik-price__cards">' + ORIVEN_PERIOD_PLANS.map(function(p){
-    var f = orvPlanCardFacts(p);
-    var price = f.intro ? '<b>' + esc(f.intro.price) + '</b> <s class="orv-was">' + esc(f.price) + '</s>' : '<b>' + esc(f.price) + '</b>';
-    return '<li class="ik-price__c' + (f.badge ? ' is-hl' : '') + '" data-plan="' + esc(p.id) + '"><h3>' + esc(p.name) + '</h3>' +
-      (f.badge ? '<span class="ik-price__badge">' + esc(f.badge) + '</span>' : '') +
-      '<p class="ik-price__p">' + price + '</p>' +
-      '<p class="ik-price__d">' + esc(f.intro ? f.intro.label : f.per) + (f.perMonth ? ' · ' + esc(f.perMonth) : '') + '</p>' +
-      '<p class="ik-price__cr">' + esc(f.credits) + (p.renews ? ' ' + esc(orvPlanT("per month")) : '') + '</p>' +
-      (f.intro ? '<p class="ik-price__m">' + esc(f.intro.then) + '</p>' : '') + '</li>';
-  }).join('') + '</ul>';
+  // The same cards as /pricing (renderLPPricingCards): same content and
+  // height, Monthly purple and Annual green. No scroll observer on the
+  // homepage, so the cards are shown straight away.
+  el.innerHTML = '<div class="ov-pricing-grid-4 ov-pc-two orv-home-plans"></div>';
+  var grid = el.firstChild;
+  renderLPPricingCards(grid);
+  Array.prototype.forEach.call(grid.querySelectorAll('.ov-pc'), function(c){ c.classList.add('ov-vis'); c.removeAttribute('style'); });
 }
 if(typeof document !== "undefined"){
   var _orvHomeInit = function(){ orvApplyIntroCopy(); orvRenderHomePricing(); };

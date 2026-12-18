@@ -114,7 +114,7 @@ async function main() {
     const calm = await page.evaluate(() => ({
       vsArrow: document.querySelector('.ik-vs__mid') ? getComputedStyle(document.querySelector('.ik-vs__mid')).display : 'none',
       heads: [...document.querySelectorAll('#ik-home main .ik-head')].filter((h) => h.offsetParent).map((h) => getComputedStyle(h).textAlign),
-      cards: [...document.querySelectorAll('#ik-home .ik-price__c, #ik-home .ik-int, #ik-home .ik-4steps > li')].map((e) => getComputedStyle(e).textAlign),
+      cards: [...document.querySelectorAll('#ik-home .ik-price__c, #ik-home .ov-pc, #ik-home .ik-int, #ik-home .ik-4steps > li')].map((e) => getComputedStyle(e).textAlign),
       how: !!document.getElementById('how') || !!document.querySelector('.ik-step, [data-ik-loop]'),
       net: (() => { const n = document.querySelector('#integrations .ik-net-wrap'); if (!n) return null; const r = n.getBoundingClientRect(); return { shown: getComputedStyle(n).display !== 'none' && r.height > 0, inside: r.left >= 0 && r.right <= innerWidth }; })(),
     }));
