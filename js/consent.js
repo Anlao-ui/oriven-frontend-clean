@@ -26,6 +26,9 @@
                    visitor explicitly accepts. Until then gtag.js is not
                    even loaded; Google Consent Mode v2 defaults are all
                    "denied" so nothing can be stored or sent before consent.
+                   The same opt-in loads the Google tag of the second Google
+                   Ads account (GTM-MVD5Z8C3, destination AW-18648313259) on
+                   the public website, not in the app (/app).
 
    The choice is kept in localStorage ("orv_consent_v1": strictly necessary
    to remember it) and can be changed any time via orvConsent.open() — the
@@ -36,6 +39,7 @@
   var KEY = 'orv_consent_v1';
   var AW_ID = 'AW-18538836764'; // Google Ads account "OrivenAI" — the only one tracked here
   var GTM_ID = 'GTM-TG8CFRMZ'; // Google Tag Manager container (GA4 lives in there)
+  var ADS_GTM_ID = 'GTM-MVD5Z8C3'; // Google tag of the second Google Ads account (AW-18648313259)
   var VERSION = 1;
   var privacySignal = (navigator.globalPrivacyControl === true) || (navigator.doNotTrack === '1') || (window.doNotTrack === '1');
 
@@ -76,6 +80,7 @@
   // every app visit would count log-ins, reloads and returning visits as signups.
   var tagOnDemand = /^\/app(\.html)?$/.test(location.pathname);
   var adsLoaded = false;
+  function tagPresent(id) { return !!document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + id + '"]'); }
   function loadAds() {
     if (adsLoaded) return;
     adsLoaded = true;
@@ -85,6 +90,14 @@
     document.head.appendChild(s);
     window.gtag('js', new Date());
     window.gtag('config', AW_ID);
+    // Second Google Ads account: Google's snippet (gtm.js + the gtag('js')
+    // call above, on the shared dataLayer). Not in the app, where the tag is
+    // only loaded to send the Signup conversion.
+    if (!tagOnDemand && !tagPresent(ADS_GTM_ID)) {
+      var g = document.createElement('script');
+      g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + ADS_GTM_ID;
+      document.head.appendChild(g);
+    }
   }
   function applyAds(granted) {
     if (granted) { if (!tagOnDemand) loadAds(); return; }
@@ -110,7 +123,7 @@
   function loadGtm() {
     if (gtmLoaded || !gtmScope) return;
     gtmLoaded = true;
-    if (document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) return; // already on the page
+    if (tagPresent(GTM_ID)) return; // already on the page
     (function (w, d, s, l, i) {
       w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
