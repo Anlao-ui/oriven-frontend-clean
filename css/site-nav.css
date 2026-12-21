@@ -362,6 +362,8 @@ button.lp-cta-btn{cursor:pointer; border:none;}
   background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 80%, transparent);
   border: 1px solid color-mix(in srgb, var(--green) 20%, transparent); text-transform: uppercase;
   flex-shrink: 0;}
+.lp-dd-item[href="/product/google-ads"] .lp-dd-badge{font-size: 0; background: rgba(23, 23, 37, .05); color: rgba(23, 23, 37, .64); border-color: rgba(23, 23, 37, .08);}
+.lp-dd-item[href="/product/google-ads"] .lp-dd-badge::after{content: "Soon"; font-size: 9px;}
 .lp-dd-badge-soon{background: rgba(23, 23, 37, .05); color: rgba(23, 23, 37, .64);
   border-color: rgba(23, 23, 37, .08);}
 .lp-dd-item-soon{color: rgba(23, 23, 37, .66); cursor: default;}

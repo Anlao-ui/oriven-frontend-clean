@@ -192,6 +192,8 @@ function redirectsFile() {
     '/signup         /index.html     200',
     '/login          /index.html     200',
     '/plan           /app            302',
+    // Google Ads OAuth return on CAMO's own domain (Google verifies joincamo.com); code and state are passed on.
+    '/auth/google/callback   https://oriven-backand-clean.onrender.com/auth/google/callback   302!',
     '/onboarding     /app?tour=1     302',
     // No '/demo/ → /demo' rule: Netlify ignores a trailing slash when it
     // matches rules, so that rule also matched /demo itself and redirected

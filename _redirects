@@ -13,6 +13,7 @@ http://www.orivenai.com/*    https://joincamo.com/:splat   301!
 /signup         /index.html     200
 /login          /index.html     200
 /plan           /app            302
+/auth/google/callback   https://oriven-backand-clean.onrender.com/auth/google/callback   302!
 /onboarding     /app?tour=1     302
 # The read-only demo app (js/demo-mode.js), shown in the modal on /demo
 /demo-app       /app.html       200

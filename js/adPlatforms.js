@@ -183,6 +183,8 @@
       var d = r.data;
       st.d = d;
       if (p === 'snapchat' && d.configured === false) { st.phase = 'unavailable'; publish(p); render(p); return; }
+      // Google Ads is closed for new logins while Google reviews CAMO's app.
+      if (p === 'google' && !d.connected && d.connect_available === false && !d.reauth_required) { st.phase = 'unavailable'; publish(p); render(p); return; }
       if (d.reauth_required || (d.connected === false && (d.status === 'expired' || d.status === 'disconnected'))) st.phase = 'reauth';
       else if (d.connected) st.phase = 'on';
       else { st.phase = 'off'; st.lists = {}; st.missing = {}; st.editing = null; st.liveLoaded = {}; }
@@ -433,7 +435,9 @@
   function bodyHtml(p) {
     var st = S[p];
     if (st.phase === 'loading') return '<div class="adp-skel" aria-label="Loading"><i></i><i></i><i></i></div>';
-    if (st.phase === 'unavailable') return '<p class="adp-text">Snapchat Ads isn’t set up on CAMO’s server yet.</p>';
+    if (st.phase === 'unavailable') return p === 'google'
+      ? '<p class="adp-text">Connecting Google Ads will be available soon. Google is reviewing CAMO’s access first. You can already use the other platforms.</p>'
+      : '<p class="adp-text">Snapchat Ads isn’t set up on CAMO’s server yet.</p>';
     if (st.phase === 'unknown') return '<div class="adp-err" role="alert"><span>' + esc(st.statusError || 'Couldn’t check this connection.') + '</span><button type="button" class="adp-link" data-adp="status" data-p="' + p + '">Try again</button></div>';
     if (st.phase === 'off') return '<p class="adp-text">Connect ' + esc(NAME[p]) + ', then choose what CAMO works with:</p><ol class="adp-outline">' + STEPS[p].map(function (s) { return '<li><span>' + esc(s.label) + '</span>' + (s.optional ? '<em>optional</em>' : '') + '</li>'; }).join('') + '</ol>';
     if (st.phase === 'reauth') {
@@ -581,7 +585,7 @@
       '<span class="adp-tile__k">' + (acc ? 'Ad account in use' : '&nbsp;') + '</span>' +
       '<span class="adp-tile__v">' + esc(tileLine(p)) + '</span>' +
       '<span class="adp-tile__x">' + esc(extra || '') + '</span>' +
-      '<span class="adp-tile__go">' + (st.phase === 'off' ? 'Connect' : 'Manage') + ' <span aria-hidden="true">→</span></span>';
+      '<span class="adp-tile__go">' + (st.phase === 'off' ? 'Connect' : st.phase === 'unavailable' ? 'Details' : 'Manage') + ' <span aria-hidden="true">→</span></span>';
   }
   function paintGrid() { ORDER.forEach(paintTile); }
   function setView(p) {
@@ -610,6 +614,7 @@
     if (focusTile && was) { var t = document.querySelector('#adpGrid [data-adp-open="' + was + '"]'); if (t) t.focus(); }
   }
   window.orvAdpOpen = openDetail;
+  window.orvAdpCanConnect = function (p) { var d = S[p] && S[p].d; return !(d && d.connect_available === false); };
   window.orvAdpGrid = function () { showGrid(false); };
   window.orvAdpView = function () { return V.open; };
   window._adpPaintGrid = paintGrid;

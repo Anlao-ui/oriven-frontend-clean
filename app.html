@@ -14927,7 +14927,7 @@ window.conConnect = function(platform) {
       if (result.ok && result.data && result.data.url) {
         window.location.href = result.data.url;
       } else {
-        _notReady = result.status === 503;
+        _notReady = result.status === 503 || !!(result.data && result.data.code === 'GOOGLE_ADS_PENDING');
         throw new Error('no url');
       }
     })

@@ -24274,6 +24274,9 @@ h1.ov-sp-topic { margin-top: 0; line-height: 1.5; text-wrap: balance; }
   border: 1px solid color-mix(in srgb, var(--green) 20%, transparent); text-transform: uppercase;
   flex-shrink: 0;
 }
+/* Google Ads: "Soon" instead of "Live" while Google reviews CAMO's access. Remove after approval. */
+.lp-dd-item[href="/product/google-ads"] .lp-dd-badge { font-size: 0; background: rgba(23, 23, 37, .05); color: rgba(23, 23, 37, .64); border-color: rgba(23, 23, 37, .08); }
+.lp-dd-item[href="/product/google-ads"] .lp-dd-badge::after { content: "Soon"; font-size: 9px; }
 .lp-dd-badge-soon {
   background: rgba(23, 23, 37, .05); color: rgba(23, 23, 37, .64);
   border-color: rgba(23, 23, 37, .08);

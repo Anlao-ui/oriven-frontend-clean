@@ -267,7 +267,8 @@
       return acctRow({ id: a.id, name: a.name, externalId: a.externalId, unavailable: a.unavailable }, a, { active: true }).replace('</b> <span class="cws-mono">', '</b> <span class="cwp-muted">via ' + esc(a.connection && a.connection.login || 'their login') + '</span> <span class="cws-mono">');
     }).join('') + '</ul></div>' : '';
     var empty = !conns.length && !others.length ? '<p class="cws-empty">No ' + esc(LABEL[p]) + ' login is connected to your account yet.</p>' : '';
-    var connect = canEdit ? '<div class="cws-acc__foot"><button type="button" class="cws-btn" data-cws-connect="' + p + '">' + (conns.length ? '+ Connect another ' + esc(LABEL[p]) + ' login' : 'Connect ' + esc(LABEL[p])) + '</button>' +
+    var closed = typeof window.orvAdpCanConnect === 'function' && !window.orvAdpCanConnect(p); // Google Ads while Google reviews CAMO
+    var connect = canEdit && closed ? '<p class="cws-note">Connecting a ' + esc(LABEL[p]) + ' login will be available soon.</p>' : canEdit ? '<div class="cws-acc__foot"><button type="button" class="cws-btn" data-cws-connect="' + p + '">' + (conns.length ? '+ Connect another ' + esc(LABEL[p]) + ' login' : 'Connect ' + esc(LABEL[p])) + '</button>' +
       (conns.length ? '<p class="cws-note">The platform signs you in with the login that is open in this browser. To add a different one, sign out there first (or use its account switcher).</p>' : '') + '</div>' : '<p class="cws-note">You can view this workspace; only owners and editors change its ad accounts.</p>';
     el.innerHTML = '<div class="cws-card">' + head + '<p class="cws-sub">The default account is used for new campaigns in this workspace; with several, CAMO asks which one when you publish. A campaign always stays on the ad account it was published to.</p>' + empty + logins + colleague + connect + '</div>';
   }

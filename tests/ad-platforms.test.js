@@ -73,6 +73,7 @@ function connect(uid, p, extra) {
 function statusBody(uid, p) {
   const r = DB[uid][p];
   if (p === 'snapchat' && FAIL.snapUnconfigured) return { connected: false, configured: false };
+  if (!r && p === 'google' && FAIL.googlePending) return { connected: false, connect_available: false };
   if (!r) return { connected: false };
   const exp = !!r.expired;
   const common = { active_ad_account: r.active_ad_account, connected_at: r.connected_at, reauth_required: exp };
@@ -245,6 +246,17 @@ const RECORDER = () => {
     await page.route(API + '/**', apiRoute); await page.route(SBURL + '/**', sbRoute);
     await page.goto(BASE + '/app', { waitUntil: 'domcontentloaded' }); await sleep(800);
     check('A.7 without a saved sign-in nothing is hidden (no orv-boot)', !(await page.evaluate(() => document.documentElement.classList.contains('orv-boot'))));
+    await ctx.close();
+  }
+
+  // ── Google Ads closed while Google reviews CAMO ──
+  reset(); FAIL.googlePending = true;
+  {
+    const { page, ctx } = await open(UA);
+    await platforms(page); await sleep(500);
+    const g = await page.evaluate(() => { const c = document.getElementById('conCardGoogle'), t = document.querySelector('#adpGrid [data-adp-open="google"]'), m = document.querySelector('#adpGrid [data-adp-open="meta"]'); return { card: c && c.innerText, connect: !!(c && c.querySelector('[onclick*="conConnect"]')), tile: t && t.innerText, meta: m && m.innerText, can: window.orvAdpCanConnect('google'), canMeta: window.orvAdpCanConnect('meta') }; });
+    check('G.1 Google Ads closed: “Not available yet”, no Connect button', /Not available yet/.test(g.tile) && !g.connect && !/Snapchat/.test(g.card), g);
+    check('G.2 the other platforms can still be connected', /Connect/.test(g.meta) && g.canMeta && !g.can, g);
     await ctx.close();
   }
 
