@@ -237,7 +237,7 @@
     h += '<fieldset class="crm-fs"><legend>Objective <i>required</i></legend><div class="crm-goals">' + goals().map(function (g) {
       return '<label class="crm-goal' + (g.available ? '' : ' is-off') + '"><input type="radio" name="crmGoal" data-crm="goal" value="' + g.goal + '"' + (d.goal === g.goal ? ' checked' : '') + (g.available ? '' : ' disabled') + '><b>' + esc(g.label || GOAL_LABEL[g.goal]) + '</b>' + (g.available ? '' : '<small>' + esc(g.reason || 'Not available on this platform in CAMO.') + '</small>') + '</label>';
     }).join('') + '</div></fieldset>';
-    h += field('Daily budget' + (p === 'snapchat' ? ' (split over the ad squads)' : p === 'google' || p === 'pinterest' ? ' (campaign)' : ' (per ' + PLAT[p].unit + ')'), '<input class="crm-in crm-in--num" data-crm="budget" inputmode="decimal" value="' + esc(d.budget) + '" placeholder="e.g. 25">', true,
+    h += field('Daily budget' + (p === 'snapchat' ? ' (split over the ad squads)' : p === 'google' || p === 'pinterest' ? ' (campaign)' : ' (per ' + PLAT[p].unit + ')'), '<input class="crm-in crm-in--num" data-crm="budget" inputmode="decimal" value="' + esc(d.budget) + '" data-bud-day>' + window.orvBudgetMonth.note(d.budget), true,
       'In your ad account’s currency. CAMO never spends more than you set.' + (p === 'tiktok' ? ' TikTok requires more than 20 per day per ad group (USD/EUR/GBP).' : p === 'snapchat' ? ' Snapchat requires at least 5 per day for each ad squad.' : ''));
     if (p === 'meta') {
       h += '<fieldset class="crm-fs"><legend>Special ad category <i>required</i></legend><p class="crm-help">Meta requires you to say whether the ad is about one of these. Ads in a category have restricted targeting.</p><div class="crm-goals">' +

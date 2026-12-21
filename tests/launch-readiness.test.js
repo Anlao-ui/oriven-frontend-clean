@@ -444,10 +444,10 @@ const server = app.listen(PORT, async () => {
     let L = await local(page, 'pin-ok');
     check('normal publish → "Published — Paused", server ad account recorded (not a client value)', /Published — Paused/.test(panel) && /Linnen Pins/.test(panel) && L.status === 'published' && L.providerStatus === 'paused' && L.destinationAccountId === 'pa1' && L.destinationAccountName === 'Linnen Pins' && !!L.platformCampaignId, { panel, L });
     check('one request carried a stable attempt id', st.publishReqs.length === 1 && /^op_/.test(st.publishReqs[0].opId || ''), st.publishReqs);
-    await page.click('button:has-text("Open in Campaigns")');
+    await page.click('button:has-text("View performance")');
     await settle(page, 1200);
     const nav = await page.evaluate(() => ({ page: document.querySelector('.page.active').id, side: (document.querySelector('.orv-sb .onv-item.is-on') || {}).getAttribute && document.querySelector('.orv-sb .onv-item.is-on').getAttribute('data-onv') }));
-    check('"Open in Campaigns" → the current Campaigns page with the sidebar on Campaigns (was the old hub)', nav.page === 'page-performance' && nav.side === 'overview', nav);
+    check('"View performance" → the current Campaigns page with the sidebar on Campaigns (was the old hub)', nav.page === 'page-performance' && nav.side === 'overview', nav);
     await goLaunch(page);
     pc = await cards(page, 'pinterest');
     check('after publish the card says PUBLISHED · PAUSED', pc['pin-ok'] === 'PUBLISHED · PAUSED', pc);
@@ -556,6 +556,31 @@ const server = app.listen(PORT, async () => {
       await closePopup(page);
     }
     await page.setViewportSize({ width: 1440, height: 900 });
+
+    // ── BUDGET: no example amount in the field, and what a day costs in a month ──
+    const budget = async (id, v) => {
+      await page.evaluate((x) => orvWorkspace.flow.openBudget(x), id); await settle(page, 400);
+      const read = () => page.evaluate(() => { const i = document.getElementById('ofdBudget'), n = document.querySelector('.ofd [data-bud-month]'); return { ph: i.getAttribute('placeholder'), val: i.value, line: n.hidden ? '' : n.innerText }; });
+      const before = await read();
+      await page.fill('#ofdBudget', v); const after = await read();
+      await page.fill('#ofdBudget', ''); const empty = await read();
+      await page.keyboard.press('Escape'); await settle(page, 250);
+      return { before, after, empty };
+    };
+    const bg = await budget('google-numbud', '5');
+    check('daily budget: a suggestion is never a greyed number in the empty field', !bg.before.ph && bg.before.val === '', bg);
+    check('daily budget: 5 a day → "about 152 a month" while typing; empty field → no line', /5 a day is about .?152 a month/.test(bg.after.line) && bg.empty.line === '' && bg.before.line === '', bg);
+    const months = await page.evaluate(() => ({ eur: orvBudgetMonth.text(5, 'EUR'), comma: orvBudgetMonth.text('7,50', 'EUR'), bad: ['', 0, -3, 'abc', null].map((x) => orvBudgetMonth.text(x, 'EUR')).join('') }));
+    check('…with the account currency, a decimal comma works, invalid amounts show nothing', months.eur === '€5 a day is about €152 a month.' && months.comma === '€7.50 a day is about €228 a month.' && months.bad === '', months);
+
+    // ── PREVIEW: the campaign's own website, never one made up from its name ──
+    const site = await page.evaluate(() => {
+      const base = { campaignName: 'CAMO AI Ad Assistant for Agencies', googleAds: { headlines: ['A'], descriptions: ['B'] }, concepts: [], visualConcepts: [] };
+      const show = (o) => { window._awOpenWorkspace(Object.assign(JSON.parse(JSON.stringify(base)), o), 'x', null, 'google'); const e = document.querySelector('.aw-pv-g-url'); return e && e.textContent; };
+      return { set: show({ strategy: { landingPageUrl: 'https://www.joincamo.com/pricing?x=1' } }), brief: show({ inputs: { brief: { website: 'joincamo.com' } } }), none: show({}), junk: show({ strategy: { landingPageUrl: 'not a url' } }) };
+    });
+    check('ad preview shows the website of the campaign or the brief; none → yourwebsite.com', site.set === 'joincamo.com' && site.brief === 'joincamo.com' && site.none === 'yourwebsite.com' && site.junk === 'yourwebsite.com', site);
+    await goLaunch(page);
 
     // ── TRANSLATIONS: Launch, Go to Ad, Set budget in all six languages ──
     // UI strings OrivenAI owns; campaign names, platform names and the

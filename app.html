@@ -2157,7 +2157,7 @@
           <div class="mc-field-row">
             <div class="adm-modal-field">
               <label class="adm-modal-lbl">Budget amount</label>
-              <input class="adm-modal-inp" type="number" id="mcBudgetAmount" min="0" step="0.01" placeholder="e.g. 50">
+              <input class="adm-modal-inp" type="number" id="mcBudgetAmount" min="0" step="0.01">
             </div>
             <div class="adm-modal-field" style="max-width:110px">
               <label class="adm-modal-lbl">Currency</label>
@@ -5208,11 +5208,21 @@
       _awPreviewCrossfade();
     }
 
+    // The website shown in a preview: the one this campaign sends people to
+    // (same order as the server: services/campaignSpec.js), else the website
+    // from the brief. Never made up from the campaign's name.
+    function _awSiteHost(pkg){
+      var s = pkg.strategy || {}, g = pkg.googleAds || {}, b = (pkg.inputs && pkg.inputs.brief) || {};
+      var raw = String(s.landingPageUrl || g.finalUrl || pkg.websiteUrl || s.websiteUrl || b.website || '').trim();
+      var host = raw.replace(/^[a-z]+:\/\//i, '').split(/[\/?#]/)[0].replace(/^www\./i, '').toLowerCase();
+      return /^[^\s.]+(\.[^\s.]+)+$/.test(host) ? host : 'yourwebsite.com';
+    }
+
     function _awGoogleSearchCard(pkg){
       var g = pkg.googleAds || {};
       var headline = (g.headlines && g.headlines[0]) || pkg.campaignName || '';
       var desc = (g.descriptions && g.descriptions[0]) || '';
-      var url = (pkg.campaignName || 'yourbrand').toLowerCase().replace(/[^a-z0-9]+/g,'') + '.com';
+      var url = _awSiteHost(pkg);
       return '<div class="aw-pv aw-pv-google">'
         + '<div class="aw-pv-g-top"><span class="aw-pv-g-ad">Ad</span><span class="aw-pv-g-dot">&middot;</span><span class="aw-pv-g-url">' + _awEsc(url) + '</span></div>'
         + '<div class="aw-pv-g-headline" id="awPvHeadline">' + _awEsc(headline) + '</div>'
@@ -7020,6 +7030,7 @@
 <script src="js/settings.js"></script>
 <script src="js/campaignsI18n.js"></script>
 <script src="js/launchI18n.js"></script>
+<script src="js/budgetMonth.js"></script>
 <script src="js/flowI18n.js"></script>
 <script src="js/specI18n.js"></script>
 <script src="js/serverI18n.js"></script>
@@ -23398,7 +23409,7 @@ window.rptExport = function(format) {
       + '<div class="cst-fld"><label>Target Audience</label><textarea class="crv-inp crv-ta" oninput="_cstAudienceTextInput(this)">'+_cstEsc(m.targetAudience||s.targetAudience||'')+'</textarea></div>';
 
     var campaign = '<div class="cst-fld"><label>Campaign Goal</label><div class="cst-goal-pill"><span class="cst-goal-dot"></span>'+_cstEsc(goal)+'</div></div>'
-      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" inputmode="decimal" value="'+_cstEsc((pkg.metaAds && pkg.metaAds.budget) || s.budgetRecommendation || '')+'" placeholder="e.g. 20" aria-describedby="cstBudgetHint" oninput="_cstBudgetInput(this)"><div class="cst-fld-hint" id="cstBudgetHint">Daily amount in your ad account’s currency. Without one, CAMO publishes at 30 per day.</div></div>'
+      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" inputmode="decimal" value="'+_cstEsc((pkg.metaAds && pkg.metaAds.budget) || s.budgetRecommendation || '')+'" data-bud-day aria-describedby="cstBudgetHint" oninput="_cstBudgetInput(this)">'+orvBudgetMonth.note((pkg.metaAds && pkg.metaAds.budget) || s.budgetRecommendation)+'<div class="cst-fld-hint" id="cstBudgetHint">Daily amount in your ad account’s currency. Without one, CAMO publishes at 30 per day.</div></div>'
       + '<div class="cst-fld-row">'
       +   '<div class="cst-fld"><label>Ad Sets</label><select id="cstAdSetsSel" class="cst-sel" onchange="_cstStructureChanged()" style="width:100%"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></div>'
       +   '<div class="cst-fld"><label>Ads per Ad Set</label><select id="cstAdsPerSetSel" class="cst-sel" onchange="_cstStructureChanged()" style="width:100%"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></div>'
@@ -24121,9 +24132,10 @@ window.rptExport = function(format) {
       +     '<option value="USD"'+(_cggBudgetCur==='USD'?' selected':'')+'>$ USD</option>'
       +   '</select>'
       +   '<div class="cst-budget-amount-wrap"><span class="cst-budget-symbol" id="cggBudgetSymbol">'+_cggBudgetSym+'</span>'
-      +     '<input class="crv-inp cst-budget-amount" id="cggBudgetAmount" type="number" min="0.01" step="0.01" inputmode="decimal" value="'+(_cggBudgetVal.amount!=null?_cggBudgetVal.amount:'')+'" placeholder="e.g. 25" oninput="_cggBudgetInput(this)">'
+      +     '<input class="crv-inp cst-budget-amount" id="cggBudgetAmount" type="number" min="0.01" step="0.01" inputmode="decimal" value="'+(_cggBudgetVal.amount!=null?_cggBudgetVal.amount:'')+'" data-bud-day oninput="_cggBudgetInput(this)">'
       +   '</div>'
       + '</div>'
+      + orvBudgetMonth.note(_cggBudgetVal.amount, _cggBudgetCur)
       + '<div class="cst-fld-hint">'+(_cggBudgetLocked ? 'Matches your connected Google Ads account’s currency &mdash; Google Ads bills in the account’s own currency.' : 'Choose a currency, then enter a numeric daily amount.')+'</div>'
       + '<div class="cst-fld-err" id="cggBudgetErr" style="display:'+(_cggBudgetVal.amount?'none':'')+'">'+(_cggBudgetVal.amount?'':'Enter a valid budget amount greater than 0.')+'</div>'
       + '</div>';
@@ -24224,7 +24236,7 @@ window.rptExport = function(format) {
     var symEl = document.getElementById('cggBudgetSymbol');
     if (symEl) symEl.textContent = el.value === 'USD' ? '$' : '€';
     var amtEl = document.getElementById('cggBudgetAmount');
-    if (amtEl) _cggBudgetInput(amtEl);
+    if (amtEl) { _cggBudgetInput(amtEl); orvBudgetMonth.refresh(amtEl, el.value); }
   };
   window._cggCampaignTypeInput = function(el){
     _cgg.pkg.googleAds = _cgg.pkg.googleAds || {};
@@ -24605,7 +24617,7 @@ window.rptExport = function(format) {
     var audienceHtml = '<div class="cst-fld"><label>Target Audience</label><textarea class="crv-inp crv-ta" oninput="_cgtFieldInput(\'targetAudience\',this)">'+_cgtEsc(tt.targetAudience||'')+'</textarea></div>';
 
     var campaignHtml = '<div class="cst-fld"><label>Campaign Goal</label><div class="cst-goal-pill"><span class="cst-goal-dot"></span>'+_cgtEsc(goal)+'</div></div>'
-      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" value="'+_cgtEsc(tt.budget||'')+'" placeholder="e.g. 30" oninput="_cgtBudgetInput(this)"><div class="cst-fld-hint">This is the one field from this section TikTok actually receives today.</div></div>';
+      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" value="'+_cgtEsc(tt.budget||'')+'" data-bud-day oninput="_cgtBudgetInput(this)">'+orvBudgetMonth.note(tt.budget)+'<div class="cst-fld-hint">This is the one field from this section TikTok actually receives today.</div></div>';
 
     var identityOptions = _cgt.identities.length
       ? '<select class="crv-inp" onchange="_cgtSelectIdentity(this.value)">'
@@ -24858,7 +24870,7 @@ window.rptExport = function(format) {
       + '</select><div class="cst-fld-hint">Pinterest requires a real Pin backing every ad — CAMO creates one from your generated creative automatically at publish time.</div></div>';
 
     var campaignHtml = '<div class="cst-fld"><label>Campaign Goal</label><div class="cst-goal-pill"><span class="cst-goal-dot"></span>'+_cgpEsc(goal)+'</div></div>'
-      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" value="'+_cgpEsc(pin.budget||'')+'" placeholder="e.g. 10" oninput="_cgpBudgetInput(this)"></div>'
+      + '<div class="cst-fld"><label>Daily Budget</label><input class="crv-inp" type="text" value="'+_cgpEsc(pin.budget||'')+'" data-bud-day oninput="_cgpBudgetInput(this)">'+orvBudgetMonth.note(pin.budget)+'</div>'
       + '<div class="cst-fld"><label>Bidding</label><select class="crv-inp" onchange="_cgpBidStrategyInput(this)">'
       +   '<option value="auto"'+(pin.bidStrategy!=='custom'?' selected':'')+'>Automatic (Pinterest optimizes for you)</option>'
       +   '<option value="custom"'+(pin.bidStrategy==='custom'?' selected':'')+(pin.objective==='Video Completion'?' disabled':'')+'>Custom (set your own max bid)</option>'

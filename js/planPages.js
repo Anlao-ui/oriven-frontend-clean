@@ -333,7 +333,7 @@
   // The workflow stages the catalogue's stages roll up into.
   var FLOW = [['Understand', ['setup']], ['Research', ['research']], ['Strategy', ['audience', 'strategy']], ['Create', ['creative']], ['Launch', ['build', 'launch']], ['Measure & improve', ['analyse', 'optimise']]];
   // Done states come from Progress (GET /api/onboarding/progress: verified
-  // tasks are done only when the result exists). Step ids are p<phase>-a<task>.
+  // tasks are done only when the result exists). Each task carries its step id.
   function doneMap() {
     var m = {}, pr = S.progress;
     if (pr && Array.isArray(pr.phases)) pr.phases.forEach(function (p) { (p.steps || []).forEach(function (x) { if (x.done) m[x.id] = true; }); });
@@ -341,7 +341,7 @@
   }
   function roadmapOverview(road, cat, now, done, known) {
     var all = [], next = null;
-    road.forEach(function (r, i) { (r.tasks || []).forEach(function (t, j) { var id = 'p' + (i + 1) + '-a' + (j + 1); all.push({ t: t, id: id, i: i, c: cat[t.action] || {} }); }); });
+    road.forEach(function (r, i) { (r.tasks || []).forEach(function (t, j) { var id = t.id || 'p' + (i + 1) + '-a' + (j + 1); all.push({ t: t, id: id, i: i, c: cat[t.action] || {} }); }); });
     if (!all.length) return '';
     var n = all.filter(function (x) { return done[x.id]; }).length;
     for (var k = 0; k < all.length; k++) { if (!done[all[k].id] && all[k].i <= Math.max(now, 0)) { next = all[k]; break; } }
@@ -377,7 +377,7 @@
         '<ol class="mpl-tasks">' + r.tasks.map(function (t, j) {
           var c = cat[t.action] || {};
           var where = pageLabel(c.page);
-          var id = 'p' + (i + 1) + '-a' + (j + 1), isDone = !!done[id];
+          var id = t.id || 'p' + (i + 1) + '-a' + (j + 1), isDone = !!done[id];
           var mode = MODE[c.mode];
           var after = flat[flat.indexOf(t) + 1];
           return '<li class="mpl-task' + (isDone ? ' is-done' : '') + '" data-step="' + id + '"><details><summary>' + (known ? '<span class="mpl-task__s" aria-hidden="true"></span>' : '') + '<span class="mpl-task__t">' + esc(t.title || c.label || '') + (isDone ? '<span class="mpl-task__done">Done</span>' : '') + '</span>' + (where ? '<span class="mpl-task__p">' + esc(where) + '</span>' : '') + '</summary>' +
