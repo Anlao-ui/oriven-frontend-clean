@@ -1,0 +1,56 @@
+/* CAMO Ad Copy Checker (/ad-copy-checker/). Loaded only on that page, after
+   css/seo.css. Behaviour: js/ad-copy-checker.js. Prefix: cc-. */
+.cc-tool{margin-top:8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;text-align:left;overflow:hidden}
+.cc-platforms{margin:0;padding:16px 20px;border:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.cc-platforms legend,.cc-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cc-platforms label{position:relative;cursor:pointer}
+.cc-platforms input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cc-platforms span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.cc-platforms input:checked+span{background:var(--lime);border-color:var(--lime);color:#fff}
+.cc-platforms input:focus-visible+span{outline:2px solid var(--lime);outline-offset:2px}
+.cc-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cc-in,.cc-out{padding:22px 20px;min-width:0}
+.cc-out{background:var(--surface);border-left:1px solid var(--line)}
+.cc-field{margin-bottom:18px}
+.cc-field label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.cc-field textarea,.cc-field input{display:block;box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.cc-field textarea:focus,.cc-field input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+.cc-hint{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.cc-actions{display:flex;flex-wrap:wrap;gap:8px 20px}
+.cc-link{min-height:44px;padding:0;border:0;background:none;color:var(--lime);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cc-link[hidden]{display:none}
+.cc-out .cc-sum{margin:0 0 14px;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+.cc-sum.is-fix{color:var(--camo-error-text,#C43D4D)}
+.cc-sum.is-warn{color:var(--camo-warning-text,#A86210)}
+.cc-sum.is-ok{color:var(--camo-green-text,#1F7F50)}
+.cc-empty{margin:0;color:var(--ink-2)}
+.cc-counts,.cc-finds,.cc-good{list-style:none;margin:0;padding:0}
+.cc-count{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:6px 0;font-size:14px}
+.cc-count-n{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.cc-bar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line-2);overflow:hidden}
+.cc-bar i{display:block;height:100%;background:var(--camo-green-text,#1F7F50)}
+.cc-count.is-fix .cc-bar i{background:var(--camo-error-text,#C43D4D)}
+.cc-count.is-warn .cc-bar i{background:var(--camo-warning-text,#A86210)}
+.cc-count.is-fix .cc-count-n{color:var(--camo-error-text,#C43D4D);font-weight:600}
+.cc-count.is-warn .cc-count-n{color:var(--camo-warning-text,#A86210);font-weight:600}
+.cc-finds{margin-top:16px;display:grid;gap:10px}
+.cc-find{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-wrap:anywhere;min-width:0}
+.cc-find-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cc-find strong{display:block;font-size:15.5px;line-height:1.4}
+.cc-find p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.cc-pill{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.is-fix .cc-pill{background:#FBE7EA;color:var(--camo-error-text,#C43D4D)}
+.is-warn .cc-pill{background:var(--camo-warning-soft,#F9EBCB);color:var(--camo-warning-text,#A86210)}
+.is-tip .cc-pill{background:var(--lime-soft);color:var(--lime)}
+.cc-where{font-size:13px;color:var(--muted)}
+.cc-good{margin-top:16px;font-size:14.5px;color:var(--camo-green-text,#1F7F50)}
+.cc-good li{padding:3px 0 3px 22px;position:relative}
+.cc-good li::before{content:"✓";position:absolute;left:2px;font-weight:700}
+#ccCopy{margin-top:12px}
+@media (max-width:820px){
+  .cc-cols{grid-template-columns:1fr}
+  .cc-out{border-left:0;border-top:1px solid var(--line)}
+  .cc-platforms{padding:14px 16px;gap:6px}
+  .cc-platforms span{padding:0 14px;font-size:14.5px}
+  .cc-in,.cc-out{padding:18px 16px}
+}

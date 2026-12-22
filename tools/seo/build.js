@@ -209,6 +209,8 @@ function related(page, all) {
 // with the page's own wording (page.cta) and a link to keep reading.
 function band(page) {
   const b = Object.assign({ title: 'Choose your CAMO plan', text: F.planLine, label: 'Get started' }, page.cta || {});
+  // A page that mentions Google Ads never implies that connecting is open already.
+  if (F.googleAdsNote && /Google/.test(page.body + b.text)) b.text += ' ' + F.googleAdsNote;
   const more = page.ctaSecondary || (page.path === '/learn/' ? ['/product', 'Explore the six sections'] : page.path.startsWith('/blog/') ? ['/blog', 'More from the blog'] : page.path.startsWith('/learn/') ? ['/learn/', 'More guides'] : ['/product', 'Explore the product']);
   return SC.cta({ eyebrow: page.ctaEyebrow || (page.path.startsWith('/blog/') ? 'Blog' : page.path.startsWith('/learn/') ? 'Learn' : 'CAMO'), title: esc(b.title), text: esc(b.text), primary: ['/signup', b.label, ' data-cta="band_signup"'], secondary: more });
 }
@@ -242,7 +244,7 @@ function render(page, all) {
        <${metaTag} class="sp-meta"><span>By the CAMO team</span><span>Published <time datetime="${page.datePublished}">${F.fmtDate(page.datePublished)}</time></span>${updated}${page.readMinutes ? `<span>${page.readMinutes} min read</span>` : ''}</${metaTag}></header>`
     : `<header class="sp-hero sp-wrap"><p class="sp-eyebrow">${esc(page.eyebrow)}</p><h1>${esc(page.h1)}</h1><p class="sp-lede">${page.lede}</p>
        ${page.heroHtml || `<div class="sp-cta-row"><a class="sp-btn sp-btn-primary" href="/signup" data-cta="hero_signup">${esc((page.cta && page.cta.label) || 'Get started')} &rarr;</a>${page.secondary ? `<a class="sp-btn sp-btn-ghost" href="${page.secondary.href}">${esc(page.secondary.label)}</a>` : ''}</div>`}
-       ${page.heroNote ? `<p class="sp-note">${page.heroNote}</p>` : ''}</header>`;
+       ${page.heroNote ? `<p class="sp-note">${page.heroNote}</p>` : ''}${F.googleAdsNote && !page.heroHtml && page.kind === 'commercial' && /Google/.test(page.body + page.lede) ? `<p class="sp-note">${F.googleAdsNote}</p>` : ''}</header>`;
 
   let body = page.body;
   // Sources: primary documentation the page relies on (each URL checked when

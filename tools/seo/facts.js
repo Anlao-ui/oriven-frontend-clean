@@ -24,7 +24,13 @@ const monthly = plans.find((p) => p.id === 'monthly'), annual = plans.find((p) =
 // Monthly's first 14 days for €1 (js/plans.js ORIVEN_INTRO_OFFER).
 const intro = P.ORIVEN_INTRO_OFFER && P.ORIVEN_INTRO_OFFER.enabled ? { price: P.ORIVEN_INTRO_OFFER.price, days: P.ORIVEN_INTRO_OFFER.days } : null;
 
+// New customers can't connect Google Ads while Google reviews CAMO's access
+// (js/adPlatforms.js). Shown on every generated page that mentions Google.
+// After approval: set to '' and run node tools/seo/build.js.
+const googleAdsNote = 'Connecting Google Ads opens soon, once Google has finished reviewing CAMO’s access. The other platforms are available now.';
+
 module.exports = {
+  googleAdsNote,
   // The canonical one-line description, used verbatim wherever CAMO is defined.
   canonical: 'CAMO is an AI advertising platform that helps businesses research their market, create image and video ads, launch campaigns on Google Ads, Meta Ads, TikTok Ads and Pinterest Ads, and automate routine campaign decisions with rules they control.',
   tagline: 'The AI advertising platform. Research, create, launch and automate ads from one workspace.',

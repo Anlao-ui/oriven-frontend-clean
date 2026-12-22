@@ -9,8 +9,8 @@
 module.exports = {
   path: '/free-ad-check/',
   kind: 'commercial',
-  lastmod: '2026-12-11',
-  title: 'Free Ad Check: Is Your Website Ready for Ads? | CAMO',
+  lastmod: '2026-12-22',
+  title: 'Free Website Check Before You Run Ads | CAMO',
   ogTitle: 'Free Ad Check: is your website ready for ads?',
   description: 'Enter your website and get a free ad readiness score, the ad platform to start on and three ad ideas written from your own page. No account needed.',
   crumb: 'Free Ad Check',
@@ -63,5 +63,5 @@ module.exports = {
     ['It says my website couldn’t be read. Why?', '<p>Some websites block automated visits, show a bot check, or build all their text with JavaScript. Try a different page of your site, such as a product or service page.</p>'],
     ['What does CAMO do beyond this check?', '<p>CAMO is one workspace for paid advertising: research your market, create image and video ads, launch campaigns on Google, Meta, TikTok, Pinterest and Snapchat, and follow and automate the results. New customers can try it for 14 days for €1, then €29 a month; cancel any time. See the <a href="/pricing">pricing</a> or the <a href="/demo">live demo</a>.</p>'],
   ],
-  related: ['/ai-ad-generator/', '/ai-ad-copy-generator/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/'],
+  related: ['/ad-copy-checker/', '/ai-ad-generator/', '/ai-ad-copy-generator/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/'],
 };

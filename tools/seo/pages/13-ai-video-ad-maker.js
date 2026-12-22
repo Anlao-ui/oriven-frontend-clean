@@ -1,5 +1,5 @@
 // Commercial page — intent: "AI video ad maker" / "AI video ad generator" /
-// "TikTok video ad generator". Facts: Creative Studio video ads (credit cost
+// "TikTok video ad generator" / "tiktok ad maker ai" (autocomplete 2026-12-22). Facts: Creative Studio video ads (credit cost
 // from js/plans.js), TikTok (vertical video, hook, ad text up to 100
 // characters, traffic and awareness) and Snapchat (full-screen image and
 // video Snap Ads) from the product pages. Meta publishing is image ads only.
@@ -9,14 +9,14 @@ const M = F.monthly;
 module.exports = {
   path: '/ai-video-ad-maker/',
   kind: 'commercial',
-  lastmod: '2026-12-10',
-  title: 'AI Video Ad Maker for TikTok and Snapchat Ads | CAMO',
+  lastmod: '2026-12-22',
+  title: 'AI TikTok Ad Maker: Video Ads for TikTok & Snapchat | CAMO',
   ogTitle: 'AI video ad maker for TikTok and Snapchat',
-  description: 'An AI video ad maker for small teams: turn a short brief into a vertical video ad with a hook and ad text, then launch it on TikTok or Snapchat, created paused.',
+  description: 'AI TikTok ad maker and video ad maker: turn a short brief into a vertical video ad with a hook and ad text, then launch it on TikTok or Snapchat.',
   crumb: 'AI video ad maker',
   teaser: 'Vertical video ads with a hook and ad text, made with AI and launched on TikTok or Snapchat.',
   eyebrow: 'AI video ads',
-  h1: 'AI video ad maker for TikTok and Snapchat',
+  h1: 'AI TikTok ad maker, also for Snapchat',
   lede: 'Short vertical video is what works on TikTok and Snapchat, and it is also the format small teams struggle to produce. CAMO makes the video ad from a short brief, writes the hook and the ad text, and creates the campaign on the platform, paused until you switch it on.',
   secondary: { href: '/product/tiktok-ads', label: 'See CAMO for TikTok Ads' },
   heroNote: 'A complete video ad uses ' + C.videoAd + ' credits. Plans from ' + F.fromPrice + ' for your first 14 days.',

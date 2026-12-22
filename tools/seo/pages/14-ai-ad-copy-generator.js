@@ -10,10 +10,10 @@ const M = F.monthly;
 module.exports = {
   path: '/ai-ad-copy-generator/',
   kind: 'commercial',
-  lastmod: '2026-12-10',
+  lastmod: '2026-12-22',
   title: 'AI Ad Copy Generator for Google, Facebook & TikTok | CAMO',
   ogTitle: 'AI ad copy generator that fits every platform’s limits',
-  description: 'An AI ad copy generator that writes headlines, primary text and calls to action in your brand voice, within each platform’s character limits, ready to launch.',
+  description: 'AI ad copy generator for Facebook ad text, Google Ads headlines and descriptions, and TikTok. In your brand voice and within each platform’s character limits.',
   crumb: 'AI ad copy generator',
   teaser: 'Headlines, primary text and calls to action in your brand voice, within every character limit.',
   eyebrow: 'AI ad copy',
@@ -53,6 +53,22 @@ module.exports = {
   <p>The full list of limits per platform is in our guide to <a href="/learn/ad-character-limits/">ad character limits</a>.</p>
 </div></section>
 
+<section class="sp-section" aria-labelledby="ex-h"><div class="sp-wrap">
+  <h2 id="ex-h">Google Ads headline and Facebook ad copy examples</h2>
+  <p>The same offer, written for three platforms. We wrote these examples for a made-up linen shirt shop, to show what fits where.</p>
+  <div class="sp-table-wrap"><table class="sp-table">
+    <thead><tr><th scope="col">Field</th><th scope="col">Example</th><th scope="col">Limit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Google Ads headlines</th><td>Linen Shirts in 12 Colours<br>Ships in 24 Hours<br>Free Returns for 30 Days</td><td>30 characters each</td></tr>
+      <tr><th scope="row">Google Ads description</th><td>Light linen shirts for warm days, in sizes XS to 3XL. Order today, wear it this week.</td><td>90 characters</td></tr>
+      <tr><th scope="row">Facebook primary text</th><td>Too warm for cotton? Our linen shirts weigh 160 grams and dry overnight. Pick one of 12 colours and send it back free within 30 days.</td><td>50 to 150 recommended</td></tr>
+      <tr><th scope="row">Facebook headline</th><td>Linen shirts from €49</td><td>27 recommended</td></tr>
+      <tr><th scope="row">TikTok ad text</th><td>The shirt you’ll wear all summer. Shop 12 colours.</td><td>100 characters in CAMO</td></tr>
+    </tbody>
+  </table></div>
+  <p>Already have copy? Test it for free in the <a href="/ad-copy-checker/">ad copy checker</a>.</p>
+</div></section>
+
 <section class="sp-section" aria-labelledby="test-h"><div class="sp-wrap">
   <h2 id="test-h">Write several versions, keep the best</h2>
   <div class="sp-grid">
@@ -73,7 +89,7 @@ module.exports = {
     ['Does it write Facebook ad copy?', '<p>Yes. For Facebook and Instagram image ads CAMO writes the headline, primary text and call to action, then creates the campaign through Meta’s API, paused.</p>'],
     ['Can I write the copy myself?', '<p>Yes. You can edit everything the AI writes, or build the ad manually with the fields each platform requires. Switching between AI and manual keeps your work.</p>'],
   ],
-  related: ['/ai-ad-generator/', '/learn/ad-character-limits/', '/learn/how-to-test-ad-creatives/', '/product/google-ads', '/product/meta-ads', '/free-ad-check/'],
+  related: ['/ad-copy-checker/', '/ai-ad-generator/', '/learn/ad-character-limits/', '/learn/how-to-test-ad-creatives/', '/product/google-ads', '/product/meta-ads', '/free-ad-check/'],
   relatedTitle: 'Related',
   cta: { title: 'Get ad copy you can launch today', text: 'AI copy, creative and campaigns, from ' + F.fromPrice + ' for your first 14 days.', label: 'Get started' },
 };

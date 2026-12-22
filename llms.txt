@@ -15,8 +15,13 @@
 - [Contact](https://joincamo.com/contact): Get in touch with the CAMO team.
 - [FAQ](https://joincamo.com/faq): Common questions about the platform.
 
+## Availability
+
+- Connecting Google Ads opens soon, once Google has finished reviewing CAMO's access. Meta, TikTok, Pinterest and Snapchat are available now.
+
 ## Tools
 
+- [Ad copy checker](https://joincamo.com/ad-copy-checker/): Free tool that checks Google, Meta, TikTok, Pinterest and Snapchat ad copy for length limits, common platform rules and weak spots. Runs in the browser, no account.
 - [Ad management software for agencies](https://joincamo.com/ad-management-software-for-agencies/): For freelancers and small agencies: a separate workspace per client, up to 50, no extra cost per client, and a PDF report per client.
 - [AI ad generator](https://joincamo.com/ai-ad-generator/): Turn a short brief into ad copy, images or video and launch it on five ad platforms.
 - [AI video ad maker](https://joincamo.com/ai-video-ad-maker/): Vertical video ads for TikTok and Snapchat, made with AI.
@@ -28,7 +33,7 @@
 
 ## Guides for running ads for clients
 
-- [How to run ads for clients](https://joincamo.com/learn/how-to-run-ads-for-clients/): A process from onboarding and access to tracking, launch and the monthly report.
+- [How to run Facebook and Google ads for clients](https://joincamo.com/learn/how-to-run-ads-for-clients/): A process from onboarding and access to tracking, launch and the monthly report.
 - [How to manage multiple ad accounts](https://joincamo.com/learn/how-to-manage-multiple-ad-accounts/): Partner access on Google, Meta, TikTok and Pinterest, and keeping clients apart.
 - [Ad report template for clients](https://joincamo.com/learn/ad-report-template-for-clients/): What to put in a monthly ad report, and mistakes to avoid.
 

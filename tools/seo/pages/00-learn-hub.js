@@ -34,6 +34,7 @@ module.exports = {
     <a href="/learn/ai-ads-for-ecommerce/"><strong>AI ads for e-commerce</strong><span>Product imagery, copy, catalog ads and seasonal campaigns with AI.</span></a>
     <a href="/learn/how-to-research-competitor-ads/"><strong>How to research competitor ads</strong><span>Free ad libraries, what to look for, and turning it into a brief.</span></a>
     <a href="/learn/how-to-test-ad-creatives/"><strong>How to test ad creatives</strong><span>What to test first, how to read results, and when creative wears out.</span></a>
+    <a href="/ad-copy-checker/"><strong>Ad copy checker (free tool)</strong><span>Paste your copy: limits, platform rules and weak spots, checked as you type.</span></a>
     <a href="/learn/ad-character-limits/"><strong>Ad character limits (with a free counter)</strong><span>Google, Meta, TikTok and Pinterest text limits, checked against each platform’s docs.</span></a>
   </div></div>
   <div class="sp-hub-group"><h2 id="g8">TikTok and Pinterest</h2><div class="sp-related">

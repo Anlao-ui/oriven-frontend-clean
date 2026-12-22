@@ -5,17 +5,17 @@ module.exports = {
   path: '/learn/how-to-run-ads-for-clients/',
   kind: 'article',
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-22',
   reviewed: '2026-12-17',
-  readMinutes: 8,
-  title: 'How to Run Ads for Clients: A Freelancer’s Process | CAMO',
-  ogTitle: 'How to run ads for clients: a process from first call to monthly report',
-  description: 'A step-by-step process for running Facebook, Instagram, Google and TikTok ads for clients: onboarding, access, tracking, launch, approvals and reporting.',
+  readMinutes: 9,
+  title: 'How to Run Facebook & Google Ads for Clients | CAMO',
+  ogTitle: 'How to run Facebook and Google ads for clients: from first call to monthly report',
+  description: 'How to run Facebook ads and Google Ads for clients as a freelancer: account access, tracking, launch, approvals and reporting, step by step.',
   crumb: 'How to run ads for clients',
   teaser: 'From onboarding and access to tracking, launch and the monthly report.',
   breadcrumbs: [{ name: 'Learn', path: '/learn/' }],
   eyebrow: 'Client work',
-  h1: 'How to run ads for clients: a process that scales',
+  h1: 'How to run Facebook and Google ads for clients',
   about: 'Running paid advertising for clients',
   sources: [
     { title: 'About Google Ads manager accounts — Google Ads Help', url: 'https://support.google.com/google-ads/answer/6139186' },
@@ -48,7 +48,7 @@ module.exports = {
 <p>Pick the platform where the client’s customers already are: Google Search when people search for the product, Meta for most consumer products, TikTok when short video suits the offer. Start with a few ads and enough budget per campaign to learn. Our comparison of <a href="/learn/google-ads-vs-meta-ads/">Google Ads vs Meta Ads</a> helps you choose.</p>
 
 <h2>6. Make approvals easy</h2>
-<p>Send drafts as clear previews with the text, the image or video and the link, all in one message, and ask for one yes. Create campaigns paused, get the approval, then switch them on.</p>
+<p>Send drafts as clear previews with the text, the image or video and the link, all in one message, and ask for one yes. Run the text through the free <a href="/ad-copy-checker/">ad copy checker</a> first, so a client doesn’t approve something the platform rejects. Create campaigns paused, get the approval, then switch them on.</p>
 
 <h2>7. Review on a fixed rhythm</h2>
 <ol>
@@ -60,9 +60,28 @@ module.exports = {
 <h2>8. Report the same way every month</h2>
 <p>A good client report is short, honest and the same every month: spend, results, cost per result, what you changed and what you’ll do next. See <a href="/learn/ad-report-template-for-clients/">what to put in an ad report for clients</a>.</p>
 
+<h2>Running Facebook ads for clients</h2>
+<p>For Facebook and Instagram, set these up once per client:</p>
+<ul>
+  <li><strong>The client’s own business portfolio.</strong> It holds the Page, the Instagram account, the ad account and the pixel. The client keeps ownership, also if you stop working together.</li>
+  <li><strong>Partner access for you.</strong> The client adds your business as a partner and chooses which assets you can work with. You never need their Facebook login.</li>
+  <li><strong>Payment by the client.</strong> Their card is on the ad account, so ad spend never runs through you.</li>
+  <li><strong>Copy that passes review.</strong> Meta doesn’t allow text that states something personal about the reader, such as “Do you have diabetes?”. Describe the product instead.</li>
+</ul>
+
+<h2>Running Google Ads for clients</h2>
+<p>For Google Ads, the setup looks different:</p>
+<ul>
+  <li><strong>One manager account for you.</strong> Link each client’s Google Ads account to it with their customer ID. The client accepts the request and you switch between clients with one login.</li>
+  <li><strong>Search terms first.</strong> In the first weeks, check which searches triggered the ads and exclude the ones that don’t fit. This is often where a new account wastes the most.</li>
+  <li><strong>Brand and non-brand apart.</strong> People who search for the client’s name convert more easily. Report them separately, or results look better than they are.</li>
+  <li><strong>Enough lines per ad.</strong> A responsive search ad needs at least 3 headlines of up to 30 characters and 2 descriptions of up to 90. See all <a href="/learn/ad-character-limits/">ad character limits</a>.</li>
+</ul>
+
 <h2>Where CAMO fits</h2>
 <p>CAMO gives each client a <a href="/ad-management-software-for-agencies/">separate workspace</a> with their brand, ad accounts and campaigns. It creates ads in that client’s style, builds campaigns for Google, Meta, TikTok, Pinterest and Snapchat that start paused, and makes a PDF report per client. You don’t pay per client.</p>`,
   faq: [
+    ['Can I run Facebook ads for a client from my own ad account?', '<p>It’s better not to. The history, audiences and pixel data then stay with you, and a problem in one client’s ads can affect the others. Work in the client’s own ad account with partner access.</p>'],
     ['Should the client pay for the ads, or should I?', '<p>Usually the client, with their own payment method on their own ad account. You invoice only your fee. Paying ad spend yourself means you carry the risk if a client pays late.</p>'],
     ['How long before client ads show results?', '<p>It differs per account, offer and budget. Many freelancers agree on a first month of testing and learning before judging results, and say so in writing.</p>'],
     ['Which platform should I start with for a new client?', '<p>The one where their customers already are. If people search for the product, start with Google Search. For most consumer products, Meta is a common start. Add a second platform once the first one works.</p>'],
