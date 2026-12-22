@@ -1,9 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/onboarding", "destination": "/app.html" },
-    { "source": "/app",        "destination": "/app.html" },
-    { "source": "/signup",     "destination": "/index.html" },
-    { "source": "/login",      "destination": "/index.html" },
-    { "source": "/(.*)",       "destination": "/index.html" }
-  ]
-}
