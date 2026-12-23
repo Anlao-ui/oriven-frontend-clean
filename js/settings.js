@@ -3323,7 +3323,7 @@ async function renderPlanPanel(){
     html += '<div class="sub-access-name">No active plan</div>';
     html += '<p class="sub-access-text">' + (ended && accessEnd
       ? 'Your access ended on ' + _formatPlanDate(accessEnd) + '. Your work, campaigns and connected accounts are still here. Choose a plan to continue creating, researching and launching.'
-      : 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and your personal AI assistant. Monthly renews each month and can be cancelled any time; Annual is one payment for a year.') + '</p>';
+      : 'Every plan includes the full product: Research, Create, Launch, Campaigns, Automations and CAMO, your AI assistant. Monthly renews each month and can be cancelled any time; Annual is one payment for a year.') + '</p>';
   }
   html += '</div>';
 

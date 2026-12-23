@@ -169,3 +169,7 @@ html.orv-ai-tucked .orv-ai-tuck svg { transform: rotate(180deg); }
 /* In the demo (/demo-app opened directly) the demo bar runs along the bottom on phones:
    the launcher panel sits above it so it stays reachable. */
 @media (max-width: 640px) { body:has(.orv-demo-bar) .orv-ai-dock { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+/* CAMO's face is the chameleon logo (js/orivenAgent.js glyph): an image in
+   the place of the old dot glyph, same box, never stretched. */
+img.orv-agent-logo { display: block; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+.orv-agent-fab-glyph.orv-agent-logo { background: transparent; padding: 0; border-radius: 0; }

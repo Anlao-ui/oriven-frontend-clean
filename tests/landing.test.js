@@ -2,13 +2,10 @@
    Landing page (Ink & Signal): home.html / #view-landing, css/landing.css,
    js/landing.js.
    Checks: section order (no pricing section, FAQ present), one H1, CTA
-   routes (/signup, /login), the agent selector (buttons, ring tabs,
-   keyboard, swipe, figures, "works with" links, live region), the workflow
+   routes (/signup, /login), the CAMO assistant section, the workflow
    loop and its rail, product films, FAQ disclosure, dot field (draws,
    animates only on screen, still under reduced motion, no static copy
-   under a live canvas, only in hero / problem band / final CTA), the six
-   particle creatures (drawn when in focus, pointer push and return,
-   still under reduced motion), reveals that replay on re-entry, consent (no Google tag before
+   under a live canvas, only in hero / problem band / final CTA), reveals that replay on re-entry, consent (no Google tag before
    Accept, one tag after, no conversion events), no-JavaScript rendering,
    mobile layout (no horizontal overflow, CTA above the fold), contrast,
    and the pricing page still rendering its plans.
@@ -69,7 +66,7 @@ async function main() {
       js: ik.classList.contains('ik-js'),
       pricing: { grid: !!document.getElementById('lpPricingGrid'), sections: [...ik.querySelectorAll('[id*="pricing" i], [class*="pricing" i]')].length, perMonth: /\/\s?mo\b|per month|€\s?\d+\s?\/|\bmonthly price/i.test(ik.innerText.replace(/€400 a month/, '')), link: !!ik.querySelector('a[href="/pricing"]') },
       faq: ik.querySelectorAll('#faq details').length,
-      agents: [...ik.querySelectorAll('.ik-agent')].map((a) => a.querySelector('.ik-agent__name').textContent + ':' + a.querySelector('.ik-agent__id').textContent.split('Specialisation: ')[1]),
+      agents: [...ik.querySelectorAll('.ik-agent')].length, camo: (ik.querySelector('#agents h2') || {}).textContent || '', camoLogo: !!ik.querySelector('#agents img[src*="camo-symbol"]'),
       signup: [...ik.querySelectorAll('a.ik-btn--primary, .ik-team a')].map((a) => a.getAttribute('href')),
       login: [...ik.querySelectorAll('a')].filter((a) => /log in/i.test(a.textContent)).map((a) => a.getAttribute('href')),
       navAgents: [...document.querySelectorAll('#lpNav a, #lpMobileMenu a')].filter((a) => /#agents/.test(a.getAttribute('href') || '') || /^\s*Agents\s*$/.test(a.textContent)).length,
@@ -82,9 +79,9 @@ async function main() {
   });
   check('sections in the approved order (2026-12 homepage v2): hero, clients (one workspace per client, 2026-12-15), dashboard, ad platforms (reviews hidden), AI research, trust strip, real product, ad creation, campaign management, AI assistant, analytics, automations, pricing preview, FAQ, final CTA (+ header, footer); "Everything works together" removed', JSON.stringify(st.order) === JSON.stringify(['top', 'clients', 'dashboard', 'integrations', 'reviews', 'ai-research', 'trust', 'inside', 'ad-creation', 'campaign-management', 'agents', 'analytics', 'automations', 'pricing-preview', 'faq', 'start']) && st.footer && st.header, st.order);
   check('homepage pricing: the two plan cards of /pricing (one section, no second #lpPricingGrid); /pricing linked', !st.pricing.grid && st.pricing.sections <= 2 && st.pricing.link, st.pricing);
-  check('FAQ present (15 questions, incl. who it is for, keeping clients apart, cost per client, the marketing plan and "What if CAMO isn’t right for me?")', st.faq === 15, st.faq);
+  check('FAQ present (14 questions, incl. who it is for, keeping clients apart, cost per client, the marketing plan and "What if CAMO isn’t right for me?")', st.faq === 14, st.faq);
   check('exactly one H1: "All your clients’ ads. One place."', st.h1.length === 1 && st.h1[0].replace(/\s+/g, ' ') === 'All your clients’ ads. One place.', st.h1);
-  check('six assistants with their specialisations', st.agents.join('|') === 'Scout:Research & Insights|Vector:Strategy & Direction|Nova:Creative & Content|Momentum:Growth & Execution|Metric:Performance & Optimisation|Flux:Automation & Systems', st.agents);
+  check('one assistant, CAMO, with the chameleon logo (no six-assistant carousel)', st.agents === 0 && st.camo === 'Meet CAMO, your AI assistant.' && st.camoLogo, { agents: st.agents, camo: st.camo, logo: st.camoLogo });
   check('every Start CTA goes to /signup; Log in goes to /login', st.signup.length >= 2 && st.signup.every((h) => h === '/signup') && st.login.length >= 1 && st.login.every((h) => h === '/login'), st);
   check('header: no Agents link (desktop or mobile); logo, Pricing, Log in and Get started kept (paid-only: no "Start free")', st.navAgents === 0 && st.navLogo && st.navPricing && /Log in/.test(st.navLogin) && /Get started/.test(st.navCta) && !/free/i.test(st.navCta), [st.navAgents, st.navCta, st.navLogin]);
 
@@ -94,24 +91,17 @@ async function main() {
     const faqQs = [...ik.querySelectorAll('#faq summary')].map((s) => s.textContent.trim());
     return {
       banned: (text.match(/one team|your team|team is ready|led by|works with (scout|vector|nova|momentum|metric|flux)|work together|working together|collaborat|hand(s|ing)? (it )?(off|over)|share what they learn|six ai marketers/gi) || []),
-      selectorH2: document.getElementById('ik-agents-title').textContent.trim(),
-      one: /One assistant stays with you everywhere in CAMO/.test(text) && /Every assistant can guide you through all of CAMO/.test(text),
-      faqOne: faqQs.includes('Do I use all six assistants at once?'),
-      perAgent: [...ik.querySelectorAll('.ik-agent')].map((a) => ({ tone: !!a.querySelector('.ik-agent__facts dt'), facts: [...a.querySelectorAll('.ik-agent__facts dt')].map((d) => d.textContent).join(','), strong: a.querySelectorAll('.ik-agent__skills li').length, helps: [...a.querySelectorAll('.ik-with a.ik-chip')].map((c) => c.getAttribute('href')), character: /^An imagined backstory:/.test(a.querySelectorAll('.ik-agent__facts dd')[1].textContent) })),
+      faqOne: faqQs.includes('Do I have to choose an assistant?'),
       stepsAgent: document.querySelectorAll('.ik-step[data-agent], .ik-loop__tag[style*="--sc"], .ik-ring--loop .ik-seg[style*="--sc"]').length,
       heroRingAgent: document.querySelectorAll('.ik-hero .ik-seg[style*="--sc"], .ik-hero__agents').length,
       founder: !!ik.querySelector('.ik-founder, #trust img, #trust aside'),
       capsText: [...ik.querySelectorAll('.ik-shot__cap')].map((c) => c.textContent.trim()),
       chatLine: /Oriven Chat, on the Creator plan/.test(text),
       oldChats: ik.querySelectorAll('.ik-chat').length,
-      demo: { box: !!ik.querySelector('#agents .lv-demo, [data-lv-demo]'), videos: ik.querySelectorAll('#agents video').length, zoom: !!document.querySelector('[data-lv-demo-zoom], .lv-zoom'), real: /A real answer from/.test(ik.querySelector('#agents').textContent) },
     };
   });
   check('no team / collaboration / section-ownership wording anywhere on the page', pos.banned.length === 0, pos.banned);
-  check('assistant heading: "Meet Your AI Assistant" (one assistant stays with you; centred, no intro paragraph)', pos.selectorH2 === 'Meet Your AI Assistant', pos.selectorH2);
-  check('one assistant at a time is explained in the FAQ (the long intro paragraph was removed from the showcase)', pos.faqOne);
-  check('each assistant: tone + character (an illustrative "An imagined backstory:…"), 3 strengths, section links it also helps with, section links it also helps with; the illustrative chats are replaced by one recorded demo', pos.perAgent.length === 6 && pos.oldChats === 0 && pos.perAgent.every((p) => p.facts === 'Tone,Character' && p.character && p.strong === 3 && p.helps.length === 3 && p.helps.every((h) => /^\/(business|research|create|launch|campaigns|autopilot)$/.test(h))), pos.perAgent);
-  check('assistant section introduces the six assistants only: no demonstration area, no recordings, no enlarge control, no "A real answer from" heading', !pos.demo.box && pos.demo.videos === 0 && !pos.demo.zoom && !pos.demo.real, pos.demo);
+  check('the FAQ says there is one assistant, CAMO, and nothing to choose', pos.faqOne);
   check('workflow and hero ring carry no per-assistant colours (Volt only)', pos.stepsAgent === 0 && pos.heroRingAgent === 0, pos);
   check('trust section: founder card removed', !pos.founder);
   check('product films: each caption is only an "Explore …" link; the Oriven Chat line is gone', pos.capsText.length === 6 && pos.capsText.every((c) => /^Explore (Overview|Campaigns|Creative Studio|Analytics|Research|Autopilot)$/.test(c)) && !pos.chatLine, pos.capsText);
@@ -121,77 +111,19 @@ async function main() {
   check('no JavaScript errors on the homepage', errors.length === 0, errors);
   check('Google tag not loaded with advertising rejected', gtag.length === 0, gtag);
 
-  // ── B. Agent selector ──
-  console.log('── B. Agent selector ──');
-  await scrollTo(page, 'agents', 300); await page.waitForTimeout(400);
-  const selState = () => page.evaluate(() => {
-    const sel = document.querySelector('[data-ik-sel]');
-    return {
-      tab: [...sel.querySelectorAll('.ik-pager [role="tab"]')].findIndex((t) => t.getAttribute('aria-selected') === 'true'),
-      tabindex: [...sel.querySelectorAll('.ik-pager [role="tab"]')].map((t) => t.tabIndex).join(''),
-      shown: [...sel.querySelectorAll('.ik-agent')].filter((p) => !p.hidden).map((p) => p.dataset.agent),
-      fig: [...sel.querySelectorAll('.ik-fig')].findIndex((f) => f.classList.contains('is-active')),
-      start: sel.querySelector('[data-ik-start]') ? 'present' : '', count: sel.querySelector('[data-ik-count]').textContent,
-      live: sel.querySelector('[data-ik-live]').textContent, seg: [...sel.querySelectorAll('.ik-pager .ik-seg')].findIndex((s) => s.classList.contains('is-active')),
-      focus: document.activeElement && document.activeElement.id,
-    };
-  });
-  let s = await selState();
-  check('initial agent is Scout: tab, panel, figure, count; no CTA row in the showcase', s.tab === 0 && s.shown.join() === 'scout' && s.fig === 0 && s.count === '1 / 6' && s.start === '' && s.tabindex === '0-1-1-1-1-1', s);
-  check('panels are tabpanels labelled by their ring tabs', await page.evaluate(() => [...document.querySelectorAll('.ik-agent')].every((p) => p.getAttribute('role') === 'tabpanel' && document.getElementById(p.getAttribute('aria-labelledby')).getAttribute('aria-controls') === p.id)));
-  await page.click('[data-ik-next]'); s = await selState();
-  check('Next → Vector (panel, live announcement)', s.shown.join() === 'vector' && /Vector, Strategy & Direction\. 2 of 6/.test(s.live), s);
-  await page.click('[data-ik-prev]'); await page.click('[data-ik-prev]'); s = await selState();
-  check('Previous wraps around: Scout → Flux', s.shown.join() === 'flux' && s.count === '6 / 6', s);
-  await page.focus('#ik-tab-flux'); await page.keyboard.press('ArrowRight'); s = await selState();
-  check('keyboard: ArrowRight on the ring tabs selects and focuses Scout', s.shown.join() === 'scout' && s.focus === 'ik-tab-scout', s);
-  await page.keyboard.press('End'); s = await selState();
-  check('keyboard: End → Flux, Home → Scout', s.shown.join() === 'flux' && s.focus === 'ik-tab-flux' && (await page.keyboard.press('Home'), (await selState()).shown.join() === 'scout'));
-  await page.click('#ik-tab-nova'); s = await selState();
-  check('clicking a pager dot selects that agent (Nova)', s.shown.join() === 'nova', s);
-  await page.waitForTimeout(800); // the figures glide 700 ms after a choice; click once they have settled
-  await page.locator('.ik-fig[data-agent="momentum"]').click({ force: true }); s = await selState();
-  check('clicking a neighbouring figure selects it (Momentum)', s.shown.join() === 'momentum', s);
-  const box = await page.locator('.ik-stage').boundingBox();
-  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2); await page.mouse.down(); await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 4 }); await page.mouse.up(); s = await selState();
-  check('swipe left on the stage → next agent (Metric)', s.shown.join() === 'metric', s);
-  await page.click('.site-foot a[data-ik-goto="flux"]'); await page.waitForTimeout(1800); s = await selState();
-  check('footer assistant link selects that assistant (Flux) and scrolls to the selector', s.shown.join() === 'flux' && await page.evaluate(() => Math.abs(document.getElementById('agents').getBoundingClientRect().top - document.getElementById('view-landing').getBoundingClientRect().top) < 4), s);
-  check('"Also helps you with" chips link to real product pages', await page.evaluate(() => [...document.querySelectorAll('#agent-flux .ik-with a')].map((a) => a.getAttribute('href')).join()) === '/business,/launch,/campaigns');
-  await page.waitForTimeout(900); // let the 700 ms colour transition finish
-  check('the focused creature is at full strength in its own colour; neighbours are dimmed', await page.evaluate(() => { const f = [...document.querySelectorAll('.ik-fig')]; const a = f.find((x) => x.classList.contains('is-active')); return getComputedStyle(a).color === 'rgb(143, 92, 255)' && getComputedStyle(a.querySelector('.ik-creature')).opacity === '1' && f.filter((x) => x !== a).every((x) => getComputedStyle(x.querySelector('.ik-creature')).opacity === '0.6'); }));
-  check('the showcase has no action buttons (no Start / See the workflow / View full profile on screen)', await page.evaluate(() => !document.querySelector('#agents [data-ik-start]') && [...document.querySelectorAll('#agents [data-ik-profile]')].every((b) => b.getBoundingClientRect().height === 0)));
-
-  // ── B2. Particle creatures, dot pattern, reveals ──
-  console.log('── B2. Creatures, dot pattern, reveals ──');
-  await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.ik-stage').getBoundingClientRect().top - 120; });
+  // ── B2. Dot pattern, reveals ──
+  console.log('── B2. Dot pattern, reveals ──');
+  await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.getElementById('agents').getBoundingClientRect().top - 120; });
   await page.waitForTimeout(1600);
   const crt = await page.evaluate(() => {
-    const all = document.getElementById('ik-home')._ikFields.filter((f) => f.kind);
-    const sym = (k) => document.getElementById('ik-g-' + k);
     return {
-      kinds: all.map((f) => f.kind).join(), counts: all.map((f) => f.P ? f.P.n : 0),
-      active: all.filter((f) => f.slot === [...document.querySelectorAll('.ik-fig')].findIndex((x) => x.classList.contains('is-active'))).map((f) => f.visible && f.c.classList.contains('is-on'))[0],
-      hiddenIdle: all.filter((f) => getComputedStyle(f.c.closest('.ik-fig')).opacity === '0').every((f) => !f.visible),
-      glyphs: ['scout', 'vector', 'nova', 'momentum', 'metric', 'flux'].map((k) => sym(k).querySelectorAll('circle').length),
-      glyphShapes: new Set(['scout', 'vector', 'nova', 'momentum', 'metric', 'flux'].map((k) => sym(k).innerHTML)).size,
       fields: [...document.querySelectorAll('.ik-field')].map((c) => c.dataset.field).join(),
       selectorDots: document.querySelectorAll('#agents .ik-field').length + (getComputedStyle(document.getElementById('agents'), '::before').backgroundImage !== 'none' ? 1 : 0),
       heroFallback: getComputedStyle(document.querySelector('.ik-hero'), '::before').opacity, heroLive: document.querySelector('.ik-hero').classList.contains('ik-live'),
     };
   });
-  check('six particle creatures, one per assistant, each built from hundreds of particles', crt.kinds === 'scout,vector,nova,momentum,metric,flux' && crt.counts.every((n) => n >= 200), crt);
-  check('the creature in focus is drawn; a figure turned away (opacity 0) is not drawn', crt.active === true && crt.hiddenIdle, crt);
-  check('six distinct dot glyphs for labels and chips (same silhouettes, a few dots each)', crt.glyphs.every((n) => n >= 8 && n <= 40) && crt.glyphShapes === 6, crt.glyphs);
-  check('dot pattern: purple/green dot fields behind the hero and the final CTA only; none in the selector', crt.fields === 'hero,final' && crt.selectorDots === 0, crt);
+  check('dot pattern: purple/green dot fields behind the hero and the final CTA only; none in the CAMO section', crt.fields === 'hero,final' && crt.selectorDots === 0, crt);
   check('hero: no dot lattice behind the purple/green split', crt.heroFallback === '0' || !crt.heroLive, crt);
-  const cbox = await page.locator('.ik-fig.is-active .ik-creature').boundingBox();
-  const offs = () => page.evaluate(() => document.getElementById('ik-home')._ikFields.filter((f) => f.kind && f.visible && !f.lite).map((f) => Math.max(...Array.from(f.ox, Math.abs), ...Array.from(f.oy, Math.abs)))[0]);
-  await page.mouse.move(cbox.x + 10, cbox.y + cbox.height / 2); await page.mouse.move(cbox.x + cbox.width / 2, cbox.y + cbox.height / 2, { steps: 6 }); await page.waitForTimeout(700);
-  const pin = await offs();
-  await page.mouse.move(20, 880, { steps: 3 }); await page.waitForTimeout(1800);
-  const pout = await offs();
-  check('creature: particles move away from the pointer (more than 1% of the creature’s width) and return to their shape after it leaves', pin > Math.max(2.5, cbox.width * 0.01) && pout < 0.5, { pin, pout, w: cbox.width });
   // The analytics section's screenshot is the element under test.
   const ruleState = () => page.evaluate(() => document.querySelector('#analytics [data-reveal]').classList.contains('is-in'));
   const toRules = () => page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('#analytics [data-reveal]').getBoundingClientRect().top - 200; });
@@ -307,12 +239,6 @@ async function main() {
   const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, field: !!h.querySelector('canvas[data-field="hero"]'), flow: h.querySelectorAll('.lv-hub [class*="lv-hub__node--"]').length === 5 && !!h.querySelector('.lv-hub__camo') && !h.querySelector('figcaption') }; });
   check('reduced motion: the hero (dot field, message, platform circles) is shown at once, with no animation at all', rm.done && rm.anims === 0 && rm.field && rm.flow, rm);
   check('reduced motion: no entrance motion, content visible', await page.evaluate(() => !document.getElementById('ik-home').classList.contains('ik-motion') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')));
-  await page.click('[data-ik-next]');
-  check('reduced motion: selector still works', await page.evaluate(() => !document.getElementById('agent-vector').hidden));
-  await page.evaluate(() => { const v = document.getElementById('view-landing'); v.scrollTop += document.querySelector('.ik-stage').getBoundingClientRect().top - 120; }); await page.waitForTimeout(700);
-  const crSnap = () => page.evaluate(() => document.querySelector('.ik-fig.is-active .ik-creature__c').toDataURL());
-  const rc1 = await crSnap(); await page.waitForTimeout(500);
-  check('reduced motion: the creature in focus is drawn once, complete and still', await page.evaluate(() => document.querySelector('.ik-fig.is-active .ik-creature__c').classList.contains('is-on')) && rc1.length > 2000 && rc1 === await crSnap());
   await ctx.close();
 
   // If js/landing.js never arrives, the page must not stay hidden behind its entrance motion.
@@ -324,8 +250,8 @@ async function main() {
 
   ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } }); page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'load' });
-  const nj = await page.evaluate(() => { const v = document.getElementById('view-landing'); const h = document.querySelector('h1'); return { visible: getComputedStyle(v).display !== 'none' && h.getBoundingClientRect().height > 0, agents: [...document.querySelectorAll('.ik-agent')].filter((a) => a.getBoundingClientRect().height > 0).length, faq: document.querySelectorAll('#faq details').length, cta: (document.querySelector('.ik-hero a.ik-btn--primary') || {}).getAttribute && document.querySelector('.ik-hero a.ik-btn--primary').getAttribute('href') }; });
-  check('no JavaScript: homepage content visible, all six agents readable, FAQ present, CTA is a real link', nj.visible && nj.agents === 6 && nj.faq === 15 && nj.cta === '/signup', nj);
+  const nj = await page.evaluate(() => { const v = document.getElementById('view-landing'); const h = document.querySelector('h1'); return { visible: getComputedStyle(v).display !== 'none' && h.getBoundingClientRect().height > 0, agents: (() => { const h = document.querySelector('#agents h2'); return h && h.getBoundingClientRect().height > 0 ? 1 : 0; })(), faq: document.querySelectorAll('#faq details').length, cta: (document.querySelector('.ik-hero a.ik-btn--primary') || {}).getAttribute && document.querySelector('.ik-hero a.ik-btn--primary').getAttribute('href') }; });
+  check('no JavaScript: homepage content visible, CAMO’s section readable, FAQ present, CTA is a real link', nj.visible && nj.agents === 1 && nj.faq === 14 && nj.cta === '/signup', nj);
   await ctx.close();
 
   ({ ctx, page, errors } = await open({ ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } }));

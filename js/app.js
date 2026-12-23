@@ -477,7 +477,7 @@ function navigate(page){
     console.log("[ACCESS] navigate('aichat') | _dbSubscriptionStatus:", _gateSub, "| will block:", _gateSub === "free");
     if(_gateSub === "free"){
       console.warn("[ACCESS] BLOCKING aichat — confirmed free plan from Supabase.");
-      if(typeof toast==="function") toast("Your personal assistant is part of every plan — choose one to use it","warn");
+      if(typeof toast==="function") toast("CAMO, your AI assistant, is part of every plan — choose one to use it","warn");
       if(typeof openPaywall==="function") openPaywall();
       return;
     }

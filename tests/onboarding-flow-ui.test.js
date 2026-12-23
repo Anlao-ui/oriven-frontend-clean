@@ -42,7 +42,7 @@ const PLAN = {
 const SECRET = /SECRET-PLAN-SUMMARY|SECRET-CAMPAIGN|SECRET overview/;
 const M = { calls: [], responses: [] };
 function reset(session, opts) {
-  M.session = Object.assign({ status: 'in_progress', step: 'welcome', answers: {}, assistant: null, website: null, websiteReadsLeft: 5, plan: { status: 'none', attemptsLeft: 3, error: null }, unlocked: false, missing: [] }, session || {});
+  M.session = Object.assign({ status: 'in_progress', step: 'welcome', answers: {}, missing: [], assistant: 'camo', website: null, websiteReadsLeft: 5, plan: { status: 'none', attemptsLeft: 3, error: null }, unlocked: false, missing: [] }, session || {});
   M.paid = false; M.planFails = (opts && opts.planFails) || 0; M.polls = 0; M.calls = []; M.state = null; M.completed = false; M.pending = !!(opts && opts.pending); M.paidReads = 0; M.period = 'monthly';
 }
 reset();
@@ -91,7 +91,7 @@ app.put('/api/onboarding/session', (q, r) => {
 M.preview = { summary: 'Use Meta to reach gift shoppers in Utrecht.', business: 'Bloom & Wick sells soy candles.', audience: 'Gift shoppers.', objective: '50 orders a month.',
   channels: [{ channel: 'Meta', why: 'Visual product' }], budget: 'Start small.', first_steps: ['Connect Meta Ads'], assumptions: ['Most orders come online'], missing: ['Competitors'] };
 app.post('/api/onboarding/preview', (q, r) => {
-  const view = { preview: M.preview, generatedAt: new Date().toISOString(), current: true, left: 2, recommended: { id: 'flux', basis: 'challenge', answer: 'Not enough time' } };
+  const view = { preview: M.preview, generatedAt: new Date().toISOString(), current: true, left: 2, recommended: { id: 'camo', basis: 'single', answer: 'Not enough time' } };
   M.session.preview = view;
   setTimeout(() => send(r, 200, { preview: view }), 300);
 });
@@ -181,7 +181,7 @@ const server = app.listen(PORT, async () => {
     console.log('\n2. Business (one question per screen)');
     await clickNext(page);
     const b1 = await page.evaluate(() => ({ h: document.querySelector('#onx h1').textContent, intro: (document.querySelector('#onx .onx-intro') || {}).textContent, inputs: document.querySelectorAll('#onx .onx-ask__body input, #onx .onx-ask__body textarea').length, prog: document.querySelector('#onx .onx-progress b').textContent, field: getComputedStyle(document.querySelector('#onx .onx-field')).display }));
-    check('2.1 Continue → one question: "What’s your business called?", one field, topic intro, progress "Step 1 of 7 · Your business", no dot field', (await step(page)) === 'business' && b1.h === 'What’s your business called?' && b1.intro === 'First, let’s get to know your business.' && b1.inputs === 1 && /^Step 1 of 7 · Your business/.test(b1.prog) && b1.field === 'none', b1);
+    check('2.1 Continue → one question: "What’s your business called?", one field, topic intro, progress "Step 1 of 6 · Your business", no dot field', (await step(page)) === 'business' && b1.h === 'What’s your business called?' && b1.intro === 'First, let’s get to know your business.' && b1.inputs === 1 && /^Step 1 of 6 · Your business/.test(b1.prog) && b1.field === 'none', b1);
     await clickNext(page);
     const v = await page.evaluate(() => ({ err: (document.getElementById('onx-name-err') || {}).textContent, focus: document.activeElement && document.activeElement.id, inv: document.getElementById('onx-name').getAttribute('aria-invalid') }));
     check('2.2 empty answer: inline error, aria-invalid, focus on the field, the screen stays', (await step(page)) === 'business' && v.err === 'Enter your business name.' && v.focus === 'onx-name' && v.inv === 'true', v);
@@ -297,32 +297,19 @@ const server = app.listen(PORT, async () => {
     check('4b.2 the preview shows the plan, what was assumed, what is missing, and says it is based only on the answers', /Use Meta to reach gift shoppers/.test(pvw.t) && /What we assumed/.test(pvw.t) && /Most orders come online/.test(pvw.t) && /What’s still missing/.test(pvw.t) && /Competitors/.test(pvw.t) && /Based only on the answers you gave/.test(pvw.t) && pvw.ch === 1, pvw);
     check('4b.3 no full plan was requested and nothing is unlocked before payment', M.calls.filter((c) => c.m === 'POST' && c.p === '/api/onboarding/plan').length === 0 && !SECRET.test(pvw.t));
     await shot(page, 'preview-1440');
-    await clickNext(page);
-
-    // ── 5. Assistant ───────────────────────────────────────────────
-    console.log('\n5. Assistant');
-    const asst = await page.evaluate(() => Array.from(document.querySelectorAll('#onx .onx-agent')).map((b) => ({ id: b.getAttribute('data-agent'), n: b.querySelector('.onx-agent__n').textContent, r: b.querySelector('.onx-agent__r').textContent, c: getComputedStyle(b).getPropertyValue('--ac').trim() })));
-    check('5.1 the six assistants with their names, roles and colours', JSON.stringify(asst.map((a) => a.n)) === '["Scout","Vector","Nova","Momentum","Metric","Flux"]' && asst[2].r === 'Creative & Content' && asst[2].c.toUpperCase() === '#FF6FA8', asst);
-    await page.waitForTimeout(800);
-    check('5.2 a live creature (the real particle engine) and the dot field, two canvases in total', await page.evaluate(() => document.querySelectorAll('#onx canvas').length === 2 && document.querySelector('#onx .onx-creature').classList.contains('is-on')));
-    await page.click('#onx .onx-agent[data-agent="nova"]');
-    await page.waitForTimeout(300);
-    const pv = await page.evaluate(() => ({ name: document.querySelector('#onx .onx-asst__name').textContent, tone: document.querySelector('#onx .onx-asst__dl dd').textContent, story: /An imagined backstory: Nova ran a small design studio/.test(document.querySelector('#onx .onx-asst__card').textContent), btn: document.querySelector('#onx [data-confirm-agent]').textContent, canv: document.querySelectorAll('#onx canvas').length, loop: window.IkDotField.fields.length }));
-    check('5.3 preview: Nova’s tone, backstory and strengths; still one creature canvas', pv.name === 'Nova' && pv.tone === 'Imaginative, expressive and energetic.' && pv.story && /Continue with Nova/.test(pv.btn) && pv.canv === 2 && pv.loop === 2, pv);
-    await page.click('#onx [data-compare]');
-    check('5.4 compare: a table of all six', (await page.$$('#onx .onx-table tbody tr')).length === 6);
-    await shot(page, 'assistant-1440');
     const plans0 = M.calls.filter((c) => c.m === 'POST' && c.p === '/api/onboarding/plan').length;
-    await page.click('#onx [data-confirm-agent]');
+    await page.click('#onx [data-to-plans]');
     await page.waitForTimeout(400);
-    const ap = M.calls.find((c) => c.m === 'PUT' && c.body && c.body.assistant);
-    check('5.5 the choice is saved to the server', ap && ap.body.assistant === 'nova' && M.session.assistant === 'nova');
 
-    // ── 6. Assistant → the plans (no plan before payment) ──────────
+    // ── 5. The assistant: CAMO, nothing to choose ─────────────────────
+    console.log('\n5. The assistant: CAMO');
+    check('5.1 no assistant screen and no assistant choice sent: only the step is saved', !(await page.$('#onx .onx-asst, #onx .onx-agent')) && !M.calls.some((c) => c.m === 'PUT' && c.body && c.body.assistant) && M.calls.some((c) => c.m === 'PUT' && c.body && c.body.step === 'paywall'));
+    check('5.2 no creature canvas anywhere in the flow (at most the dot field)', await page.evaluate(() => !document.querySelector('#onx .onx-creature') && !window.IkCreatures && window.IkDotField.fields.length <= 1));
+
+    // ── 6. First plan → the plans (no plan before payment) ──────────
     console.log('\n6. Straight to the plans');
     await page.waitForTimeout(200);
-    check('6.1 after the assistant: straight to the plans — no plan request, no "preparing" or "ready" screen before payment', (await step(page)) === 'paywall' && M.calls.filter((c) => c.m === 'POST' && c.p === '/api/onboarding/plan').length === plans0 && !(await page.$('#onx .onx-analyze')) && !/is ready/.test(await page.textContent('#onx')));
-    check('6.2 the creature canvas was released when leaving the assistant screen', await page.evaluate(() => !document.querySelector('#onx .onx-asst') && window.IkDotField.fields.length <= 1));
+    check('6.1 after the first plan: straight to the plans — no plan request, no "preparing" or "ready" screen before payment', (await step(page)) === 'paywall' && M.calls.filter((c) => c.m === 'POST' && c.p === '/api/onboarding/plan').length === plans0 && !(await page.$('#onx .onx-analyze')) && !/is ready/.test(await page.textContent('#onx')));
     const ph = await page.textContent('#onx .onx-pay__head');
     check('6.3 the plans say the marketing plan is written right after payment; Monthly starts with 14 days for €1', /Right after payment/.test(ph) && /full marketing plan/.test(ph) && /14 days for €1/.test(ph), ph);
     for (const old of ['analyzing', 'ready']) {
@@ -332,9 +319,9 @@ const server = app.listen(PORT, async () => {
       check('6.4 an older saved step "' + old + '" reopens at the plans (nothing generated)', (await step(page)) === 'paywall' && M.calls.filter((c) => c.m === 'POST' && c.p === '/api/onboarding/plan').length === plans0);
     }
     await page.evaluate(() => window.orvOnboardingFlow.close());
-    await page.evaluate((s) => window.orvOnboardingFlow.open(s), Object.assign({}, M.session, { step: 'paywall', assistant: null }));
+    await page.evaluate((s) => window.orvOnboardingFlow.open(s), Object.assign({}, M.session, { step: 'assistant' }));
     await page.waitForTimeout(250);
-    check('6.5 the plans need a chosen assistant: a session without one opens the assistant screen', (await step(page)) === 'assistant');
+    check('6.5 an older saved step "assistant" (the screen of before) reopens at the first plan', (await step(page)) === 'preview');
     await page.evaluate(() => window.orvOnboardingFlow.close());
     await page.evaluate((s) => window.orvOnboardingFlow.open(s), Object.assign({}, M.session, { step: 'paywall' }));
     await page.waitForSelector('#onx .onx-plans');
@@ -359,7 +346,7 @@ const server = app.listen(PORT, async () => {
     await page.evaluate(() => { try { localStorage.setItem('onx_unlocked', '1'); } catch (_) {} window.orvOnboardingFlow.close(); window.orvOnboardingFlow.open({ step: 'done', plan: { status: 'ready', attemptsLeft: 2 }, answers: {}, unlocked: true }); });
     await page.waitForTimeout(300);
     await page.waitForTimeout(500); // the plans screen asks the server, which says locked
-    check('7.4 state manipulation (a forged session saying "done"/"unlocked", a storage flag) shows no plan and unlocks nothing: back to the questions (no assistant, no answers)', ['assistant', 'paywall'].includes(await step(page)) && !SECRET.test(await page.content()) && !(await page.$('#onx .onx-ready--done')));
+    check('7.4 state manipulation (a forged session saying "done"/"unlocked", a storage flag) shows no plan and unlocks nothing: back to the questions (no answers)', ['preview', 'paywall'].includes(await step(page)) && !SECRET.test(await page.content()) && !(await page.$('#onx .onx-ready--done')));
     await page.evaluate((sess) => { window.orvOnboardingFlow.close(); window.orvOnboardingFlow.open(sess); }, Object.assign({}, M.session, { step: 'paywall' }));
     await page.waitForSelector('#onx .onx-plans');
     await page.waitForTimeout(8500); // the forged "unlocked" session's short payment check ends
@@ -419,7 +406,7 @@ const server = app.listen(PORT, async () => {
     await boot(page);
     check('9.1 resume: reopens at the saved step with saved answers', (await step(page)) === 'offer' && (await page.inputValue('#onx-main')) === 'Soy candles');
     await page.close();
-    reset({ step: 'analyzing', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'metric', plan: { status: 'failed', attemptsLeft: 2, error: 'provider_error' } });
+    reset({ step: 'analyzing', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo', plan: { status: 'failed', attemptsLeft: 2, error: 'provider_error' } });
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
     await boot(page);
     await page.waitForTimeout(600);
@@ -452,7 +439,7 @@ const server = app.listen(PORT, async () => {
     await boot(page, '', { noFlow: true });
     check('11.3 existing account: no onboarding, no tour (unchanged behaviour)', !(await page.$('#onx')) && !(await page.evaluate(() => window.__tourOpened)));
     // Control Center → Planning with a locked plan: the planner as before, no strategy block.
-    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova', plan: { status: 'ready', attemptsLeft: 2 } });
+    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo', plan: { status: 'ready', attemptsLeft: 2 } });
     await page.evaluate(() => { if (window._orvNav) window._orvNav('dashboard', 'page-dashboard'); setTimeout(() => window.bizGoTo && window.bizGoTo('planning'), 150); });
     await page.waitForTimeout(1500);
     const pl = await page.evaluate(() => { const s = document.getElementById('plStrategy'); return { strat: !!s, hidden: s ? s.hidden : null, secs: Array.from(document.querySelectorAll('#bizPlanningBody .pl-b')).map((x) => x.className.replace('pl-b ', '')), html: document.getElementById('bizPlanningBody') ? document.getElementById('bizPlanningBody').innerHTML : '' }; });
@@ -460,7 +447,7 @@ const server = app.listen(PORT, async () => {
     await page.close();
     // Paid, then the tab closed before the confirmation; back later (no ?success).
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
-    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova', plan: { status: 'ready', attemptsLeft: 2 } });
+    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo', plan: { status: 'ready', attemptsLeft: 2 } });
     await boot(page);
     const quiet115 = !(await page.$('#onx .onx-pay__confirm')) && !/Confirming your payment|Checking for a recent payment|Checking your payment/.test(await page.textContent('#onx'));
     const navs115 = []; page.on('request', (rq) => { if (rq.isNavigationRequest() && rq.frame() === page.mainFrame()) navs115.push(rq.url()); });
@@ -470,14 +457,14 @@ const server = app.listen(PORT, async () => {
     await page.close();
     // No payment on its way: the short check ends and the plans stay usable.
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
-    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova', plan: { status: 'ready', attemptsLeft: 2 } });
+    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo', plan: { status: 'ready', attemptsLeft: 2 } });
     await boot(page);
     await page.waitForTimeout(8500);
     check('11.6 no recent payment: after the short silent check the plans can be chosen, nothing shown', (await step(page)) === 'paywall' && !(await page.$('#onx .onx-pay__confirm')) && !/Confirming your payment|Checking for a recent payment|Checking your payment/.test(await page.textContent('#onx')) && await page.isHidden('#onx .onx-pay__note') && await page.isEnabled('#onx [data-buy="monthly"]'));
     await page.close();
     // Refresh during the confirmation, then the webhook arrives.
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
-    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova', plan: { status: 'ready', attemptsLeft: 2 } });
+    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo', plan: { status: 'ready', attemptsLeft: 2 } });
     await boot(page, '?success=true&session_id=cs_test_mock');
     await page.waitForTimeout(1500);
     await page.goto('about:blank');
@@ -493,7 +480,7 @@ const server = app.listen(PORT, async () => {
     // ── 12. Activation: no way around the paywall, resume, never stuck ──
     console.log('\n12. Activation');
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
-    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova', plan: { status: 'ready', attemptsLeft: 2 } });
+    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo', plan: { status: 'ready', attemptsLeft: 2 } });
     await boot(page);
     await page.waitForTimeout(8500);
     await page.evaluate(() => window.orvOnboardingFlow.close());
@@ -507,13 +494,13 @@ const server = app.listen(PORT, async () => {
     check('12.2 back from Stripe with the browser’s Back button (page from the back-forward cache): the plan buttons work again and the payment is re-checked silently', await page.isEnabled('#onx [data-buy="monthly"]') && /Choose Monthly/.test(await page.textContent('#onx [data-buy="monthly"]')) && M.calls.filter((c) => c.p === '/api/entitlement').length > reads122 - 1 && !(await page.$('#onx .onx-pay__confirm')) && !/Confirming your payment|Checking for a recent payment|Checking your payment/.test(await page.textContent('#onx')));
     await page.close();
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
-    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova', plan: { status: 'ready', attemptsLeft: 2 } }, { pending: true });
+    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo', plan: { status: 'ready', attemptsLeft: 2 } }, { pending: true });
     await boot(page);
     await page.waitForTimeout(2500);
     check('12.3 signing in again with a checkout started but not confirmed: checked with the server repeatedly, without a banner', (await step(page)) === 'paywall' && M.calls.filter((c) => c.p === '/api/entitlement').length >= 2 && !(await page.$('#onx .onx-pay__confirm')) && !/Confirming your payment|Checking for a recent payment|Checking your payment/.test(await page.textContent('#onx')));
     await page.close();
     page = await ctx.newPage(); await fence(page); page.on('pageerror', (e) => errors.push(e.message));
-    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'nova' });
+    reset({ step: 'paywall', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'camo' });
     await boot(page);
     await page.waitForTimeout(300);
     check('12.4 at the plans with no plan generated at all (the normal case now): the two plans are offered', (await step(page)) === 'paywall' && (await page.$$('#onx .onx-plan')).length === 2);
@@ -533,8 +520,7 @@ const server = app.listen(PORT, async () => {
     const screens = [['welcome', {}]].concat(
       ['business', 'business-industry', 'business-offer', 'business-area', 'business-online', 'quote1', 'audience', 'audience-ideal', 'audience-problem', 'offer', 'offer-different', 'offer-price',
         'goals', 'goals-success', 'marketing', 'marketing-challenge', 'marketing-paid', 'budget', 'budget-capacity', 'quote2'].map((s) => [s, { step: s, answers: A() }]),
-      [['assistant', { step: 'assistant', answers: A(), assistant: 'flux' }],
-        ['paywall', { step: 'paywall', answers: A(), assistant: 'flux', plan: { status: 'ready', attemptsLeft: 2 } }]]);
+      [['paywall', { step: 'paywall', answers: A(), plan: { status: 'ready', attemptsLeft: 2 } }]]);
     for (const [wd, ht] of [[390, 844], [768, 1024], [1024, 768], [1440, 900]]) {
       const c2 = await browser.newContext({ viewport: { width: wd, height: ht } });
       const p2 = await c2.newPage(); await fence(p2); p2.on('pageerror', (e) => errors.push(wd + ': ' + e.message));
@@ -553,7 +539,7 @@ const server = app.listen(PORT, async () => {
           return { section: off(sec), h1: off(document.querySelector('#onx h1')), body: off(document.querySelector('#onx .onx-ask__body, #onx .onx-plans, #onx .onx-asst__grid, #onx .onx-nav')) };
         });
         res.push({ name, st: st2, o, small, ctr });
-        if (wd !== 1440 && ['business', 'audience', 'offer-price', 'goals', 'budget-capacity', 'assistant', 'paywall'].includes(name)) await shot(p2, name + '-' + wd);
+        if (wd !== 1440 && ['business', 'audience', 'offer-price', 'goals', 'budget-capacity', 'paywall'].includes(name)) await shot(p2, name + '-' + wd);
       }
       check(`10.1 ${wd}px: every screen opens with no horizontal overflow and no tap target under 32px`, res.every((r) => r.st === r.name && r.o <= 1 && r.small === 0), res.filter((r) => r.st !== r.name || r.o > 1 || r.small));
       check(`10.2 ${wd}px: every screen is centred (container, heading and controls within 2px)`, res.every((r) => r.ctr.section <= 2 && r.ctr.h1 <= 2 && r.ctr.body <= 2), res.filter((r) => r.ctr.section > 2 || r.ctr.h1 > 2 || r.ctr.body > 2).map((r) => [r.name, r.ctr]));
@@ -561,11 +547,11 @@ const server = app.listen(PORT, async () => {
     }
     const c3 = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const p3 = await c3.newPage(); await fence(p3); p3.on('pageerror', (e) => errors.push('rm: ' + e.message));
-    reset({ step: 'assistant', answers: JSON.parse(JSON.stringify(ANSWERS)), assistant: 'scout' });
+    reset({ step: 'welcome', answers: JSON.parse(JSON.stringify(ANSWERS)) });
     await boot(p3);
     await p3.waitForTimeout(900);
-    const rm = await p3.evaluate(() => ({ anim: getComputedStyle(document.querySelector('#onx .onx-main > *')).animationName, field: document.querySelector('#onx .onx-field__c').classList.contains('is-on'), creature: document.querySelector('#onx .onx-creature').classList.contains('is-on') }));
-    check('10.3 reduced motion: no entrance animation; field and creature drawn as still frames', rm.anim === 'none' && rm.field && rm.creature, rm);
+    const rm = await p3.evaluate(() => ({ anim: getComputedStyle(document.querySelector('#onx .onx-main > *')).animationName, field: document.querySelector('#onx .onx-field__c').classList.contains('is-on') }));
+    check('10.3 reduced motion: no entrance animation; the dot field drawn as a still frame', rm.anim === 'none' && rm.field, rm);
     await c3.close();
 
     check('Z. no JavaScript errors from the flow', errors.filter((e) => /onx|onboardingFlow|IkCreatures|IkDotField/.test(e)).length === 0, errors);

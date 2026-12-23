@@ -78,7 +78,7 @@ async function boot(page, viewport) {
   await page.evaluate(() => { window._apiToken = 'mock-token'; window._getAccessToken = async () => 'mock-token'; if (window.orvTour) window.orvTour.open = function () {}; });
 }
 async function openPaywall(page) {
-  const a = await page.evaluate(() => window.orvOnboardingFlow.ASSISTANTS[0].id);
+  const a = 'camo';
   SESSION = { status: 'in_progress', step: 'paywall', answers: {}, assistant: a, missing: [], plan: { status: 'none' } };
   await page.evaluate((s) => { window.orvOnboardingFlow.open(s); }, SESSION);
   await page.waitForSelector('#onx [data-buy="annual"]', { timeout: 8000 });

@@ -43,14 +43,12 @@ const srv = http.createServer((q, r) => {
     check('2.2 the research illustration: CAMO in the centre (decorative, files on disk) with the six research circles', ai.imgs.length >= 1 && ai.imgs.every((x) => fs.existsSync(path.join(ROOT, x.src.slice(1))) && (x.alt === '' || /sample workspace/.test(x.alt))) && ai.nodes === 6, ai);
     check('2.3 the section stays short (under 120 words)', ai.words < 120, ai.words);
 
-    console.log('\n3. The assistant: facts first, profile in a drawer');
+    console.log('\n3. The assistant: CAMO');
     await scrollTo(page, 'agents'); await page.waitForTimeout(1200);
-    const ag = await page.evaluate(() => { const a = [...document.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const vis = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight && r.top >= 0; };
-      return { name: a.querySelector('.ik-agent__name').textContent, nameVis: vis(a.querySelector('.ik-agent__name')), skillsVis: vis(a.querySelector('.ik-agent__skills')), moreVis: vis(a.querySelector('[data-ik-profile]')), chatHidden: !a.querySelector('.ik-chat') || getComputedStyle(a.querySelector('.ik-chat')).display === 'none', h2: document.getElementById('ik-agents-title').textContent }; });
-    check('3.1 heading: "Meet Your AI Assistant"', ag.h2 === 'Meet Your AI Assistant', ag.h2);
-    const info = await page.evaluate(() => { const b = document.querySelector('[data-chx-info]'); b.click(); const pop = document.querySelector('[data-chx-pop]'); const a = [...pop.querySelectorAll('.ik-agent')].find((x) => !x.hidden); const r = a.querySelector('.ik-agent__skills').getBoundingClientRect(); const out = { open: pop.classList.contains('is-open'), expanded: b.getAttribute('aria-expanded'), skillsVis: r.height > 0 && r.bottom <= innerHeight, chatHidden: !a.querySelector('.ik-chat') || getComputedStyle(a.querySelector('.ik-chat')).display === 'none' }; b.click(); out.closed = !pop.classList.contains('is-open'); return out; });
-    check('3.2 at 1440×900 the info button opens the assistant’s specialisation and strengths on screen, and closes again', info.open && info.expanded === 'true' && info.skillsVis && info.chatHidden && info.closed, info);
-    check('3.3 the showcase stays minimal: no "View full profile" button on screen', !ag.moreVis, ag);
+    const ag = await page.evaluate(() => { const s = document.getElementById('agents'); const img = s.querySelector('img.lv-camo__logo'); return { h2: s.querySelector('h2').textContent, logo: !!img && img.complete && img.naturalWidth > 0, carousel: !!s.querySelector('[data-ik-sel], .ik-agent, .ik-fig'), words: s.innerText.split(/\s+/).filter(Boolean).length }; });
+    check('3.1 heading: "Meet CAMO, your AI assistant."', ag.h2 === 'Meet CAMO, your AI assistant.', ag.h2);
+    check('3.2 the chameleon logo is shown (loaded), no six-assistant carousel', ag.logo && !ag.carousel, ag);
+    check('3.3 the section stays short (under 140 words)', ag.words < 140, ag.words);
 
     console.log('\n4. Final call to action');
     const fin = await page.evaluate(() => { const s = document.getElementById('start'); return { h2: s.querySelector('h2').textContent, team: !!s.querySelector('.ik-team, [data-agent]'), h: Math.round(s.getBoundingClientRect().height), links: [...s.querySelectorAll('a')].map((a) => a.getAttribute('href')) }; });

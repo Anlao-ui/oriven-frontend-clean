@@ -562,3 +562,4 @@ textarea.crm-in { resize: vertical; line-height: 1.5; }
 .crm-saved li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
 .crm-saved li b { color: var(--charcoal); }
 @media (max-width: 640px) { .crm-group { padding: 12px; } .crm-ad__acts { gap: 8px; } }
+img.onv-mom__glyph { object-fit: contain; display: block; }

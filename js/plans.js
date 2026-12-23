@@ -402,7 +402,7 @@ function orvIncludedFeaturesHtml(liClass){
 // allowance, the VAT line, the three benefits, the button. The facts come
 // from ORIVEN_PERIOD_PLANS; the benefits are the same for every plan (one
 // product), so they are three short statements, never a list of sections.
-var ORIVEN_CARD_BENEFITS = ["Every feature, in all six sections", "Your personal AI assistant", "Credits for research, ads, chat and automations"];
+var ORIVEN_CARD_BENEFITS = ["Every feature, in all six sections", "CAMO, your AI assistant", "Credits for research, ads, chat and automations"];
 var ORIVEN_VAT_LINE = "Excl. VAT — the VAT for your location is added at checkout.";
 // Who each period is for (shown on the public cards). Same product in every
 // plan: only the period, the price and the credits differ.

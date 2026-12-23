@@ -1,16 +1,15 @@
 /* ════════════════════════════════════════════════════════════════
-   The personal assistant — the user's own agent in the app.
+   The assistant: CAMO, the chameleon from the logo — the same for every
+   account, always there, able to do everything in the app.
 
-   One assistant: the existing CAMO Chat (app.html #orvAiFab launcher,
-   #orvAiPanel popup, orvAiSend → POST /api/ai/chat). This file gives it the
-   user's agent identity and the pieces around the conversation:
+   The existing CAMO Chat (app.html #orvAiFab launcher, #orvAiPanel popup,
+   orvAiSend → POST /api/ai/chat). This file gives it CAMO's identity and the
+   pieces around the conversation:
 
-     • who: GET /api/agent — resolved on the SERVER from the account's stored
-       choice (onboarding, or the picker here → PUT /api/agent). The browser
-       never decides it and never sends an agent id to the chat.
-     • look: name, logo (the landing page's dot glyph, js/landing-creatures.js)
-       and colour on the launcher and popup, as CSS variables
-       (css/oriven-agent.css) on top of the existing dark design.
+     • who: CAMO, shown at once (no choice, nothing to wait for); GET
+       /api/agent only refreshes the texts from the server.
+     • look: name, the chameleon logo (assets/camo/camo-symbol.png) and colour
+       on the launcher and popup, as CSS variables (css/oriven-agent.css).
      • results: toolResults from the chat become cards (campaign drafts are
        saved through Create's own store, research is followed until ready).
      • memory on this device: the conversation per user in localStorage
@@ -24,7 +23,15 @@
   // seq/forUid: only the newest /api/agent answer, for the account signed in
   // now, is shown (an older or other account's answer arriving late is
   // ignored).
-  var S = { agent: null, assigned: true, agents: [], loading: null, restored: false, seq: 0, forUid: null };
+  // CAMO as the server describes it (services/agents.js), so it is there
+  // before /api/agent answers — or when it can't be reached.
+  var CAMO = {
+    id: 'camo', name: 'CAMO', role: 'AI assistant', color: '#7041C8', tone: 'Clear, practical and honest.',
+    hello: 'Tell me what you want to get done — research, an ad, a launch or your numbers — and we’ll do it together.',
+    strengths: ['Research and strategy for your business', 'Ads, images and videos in your brand voice', 'Launching, reading your numbers and automating the routine'],
+    alsoHelps: ['Research', 'Create', 'Launch', 'Campaigns', 'Automations'],
+  };
+  var S = { agent: CAMO, assigned: true, agents: [CAMO], loading: null, restored: false, seq: 0, forUid: null };
   var CHAT_KEY = 'orv_agent_chat_v1:';
   var MAX_MSGS = 40;
   var TTL_MS = 30 * 864e5;
@@ -33,91 +40,34 @@
   function uid() { try { return (typeof _currentUser !== 'undefined' && _currentUser && _currentUser.id) || null; } catch (_) { return null; } }
   function rgb(hex) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || ''); return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)].join(', ') : '112, 65, 200'; }
 
-  // The landing page's mark for each agent: a few dots on a 24×24 grid.
+  // CAMO's face: the chameleon from the logo.
   function glyph(id, cls) {
-    var dots = (window.IkCreatures && window.IkCreatures.glyph && id) ? window.IkCreatures.glyph(id) : [];
-    if (!dots.length) return '<span class="' + (cls || 'orv-agent-glyph') + ' orv-agent-glyph--empty" aria-hidden="true"></span>';
-    return '<svg class="' + (cls || 'orv-agent-glyph') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      dots.map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" fill="currentColor" fill-opacity="' + d[3] + '"/>'; }).join('') + '</svg>';
-  }
-
-  // ── The last answer of the server, per account ──────────────────────
-  // While the server wakes up or can't be reached, the account's own
-  // assistant is shown from its last answer on this device, so it never
-  // disappears. Only a choice the server confirmed is kept, under the
-  // account's id; the server's next answer always replaces it.
-  var KNOWN_KEY = 'orv_agent_known_v1:';
-  function remember(who) { if (!who || !S.agent || !S.assigned) return; try { localStorage.setItem(KNOWN_KEY + who, JSON.stringify({ agent: S.agent, agents: S.agents })); } catch (_) {} }
-  function showKnown(who) {
-    if (!who) return;
-    try {
-      var v = JSON.parse(localStorage.getItem(KNOWN_KEY + who) || 'null');
-      if (v && v.agent && v.agent.id && v.agent.name) { S.agent = v.agent; S.assigned = true; S.agents = v.agents || []; apply(); }
-    } catch (_) {}
+    return '<img class="' + (cls || 'orv-agent-glyph') + ' orv-agent-logo" src="/assets/camo/camo-symbol.png" width="264" height="240" alt="" aria-hidden="true" draggable="false">';
   }
 
   // ── Identity ────────────────────────────────────────────────────────
-  // The account's assistant comes only from the server (GET /api/agent →
-  // profiles.preferences.assistant). Nothing in this browser — an earlier
-  // account, a default — decides it (its last answer is only shown meanwhile).
-  function load(force) {
+  // CAMO is shown at once; the server's copy (GET /api/agent) only refreshes
+  // its texts. A failed or slow answer changes nothing: it is still CAMO.
+  function load() {
     var who = uid();
-    if (S.loading && !force && S.forUid === who) return S.loading;
-    if (typeof apiFetch !== 'function') return Promise.resolve(null);
-    var seq = ++S.seq;
-    // Another account than the one shown: its assistant goes at once, so a
-    // slow or failed lookup can never leave the previous account's on screen.
-    if (S.forUid && S.forUid !== who && S.agent) { S.agent = null; S.assigned = true; S.agents = []; S.retry = 0; resetLook(); }
     S.forUid = who;
-    if (!S.agent) showKnown(who);
-    // A failed lookup (server waking up, network) changes nothing on screen —
-    // never another assistant, never the picker — and is retried a few times
-    // for the same account (the server answers 503, not a default).
-    function retryLater() {
-      if (S.loading === p) S.loading = null;
-      var n = (S.retryFor === who ? S.retry : 0) + 1;
-      S.retryFor = who; S.retry = n;
-      // Never given up while signed in: the server can take minutes to wake.
-      if (who) setTimeout(function () { if (uid() === who && seq === S.seq) load(true); }, [2e3, 5e3, 10e3, 20e3][n - 1] || 30e3);
-      return null;
-    }
+    apply();
+    if (typeof apiFetch !== 'function' || !who) return Promise.resolve(S.agent);
+    if (S.loading) return S.loading;
     var p = apiFetch('/api/agent').then(function (r) {
-      if (seq !== S.seq || uid() !== who) return null; // superseded, or another account by now
-      if (!r || !r.ok || !r.data || !r.data.agent) return retryLater();
-      S.retry = 0;
-      // Everyone always has an assistant: an account that never chose one
-      // works with the server's default (changed in Settings → Your assistant).
-      S.agent = r.data.agent; S.assigned = true; S.agents = r.data.agents || [];
-      remember(who);
-      apply();
+      var a = r && r.ok && r.data && r.data.agent;
+      if (a && a.id === 'camo' && uid() === who) { S.agent = Object.assign({}, CAMO, a, { color: CAMO.color }); apply(); }
       return S.agent;
-    }).catch(function () { return (seq === S.seq && uid() === who) ? retryLater() : null; });
+    }).catch(function () { return S.agent; });
     S.loading = p;
+    p.then(function () { if (S.loading === p) S.loading = null; });
     return p;
   }
-  // Signed out: the launcher no longer wears the previous account's assistant.
+  // Signed out: still CAMO (nothing of the previous account is shown).
   function resetLook() {
-    var fab = document.getElementById('orvAiFab');
-    if (fab) {
-      fab.classList.remove('orv-agent-on'); fab.removeAttribute('data-agent'); fab.style.removeProperty('--orv-agent'); fab.style.removeProperty('--orv-agent-rgb');
-      fab.innerHTML = '<span class="orv-ai-fab-dot"></span><span class="orv-ai-fab-label">Your assistant</span>';
-      fab.setAttribute('aria-label', 'Open your assistant'); fab.removeAttribute('title');
-    }
-    var panel = document.getElementById('orvAiPanel');
-    if (panel) {
-      panel.classList.remove('orv-agent-on'); panel.removeAttribute('data-agent');
-      panel.style.removeProperty('--orv-agent'); panel.style.removeProperty('--orv-agent-rgb');
-      panel.setAttribute('aria-label', 'Your CAMO assistant');
-      var left = panel.querySelector('.orv-ai-panel-head-left');
-      if (left) left.innerHTML = '<div class="orv-agent-id"><div class="orv-agent-id-text"><div class="orv-ai-panel-name">Your assistant</div></div></div>';
-      hello(null);
-      var eb = document.getElementById('orvAgentEyebrow'); if (eb) eb.textContent = '';
-      var inp = document.getElementById('orvAiInput'); if (inp) inp.placeholder = 'Ask your assistant anything…';
-    }
-    var old = document.getElementById('orvAgentPicker'); if (old) old.remove();
-    renderStarters();
-    ensureAboutUI();
+    S.agent = CAMO; S.loading = null;
     var ab = document.getElementById('orvAgentAbout'); if (ab && window.owUI) window.owUI.close(ab);
+    apply();
   }
 
   // ── Header: [mark + status dot] Name · status / tagline ─────────────
@@ -142,9 +92,8 @@
   }
 
   // ── The introduction ────────────────────────────────────────────────
-  // The chosen assistant introduces itself as an assistant message, always
-  // "Hey, I am <name>." followed by its own opening line from the server
-  // (agents.js hello). Shown first in every conversation; not part of the
+  // CAMO introduces itself as an assistant message: "Hey, I am CAMO."
+  // followed by its opening line (agents.js hello). Shown first in every conversation; not part of the
   // saved conversation or the history sent to the model.
   function helloText(a) {
     if (!a || !a.name) return '';
@@ -247,14 +196,14 @@
       '<p class="orv-about__tone">' + esc(a.tone || '') + '</p>' +
       (a.hello || a.intro ? '<p class="orv-about__lead">' + esc(a.hello || a.intro) + '</p>' : '') +
       '<dl class="orv-about__facts">' +
-        '<div><dt>Status</dt><dd><span class="ow-tag ow-tag--done">Your personal assistant</span> chosen once; it stays with you in every section.</dd></div>' +
+        '<div><dt>Status</dt><dd><span class="ow-tag ow-tag--done">Always with you</span> one assistant for everything in CAMO, in every section.</dd></div>' +
         '<div><dt>This device</dt><dd>' + (mine ? mine + ' message' + (mine === 1 ? '' : 's') + ' in your saved conversation' : 'No messages in your saved conversation yet') + '</dd></div>' +
       '</dl>' +
       ((a.strengths || []).length ? '<h3 class="orv-about__h">Strongest at</h3><ul class="orv-about__list">' + li(a.strengths) + '</ul>' : '') +
       '<h3 class="orv-about__h">What ' + esc(a.name) + ' can do for you</h3><ul class="orv-about__list">' + li(CAN) + '</ul>' +
       '<h3 class="orv-about__h">Done by you, elsewhere in CAMO</h3><ul class="orv-about__list orv-about__list--out">' + CANT.map(function (x) { return '<li>' + esc(x[0]) + ' <span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' +
-      ((a.alsoHelps || []).length ? '<p class="orv-about__note">Strongest in its specialisation, and helps across CAMO, including ' + esc(a.alsoHelps.join(', ')) + '. Each chat message costs credits; nothing is done without the tools above, and actions on live campaigns wait for your confirmation.</p>' : '') +
-      '<p class="orv-about__note">CAMO doesn’t record usage statistics per assistant, so none are shown here.</p>';
+      ((a.alsoHelps || []).length ? '<p class="orv-about__note">Works across all of CAMO: ' + esc(a.alsoHelps.join(', ')) + '. Each chat message costs credits; nothing is done without the tools above, and actions on live campaigns wait for your confirmation.</p>' : '') +
+      '';
   }
   function ensureAboutUI() {
     var panel = document.getElementById('orvAiPanel'); if (!panel) return;
@@ -303,7 +252,7 @@
 
   function lockInput(on) {
     var inp = document.getElementById('orvAiInput'), btn = document.getElementById('orvAiSendBtn');
-    if (inp) { inp.disabled = on; if (on) inp.placeholder = 'Choose your assistant above to start chatting'; }
+    if (inp) { inp.disabled = on; if (on) inp.placeholder = 'Message CAMO…'; }
     if (btn) btn.disabled = on;
     if (!on) syncSend();
   }
@@ -344,18 +293,8 @@
     }
   }
 
-  function choose(id, btn) {
-    if (btn) btn.disabled = true;
-    var who = uid();
-    return apiFetch('/api/agent', { method: 'PUT', body: JSON.stringify({ agentId: id }) }).then(function (r) {
-      if (uid() !== who) return;
-      var saved = r && r.data && r.data.agent && (r.ok || r.status === 409) ? r.data.agent : null;
-      if (saved) {
-        S.seq++; S.agent = saved; S.assigned = true; S.loading = Promise.resolve(S.agent); S.forUid = who; remember(who); apply();
-        if (typeof toast === 'function') toast(r.ok ? S.agent.name + ' is now your personal assistant.' : (r.data.error || S.agent.name + ' is already your personal assistant.'));
-      } else { if (btn) btn.disabled = false; if (typeof toast === 'function') toast((r && r.data && r.data.error) || 'Couldn’t save your choice. Please try again.', 'err'); }
-    });
-  }
+  // Older pages may still call this: there is nothing to choose, it is CAMO.
+  function choose() { apply(); return Promise.resolve(S.agent); }
 
   // ── Replies: escaped text with light structure (paragraphs, lists, bold) ──
   // Within a block, runs of bullet / numbered lines become lists, "#" lines
@@ -544,8 +483,8 @@
   }
   // Sign-out: nothing of the conversation stays on a shared computer.
   function forgetAll() {
-    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(CHAT_KEY) === 0) localStorage.removeItem(k); }); } catch (_) {}
-    S.restored = false; S.agent = null; S.loading = null; S.assigned = true; S.agents = []; S.forUid = null;
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(CHAT_KEY) === 0 || k.indexOf('orv_agent_known_v1:') === 0) localStorage.removeItem(k); }); } catch (_) {}
+    S.restored = false; S.loading = null; S.assigned = true; S.forUid = null;
     busyNow = false; status = 'ready';
     S.seq++; // an answer still on its way belongs to the account that signed out
     resetLook();

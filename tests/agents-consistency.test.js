@@ -1,8 +1,8 @@
-// The six assistants are the same everywhere: the landing page (index.html
-// #agents, colours in css/landing.css) is the source; the onboarding's copy
-// (js/onboardingFlow.js) and the backend's definition
+// One assistant everywhere: CAMO, the chameleon from the logo. The app's
+// copy (js/orivenAgent.js), the backend's definition
 // (oriven-backend/server/services/agents.js, when checked out next to this
-// repository) must match it word for word. No browser, no network.
+// repository), the homepage (#agents) and the onboarding agree, and none of
+// them still offers the six assistants of before. No browser, no network.
 // RUN: node tests/agents-consistency.test.js
 const fs = require('fs');
 const path = require('path');
@@ -10,35 +10,32 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 
 let pass = 0, fail = 0;
-function check(name, ok, info) { if (ok) { pass++; console.log('PASS — ' + name); } else { fail++; console.log('FAIL — ' + name + (info === undefined ? '' : ' | ' + JSON.stringify(info).slice(0, 400))); } }
+function check(name, ok, info) { if (ok) { pass++; console.log('PASS — ' + name); } else { fail++; console.log('FAIL — ' + name + (info === undefined ? '' : ' :: ' + JSON.stringify(info))); } }
 
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/&amp;/g, '&').replace(/&rsquo;/g, '’');
-const css = fs.readFileSync(path.join(ROOT, 'css', 'landing.css'), 'utf8').toUpperCase();
-const ob = fs.readFileSync(path.join(ROOT, 'js', 'onboardingFlow.js'), 'utf8');
-const lit = ob.slice(ob.indexOf('var ASSISTANTS = ['), ob.indexOf('];', ob.indexOf('var ASSISTANTS = [')) + 2);
-const ctx = {}; vm.createContext(ctx); vm.runInContext(lit.replace('var ASSISTANTS', 'this.A'), ctx);
-const A = ctx.A || [];
-const ORDER = ['scout', 'vector', 'nova', 'momentum', 'metric', 'flux'];
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const html = read('index.html').replace(/&amp;/g, '&');
+const home = read('home.html');
+const agentJs = read('js/orivenAgent.js');
+const ob = read('js/onboardingFlow.js');
+const OLD = /\b(Scout|Vector|Nova|Momentum|Flux)\b/;
 
-check('onboarding lists the six in the landing page order', A.map((a) => a.id).join(',') === ORDER.join(','), A.map((a) => a.id));
-const section = (id) => { const i = html.indexOf('id="agent-' + id + '"'); return html.slice(i, html.indexOf('</article>', i)); };
-for (const a of A) {
-  const s = section(a.id);
-  check(a.name + ': onboarding name, specialisation, tone, backstory and strengths match the landing page',
-    s.includes('>' + a.name + '</h3>') && s.includes('Specialisation: ' + a.role) && s.includes('<dd>' + a.tone + '</dd>') && s.includes(a.story) && a.strengths.every((x) => s.includes('<li>' + x + '</li>')),
-    a.id);
-  check(a.name + ': colour ' + a.color + ' is the landing page’s', css.includes(a.color.toUpperCase()) && a.rgb.join(',') === [1, 3, 5].map((k) => parseInt(a.color.slice(k, k + 2), 16)).join(','));
-}
+const lit = agentJs.slice(agentJs.indexOf('var CAMO = {'), agentJs.indexOf('};', agentJs.indexOf('var CAMO = {')) + 2);
+const ctx = {}; vm.createContext(ctx); vm.runInContext(lit.replace('var CAMO', 'this.C'), ctx);
+const C = ctx.C || {};
+check('the app knows CAMO before the server answers (id, name, colour, hello)', C.id === 'camo' && C.name === 'CAMO' && /^#[0-9A-F]{6}$/i.test(C.color) && C.hello.length > 20, C);
+check('the app shows the chameleon logo as CAMO’s face', agentJs.includes('/assets/camo/camo-symbol.png') && fs.existsSync(path.join(ROOT, 'assets', 'camo', 'camo-symbol.png')));
+check('the homepage introduces CAMO (#agents), with the logo', /id="agents"/.test(html) && /Meet CAMO, your AI assistant\./.test(html) && /camo-symbol-large\.png/.test(html));
+check('…and no longer the six assistants (homepage, prerendered copy, footer)', !/id="agent-(scout|vector|nova|momentum|metric|flux)"/.test(html + home) && !/<h2>Assistants<\/h2>/.test(html + home) && !/six assistants/i.test(html + home));
+check('the onboarding has no assistant choice', !/var ASSISTANTS = \[/.test(ob) && !/Choose your AI assistant/.test(ob) && !/\{ id: 'assistant', t:/.test(ob) && !OLD.test(ob.replace(/Nova (campanha|senha|simulação)/g, '')));
+check('the creature script of the six is gone', !fs.existsSync(path.join(ROOT, 'js', 'landing-creatures.js')) && !/landing-creatures\.js/.test(read('app.html') + html + home));
 
 const be = path.join(ROOT, '..', 'oriven-backend', 'server', 'services', 'agents.js');
 if (fs.existsSync(be)) {
-  const B = require(be).AGENTS;
-  check('backend (services/agents.js) has the same six', Object.keys(B).join(',') === ORDER.join(','));
-  check('backend names, specialisations, colours, tone, backstory and strengths equal the onboarding copy', A.every((a) => { const b = B[a.id]; return b && b.name === a.name && b.role === a.role && b.color.toUpperCase() === a.color.toUpperCase() && b.tone === a.tone && b.story === a.story && JSON.stringify(b.strengths) === JSON.stringify(a.strengths); }), A.filter((a) => { const b = B[a.id]; return !(b && b.name === a.name && b.story === a.story); }).map((a) => a.id));
-  check('backend "also helps with" equals the landing page chips', ORDER.every((id) => B[id].alsoHelps.every((x) => section(id).includes('>' + x + '</a>'))));
+  const B = require(be);
+  check('backend has one assistant, CAMO', B.ORDER.join(',') === 'camo' && B.DEFAULT_AGENT === 'camo');
+  const b = B.AGENTS.camo;
+  check('backend and app agree on name, role, colour, tone, hello and strengths', b.name === C.name && b.role === C.role && b.color.toUpperCase() === C.color.toUpperCase() && b.tone === C.tone && b.hello === C.hello && JSON.stringify(b.strengths) === JSON.stringify(C.strengths) && JSON.stringify(b.alsoHelps) === JSON.stringify(C.alsoHelps), { b, C });
 } else console.log('SKIP — backend not checked out next to this repository');
-
-check('the app shows the same marks: js/landing-creatures.js has a glyph for each', (() => { const s = fs.readFileSync(path.join(ROOT, 'js', 'landing-creatures.js'), 'utf8'); return /kinds: \['scout', 'vector', 'nova', 'momentum', 'metric', 'flux'\]/.test(s) && /glyph: glyph/.test(s); })());
 
 // Page keys: the server's (services/pageKeys.js — Marketing Plan tasks,
 // Progress, the assistant's "open page") and the browser's map

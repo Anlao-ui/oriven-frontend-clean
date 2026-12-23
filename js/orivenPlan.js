@@ -145,7 +145,7 @@
       el.innerHTML = strategyHtml(d); el.hidden = false;
     }).catch(function () {});
   }
-  var ASSISTANT_NAMES = { scout: 'Scout', vector: 'Vector', nova: 'Nova', momentum: 'Momentum', metric: 'Metric', flux: 'Flux' };
+  var ASSISTANT_NAMES = { camo: 'CAMO', scout: 'CAMO', vector: 'CAMO', nova: 'CAMO', momentum: 'CAMO', metric: 'CAMO', flux: 'CAMO' }; // one assistant: CAMO (older plans name one of the six of before)
   function strategyHtml(d) {
     var P = d.plan, li = function (a) { return (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); };
     var who = ASSISTANT_NAMES[d.assistant] ? ' · prepared with ' + ASSISTANT_NAMES[d.assistant] : '';

@@ -219,18 +219,15 @@ const srv = http.createServer((q, r) => {
     return { agent: fab.getAttribute('data-agent'), agentRgb: fab.style.getPropertyValue('--orv-agent-rgb').replace(/\s/g, ''), live: getComputedStyle(live).backgroundColor.replace(/\s/g, ''), navOn: navOn ? getComputedStyle(navOn).backgroundColor : null, btn: getComputedStyle(document.querySelector('[data-asim-start], .dsh-btn--primary, .rx-btn-primary') || document.body).backgroundColor };
   });
   check('the assistant item wears the chosen persona’s colour, not the app green', !!persona.agent && persona.live === 'rgb(' + persona.agentRgb + ')', persona);
-  // Pretend the persona were Momentum: the assistant turns orange, the rest of the app keeps its green.
+  // CAMO, the one assistant: its greeting and the chameleon logo; the app's navigation keeps the CAMO purple.
   const mo = await p.evaluate(async () => {
-    const a = window.orvAgent.current(); const keep = Object.assign({}, a);
-    Object.assign(a, { id: 'momentum', name: 'Momentum', color: '#D86602' }); window.orvAgent.apply(); await new Promise((r) => setTimeout(r, 200));
     window.orvAppNavAssistant.open(); await new Promise((r) => setTimeout(r, 500));
-    const item = document.querySelector('.orv-sb [data-onv-foot="assistant"]');
-    const out = { hello: document.getElementById('orvAgentHelloText').textContent, live: getComputedStyle(item.querySelector('.onv-mom__live')).backgroundColor, head: getComputedStyle(document.querySelector('#orvAiPanel .orv-ai-panel-head')).boxShadow,
-      navOn: getComputedStyle(document.querySelector('.orv-sb .onv-item.is-on:not(.onv-mom)') || document.body).backgroundColor, green: getComputedStyle(document.documentElement).getPropertyValue('--orv-green').trim() };
-    window.orvCloseAi(); Object.assign(a, keep); window.orvAgent.apply();
+    const out = { hello: document.getElementById('orvAgentHelloText').textContent, logo: !!document.querySelector('#orvAiPanel img.orv-agent-logo[src*="camo-symbol"]'), side: !!document.querySelector('.orv-sb [data-onv-foot="assistant"] img[src*="camo-symbol"]'),
+      green: getComputedStyle(document.documentElement).getPropertyValue('--orv-green').trim() };
+    window.orvCloseAi();
     return out;
   });
-  check('Momentum: “Hey, I am Momentum…”, orange on the assistant’s own elements; the app’s navigation keeps the CAMO purple', /^Hey, I am Momentum\./.test(mo.hello) && mo.live === 'rgb(216, 102, 2)' && /216, 102, 2/.test(mo.head) && !/216, 102, 2/.test(mo.navOn) && mo.green.toUpperCase() === '#7041C8', mo);
+  check('CAMO: “Hey, I am CAMO…”, the chameleon logo in the panel and the sidebar; the app keeps the CAMO purple', /^Hey, I am CAMO\./.test(mo.hello) && mo.logo && mo.side && mo.green.toUpperCase() === '#7041C8', mo);
 
   // ── 3f. Refinement round: greeting, spacing, Create modes, metrics, headings ──
   await p.evaluate(() => { if (typeof closeModal === 'function') closeModal('modal-settings'); if (window.orvCloseAi) window.orvCloseAi(); window.orvAppNav.go('dashboard'); }); await p.waitForTimeout(1500);

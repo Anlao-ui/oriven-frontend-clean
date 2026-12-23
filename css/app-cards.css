@@ -447,6 +447,10 @@ body.dark-mode .cmx-list .camp-hub-empty-ico { color: var(--og-fresh, #7041C8); 
 #smdp-assistant .orv-ast__btn:disabled { opacity: .5; cursor: default; }
 #smdp-assistant .orv-ast__m { color: rgba(23, 23, 37, .78); font-size: 13px; }
 @media (max-width: 640px) { #smdp-assistant .orv-ast__list { grid-template-columns: 1fr; } }
+#smdp-assistant .orv-ast__one { display: flex; gap: 14px; align-items: center; margin: 0 0 14px; }
+#smdp-assistant .orv-ast__one .orv-ast__g { width: 48px; height: 48px; }
+#smdp-assistant .orv-ast__g img { width: 44px; height: 40px; }
+#smdp-assistant .orv-ast__list--plain { display: block; margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: rgba(23, 23, 37, .78); }
 
 /* ── Dashboard: Complete your CAMO setup (js/dashboardV2.js) ──
    A compact strip inside the greeting card, so the Dashboard still fits one screen. */

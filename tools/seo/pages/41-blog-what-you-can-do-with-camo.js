@@ -20,7 +20,7 @@ module.exports = {
   h1: 'What you can do with CAMO',
   about: 'CAMO features',
   body: `
-<p class="sp-note">Updated in November 2026 to describe every part of CAMO as it works today, including the Marketing Plan, Progress, your personal assistant and four newer pages.</p>
+<p class="sp-note">Updated in November 2026 to describe every part of CAMO as it works today, including the Marketing Plan, Progress, your AI assistant and four newer pages.</p>
 
 <p>CAMO is organized around the order in which advertising actually happens: understand your business and market, create the ads, launch them, follow the results and automate the routine. Each part uses the same business profile, so you don’t re-explain your company at every step. Here’s what each one does.</p>
 
@@ -32,8 +32,8 @@ module.exports = {
 <p>Progress follows that plan. Tasks CAMO can check, such as a finished research report, a saved audience or a published campaign, tick off only when the result really exists; opening a page doesn’t count. Tasks it can’t check have a box you tick yourself.</p>
 <p>If your business changes, you can write a new plan by saying what should be different. It costs ${FC.plan_generation} credits, returned if the plan can’t be written. Your current plan stays until the new one is ready, and Progress then starts again with the new tasks. Your research, content, audiences and campaigns aren’t touched.</p>
 
-<h2>Your personal assistant</h2>
-<p>When you start, you choose one of six assistants: Scout (research and insights), Vector (strategy and direction), Nova (creative and content), Momentum (growth and execution), Metric (performance and optimisation) or Flux (automation and systems). All six can help with the whole platform; your choice sets the tone and where it starts from. The choice is permanent, so it stays with you as your own assistant.</p>
+<h2>Your AI assistant: CAMO</h2>
+<p>CAMO, the chameleon from the logo, is the AI assistant every account has. There is nothing to choose: it is always there, in every section, and helps with the whole platform.</p>
 <p>It can write headlines and emails, create a campaign draft, start and read research, list your campaigns and automations, and open any page. Pausing, resuming, renaming or changing the budget of a live campaign, and creating an automation, wait for your confirmation. It can’t connect an ad account, publish a draft, generate videos or change billing; it sends you to the right page instead. Each message costs ${F.costs.chatMessage} credits, plus up to two extra steps at ${F.costs.chatStep} credits when it needs to use a tool.</p>
 
 <h2>Research: understand the market before you spend</h2>

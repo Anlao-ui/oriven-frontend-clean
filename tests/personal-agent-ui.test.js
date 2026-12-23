@@ -1,12 +1,12 @@
 /* ════════════════════════════════════════════════════════════════
-   The personal assistant in the real app.html (js/orivenAgent.js on top of
-   Oriven Chat): launcher [mark] Name in the agent's colour on every page,
+   CAMO, the assistant, in the real app.html (js/orivenAgent.js on top of
+   the chat): the chameleon logo and the name CAMO on every page,
    the popup (centred identity, intro, minimise/close/new conversation),
    formatted replies, result cards (campaign draft saved to Launch, research
    followed until ready, lists, links), confirmation cards, retry on errors,
    the conversation kept on this device per user (and forgotten on sign-out),
-   choosing an assistant when none was chosen, the old "Ask Oriven" page
-   opening it, and the phone layout.
+   CAMO as the one assistant for every account (no choice, nothing stored),
+   the old "Ask Oriven" page opening it, and the phone layout.
 
    SAFETY: a network fence. The page may reach ONLY this test's own server
    (the app's dev API base http://localhost:5500 is rewritten to it); every
@@ -25,16 +25,10 @@ const SHOTS = path.join(__dirname, '_shots', 'personal-agent'); fs.mkdirSync(SHO
 let pass = 0, fail = 0;
 function check(name, ok, info) { ok ? pass++ : fail++; console.log((ok ? 'PASS — ' : 'FAIL — ') + name + (ok || info === undefined ? '' : ' | ' + JSON.stringify(info).slice(0, 600))); }
 
-const AGENTS = [
-  { id: 'scout', name: 'Scout', role: 'Research & Insights', color: '#7CF0CC', tone: 'Curious, thorough and evidence-first.' },
-  { id: 'vector', name: 'Vector', role: 'Strategy & Direction', color: '#A8C0FF', tone: 'Calm, structured and decisive.' },
-  { id: 'nova', name: 'Nova', role: 'Creative & Content', color: '#FF6FA8', tone: 'Imaginative, expressive and energetic.' },
-  { id: 'momentum', name: 'Momentum', role: 'Growth & Execution', color: '#FF8A3D', tone: 'Practical, motivating and to the point.' },
-  { id: 'metric', name: 'Metric', role: 'Performance & Optimisation', color: '#2FB0E8', tone: 'Precise, direct and evidence-oriented.' },
-  { id: 'flux', name: 'Flux', role: 'Automation & Systems', color: '#8F5CFF', tone: 'Systematic, efficient and calm under load.' },
-];
-const pub = (id) => { const a = AGENTS.find((x) => x.id === id); return Object.assign({}, a, { intro: 'I’m ' + a.name + ', your ' + a.role + ' assistant in OrivenAI.', hello: a.name + ' says hello: tell me what you want to work on.', strengths: ['a', 'b', 'c'], alsoHelps: ['Create'] }); };
-const M = { agent: 'scout', assigned: true, chat: [], chatBodies: [], puts: [], executes: [], research: 'running' };
+const CAMO = { id: 'camo', name: 'CAMO', role: 'AI assistant', color: '#7041C8', tone: 'Clear, practical and honest.' };
+const AGENTS = [CAMO];
+const pub = () => Object.assign({}, CAMO, { intro: 'I’m CAMO, your AI assistant.', hello: 'Tell me what you want to get done — research, an ad, a launch or your numbers — and we’ll do it together.', strengths: ['Research and strategy for your business', 'Ads, images and videos in your brand voice', 'Launching, reading your numbers and automating the routine'], alsoHelps: ['Research', 'Create', 'Launch', 'Campaigns', 'Automations'] });
+const M = { agent: 'camo', assigned: true, chat: [], chatBodies: [], puts: [], executes: [], research: 'running' };
 const app = express();
 app.use((q, r, n) => { r.set({ 'Access-Control-Allow-Origin': q.headers.origin || '*', 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Idempotency-Key', 'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS' }); if (q.method === 'OPTIONS') return r.sendStatus(204); n(); });
 app.use(express.json({ limit: '2mb' }));
@@ -47,18 +41,10 @@ app.get('/api/agent', (q, r) => {
   const t = tokOf(q);
   // Section J: the server's lookup failing answers 503 AGENT_LOOKUP_FAILED, never a default.
   if (ACC.fail[t] > 0) { ACC.fail[t]--; return r.status(503).json({ error: 'Could not load your assistant right now. Please try again.', code: 'AGENT_LOOKUP_FAILED' }); }
-  if (/^tok-/.test(t)) { const a = ACC.store[t]; const send = () => r.json({ agent: pub(a || 'vector'), assigned: !!a, agents: AGENTS }); return ACC.delay[t] ? setTimeout(send, ACC.delay[t]) : send(); }
-  r.json({ agent: pub(M.agent), assigned: M.assigned, agents: AGENTS });
+  if (/^tok-/.test(t)) { const send = () => r.json({ agent: pub(), assigned: true, agents: AGENTS }); return ACC.delay[t] ? setTimeout(send, ACC.delay[t]) : send(); }
+  r.json({ agent: pub(), assigned: true, agents: AGENTS });
 });
-app.put('/api/agent', (q, r) => {
-  const t = tokOf(q);
-  if (/^tok-/.test(t)) {
-    ACC.puts.push([t, q.body.agentId]);
-    if (!AGENTS.some((a) => a.id === q.body.agentId)) return r.status(400).json({ error: 'Choose one of the six assistants.' });
-    // Chosen once, as the server (services/agents.js chooseAgent) — unless Settings asks to change it ({ change: true }).
-    if (ACC.store[t] && ACC.store[t] !== q.body.agentId && q.body.change !== true) return r.status(409).json({ error: pub(ACC.store[t]).name + ' is already your personal assistant.', code: 'ASSISTANT_ALREADY_CHOSEN', agent: pub(ACC.store[t]), assigned: true });
-    ACC.store[t] = q.body.agentId; return r.json({ agent: pub(q.body.agentId), assigned: true });
-  } M.puts.push(q.body); if (!AGENTS.some((a) => a.id === q.body.agentId)) return r.status(400).json({ error: 'Choose one of the six assistants.' }); M.agent = q.body.agentId; M.assigned = true; r.json({ agent: pub(M.agent), assigned: true }); });
+app.put('/api/agent', (q, r) => { ACC.puts.push([tokOf(q), q.body.agentId]); M.puts.push(q.body); r.json({ agent: pub(), assigned: true }); });
 app.post('/api/ai/chat', (q, r) => { M.chatBodies.push(q.body); const next = M.chat.shift() || { status: 200, body: { reply: 'Here is a short answer.' } }; const go = () => r.status(next.status).json(next.body); next.delay ? setTimeout(go, next.delay) : go(); });
 app.post('/api/ai/execute', (q, r) => { M.executes.push(q.body); r.json({ message: 'Automation "Tell me when CPA is high" is active (20 credits used).', card: { type: 'done', title: 'Automation created', text: 'Tell me when CPA is high', page: 'automations' } }); });
 app.get('/api/research/reports/:id', (q, r) => r.json(M.research === 'ready' ? { report: { title: 'Candle competitors in Amsterdam' }, summary: { status: 'ready', title: 'Candle competitors in Amsterdam' } } : { report: null, summary: { status: 'running' } }));
@@ -118,7 +104,7 @@ const fab = (page) => page.evaluate(() => {
   const mob = innerWidth <= 1024;
   const b = document.querySelector((mob ? '.orv-mob-drawer' : '.orv-sb') + ' [data-onv-foot="assistant"]');
   const dock = document.getElementById('orvAiDock'); const r = b.getBoundingClientRect();
-  return { text: b.querySelector('[data-onv-mom-name]').textContent.trim(), glyph: !!b.querySelector('svg.onv-mom__glyph circle'), color: b.style.getPropertyValue('--onv-mom'), visible: mob ? !!b : (getComputedStyle(b).display !== 'none' && r.width > 0), floating: !!dock && getComputedStyle(dock).display !== 'none', w: innerWidth, h: innerHeight, inSidebar: !!b.closest('.onv-foot') };
+  return { text: b.querySelector('[data-onv-mom-name]').textContent.trim(), glyph: !!b.querySelector('img.onv-mom__glyph[src*="camo-symbol"]'), color: b.style.getPropertyValue('--onv-mom'), visible: mob ? !!b : (getComputedStyle(b).display !== 'none' && r.width > 0), floating: !!dock && getComputedStyle(dock).display !== 'none', w: innerWidth, h: innerHeight, inSidebar: !!b.closest('.onv-foot') };
 });
 const openAsst = async (page) => {
   if (await page.evaluate(() => innerWidth <= 1024)) { await page.click('#orvMobToggle'); await page.waitForTimeout(350); await page.click('.orv-mob-drawer [data-onv-foot="assistant"]'); }
@@ -138,29 +124,29 @@ const server = app.listen(PORT, async () => {
 
     console.log('\nA. Launcher');
     let f = await fab(page);
-    check('the sidebar’s assistant item shows the user’s agent: [Scout mark] Scout, not "Oriven Chat" — and there is no floating launcher', f.visible && f.glyph && f.text === 'Scout' && f.inSidebar && !f.floating, f);
-    check('…in Scout’s colour from the landing page (#7CF0CC)', f.color.trim().toUpperCase() === '#7CF0CC', f.color);
+    check('the sidebar’s assistant item shows CAMO: [chameleon logo] CAMO — and there is no floating launcher', f.visible && f.glyph && f.text === 'CAMO' && f.inSidebar && !f.floating, f);
+    check('…in the CAMO purple (#7041C8)', f.color.trim().toUpperCase() === '#7041C8', f.color);
     for (const [pg, id] of [['research', 'page-research'], ['create', 'page-create'], ['launch', 'page-launch'], ['performance', 'page-performance']]) {
       await page.evaluate(([p, i]) => window._orvNav(p, i), [pg, id]); await page.waitForTimeout(250);
     }
     f = await fab(page);
-    check('…and stays on every page (checked on Research, Create, Launch, Campaigns)', f.visible && f.text === 'Scout');
+    check('…and stays on every page (checked on Research, Create, Launch, Campaigns)', f.visible && f.text === 'CAMO');
     await page.screenshot({ path: path.join(SHOTS, 'desktop-launcher.png'), clip: { x: 0, y: 900 - 160, width: 280, height: 160 } });
 
     console.log('\nB. Popup');
     await openAsst(page); await page.waitForTimeout(400);
     const head = await page.evaluate(() => { const p = document.getElementById('orvAiPanel'); const pr = p.getBoundingClientRect(), sb = document.querySelector('.orv-sb').getBoundingClientRect();
-      return { name: p.querySelector('.orv-ai-panel-name').textContent, mark: !!p.querySelector('.orv-agent-avatar svg.orv-agent-head-glyph circle'), status: (p.querySelector('.orv-agent-status') || {}).textContent, dataStatus: p.getAttribute('data-status'), tagline: (p.querySelector('.orv-agent-tagline') || {}).textContent, eyebrow: (document.getElementById('orvAgentEyebrow') || {}).textContent,
+      return { name: p.querySelector('.orv-ai-panel-name').textContent, mark: !!p.querySelector('.orv-agent-avatar img.orv-agent-head-glyph[src*="camo-symbol"]'), status: (p.querySelector('.orv-agent-status') || {}).textContent, dataStatus: p.getAttribute('data-status'), tagline: (p.querySelector('.orv-agent-tagline') || {}).textContent, eyebrow: (document.getElementById('orvAgentEyebrow') || {}).textContent,
         greeting: document.getElementById('orvAiGreetingText').textContent, intro: (document.getElementById('orvAgentHello') && !document.getElementById('orvAgentHello').hidden && document.getElementById('orvAgentHello').classList.contains('orv-ai-msg-ai')) ? document.getElementById('orvAgentHelloText').textContent : '', userMsgs: document.querySelectorAll('#orvAiFeed .orv-ai-msg-user').length, sub: document.getElementById('orvAiGreetingSub').textContent, ph: document.getElementById('orvAiInput').placeholder, fabHidden: document.querySelector('.orv-sb [data-onv-foot="assistant"]').classList.contains('is-on'),
         w: Math.round(pr.width), h: Math.round(pr.height), right: Math.round(innerWidth - pr.right), bottom: Math.round(innerHeight - pr.bottom), clearOfSidebar: pr.left > sb.right + 100, top: Math.round(pr.top) }; });
-    check('click → the header shows Scout’s mark, real name, a status (Ready) and Scout’s own tagline (its tone)', (await panelOpen(page)) && head.mark && head.name === 'Scout' && head.status === 'Ready' && head.dataStatus === 'ready' && head.tagline === 'Curious, thorough and evidence-first.', head);
-    check('…the welcome: the specialisation, a time-of-day greeting, and Scout introduces itself as an assistant message (“Hey, I am Scout.” + its own opening line from the server), with no user message and no claim about data', head.eyebrow === 'Research & Insights' && /^Good (morning|afternoon|evening)/.test(head.greeting) && head.intro === 'Hey, I am Scout. Scout says hello: tell me what you want to work on.' && head.userMsgs === 0 && !/found|Here’s what I/.test(head.sub), head);
-    check('…the input asks for Scout, the sidebar item is marked open', /^Message Scout/.test(head.ph) && head.fabHidden, head);
+    check('click → the header shows the chameleon logo, the name CAMO, a status (Ready) and CAMO’s tagline (its tone)', (await panelOpen(page)) && head.mark && head.name === 'CAMO' && head.status === 'Ready' && head.dataStatus === 'ready' && head.tagline === 'Clear, practical and honest.', head);
+    check('…the welcome: “AI assistant”, a time-of-day greeting, and CAMO introduces itself as an assistant message (“Hey, I am CAMO.” + its opening line from the server), with no user message and no claim about data', head.eyebrow === 'AI assistant' && /^Good (morning|afternoon|evening)/.test(head.greeting) && head.intro === 'Hey, I am CAMO. Tell me what you want to get done — research, an ad, a launch or your numbers — and we’ll do it together.' && head.userMsgs === 0 && !/found|Here’s what I/.test(head.sub), head);
+    check('…the input asks for CAMO, the sidebar item is marked open', /^Message CAMO/.test(head.ph) && head.fabHidden, head);
     const ws = await page.evaluate(() => { const r = document.getElementById('orvAiPanel').getBoundingClientRect(), sb = document.querySelector('.orv-sb').getBoundingClientRect(); return { left: Math.round(r.left), sbRight: Math.round(sb.right), right: Math.round(innerWidth - r.right), top: Math.round(r.top), bottom: Math.round(innerHeight - r.bottom), ws: document.body.classList.contains('orv-ai-ws') }; });
     check('the chat opens as a workspace: from the sidebar’s edge to the right edge, full height', ws.ws && Math.abs(ws.left - ws.sbRight) <= 1 && ws.right <= 0 && ws.top <= 0 && ws.bottom <= 0, ws);
     await page.screenshot({ path: path.join(SHOTS, 'desktop-open.png') });
     const focusColor = await page.evaluate(() => { const i = document.getElementById('orvAiInput'); i.focus(); return getComputedStyle(document.querySelector('#orvAiPanel .orv-agent-composer')).borderTopColor; });
-    check('the composer’s focus ring uses the agent’s colour (Scout 124, 240, 204), not the app’s lime', /124,\s*240,\s*204/.test(focusColor), focusColor);
+    check('the composer’s focus ring uses the CAMO purple (112, 65, 200)', /112,\s*65,\s*200/.test(focusColor), focusColor);
 
     console.log('\nC. Conversation, cards, history');
     M.chat.push({ status: 200, body: { reply: 'I made a first Meta campaign for your candles:\n\n- Headline: Hand-poured in Utrecht\n- Goal: **Sales**\n\nReview it in Launch.', toolResults: [{ tool: 'create_campaign_package', ok: true, message: 'Campaign package ready', card: { type: 'campaign', title: 'Spring candles', platform: 'meta', goal: 'Sales', product: 'Soy candles', pkg: { campaignName: 'Spring candles', headlines: ['Hand-poured in Utrecht', 'Natural soy wax'] }, page: 'launch' } }], agent: { id: 'scout', name: 'Scout' } } });
@@ -212,7 +198,7 @@ const server = app.listen(PORT, async () => {
     check('…and the model gets that history (bounded) with the notes about drafts and research', hist.length >= 4 && hist.some((h) => /Campaign draft saved: Spring candles/.test(h.content)) && hist.some((h) => /report id 11111111/.test(h.content)), hist.map((h) => h.content.slice(0, 60)));
     check('restoring does not save the campaign draft a second time', (await page.evaluate(() => window._orvGetCampaigns().filter((c) => /^agent_/.test(c.id)).length)) === 1);
     await page.click('#orvAgentNew'); await page.waitForTimeout(300);
-    check('New conversation clears the feed and this device’s copy; the assistant’s introduction stays first', (await count()) === 0 && !(await page.evaluate(() => localStorage.getItem('orv_agent_chat_v1:user-pa-1'))) && (await page.evaluate(() => { const h = document.getElementById('orvAgentHello'); return !h.hidden && document.getElementById('orvAiFeed').firstElementChild === h && /^Hey, I am Scout\./.test(h.textContent); })));
+    check('New conversation clears the feed and this device’s copy; the assistant’s introduction stays first', (await count()) === 0 && !(await page.evaluate(() => localStorage.getItem('orv_agent_chat_v1:user-pa-1'))) && (await page.evaluate(() => { const h = document.getElementById('orvAgentHello'); return !h.hidden && document.getElementById('orvAiFeed').firstElementChild === h && /^Hey, I am CAMO\./.test(h.textContent); })));
     await send(page, 'Hello again');
     await page.evaluate(() => window.orvAgent.forgetAll());
     check('sign-out forgets the conversation on this device', !(await page.evaluate(() => Object.keys(localStorage).some((k) => k.indexOf('orv_agent_chat_v1:') === 0))));
@@ -221,7 +207,7 @@ const server = app.listen(PORT, async () => {
     console.log('\nD2. The opening greeting is not shown again as history');
     const seed = (msgs) => page.evaluate((m) => localStorage.setItem('orv_agent_chat_v1:user-pa-1', JSON.stringify({ at: Date.now(), msgs: m })), msgs);
     const feedNow = () => page.evaluate(() => ({ earlier: !!document.querySelector('.orv-agent-earlier'), hello: (document.getElementById('orvAgentHelloText') || {}).textContent || '', helloShown: !document.getElementById('orvAgentHello').hidden, users: [...document.querySelectorAll('#orvAiFeed .orv-ai-msg-user')].map((e) => e.textContent), ais: [...document.querySelectorAll('#orvAiFeed .orv-ai-msg-ai:not(.orv-agent-hello)')].map((e) => e.textContent), greeting: getComputedStyle(document.getElementById('orvAiGreeting')).display !== 'none' }));
-    const GREET = [{ r: 'u', t: 'Hi' }, { r: 'a', t: 'Hi Alex! I’m Nova. Bring me a product or an idea and we’ll turn it into ads.' }];
+    const GREET = [{ r: 'u', t: 'Hi' }, { r: 'a', t: 'Hi Alex! I’m CAMO. Bring me a product or an idea and we’ll turn it into ads.' }];
     await page.keyboard.press('Escape').catch(() => {});
     await seed(GREET);
     await page.reload({ waitUntil: 'domcontentloaded' }); await signIn(page); await openAsst(page); await page.waitForTimeout(500);
@@ -230,7 +216,7 @@ const server = app.listen(PORT, async () => {
     check('…no fake user message was created and the saved conversation is untouched', JSON.parse(await page.evaluate(() => localStorage.getItem('orv_agent_chat_v1:user-pa-1'))).msgs.length === 2);
     await send(page, 'Which campaign should I fix first?');
     let h2 = M.chatBodies[M.chatBodies.length - 1].history || [];
-    check('…the greeting exchange still reaches the model as context (memory not discarded)', h2.length >= 2 && h2[0].role === 'user' && h2[0].content === 'Hi' && /I’m Nova/.test(h2[1].content), h2.map((h) => h.role + ':' + h.content.slice(0, 30)));
+    check('…the greeting exchange still reaches the model as context (memory not discarded)', h2.length >= 2 && h2[0].role === 'user' && h2[0].content === 'Hi' && /I’m CAMO/.test(h2[1].content), h2.map((h) => h.role + ':' + h.content.slice(0, 30)));
     await page.click('#orvAiPanel .orv-ai-panel-close[aria-label^="Close"]'); await page.waitForTimeout(200);
     await page.evaluate(() => window.orvAppNav && window.orvAppNav.go('dashboard')); await page.waitForTimeout(300);
     await openAsst(page); await page.waitForTimeout(300);
@@ -238,19 +224,17 @@ const server = app.listen(PORT, async () => {
     check('navigating away and back: the genuine question is still there, the greeting exchange is not', fd.users.includes('Which campaign should I fix first?') && !fd.users.includes('Hi'), fd);
     await page.reload({ waitUntil: 'domcontentloaded' }); await signIn(page); await openAsst(page); await page.waitForTimeout(500);
     fd = await feedNow();
-    check('returning later: “Earlier in this conversation” starts at the first genuine message; “Hi” and the introduction reply are not repeated', fd.earlier && fd.users[0] === 'Which campaign should I fix first?' && !fd.users.includes('Hi') && !fd.ais.some((t) => /I’m Nova\. Bring me/.test(t)) && fd.helloShown, fd);
+    check('returning later: “Earlier in this conversation” starts at the first genuine message; “Hi” and the introduction reply are not repeated', fd.earlier && fd.users[0] === 'Which campaign should I fix first?' && !fd.users.includes('Hi') && !fd.ais.some((t) => /I’m CAMO\. Bring me/.test(t)) && fd.helloShown, fd);
     await seed([{ r: 'u', t: 'Hi, can you analyse my Meta campaign?' }, { r: 'a', t: 'Sure — here is what I see.' }]);
     await page.reload({ waitUntil: 'domcontentloaded' }); await signIn(page); await openAsst(page); await page.waitForTimeout(500);
     fd = await feedNow();
     check('a real first message that starts with “Hi, …” is a genuine conversation and stays visible', fd.earlier && fd.users[0] === 'Hi, can you analyse my Meta campaign?' && fd.ais.length === 1, fd);
     await seed(GREET);
     await page.reload({ waitUntil: 'domcontentloaded' }); await signIn(page);
-    const prevAgent = M.agent; M.agent = 'scout';
     await page.evaluate(() => window.orvAgent.load(true)); await page.waitForTimeout(500);
     await openAsst(page); await page.waitForTimeout(300);
     fd = await feedNow();
-    check('another persona: its own introduction, and still no earlier-conversation block for the greeting', /^Hey, I am Scout\./.test(fd.hello) && !fd.earlier && fd.users.length === 0, fd);
-    M.agent = prevAgent; await page.evaluate(() => window.orvAgent.load(true)); await page.waitForTimeout(300);
+    check('after a refresh: CAMO’s introduction, and still no earlier-conversation block for the greeting', /^Hey, I am CAMO\./.test(fd.hello) && !fd.earlier && fd.users.length === 0, fd);
     await page.click('#orvAgentNew'); await page.waitForTimeout(300);
     fd = await feedNow();
     check('New conversation: a fresh start with the introduction first', fd.helloShown && !fd.earlier && fd.users.length === 0 && !(await page.evaluate(() => localStorage.getItem('orv_agent_chat_v1:user-pa-1'))), fd);
@@ -262,70 +246,56 @@ const server = app.listen(PORT, async () => {
     check('"Ask Oriven" (the old chat page) opens the personal assistant instead', await panelOpen(page) && !(await page.evaluate(() => { const p = document.getElementById('page-aichat'); return p && p.classList.contains('active'); })));
     await page.keyboard.press('Escape');
 
-    console.log('\nF. An account that never chose');
-    M.agent = 'vector'; M.assigned = false;
+    console.log('\nF. CAMO for every account');
     await page.evaluate(() => window.orvAgent.load(true)); await page.waitForTimeout(500);
     await openAsst(page); await page.waitForTimeout(300);
-    const un = await page.evaluate(() => ({ fab: document.querySelector('.orv-sb [data-onv-foot="assistant"] [data-onv-mom-name]').textContent.trim(), name: document.querySelector('.orv-ai-panel-name').textContent, input: document.getElementById('orvAiInput').disabled }));
-    check('never chosen: there is always an assistant — the default (Vector), ready to chat', un.fab === 'Vector' && un.name === 'Vector' && !un.input && !M.puts.length, un);
+    const un = await page.evaluate(() => ({ fab: document.querySelector('.orv-sb [data-onv-foot="assistant"] [data-onv-mom-name]').textContent.trim(), name: document.querySelector('.orv-ai-panel-name').textContent, input: document.getElementById('orvAiInput').disabled, picker: !!document.getElementById('orvAgentPicker') }));
+    check('there is always CAMO, ready to chat; no picker, nothing saved', un.fab === 'CAMO' && un.name === 'CAMO' && !un.input && !un.picker && !M.puts.length, un);
     await page.keyboard.press('Escape');
 
-    console.log('\nH. The saved assistant across refreshes, sign-outs and sessions');
+    console.log('\nH. CAMO across refreshes, sign-outs and sessions');
     const hc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     let hp = await openApp(hc, 'ann');
-    check('H1 no saved choice: the default assistant (Vector), nothing saved automatically', (await fabText(hp)) === 'Vector' && !ACC.puts.length && !ACC.store['tok-ann'], { fab: await fabText(hp), puts: ACC.puts });
+    check('H1 CAMO from the start, nothing saved', (await fabText(hp)) === 'CAMO' && !ACC.puts.length, { fab: await fabText(hp), puts: ACC.puts });
     await hp.evaluate(() => window.orvAgent.choose('scout')); await hp.waitForTimeout(500);
-    check('H2 choosing Scout saves it to the account (PUT /api/agent); the widget shows Scout', ACC.store['tok-ann'] === 'scout' && (await fabText(hp)) === 'Scout', { store: ACC.store, fab: await fabText(hp) });
-    await hp.keyboard.press('Escape');
-    await hp.goto(BASE + '/app.html', { waitUntil: 'domcontentloaded' }); // a refresh (the app's /app route is app.html)
+    check('H2 an older page calling choose() changes nothing and sends nothing (still CAMO)', !ACC.puts.length && (await fabText(hp)) === 'CAMO', { puts: ACC.puts, fab: await fabText(hp) });
+    await hp.goto(BASE + '/app.html', { waitUntil: 'domcontentloaded' });
     await hp.waitForFunction(() => !!window.orvAgent && !!window.orvAppNav, null, { timeout: 15000 });
     await signInAs(hp, 'ann');
-    check('H3 select Scout → refresh → Scout', (await fabText(hp)) === 'Scout');
+    check('H3 refresh → CAMO', (await fabText(hp)) === 'CAMO');
     await signOut(hp);
-    check('H4 signed out: the sidebar no longer shows Scout', (await fabText(hp)) === 'Assistant', await fabText(hp));
-    // Values a browser could have kept must not decide anything.
-    await hp.evaluate(() => { try { localStorage.setItem('orv_agent', 'momentum'); localStorage.setItem('assistant', 'momentum'); sessionStorage.setItem('orv_agent', 'momentum'); Object.keys(localStorage).filter((x) => /settings/i.test(x)).forEach((k) => { const v = JSON.parse(localStorage.getItem(k) || '{}'); v.assistant = 'momentum'; localStorage.setItem(k, JSON.stringify(v)); }); } catch (_) {} });
+    check('H4 signed out: still CAMO (nothing of the account shown)', (await fabText(hp)) === 'CAMO', await fabText(hp));
+    await hp.evaluate(() => { try { localStorage.setItem('orv_agent', 'momentum'); localStorage.setItem('assistant', 'momentum'); localStorage.setItem('orv_agent_known_v1:user-ann', JSON.stringify({ agent: { id: 'momentum', name: 'Momentum' } })); } catch (_) {} });
     await signInAs(hp, 'ann');
-    check('H5 select Scout → sign out → sign in → Scout (stale browser values ignored)', (await fabText(hp)) === 'Scout' && ACC.store['tok-ann'] === 'scout', await fabText(hp));
+    check('H5 old browser values (one of the six of before) decide nothing: CAMO', (await fabText(hp)) === 'CAMO', await fabText(hp));
     await hp.close(); await hc.close();
     const hc2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     hp = await openApp(hc2, 'ann');
-    check('H6 select Scout → close and reopen (new browser session) → Scout', (await fabText(hp)) === 'Scout');
     await openAsst(hp); await hp.waitForTimeout(300);
     const pk = await hp.evaluate(() => { const p = document.getElementById('orvAiPanel'); return { change: !!document.querySelector('[data-agent-change]'), picker: !!document.getElementById('orvAgentPicker'), word: /\bChange\b/.test(p.innerText), name: (p.querySelector('.orv-ai-panel-name') || {}).textContent }; });
-    check('H7 no way to switch: no "Change" button and no picker once an assistant is chosen', !pk.change && !pk.picker && !pk.word && pk.name === 'Scout', pk);
-    const putsBefore = ACC.puts.length;
-    await hp.evaluate(() => window.orvAgent.choose('momentum')); await hp.waitForTimeout(500);
-    check('H8 even a scripted switch is refused by the server (409): the widget and the account stay Scout', ACC.puts.length === putsBefore + 1 && ACC.store['tok-ann'] === 'scout' && (await fabText(hp)) === 'Scout', { store: ACC.store['tok-ann'], fab: await fabText(hp) });
-    await signOut(hp); await signInAs(hp, 'ann');
-    check('H9 …sign out → sign in → still Scout', (await fabText(hp)) === 'Scout');
-    // A late answer for the account that signed out never paints the next account.
-    ACC.store['tok-bob'] = 'nova'; ACC.delay['tok-ann'] = 1200;
-    await hp.evaluate(() => window.orvAgent.load(true));
-    await signOut(hp); await signInAs(hp, 'bob');
-    await hp.waitForTimeout(1500);
-    check('H10 the previous account’s late answer is ignored: the new account sees its own assistant (Nova)', (await fabText(hp)) === 'Nova', await fabText(hp));
-    delete ACC.delay['tok-ann'];
+    check('H6 nothing to switch: no "Change" button and no picker', !pk.change && !pk.picker && !pk.word && pk.name === 'CAMO', pk);
+    await signOut(hp);
+    check('H7 sign-out removes the old per-account assistant copies from this device', await hp.evaluate(() => !Object.keys(localStorage).some((k) => k.indexOf('orv_agent_known_v1:') === 0)));
     await hp.close(); await hc2.close();
 
     console.log('\nI. The chat: starting points, page context, states');
     {
       const ic = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const ip = await ic.newPage(); await fence(ip); ip.on('pageerror', (e) => errors.push('I: ' + e.message));
-      M.agent = 'metric'; M.assigned = true; M.balance = 1000;
+      M.balance = 1000;
       const puts0 = M.puts.length + ACC.puts.length;
       await signIn(ip);
       await ip.evaluate(() => window.orvAppNav.go('overview')); await ip.waitForTimeout(500);
       await openAsst(ip); await ip.waitForTimeout(400);
       const st = await ip.evaluate(() => ({ titles: [...document.querySelectorAll('#orvAgentStarters .orv-agent-starter-t')].map((e) => e.textContent), shown: !document.getElementById('orvAgentStarters').hidden, where: (document.getElementById('orvAgentWhere') || {}).textContent, sugg: (document.querySelector('#orvAiSuggestList .orv-ai-suggest-hd') || {}).textContent, intro: document.getElementById('orvAgentHelloText').textContent, tagline: document.querySelector('#orvAiPanel .orv-agent-tagline').textContent, sendDisabled: document.getElementById('orvAiSendBtn').disabled }));
-      check('I1 empty conversation: Metric’s greeting and tagline, and four starting points (Analyze my campaigns, Improve my advertising, Create something new, Explain my performance)', st.shown && JSON.stringify(st.titles) === JSON.stringify(['Analyze my campaigns', 'Improve my advertising', 'Create something new', 'Explain my performance']) && /^Hey, I am Metric\. Metric says hello/.test(st.intro) && st.tagline === 'Precise, direct and evidence-oriented.', st);
+      check('I1 empty conversation: CAMO’s greeting and tagline, and four starting points (Analyze my campaigns, Improve my advertising, Create something new, Explain my performance)', st.shown && JSON.stringify(st.titles) === JSON.stringify(['Analyze my campaigns', 'Improve my advertising', 'Create something new', 'Explain my performance']) && /^Hey, I am CAMO\. Tell me what you want/.test(st.intro) && st.tagline === 'Clear, practical and honest.', st);
       check('I2 the panel shows the page it knows you are on (Performance Overview), with that page’s own questions', st.where === 'On Performance Overview' && st.sugg === 'On Performance Overview', st);
       check('I3 an empty message can’t be sent (Send is disabled)', st.sendDisabled);
       await ip.screenshot({ path: path.join(SHOTS, 'chat-welcome-1440.png') });
       await ip.click('#orvAgentAboutBtn'); await ip.waitForTimeout(400);
       const ab = await ip.evaluate(() => { const d = document.getElementById('orvAgentAbout'); return { open: !!d && d.classList.contains('is-open'), modal: d && d.getAttribute('aria-modal'), name: (document.getElementById('orvAboutTitle') || {}).textContent, text: d ? d.innerText : '', heads: d ? [...d.querySelectorAll('.orv-about__h')].map((h) => h.textContent) : [], focusIn: !!d && d.contains(document.activeElement) }; });
-      check('I3b “About your assistant” opens a dialog from the panel header: Metric’s name, role, tone, strengths, what it can do and what you do elsewhere', ab.open && ab.modal === 'true' && ab.name === 'Metric' && /Performance & Optimisation/i.test(ab.text) && /Precise, direct and evidence-oriented/.test(ab.text) && ab.heads.length === 3 && /Create a campaign draft/.test(ab.text) && /Publish a draft/.test(ab.text) && ab.focusIn, ab);
-      check('I3c no invented statistics: it says usage per assistant isn’t recorded; the only number is this device’s saved conversation', /doesn’t record usage statistics per assistant/.test(ab.text) && !/%|success rate|tasks completed|score/i.test(ab.text), ab.text.slice(0, 300));
+      check('I3b “About your assistant” opens a dialog from the panel header: CAMO’s name, role, tone, strengths, what it can do and what you do elsewhere', ab.open && ab.modal === 'true' && ab.name === 'CAMO' && /AI assistant/i.test(ab.text) && /Clear, practical and honest/.test(ab.text) && ab.heads.length === 3 && /Create a campaign draft/.test(ab.text) && /Publish a draft/.test(ab.text) && ab.focusIn, ab);
+      check('I3c no invented statistics: the only number is this device’s saved conversation', !/%|success rate|tasks completed|score/i.test(ab.text) && !/specialisation/i.test(ab.text), ab.text.slice(0, 300));
       await ip.keyboard.press('Escape'); await ip.waitForTimeout(200);
       check('I3d Esc closes it and focus returns to the About button (the panel stays open)', await ip.evaluate(() => !document.getElementById('orvAgentAbout').classList.contains('is-open') && document.activeElement && document.activeElement.id === 'orvAgentAboutBtn' && document.getElementById('orvAiPanel').classList.contains('orv-ai-open')));
       const n0 = M.chatBodies.length;
@@ -333,7 +303,7 @@ const server = app.listen(PORT, async () => {
       await ip.hover('#orvAgentStarters [data-starter="analyze"]');
       await ip.click('#orvAgentStarters [data-starter="analyze"]'); await ip.waitForTimeout(250);
       const mid = await ip.evaluate(() => ({ status: document.querySelector('#orvAiPanel .orv-agent-status').textContent, data: document.getElementById('orvAiPanel').getAttribute('data-status'), loading: document.getElementById('orvAiSendBtn').classList.contains('is-loading'), disabled: document.getElementById('orvAiSendBtn').disabled, typing: (document.querySelector('#orvAiFeed .orv-agent-typing') || {}).textContent || '', greet: getComputedStyle(document.getElementById('orvAiGreeting')).display, user: ([...document.querySelectorAll('#orvAiFeed .orv-ai-msg-user .orv-ai-msg-bubble')].pop() || {}).textContent }));
-      check('I4 a starting point sends its question through the normal chat: shown as your message, Metric "is thinking…", status Thinking, Send shows a spinner and is disabled', /^Analyze my campaigns: what’s working/.test(mid.user) && /Metric is thinking/.test(mid.typing) && mid.status === 'Thinking…' && mid.data === 'thinking' && mid.loading && mid.disabled, mid);
+      check('I4 a starting point sends its question through the normal chat: shown as your message, CAMO "is thinking…", status Thinking, Send shows a spinner and is disabled', /^Analyze my campaigns: what’s working/.test(mid.user) && /CAMO is thinking/.test(mid.typing) && mid.status === 'Thinking…' && mid.data === 'thinking' && mid.loading && mid.disabled, mid);
       await ip.waitForTimeout(1100);
       const body = M.chatBodies[n0] || {};
       check('I5 …one POST /api/ai/chat with that message, the page as context.view ("overview"), and no assistant id (the server decides who answers)', M.chatBodies.length === n0 + 1 && /^Analyze my campaigns:/.test(body.message) && body.context && body.context.view === 'overview' && !/"(agent|agentId|assistant|persona)"\s*:/.test(JSON.stringify(body)), { n: M.chatBodies.length - n0, view: body.context && body.context.view, keys: Object.keys(body) });
@@ -362,7 +332,7 @@ const server = app.listen(PORT, async () => {
         await ip.evaluate(() => window.orvCloseAi()); await ip.waitForTimeout(150);
       }
       check('I11 context follows the page: Marketing Plan, Research, Create, Audience Builder and Competitor Analysis each go as their own view and are named in the panel', seen.every((x) => x.ok && x.view === x.id), seen);
-      check('I12 page context never changes the assistant: still Metric everywhere', (await fabText(ip)) === 'Metric' && (await ip.evaluate(() => window.orvAgent.current().id)) === 'metric' && M.puts.length + ACC.puts.length === puts0, { puts: M.puts.length + ACC.puts.length - puts0 });
+      check('I12 page context never changes the assistant: still CAMO everywhere', (await fabText(ip)) === 'CAMO' && (await ip.evaluate(() => window.orvAgent.current().id)) === 'camo' && M.puts.length + ACC.puts.length === puts0, { puts: M.puts.length + ACC.puts.length - puts0 });
 
       // Errors: an unreachable server says so (Offline), Try again recovers.
       await openAsst(ip); await ip.waitForTimeout(300);
@@ -402,68 +372,38 @@ const server = app.listen(PORT, async () => {
       await ip.screenshot({ path: path.join(SHOTS, 'chat-tablet-1024.png') });
       await ic.close();
     }
-    {
-      // Never chosen: the default assistant with its starting points.
-      const uc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      const up = await uc.newPage(); await fence(up);
-      M.agent = 'vector'; M.assigned = false;
-      await signIn(up);
-      await openAsst(up); await up.waitForTimeout(400);
-      const un = await up.evaluate(() => ({ starters: document.getElementById('orvAgentStarters').hidden, name: document.querySelector('#orvAiPanel .orv-ai-panel-name').textContent }));
-      check('I18 an account that never chose gets the default assistant with its starting points', !un.starters && un.name === 'Vector', un);
-      M.assigned = true; M.agent = 'scout';
-      await uc.close();
-    }
-
-    console.log('\nJ. The server can’t read the saved choice for a moment (503)');
+    console.log('\nJ. The server can’t be reached (503)');
     {
       const jc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      ACC.store['tok-zed'] = 'momentum'; ACC.fail['tok-zed'] = 2;
+      ACC.fail['tok-zed'] = 99;
       const jp = await openApp(jc, 'zed'); jp.on('pageerror', (e) => errors.push(e.message));
       await openAsst(jp); await jp.waitForTimeout(300);
-      const during = await jp.evaluate(() => ({ picker: !!document.getElementById('orvAgentPicker'), name: (document.querySelector('#orvAiPanel .orv-ai-panel-name') || {}).textContent, fab: (document.querySelector('.orv-sb [data-onv-foot="assistant"] [data-onv-mom-name]') || {}).textContent }));
-      check('J1 while the lookup fails: no picker and no other assistant (no Vector, no earlier account’s assistant)', !during.picker && !/Vector|Scout|Nova|Metric|Flux/.test((during.name || '') + (during.fab || '')), during);
-      await jp.waitForTimeout(8500); // retries after 2 s and 5 s
-      check('J2 the retry loads the saved assistant (Momentum) once the server answers', (await fabText(jp)) === 'Momentum' && ACC.fail['tok-zed'] === 0, { fab: await fabText(jp), left: ACC.fail['tok-zed'] });
-      check('J3 nothing was written for the account while it failed (no PUT)', !ACC.puts.some((x) => x[0] === 'tok-zed') && ACC.store['tok-zed'] === 'momentum', ACC.puts);
-      // The same account later, the server asleep for long: its assistant stays visible.
-      ACC.fail['tok-zed'] = 99;
-      await jp.goto(BASE + '/app.html', { waitUntil: 'domcontentloaded' });
-      await jp.waitForFunction(() => !!window.orvAgent && !!window.orvAppNav, null, { timeout: 15000 });
-      await signInAs(jp, 'zed');
-      check('J4 server unreachable on a later visit: the account’s own assistant (Momentum) is shown at once', (await fabText(jp)) === 'Momentum', await fabText(jp));
-      ACC.store['tok-yan'] = 'nova'; ACC.fail['tok-yan'] = 99;
-      await signOut(jp); await signInAs(jp, 'yan');
-      check('J5 … but never to another account on the same browser', !/Momentum/.test(await fabText(jp)), await fabText(jp));
+      const during = await jp.evaluate(() => ({ picker: !!document.getElementById('orvAgentPicker'), name: (document.querySelector('#orvAiPanel .orv-ai-panel-name') || {}).textContent, fab: (document.querySelector('.orv-sb [data-onv-foot="assistant"] [data-onv-mom-name]') || {}).textContent, input: document.getElementById('orvAiInput').disabled }));
+      check('J1 while the server can’t answer: CAMO at once, ready to chat, no picker', !during.picker && during.name === 'CAMO' && during.fab === 'CAMO' && !during.input, during);
+      check('J2 nothing was written for the account (no PUT)', !ACC.puts.some((x) => x[0] === 'tok-zed'), ACC.puts);
       ACC.fail = {};
       await jc.close();
     }
 
-    console.log('\nK. Settings → Your assistant (switching)');
+    console.log('\nK. Settings → Your assistant');
     {
       const kc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      ACC.store['tok-kim'] = 'momentum';
       const kp = await openApp(kc, 'kim'); kp.on('pageerror', (e) => errors.push(e.message));
       await kp.evaluate(() => { openSettingsModal(); document.querySelector('.smd-ni[data-smd="assistant"]').click(); });
-      await kp.waitForSelector('#smdp-assistant .orv-ast__a', { timeout: 6000 });
-      const k1 = await kp.evaluate(() => ({ active: document.getElementById('smdp-assistant').classList.contains('active'), n: document.querySelectorAll('#smdp-assistant .orv-ast__a').length, cur: (document.querySelector('#smdp-assistant .orv-ast__a[aria-checked="true"] b') || {}).textContent, btn: document.querySelector('#smdp-assistant [data-ast-save]').disabled }));
-      check('K1 Settings has "Your assistant": six assistants, the current one (Momentum) marked, nothing to save yet', k1.active && k1.n === 6 && /Momentum/.test(k1.cur || '') && k1.btn, k1);
-      await kp.click('#smdp-assistant [data-ast="scout"]');
+      await kp.waitForSelector('#smdp-assistant .orv-ast__one', { timeout: 6000 });
+      const k1 = await kp.evaluate(() => { const el = document.getElementById('smdp-assistant'); return { active: el.classList.contains('active'), name: (el.querySelector('.orv-ast__one b') || {}).textContent, logo: !!el.querySelector('img[src*="camo-symbol"]'), list: el.querySelectorAll('.orv-ast__a, [data-ast], [data-ast-save]').length, text: el.innerText }; });
+      check('K1 Settings → Your assistant: CAMO with the chameleon logo and what it does; nothing to choose or save', k1.active && k1.name === 'CAMO' && k1.logo && k1.list === 0 && /everything in CAMO/.test(k1.text), k1);
       await kp.screenshot({ path: path.join(SHOTS, 'settings-assistant.png') });
-      await kp.click('#smdp-assistant [data-ast-save]'); await kp.waitForTimeout(900);
-      const put = ACC.puts.filter((x) => x[0] === 'tok-kim').pop();
-      check('K2 switching saves to the account (PUT /api/agent with change: true) and the widget shows Scout right away', put && put[1] === 'scout' && ACC.store['tok-kim'] === 'scout' && (await fabText(kp)) === 'Scout', { put, store: ACC.store['tok-kim'], fab: await fabText(kp) });
-      check('K3 the panel confirms it in words', /Scout is now your assistant/.test(await kp.textContent('#smdp-assistant')));
       await kc.close();
     }
 
     console.log('\nG. Phone');
     const ph = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const mp = await ph.newPage(); await fence(mp); mp.on('pageerror', (e) => errors.push(e.message));
-    M.agent = 'flux'; M.assigned = true;
+
     await signIn(mp);
     f = await fab(mp);
-    check('phone: the menu’s assistant item shows [Flux mark] Flux; no floating launcher', f.visible && f.text === 'Flux' && f.glyph && !f.floating, f);
+    check('phone: the menu’s assistant item shows [chameleon logo] CAMO; no floating launcher', f.visible && f.text === 'CAMO' && f.glyph && !f.floating, f);
     await openAsst(mp); await mp.waitForTimeout(500);
     const pm = await mp.evaluate(() => { const r = document.getElementById('orvAiPanel').getBoundingClientRect(); const inp = document.getElementById('orvAiInput').getBoundingClientRect(); const m = document.getElementById('orvMobToggle').getBoundingClientRect();
       const hit = document.elementFromPoint(m.left + m.width / 2, m.top + m.height / 2);

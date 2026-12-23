@@ -293,15 +293,14 @@
   }
   function paintAssistant() {
     // Mirrors the launcher js/orivenAgent.js keeps current (#orvAiFab, hidden
-    // since the sidebar took over): the chosen assistant's name and mark,
-    // "Choose your assistant" before a choice, "Assistant" when signed out.
+    // since the sidebar took over): CAMO's name and the chameleon logo.
     var fab = document.getElementById('orvAiFab');
     var lbl = fab ? fab.querySelector('.orv-ai-fab-label') : null;
     var raw = lbl ? String(lbl.textContent || '').trim() : '';
     var chosen = !!(fab && fab.getAttribute('data-agent'));
     var name = chosen && raw ? raw : raw === 'Choose your assistant' ? tr('Choose your assistant') : tr('Assistant');
     var key = chosen ? fab.getAttribute('data-agent') : '';
-    var g = chosen ? fab.querySelector('svg.orv-agent-fab-glyph') : null;
+    var g = chosen ? fab.querySelector('.orv-agent-fab-glyph') : null;
     var glyphSvg = g ? g.outerHTML.replace('orv-agent-fab-glyph', 'onv-mom__glyph') : '';
     var rgbv = fab ? fab.style.getPropertyValue('--orv-agent-rgb') : '';
     var hex = fab ? fab.style.getPropertyValue('--orv-agent') : '';

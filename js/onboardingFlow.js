@@ -18,37 +18,15 @@
    only renders what that endpoint returns.
 
    Payment is the existing checkout (auth.js selectPlan → Stripe); the plans
-   are plans.js ORIVEN_PERIOD_PLANS. The assistants are the six from the
-   public site, drawn by js/landing-creatures.js in the shared dot-field
-   loop (js/dot-field.js): one creature canvas and one dot field at most.
+   are plans.js ORIVEN_PERIOD_PLANS. The assistant is CAMO for every account:
+   nothing to choose here. The welcome screen has the shared dot field
+   (js/dot-field.js).
    Opened by js/onboarding.js (orvOnboardingGate) for eligible accounts.
    ════════════════════════════════════════════════════════════════ */
 (function () {
   if (window.orvOnboardingFlow) return;
 
   // ── Content ─────────────────────────────────────────────────────
-  // The assistants exactly as introduced on the public site (index.html #agents).
-  var ASSISTANTS = [
-    { id: 'scout', name: 'Scout', role: 'Research & Insights', color: '#019878', rgb: [1, 152, 120], tone: 'Curious, thorough and evidence-first.',
-      story: 'Scout spent years as a field researcher, interviewing shop owners and checking every claim against what customers actually did. The habit stayed. Scout asks what the evidence says before forming an opinion, keeps what is proven apart from what is a hunch, and tells you how sure it is.',
-      strengths: ['Market, competitor, audience and opportunity research', 'Separating what is established from ideas to test', 'Turning findings into a clear next step'] },
-    { id: 'vector', name: 'Vector', role: 'Strategy & Direction', color: '#6F84BF', rgb: [111, 132, 191], tone: 'Calm, structured and decisive.',
-      story: 'Vector once planned routes for a delivery fleet, where every wrong turn cost real money. Now it starts from your goal, lays out the options and ties every choice back to the result you want, so each budget decision is one you can defend.',
-      strengths: ['Turning goals into clear priorities', 'Choosing channels and budgets you can defend', 'Keeping your brand and audience behind every decision'] },
-    { id: 'nova', name: 'Nova', role: 'Creative & Content', color: '#DF528D', rgb: [223, 82, 141], tone: 'Imaginative, expressive and energetic.',
-      story: 'Nova ran a small design studio and kept a wall of rejected sketches as proof that the third idea is often the best. It explores several directions quickly, then commits to one and polishes it in your brand voice.',
-      strengths: ['Ad concepts, headlines and copy in your brand voice', 'Image and video ads from a short brief', 'Variations for each platform’s formats'] },
-    { id: 'momentum', name: 'Momentum', role: 'Growth & Execution', color: '#D86602', rgb: [216, 102, 2], tone: 'Practical, motivating and to the point.',
-      story: 'Momentum used to run product launches where the deadline never moved. It keeps a short list of what comes next and what is blocking it, clears the small things first, and keeps your campaigns moving week after week.',
-      strengths: ['Turning plans into the next concrete step', 'Checking launch readiness and clearing blockers', 'Keeping campaigns moving week to week'] },
-    { id: 'metric', name: 'Metric', role: 'Performance & Optimisation', color: '#009BD1', rgb: [0, 155, 209], tone: 'Precise, direct and evidence-oriented.',
-      story: 'Metric was the analyst who had read the spreadsheet before the meeting started. It looks at the numbers before the opinions, shows the data behind every conclusion and says plainly when there is not enough data yet.',
-      strengths: ['Reading spend, clicks, CTR, CPA and ROAS', 'Comparing campaigns and platforms side by side', 'Spotting what needs your attention'] },
-    { id: 'flux', name: 'Flux', role: 'Automation & Systems', color: '#8F5CFF', rgb: [143, 92, 255], tone: 'Systematic, efficient and calm under load.',
-      story: 'Flux kept a production line running through night shifts by writing down every rule that worked. It likes repeatable work to run itself, with clear limits, a record of what happened and no surprises.',
-      strengths: ['Schedules and rules for published campaigns', 'Rules that notify you, ask first or act within your limits', 'Spotting repetitive work worth automating'] },
-  ];
-  function assistant(id) { for (var i = 0; i < ASSISTANTS.length; i++) if (ASSISTANTS[i].id === id) return ASSISTANTS[i]; return null; }
 
   var INDUSTRIES = ['Agency & marketing services', 'Automotive', 'Beauty & personal care', 'Construction & trades', 'Consulting & professional services',
     'Education & coaching', 'Events & entertainment', 'Fashion & apparel', 'Finance & insurance', 'Fitness & wellness', 'Food & drink',
@@ -86,7 +64,7 @@
   // The first screen of each topic keeps the topic's id (older saved steps
   // resume there). Step ids are validated by the server
   // (services/onboardingFlow.js STEPS).
-  var TOPICS = ['Your business', 'Your audience', 'Your offer', 'Your goals', 'Your marketing today', 'Budget & capacity', 'Your assistant'];
+  var TOPICS = ['Your business', 'Your audience', 'Your offer', 'Your goals', 'Your marketing today', 'Budget & capacity'];
   var FLOW = [
     { id: 'welcome' },
     { id: 'business', t: 0 }, { id: 'business-industry', t: 0 }, { id: 'business-offer', t: 0 }, { id: 'business-area', t: 0 }, { id: 'business-online', t: 0 },
@@ -98,18 +76,17 @@
     { id: 'budget', t: 5 }, { id: 'budget-capacity', t: 5 },
     { id: 'quote2' },
     { id: 'preview' },
-    { id: 'assistant', t: 6 },
     { id: 'paywall' }, { id: 'done' },
   ];
   var STEPS = FLOW.map(function (f) { return f.id; });
   function flowAt(id) { for (var i = 0; i < FLOW.length; i++) if (FLOW[i].id === id) return i; return -1; }
   function prevOf(id) { var i = flowAt(id); return i > 0 ? FLOW[i - 1].id : null; }
   function nextOf(id) { var i = flowAt(id); return i >= 0 && i < FLOW.length - 1 ? FLOW[i + 1].id : null; }
-  var FIELD_STEPS = { welcome: 1, assistant: 1 }; // the only screens with the dot field
+  var FIELD_STEPS = { welcome: 1 }; // the only screen with the dot field
 
   // ── State ───────────────────────────────────────────────────────
-  var S = { open: false, step: 'welcome', session: null, answers: {}, assistant: null, preview: null, compare: false, suggested: [],
-    saveTimer: 0, dirty: {}, pollTimer: 0, payPoll: 0, field: null, creature: null, el: null, returning: false };
+  var S = { open: false, step: 'welcome', session: null, answers: {}, suggested: [],
+    saveTimer: 0, dirty: {}, pollTimer: 0, payPoll: 0, field: null, el: null, returning: false };
   var returningFromCheckout = (function () { try { var q = new URLSearchParams(location.search); return q.get('success') === 'true' || !!q.get('session_id'); } catch (_) { return false; } })();
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
@@ -126,8 +103,6 @@
     api('/api/profile/name', 'PUT', { firstName: v.slice(0, 80) });
     try { if (_currentUser) { _currentUser.user_metadata = Object.assign({}, _currentUser.user_metadata || {}, { first_name: v.slice(0, 80) }); } } catch (_) {}
   }
-  // The server's recommendation (rules on the answers, services/onboardingFlow.js recommendAgent).
-  function recommended() { return (S.pv && S.pv.recommended) || (S.session && S.session.preview && S.session.preview.recommended) || null; }
   // The free first version of the plan (POST /api/onboarding/preview): one real AI call.
   function makePreview(regenerate) {
     if (S.pvBusy) return;
@@ -206,7 +181,7 @@
     var D = window.IkDotField, c = $('.onx-field__c');
     if (!D || !c || !c.getContext) return;
     S.field = D.add(new D.Field(c, { tint: D.VOLT, amp: 0.55, focus: function (fl) {
-      var t = S.el && S.el.getAttribute('data-step') === 'assistant' ? 0.42 : 0.38;
+      var t = 0.38;
       return { x: fl.w * 0.5, y: fl.h * t, r: Math.min(fl.w, 900) * 0.45 }; // centred, like the content
     } }));
   }
@@ -226,12 +201,13 @@
 
   function go(step, opts) {
     if (step === 'analyzing' || step === 'ready') step = 'paywall'; // older saved steps: no plan is written before payment
+    if (step === 'assistant') step = 'preview'; // the assistant screen of before (CAMO is everyone's assistant now)
     if (STEPS.indexOf(step) < 0) step = 'welcome';
-    // The plans come after every answer and the assistant; "done" only after
+    // The plans come after every answer; "done" only after
     // the server confirmed the payment (unlocked()).
     // (A renewal goes straight to the plans: the account already finished
     // the questions, or is an older customer without them.)
-    if (step === 'paywall' && !S.renewal && !readyToBuy()) step = 'assistant';
+    if (step === 'paywall' && !S.renewal && !readyToBuy()) step = 'preview';
     stopPolls();
     S.step = step;
     S.el.setAttribute('data-step', step);
@@ -326,9 +302,9 @@
   var VIEWS = {
     welcome: function () {
       return '<section class="onx-welcome">' +
-        '<p class="onx-kicker">About 5 minutes · 7 topics, one question at a time</p>' +
+        '<p class="onx-kicker">About 5 minutes · 6 topics, one question at a time</p>' +
         '<h1 id="onxTitle" class="onx-display">Let’s build your advertising strategy.</h1>' +
-        '<p class="onx-lede onx-lede--lg">First, let’s understand your business. CAMO uses your answers to write a personalized marketing plan and to recommend the assistant that fits you best.</p>' +
+        '<p class="onx-lede onx-lede--lg">First, let’s understand your business. CAMO uses your answers to write a personalized marketing plan.</p>' +
         '<p class="onx-body">You’ll see a first version of your plan before you choose a plan. Optional questions are marked; your answers are saved as you go.</p>' +
         (needsName() ? '<div class="onx-namefield"><label class="onx-label" for="onx-firstname">What should we call you? <span class="onx-opt">Optional</span></label>' +
           '<input class="onx-input" type="text" id="onx-firstname" maxlength="80" autocomplete="given-name" placeholder="Your first name"></div>' : '') +
@@ -459,7 +435,7 @@
         return '<section class="onx-pv">' + head('Your first plan', 'We couldn’t write your first plan just now.', err || 'Please try again.') + steps +
           '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="quote2">Back</button>' +
           (pv.left !== 0 ? '<button type="button" class="onx-btn onx-btn--primary" data-pv-make>Try again</button>' : '') +
-          '<button type="button" class="onx-btn onx-btn--text" data-go="assistant">Skip for now</button></div></section>';
+          '<button type="button" class="onx-btn onx-btn--text" data-to-plans>Skip for now</button></div></section>';
       }
       var li = function (list) { return '<ul class="onx-pv__list">' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
       var block = function (title, body) { return body ? '<div class="onx-pv__b"><h2 class="onx-pv__h">' + title + '</h2>' + body + '</div>' : ''; };
@@ -481,37 +457,7 @@
           '<p class="onx-pv__fine">Based only on the answers you gave — no outside research has been done yet. After you choose a plan, your full marketing plan is written for that period, with priorities and weekly tasks.</p>' +
         '</div>' +
         '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="business">Edit my answers</button>' +
-          '<button type="button" class="onx-btn onx-btn--primary" data-next="assistant" data-autofocus>Choose your assistant<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
-      '</section>';
-    },
-
-    assistant: function () {
-      // Already chosen (saved on the account): shown as theirs, not re-offered.
-      if (S.locked && assistant(S.assistant)) {
-        var mine = assistant(S.assistant);
-        return '<section class="onx-asst onx-asst--locked">' +
-          '<div class="onx-asst__intro">' + head('Your assistant', esc(mine.name) + ' is your personal assistant.', esc(mine.name) + ' writes your strategy and works with you everywhere in CAMO. You can change your assistant later in Settings.') + '</div>' +
-          '<div class="onx-asst__grid"><article class="onx-asst__card" style="--ac:' + mine.color + '">' + previewCard(mine) + '</article></div>' +
-          '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="preview">Back</button>' +
-            '<button type="button" class="onx-btn onx-btn--primary" data-confirm-agent>Continue with ' + esc(mine.name) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
-        '</section>';
-      }
-      var rec = recommended(), cur = S.preview || S.assistant || (rec && rec.id) || 'vector', a = assistant(cur);
-      return '<section class="onx-asst">' +
-        '<div class="onx-asst__intro">' + head('Your assistant', 'Choose your AI assistant.', 'All six can do everything in CAMO; each has its own focus and voice. Your choice sets the voice of your plan and becomes your personal assistant in the app. You can change it later in Settings.') + '</div>' +
-        (rec && assistant(rec.id) ? '<p class="onx-rec" style="--ac:' + assistant(rec.id).color + '">' + glyph(rec.id) + '<span>' + (rec.answer ? 'Based on your answer “' + esc(rec.answer) + '”, we recommend <b>' + esc(assistant(rec.id).name) + '</b> (' + esc(assistant(rec.id).role) + ').' : 'We recommend <b>' + esc(assistant(rec.id).name) + '</b> to start with.') + ' You’re free to choose another.</span></p>' : '') +
-        '<div class="onx-asst__grid">' +
-          '<div class="onx-asst__list" role="radiogroup" aria-label="Assistants">' + ASSISTANTS.map(function (x) {
-            var on = x.id === S.assistant;
-            return '<button type="button" role="radio" class="onx-agent' + (rec && rec.id === x.id ? ' is-rec' : '') + '" data-agent="' + x.id + '" style="--ac:' + x.color + '" aria-checked="' + on + '" tabindex="' + (x.id === cur ? 0 : -1) + '">' +
-              glyph(x.id) + '<span class="onx-agent__n">' + x.name + '</span><span class="onx-agent__r">' + esc(x.role) + '</span>' + (rec && rec.id === x.id ? '<em class="onx-agent__tag">Recommended</em>' : '') + '</button>';
-          }).join('') + '</div>' +
-          '<article class="onx-asst__card" style="--ac:' + a.color + '" aria-live="polite">' + previewCard(a) + '</article>' +
-        '</div>' +
-        '<div class="onx-compare"' + (S.compare ? '' : ' hidden') + '>' + compareTable() + '</div>' +
-        '<div class="onx-nav"><button type="button" class="onx-btn onx-btn--ghost" data-go="preview">Back</button>' +
-          '<button type="button" class="onx-btn onx-btn--text" data-compare aria-expanded="' + S.compare + '">' + (S.compare ? 'Hide comparison' : 'Compare all six') + '</button>' +
-          '<button type="button" class="onx-btn onx-btn--primary" data-confirm-agent>' + 'Continue with ' + esc(a.name) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
+          '<button type="button" class="onx-btn onx-btn--primary" data-to-plans data-autofocus>See the plans<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
       '</section>';
     },
 
@@ -551,17 +497,16 @@
         }).join('') + '</div>' +
         '<p class="onx-pay__fine">' + esc(typeof ORIVEN_VAT_LINE !== 'undefined' ? ORIVEN_VAT_LINE : 'Excl. VAT — the VAT for your location is added at checkout.') + ' Secure payment by Stripe. ' + esc(typeof ORIVEN_GUARANTEE_TEXT !== 'undefined' ? ORIVEN_GUARANTEE_TEXT + ' ' : '') +
           '<a href="/refund-policy" target="_blank" rel="noopener">Refund policy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a></p>' +
-        '<p class="onx-pay__out"><button type="button" class="onx-btn onx-btn--text" data-go="assistant">Back</button><button type="button" class="onx-btn onx-btn--text" data-signout>Sign out</button></p>' +
+        '<p class="onx-pay__out"><button type="button" class="onx-btn onx-btn--text" data-go="preview">Back</button><button type="button" class="onx-btn onx-btn--text" data-signout>Sign out</button></p>' +
       '</section>';
     },
 
     done: function () {
-      var a = assistant(S.assistant);
-      return '<section class="onx-ready onx-ready--done" style="--ac:' + (a ? a.color : '#7041C8') + '">' +
-        '<div class="onx-ready__mark" aria-hidden="true">' + (a ? glyph(a.id) : '') + '</div>' +
+      return '<section class="onx-ready onx-ready--done" style="--ac:#7041C8">' +
+        '<div class="onx-ready__mark" aria-hidden="true"><img class="onx-camo" src="/assets/camo/camo-symbol.png" width="264" height="240" alt=""></div>' +
         '<p class="onx-kicker">Payment confirmed</p>' +
         '<h1 id="onxTitle" class="onx-display onx-display--md">You’re in.</h1>' +
-        '<p class="onx-lede onx-lede--lg">We’re writing your marketing plan' + (S.horizon ? ' for the next ' + esc(S.horizon) : '') + ' from your answers now. You’ll find it in Overview → AI Plans & Tasks' + (a ? ', with ' + esc(a.name) + ' ready to help' : '') + '.</p>' +
+        '<p class="onx-lede onx-lede--lg">We’re writing your marketing plan' + (S.horizon ? ' for the next ' + esc(S.horizon) : '') + ' from your answers now. You’ll find it in Overview → AI Plans & Tasks, with CAMO, your AI assistant, ready to help.</p>' +
         '<div class="onx-nav onx-nav--start"><button type="button" class="onx-btn onx-btn--primary onx-btn--lg" data-finish data-autofocus>Open your workspace<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
       '</section>';
     },
@@ -599,42 +544,6 @@
     return '<p class="onx-vp__k">A first draft of your value proposition</p><p class="onx-vp__t">' + s + '</p><p class="onx-vp__e">Built from your own answers. Your strategy will refine it.</p>';
   }
   function lower(s) { s = String(s || '').trim().replace(/[.\s]+$/, ''); return s && /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
-
-  function glyph(id) {
-    var dots = window.IkCreatures && window.IkCreatures.glyph ? window.IkCreatures.glyph(id) : [];
-    return '<svg class="onx-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + dots.map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" fill-opacity="' + d[3] + '"/>'; }).join('') + '</svg>';
-  }
-  function previewCard(a) {
-    return '<div class="onx-asst__stage"><canvas class="onx-creature" aria-hidden="true"></canvas>' + glyph(a.id) + '</div>' +
-      '<div class="onx-asst__text"><p class="onx-asst__role">' + esc(a.role) + '</p><h2 class="onx-asst__name">' + esc(a.name) + '</h2>' +
-      '<dl class="onx-asst__dl"><div><dt>Tone</dt><dd>' + esc(a.tone) + '</dd></div><div><dt>Character</dt><dd>An imagined backstory: ' + esc(a.story) + '</dd></div></dl>' +
-      '<p class="onx-asst__k">Strongest at</p><ul class="onx-asst__s">' + a.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>';
-  }
-  function compareTable() {
-    return '<div class="onx-compare__wrap"><table class="onx-table"><caption>The six assistants side by side</caption><thead><tr><th scope="col">Assistant</th><th scope="col">Focus</th><th scope="col">Tone</th><th scope="col">Strongest at</th></tr></thead><tbody>' +
-      ASSISTANTS.map(function (a) { return '<tr style="--ac:' + a.color + '"><th scope="row">' + glyph(a.id) + a.name + '</th><td>' + esc(a.role) + '</td><td>' + esc(a.tone) + '</td><td>' + esc(a.strengths[0]) + '</td></tr>'; }).join('') +
-      '</tbody></table></div>';
-  }
-
-  // One creature canvas: rebuilt for the assistant in preview.
-  function showCreature(id) {
-    var D = window.IkDotField, C = window.IkCreatures, cv = $('.onx-creature');
-    if (S.creature && D) { var k = D.fields.indexOf(S.creature); if (k >= 0) D.fields.splice(k, 1); S.creature = null; }
-    if (!D || !C || !cv || !cv.getContext) return;
-    var a = assistant(id);
-    var cr = new C.Creature(cv, id, { color: a.rgb, reduce: reduce });
-    cr.visible = true; cr.assemble(0.35);
-    S.creature = D.add(cr);
-    if (window.ResizeObserver) new ResizeObserver(function () { cr.layout(); }).observe(cv);
-    cv.parentNode.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || reduce.matches) return; cr.pointer(e.clientX, e.clientY, true); D.tick(); }, { passive: true });
-    cv.parentNode.addEventListener('pointerleave', function () { cr.pointer(0, 0, false); D.tick(); });
-    cv.parentNode.classList.add('is-live');
-  }
-  function stopCreature() {
-    var D = window.IkDotField;
-    if (S.creature && D) { var k = D.fields.indexOf(S.creature); if (k >= 0) D.fields.splice(k, 1); }
-    S.creature = null;
-  }
 
   // ── Validation ──────────────────────────────────────────────────
   // Per screen: [element id, section, key, message].
@@ -712,9 +621,7 @@
       if (b.hasAttribute('data-example')) { var inp = $('#onx-success'); sec('goals').success = b.getAttribute('data-example'); if (inp) { inp.value = sec('goals').success; inp.focus(); } markDirty('goals'); var er = $('#onx-success-err'); if (er) er.textContent = ''; return; }
       if (b.hasAttribute('data-use')) { useSuggestion(b); return; }
       if (b.hasAttribute('data-read-site')) { readSite(b); return; }
-      if (b.classList.contains('onx-agent')) { previewAgent(b.getAttribute('data-agent'), true); return; }
-      if (b.hasAttribute('data-compare')) { S.compare = !S.compare; var c = $('.onx-compare'); c.hidden = !S.compare; b.setAttribute('aria-expanded', S.compare); b.textContent = S.compare ? 'Hide comparison' : 'Compare all six'; if (S.compare && c.scrollIntoView) c.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' }); return; }
-      if (b.hasAttribute('data-confirm-agent')) { confirmAgent(b); return; }
+      if (b.hasAttribute('data-to-plans')) { toPlans(b); return; }
       if (b.hasAttribute('data-buy')) { buy(b); return; }
       if (b.hasAttribute('data-signout')) { if (typeof authSignOut === 'function') authSignOut(); return; }
       if (b.hasAttribute('data-finish')) { finish(); return; }
@@ -726,13 +633,6 @@
       var v = r && r.ok && r.data && r.data.session && r.data.session.preview;
       if (v && S.step === 'preview' && v.current !== S.pv.current) { S.pv = v; S.session = r.data.session; go('preview', { noSave: true }); }
     });
-    if (step === 'assistant') {
-      if (!S.assistant) S.assistant = null;
-      var rc = recommended();
-      if (!S.locked && !S.assistant && rc && assistant(rc.id)) { S.preview = rc.id; S.assistant = rc.id; }
-      showCreature(S.preview || S.assistant || 'vector');
-    }
-    else stopCreature();
     if (step === 'paywall') { checkAccess(returningFromCheckout || S.pendingCheckout ? 'checkout' : S.resumedAtPaywall ? 'resume' : false); S.resumedAtPaywall = false; S.pendingCheckout = false; }
   }
 
@@ -778,8 +678,7 @@
     var n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
     items.forEach(function (x, k) { x.tabIndex = k === n ? 0 : -1; });
     items[n].focus();
-    if (items[n].classList.contains('onx-agent')) previewAgent(items[n].getAttribute('data-agent'), true);
-    else pick(items[n]);
+    pick(items[n]);
   }
 
   function next(to) {
@@ -813,48 +712,25 @@
     });
   }
 
-  function previewAgent(id, fromUser) {
-    if (S.locked) return;
-    S.preview = id;
-    var a = assistant(id), card = $('.onx-asst__card');
-    $$('.onx-agent').forEach(function (x) { var on = x.getAttribute('data-agent') === id; x.classList.toggle('is-preview', on); x.tabIndex = on ? 0 : -1; x.setAttribute('aria-checked', on); });
-    S.assistant = id;
-    card.style.setProperty('--ac', a.color);
-    card.innerHTML = previewCard(a);
-    showCreature(id);
-    var c = $('[data-confirm-agent]'); if (c) c.innerHTML = 'Continue with ' + esc(a.name) + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-    if (fromUser && window.innerWidth < 900 && card.scrollIntoView) card.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
-  }
-
-  function confirmAgent(btn) {
-    var id = S.locked ? S.assistant : (S.assistant || S.preview || 'vector');
+  // From the first plan to the plans: saves the step; the server says which
+  // answers are still missing (the assistant is CAMO, nothing to choose).
+  function toPlans(btn) {
     btn.disabled = true;
-    // Chosen once: an assistant already saved is never sent again.
-    api('/api/onboarding/session', 'PUT', S.locked ? { step: 'paywall' } : { assistant: id, step: 'paywall' }).then(function (r) {
+    api('/api/onboarding/session', 'PUT', { step: 'paywall' }).then(function (r) {
       btn.disabled = false;
-      if (r.data && r.data.code === 'ASSISTANT_ALREADY_CHOSEN') { loadLockedAssistant(); return; }
       if (r.ok && r.data && r.data.session) {
-        S.session = r.data.session; S.assistant = r.data.session.assistant || id; S.locked = true;
-        track('next_step_clicked', { action: 'onboarding_assistant', kind: id });
+        S.session = r.data.session;
+        track('next_step_clicked', { action: 'onboarding_to_plans' });
         if ((S.session.missing || []).length) { missingAnswers(S.session.missing); return; }
         go('paywall', { noSave: true }); return;
       }
       if (r.data && r.data.code === 'ANSWERS_LOCKED') { go('paywall', { noSave: true }); return; }
-      if (typeof toast === 'function') toast((r.data && r.data.error) || 'Couldn’t save your choice. Please try again.', 'warn');
+      if (typeof toast === 'function') toast((r.data && r.data.error) || 'Couldn’t continue. Please try again.', 'warn');
     });
   }
 
-  // The account already has an assistant (another tab, or the app's picker):
-  // show that one as theirs.
-  function loadLockedAssistant() {
-    api('/api/onboarding/session').then(function (r) {
-      if (r.ok && r.data && r.data.session && r.data.session.assistant) { S.session = r.data.session; S.assistant = r.data.session.assistant; S.preview = S.assistant; S.locked = true; go('assistant', { noSave: true }); }
-    });
-  }
-
-  // The plans need every answer and a chosen assistant (the server reports
-  // missing answers on the session).
-  function readyToBuy() { return !!(S.assistant && S.session && S.session.assistant && !(S.session.missing || []).length); }
+  // The plans need every answer (the server reports missing answers on the session).
+  function readyToBuy() { return !!(S.session && Array.isArray(S.session.missing) && !S.session.missing.length); }
   function stopPolls() { clearTimeout(S.pollTimer); clearTimeout(S.payPoll); S.pollTimer = 0; S.payPoll = 0; }
   // The server listed missing answers ("audience.ideal", …): open the first
   // screen that asks for one and show its message.
@@ -921,7 +797,7 @@
   }
 
   function close() {
-    stopPolls(); stopCreature();
+    stopPolls();
     var D = window.IkDotField;
     if (S.field && D) { var k = D.fields.indexOf(S.field); if (k >= 0) D.fields.splice(k, 1); S.field = null; }
     if (S.el) { S.el.remove(); S.el = null; }
@@ -940,17 +816,15 @@
     S.answers = JSON.parse(JSON.stringify((session && session.answers) || {}));
     S.suggested = (S.answers.suggested || []).slice();
     delete S.answers.suggested;
-    S.assistant = (session && session.assistant) || null;
-    S.preview = S.assistant;
-    S.locked = !!S.assistant; // the server sends the account's saved assistant
     S.pv = (session && session.preview) || null; S.pvBusy = false; S.pvError = null; S.pvAsked = false;
     mount();
     track('onboarding_shown', { source: 'guided_flow' });
     var step = (session && session.step) || 'welcome';
     // Back at the plans (or paid and the tab closed after payment): the plans
     // screen asks the server, which unlocks and finishes onboarding. go()
-    // sends an unfinished questionnaire back to the assistant screen.
+    // sends an unfinished questionnaire back to the first plan.
     if (S.renewal || step === 'analyzing' || step === 'ready' || step === 'paywall' || step === 'done') step = 'paywall';
+    else if (step === 'assistant') step = 'preview'; // the assistant screen of before
     else if (STEPS.indexOf(step) < 0) step = 'welcome';
     S.resumedAtPaywall = step === 'paywall' && !returningFromCheckout;
     S.pendingCheckout = !!(session && session.checkoutPending);
@@ -967,5 +841,5 @@
     checkAccess('checkout');
   });
 
-  window.orvOnboardingFlow = { open: open, close: close, isOpen: function () { return S.open; }, ASSISTANTS: ASSISTANTS };
+  window.orvOnboardingFlow = { open: open, close: close, isOpen: function () { return S.open; } };
 })();

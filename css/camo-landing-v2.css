@@ -8,7 +8,7 @@
 
    Sections: hero hub, #dashboard board, #integrations network, #ai-research
    orbit, #ad-creation carousel, #campaign-management composition, the
-   assistant recordings in #agents, #analytics, the #automations rule
+   CAMO assistant in #agents, #analytics, the #automations rule
    builder, the pricing card colours and the closing CTA.
    Motion: transforms, opacity and stroke offsets only (no layout shift),
    and none at all with prefers-reduced-motion.
@@ -239,7 +239,13 @@
 #ik-home .lv-steps span { font-size: 14.5px; line-height: 1.5; color: var(--text-2, #4F4F5A); }
 
 /* ── Assistant ─────────────────────────────────────────────── */
-#ik-home .lv-agents .ik-head .ik-lead { margin-inline: auto; }
+/* ── #agents: CAMO, the one assistant (the chameleon and a short exchange) ── */
+#ik-home .lv-camo__card { margin: 0; padding: clamp(24px, 3.4vw, 40px); border-radius: 24px; background: linear-gradient(160deg, var(--lv-purple-soft) 0%, #FFFFFF 55%, var(--lv-green-soft) 100%); border: 1px solid var(--line, #E6E5ED); box-shadow: var(--lv-shadow); display: grid; gap: 22px; justify-items: center; }
+#ik-home .lv-camo__logo { width: min(62%, 260px); height: auto; filter: drop-shadow(0 16px 26px rgba(44, 26, 92, .2)); }
+#ik-home .lv-camo__chat { width: 100%; display: grid; gap: 10px; }
+#ik-home .lv-camo__msg { margin: 0; max-width: 88%; padding: 12px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.5; color: var(--text, #171725); background: #FFFFFF; border: 1px solid var(--line, #E6E5ED); justify-self: start; }
+#ik-home .lv-camo__msg b { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: .04em; color: var(--lv-purple); }
+#ik-home .lv-camo__msg--you { justify-self: end; background: var(--lv-purple); border-color: var(--lv-purple); color: #FFFFFF; }
 
 /* ── Analytics: an interactive Performance Overview (simulated data) ── */
 #ik-home .lv-analytics { background: var(--surface, #F2F2FA); }

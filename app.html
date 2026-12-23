@@ -5950,7 +5950,7 @@
   <aside class="orv-ai-panel" id="orvAiPanel" aria-label="Your CAMO assistant" aria-hidden="true">
     <div class="orv-ai-panel-head">
       <div class="orv-ai-panel-head-left">
-        <div class="orv-agent-id"><div class="orv-agent-id-text"><div class="orv-ai-panel-name">Your assistant</div></div></div>
+        <div class="orv-agent-id"><div class="orv-agent-id-text"><div class="orv-ai-panel-name">CAMO</div></div></div>
       </div>
       <div class="orv-ai-panel-head-right">
         <!-- Context indicator (Continuity discoverability pass) — a real,
@@ -6012,7 +6012,7 @@
     <div class="orv-ai-input-wrap">
       <div class="orv-agent-composer">
         <label class="orv-sr-only" for="orvAiInput">Message your assistant</label>
-        <textarea class="orv-ai-input" id="orvAiInput" placeholder="Ask your assistant anything…" rows="1" onkeydown="orvAiKeydown(event)"></textarea>
+        <textarea class="orv-ai-input" id="orvAiInput" placeholder="Message CAMO…" rows="1" onkeydown="orvAiKeydown(event)"></textarea>
         <button class="orv-ai-send" id="orvAiSendBtn" onclick="orvAiSend()" aria-label="Send message" title="Send (Enter)">
           <svg class="orv-agent-send-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M8 13V3.5M3.8 7.6 8 3.4l4.2 4.2"/></svg>
           <span class="orv-agent-send-spin" aria-hidden="true"></span>
@@ -6046,9 +6046,9 @@
      the screen edge; clicking it slides everything back. The choice is remembered. -->
 <div class="orv-ai-dock" id="orvAiDock">
 <button type="button" class="orv-ai-tuck" id="orvAiTuck" aria-controls="orvAiFab" aria-expanded="true" aria-label="Hide your assistant" title="Hide your assistant"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-<button class="orv-ai-fab" id="orvAiFab" onclick="orvToggleAi()" aria-label="Open your assistant">
+<button class="orv-ai-fab" id="orvAiFab" onclick="orvToggleAi()" aria-label="Open CAMO, your AI assistant">
   <span class="orv-ai-fab-dot"></span>
-  <span class="orv-ai-fab-label">Your assistant</span>
+  <span class="orv-ai-fab-label">CAMO</span>
 </button>
 </div>
 
@@ -7010,9 +7010,8 @@
 </div>
 
 <!-- ONBOARDING — new accounts get the guided onboarding (js/onboardingFlow.js,
-     css/onboarding-flow.css: questions → assistant → strategy → plans), which
-     reuses the public site's dot field and assistant creatures (js/dot-field.js,
-     js/landing-creatures.js). Without its table the first-run "Discover
+     css/onboarding-flow.css: questions → first plan → plans), which reuses the
+     public site's dot field (js/dot-field.js). Without its table the first-run "Discover
      CAMO" tour (js/tour.js, css/tour.css) is shown instead. js/onboarding.js
      decides who sees which and saves the outcome. -->
 
@@ -7041,7 +7040,6 @@
 <script src="js/orivenRing.js"></script>
 <script src="js/tour.js"></script>
 <script src="js/dot-field.js"></script>
-<script src="js/landing-creatures.js"></script>
 <script src="js/onboardingFlow.js"></script>
 <!-- The user's personal assistant (agent identity, result cards, saved conversation) on top of CAMO Chat. -->
 <script src="js/pageRegistry.js"></script>

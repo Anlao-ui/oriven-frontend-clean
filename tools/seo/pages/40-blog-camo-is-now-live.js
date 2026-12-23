@@ -42,7 +42,7 @@ module.exports = {
   <li><strong>Follow results.</strong> <a href="/campaigns">Campaigns</a> shows performance per platform.</li>
   <li><strong>Automate routine decisions.</strong> <a href="/autopilot">Automations</a> schedule campaigns and apply rules you set, such as pausing a campaign or adjusting its budget within your limits.</li>
   <li><strong>Work from a plan.</strong> Your Marketing Plan turns your onboarding answers into tasks you do inside CAMO, and Progress ticks a task off when the real result exists, not when you open a page.</li>
-  <li><strong>Work with one assistant.</strong> You choose one of six personal AI assistants when you start. It knows your business, answers in its own tone and can do work for you in the app.</li>
+  <li><strong>Work with one assistant.</strong> CAMO, the chameleon from the logo, is your AI assistant. It knows your business and can do work for you in the app.</li>
 </ul>
 
 <h2>Supported ad platforms</h2>
@@ -72,7 +72,7 @@ ${F.plans.map((p) => '    <tr><th scope="row">' + p.name + '</th><td>' + F.euro(
 <h2>How to get started</h2>
 <ol>
   <li>Create your account and answer the guided questions about your business, audience, offer, goals and budget.</li>
-  <li>Choose your personal assistant and the plan that fits how long you want access. Your Marketing Plan is written for that period after payment.</li>
+  <li>Choose the plan that fits how long you want access. Your Marketing Plan is written for that period after payment.</li>
   <li>Connect the ad account for the platform you want to start with.</li>
   <li>Write a short brief in Create and review the campaign it builds.</li>
   <li>Publish it from Launch, check it in your ad platform, and switch it on.</li>

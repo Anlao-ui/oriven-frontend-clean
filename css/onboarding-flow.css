@@ -381,3 +381,4 @@ html.orv-routing #authOverlay::before {
 @media (prefers-reduced-motion: reduce) {
   .onx-pv__steps li.is-active::before { animation: none; }
 }
+.onx-ready__mark .onx-camo { width: 84px; height: auto; margin-bottom: 24px; }

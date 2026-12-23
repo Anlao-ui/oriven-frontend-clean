@@ -289,7 +289,7 @@ var _LIMIT_MSGS = {
   access:     { title: "Your access has ended.",    sub: "Choose a plan to continue. Your work is still in your account." },
   autopilot:  { title: "Automations are part of every plan.", sub: "Monthly can be cancelled any time; Annual is one payment." },
   research:   { title: "Research is part of every plan.",     sub: "Monthly can be cancelled any time; Annual is one payment." },
-  chat:       { title: "Your personal assistant is part of every plan.",  sub: "Monthly can be cancelled any time; Annual is one payment." },
+  chat:       { title: "CAMO, your AI assistant, is part of every plan.",  sub: "Monthly can be cancelled any time; Annual is one payment." },
   autopilot_creator: { title: "Automation limit reached.", sub: "Pause or delete an automation you no longer need to add another." },
   intelligence: { title: "AI analysis is part of every plan.", sub: "Choose a plan; each analysis uses credits from your plan." }
 };

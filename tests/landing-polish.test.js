@@ -5,8 +5,8 @@
    shared footer, the navbar logo hover (the hero ring's short turn and
    spread, not a long sweep), the hero (no badge, no pricing line, "Show how
    it works"), the problem section's scroll-triggered sequence, the two
-   removed workflow sentences and the dev disclaimer, and the assistants'
-   illustrative backstories.
+   removed workflow sentences and the dev disclaimer, and the one assistant,
+   CAMO.
 
    SAFE: static server on :8899 only; tests/_fence.js aborts every other
    request before it leaves the browser. No account, no API, no Supabase.
@@ -58,7 +58,7 @@ const ROT = 'function(t){ if(!t || t === "none") return 0; var m = t.match(/matr
     allHeaderCanvases: document.querySelectorAll('canvas.ik-field--header').length,
     headers: document.querySelectorAll('.ov-sp-hero, .sp-hero, .ov-pricing-fold').length,
   }));
-  const BEN = ['Every feature, in all six sections', 'Your personal AI assistant', 'Credits for research, ads, chat and automations'];
+  const BEN = ['Every feature, in all six sections', 'CAMO, your AI assistant', 'Credits for research, ads, chat and automations'];
   check('1.1 the page-wide "Every plan includes the full product…" statement is gone', !pr.note && !/Every plan includes the full product/.test(pr.text));
   check('1.2 two cards, each with exactly the three benefit statements in order', pr.cards.length === 2 && pr.cards.every((c) => JSON.stringify(c.benefits) === JSON.stringify(BEN)), pr.cards.map((c) => c.benefits));
   check('1.3 no product sections listed on the cards', pr.cards.every((c) => !c.benefits.some((b) => /Research|Create|Launch|Campaigns|Automations/.test(b))));
@@ -190,20 +190,17 @@ const ROT = 'function(t){ if(!t || t === "none") return 0; var m = t.match(/matr
   check('4.7 reduced motion: all statements readable immediately, no movement', rmP.every((o) => o === '1'), rmP);
   await page.close();
 
-  // ── 5. Removals and the assistants ─────────────────────────────────
+  // ── 5. Removals and the assistant ─────────────────────────────────
   console.log('\n5. Copy');
   page = await open('/');
   const copy = await page.evaluate(() => ({
     home: document.getElementById('ik-home').innerText,
     how: document.getElementById('how').innerText,
-    chars: Array.from(document.querySelectorAll('.ik-agent')).map((a) => { var dts = Array.from(a.querySelectorAll('.ik-agent__facts dt')); return { tone: !!dts.find((d) => d.textContent === 'Tone'), story: (dts.find((d) => d.textContent === 'Character') || {}).nextElementSibling ? dts.find((d) => d.textContent === 'Character').nextElementSibling.textContent : '' }; }),
-    aside: (function(){ var h = document.querySelector('.ik-agents .ik-head'); var a = h.querySelector('.ik-head__aside'); var t = h.querySelector('.ik-h2'); return a && t ? { asideBottom: Math.round(a.getBoundingClientRect().bottom), titleBottom: Math.round(t.getBoundingClientRect().bottom) } : null; })(),
+    camo: (function(){ var s = document.getElementById('agents'); return s ? { h2: s.querySelector('h2').textContent, logo: !!s.querySelector('img[src*="camo-symbol"]'), six: s.querySelectorAll('.ik-agent').length } : null; })(),
   }));
   check('5.1 "Pages marked In development are part of the structure but not available yet" is gone', !/part of the structure but not available yet/.test(copy.home));
   check('5.2 the two loop sentences are gone; the six-section workspace (2026-12 heading) is otherwise intact (six steps)', !/feed the next round of research and planning/.test(copy.how) && !/The loop starts again/.test(copy.how) && /Everything your advertising needs, in one place/.test(copy.how) && (copy.how.match(/0[1-6] ·/g) || []).length >= 6);
-  check('5.3 every assistant keeps Tone and has an illustrative backstory, all six distinct', copy.chars.length === 6 && copy.chars.every((c) => c.tone && /^An imagined backstory:/.test(c.story) && c.story.length < 360) && new Set(copy.chars.map((c) => c.story)).size === 6, copy.chars.map((c) => c.story.slice(0, 60)));
-  check('5.4 the section says the stories are illustrative', /stories and example conversations are illustrative/.test(copy.home));
-  check('5.5 assistant header: lead + note end on the heading\'s last line (one composition)', copy.aside && Math.abs(copy.aside.asideBottom - copy.aside.titleBottom) < 24, copy.aside);
+  check('5.3 the assistant section introduces one assistant, CAMO, with the chameleon logo', copy.camo && copy.camo.h2 === 'Meet CAMO, your AI assistant.' && copy.camo.logo && copy.camo.six === 0, copy.camo);
   await page.close();
 
   // ── 6. Clicking text changes nothing ──────────────────────────────

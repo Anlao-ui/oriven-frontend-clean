@@ -26,7 +26,7 @@
     if (!d || isNaN(d)) return '';
     return d.toLocaleDateString(undefined, withYear ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
   }
-  var ASSISTANT_NAMES = { scout: 'Scout', vector: 'Vector', nova: 'Nova', momentum: 'Momentum', metric: 'Metric', flux: 'Flux' };
+  var ASSISTANT_NAMES = { camo: 'CAMO', scout: 'CAMO', vector: 'CAMO', nova: 'CAMO', momentum: 'CAMO', metric: 'CAMO', flux: 'CAMO' }; // one assistant: CAMO (older plans name one of the six of before)
   // Every task names a CAMO page (shared keys: server services/pageKeys.js,
   // client js/pageRegistry.js). Older plans' steps name an area instead.
   var AREA_PAGE = { research: 'research', create: 'create', launch: 'launch', campaigns: 'campaigns', automations: 'automations' };
