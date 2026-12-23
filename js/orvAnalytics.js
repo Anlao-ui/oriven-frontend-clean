@@ -99,8 +99,11 @@
       if (!C) return [p, { conn: 'unavailable' }];
       return C.status(p).then(function (s) { return [p, s]; }, function () { return [p, { conn: 'unavailable' }]; });
     })).then(function (list) { var o = {}; list.forEach(function (x) { o[x[0]] = x[1]; }); return o; });
-    statusCache.catch(function () { statusCache = null; });
-    return statusCache;
+    // Kept for the session only when every platform answered; a check that
+    // failed is asked again next time instead of sticking until a reload.
+    var mine = statusCache;
+    mine.then(function (o) { if (Object.keys(o).some(function (p) { return o[p].conn === 'unavailable'; }) && statusCache === mine) statusCache = null; }, function () { if (statusCache === mine) statusCache = null; });
+    return mine;
   }
   function reset() { cache = {}; statusCache = null; }
 

@@ -67,9 +67,9 @@
     var A = window.orvAnalytics; if (!A) return Promise.resolve([]);
     var w = { since: A.addDays(A.today(), -6), until: A.today() };
     return A.connections().then(function (c) {
-      var plats = A.PLATFORMS.filter(function (p) { return c[p] && c[p].conn === 'connected'; });
+      var plats = A.PLATFORMS.filter(function (p) { return c[p] && (c[p].conn === 'connected' || c[p].conn === 'unavailable'); });
       return Promise.all(plats.map(function (p) {
-        return A.seriesWithPrevious(p, w).then(function (d) {
+        return A.seriesWithPrevious(p, w).catch(function () { return { prev: null }; }).then(function (d) {
           if (!d.prev) return [];
           var cur = A.sum(d.cur, d.valueReported), prev = A.sum(d.prev, d.valueReported), out = [], cur$ = (c[p] && c[p].currency) || 'EUR';
           var m = function (v) { return A.fmt(v, 'm', cur$); };

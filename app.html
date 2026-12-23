@@ -15599,11 +15599,16 @@ var _PRF_URL = {
 // connection check — for its own period. Read-only; nothing here writes.
 window.orvCampaignSources = {
   platforms: PRF_PLATFORMS.slice(),
+  // A failed check (server busy or restarting) is asked once more before it
+  // counts as "couldn't be checked"; never shown as "not connected".
   status: function(p) {
-    return apiFetch('/api/' + p + '/status').then(function(r) {
+    var ask = function() { return apiFetch('/api/' + p + '/status').then(function(r) {
       var a = (r && r.ok && r.data && r.data.active_ad_account) || null;
       return { conn: _prfClassifyStatus(r), currency: (a && a.currency) || null };
-    }, function() { return { conn: 'unavailable', currency: null }; });
+    }, function() { return { conn: 'unavailable', currency: null }; }); };
+    return ask().then(function(s) {
+      return s.conn !== 'unavailable' ? s : new Promise(function(ok) { setTimeout(ok, 1500); }).then(ask);
+    });
   },
   load: function(p, range, acctCur) {
     var key = (range && range.key) || 'LAST_30_DAYS';
