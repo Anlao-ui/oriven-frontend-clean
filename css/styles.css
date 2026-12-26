@@ -35781,6 +35781,7 @@ body.dark-mode .con-logo-google { background: rgba(23, 23, 37, .07); border-colo
 .con-logo-tiktok { background: #000; border: 1px solid rgba(255,255,255,.12); }
 .con-logo-pinterest { background: #E60023; }
 .con-logo-snapchat { background: #FFFC00; }
+.con-logo-chatgpt { background: #10A37F; }
 /* Snapchat card: optional Public Profile ID for the selected ad account. */
 .con-snap-profile { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 .con-snap-profile-lbl { font-size: 12px; font-weight: 600; color: var(--charcoal); }
@@ -48003,6 +48004,16 @@ body.dark-mode .lw-adp-g-hl { color: #5B5B70; }
 .lw-adp-tt-overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 14px; background: linear-gradient(to bottom, rgba(23, 23, 37, 0) 0%, rgba(252, 251, 254, .72) 100%); }
 .lw-adp-tt-hook { font-size: 13.5px; font-weight: 700; color: #171725; line-height: 1.32; text-shadow: 0 1px 6px rgba(252, 251, 254, .6); }
 .lw-adp-tt-caption { font-size: 11.5px; color: rgba(23, 23, 37, .75); margin-top: 6px; line-height: 1.4; }
+
+/* ChatGPT Ads — chat card: small square image beside title, text and domain. */
+.lw-adp-chatgpt { padding: 12px 14px 14px; }
+.lw-adp-cg-spon { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.lw-adp-cg-row { display: flex; gap: 12px; align-items: flex-start; }
+.lw-adp-chatgpt .lw-adp-img { width: 76px; height: 76px; flex: 0 0 76px; border-radius: 10px; overflow: hidden; }
+.lw-adp-cg-txt { flex: 1; min-width: 0; }
+.lw-adp-cg-title { font-size: 14px; font-weight: 700; color: var(--charcoal); line-height: 1.3; margin-bottom: 4px; }
+.lw-adp-cg-body { font-size: 12.5px; color: var(--c2, var(--muted)); line-height: 1.45; }
+.lw-adp-cg-url { font-size: 11.5px; color: var(--muted); margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Pinterest — pin composition: image dominant, title/description/CTA
    below. */

@@ -24,6 +24,9 @@
        publish spec.
      • Pinterest — image or video Pins; all four goals (Sales/Leads need a
        Pinterest Tag, checked in Launch); Video Completion only for video.
+     • ChatGPT Ads — image chat cards (title, text, image, link), Traffic
+       only (clicks campaign, maximize_clicks). Conversion goals need an
+       OpenAI conversion event, which CAMO can't select yet.
    ════════════════════════════════════════════════════════════════ */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -31,7 +34,7 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '2026-10-17.1';
+  var VERSION = '2026-12-26.1';
   var GOALS = ['Sales', 'Traffic', 'Leads', 'Awareness'];
 
   // Beginner-facing goal wording (the internal keys stay Sales/Leads/…).
@@ -120,6 +123,14 @@
       defaultType: 'STANDARD',
       types: { STANDARD: { label: 'Standard', goals: ['Traffic', 'Awareness'], formats: ['image', 'video'], structure: true } },
     },
+    // ChatGPT Ads: a chat card shown in ChatGPT conversations (title ≤ 50,
+    // text ≤ 100, image, link). Clicks campaigns only for now.
+    chatgpt: {
+      label: 'ChatGPT Ads', sub: 'Ads in ChatGPT conversations',
+      tagline: 'Reach people while they ask ChatGPT for advice.',
+      defaultType: 'STANDARD',
+      types: { STANDARD: { label: 'Standard', goals: ['Traffic'], formats: ['image'], structure: true } },
+    },
   };
 
   // Why something is unavailable — written for a first-time advertiser,
@@ -129,6 +140,10 @@
     tiktok_goal_Leads: { message: 'TikTok lead campaigns use TikTok’s own forms, which CAMO doesn’t support yet.', suggestion: 'Choose “Get more website visitors” on TikTok, or run a lead campaign on Meta or Google.' },
     snapchat_goal_Sales: { message: 'Snapchat sales campaigns optimise for Snap Pixel purchases, which CAMO can’t set up yet.', suggestion: 'Choose “Get more website visitors” on Snapchat, or run a sales campaign on Meta or Google.' },
     snapchat_goal_Leads: { message: 'Snapchat lead campaigns optimise for Snap Pixel sign-ups or Snapchat’s own lead forms, which CAMO doesn’t support yet.', suggestion: 'Choose “Get more website visitors” on Snapchat, or run a lead campaign on Meta or Google.' },
+    chatgpt_goal_Sales: { message: 'ChatGPT sales campaigns optimise for an OpenAI conversion event, which CAMO can’t set up yet.', suggestion: 'Choose “Get more website visitors” on ChatGPT, or run a sales campaign on Meta or Google.' },
+    chatgpt_goal_Leads: { message: 'ChatGPT lead campaigns optimise for an OpenAI conversion event, which CAMO can’t set up yet.', suggestion: 'Choose “Get more website visitors” on ChatGPT, or run a lead campaign on Meta or Google.' },
+    chatgpt_goal_Awareness: { message: 'CAMO publishes ChatGPT campaigns for website visitors (clicks) only for now.', suggestion: 'Choose “Get more website visitors” on ChatGPT, or run an awareness campaign on Meta, TikTok or Snapchat.' },
+    format_chatgpt_image: { message: 'ChatGPT ads are chat cards with an image, a title and a short text.', suggestion: 'Choose Image.' },
     format_snapchat_text: { message: 'Snapchat ads are full-screen images or videos. Text-only ads don’t exist on Snapchat.', suggestion: 'Choose Image or Video.' },
     pmax_goal: { message: 'Performance Max is for sales and leads.', suggestion: 'Use Demand Gen for image ads with this goal, or a Search text ad.' },
     format_meta_video: { message: 'CAMO can publish image ads to Meta, but not video ads yet.', suggestion: 'Use an image ad on Meta, or make a video ad for TikTok or Pinterest.' },
@@ -138,7 +153,7 @@
     format_google_image_only: { message: 'This Google ad type needs images, not text only.', suggestion: 'Choose Image, or switch to Search for a text ad.' },
     objective_unsupported: { message: 'This objective can’t be published by CAMO yet.', suggestion: 'Keep the standard objective for your goal.' },
     objective_video_completion: { message: 'Video Completion needs a video ad and the “Increase brand awareness” goal.', suggestion: 'Choose Video and “Increase brand awareness”, or keep the standard objective.' },
-    platform_unknown: { message: 'Choose where the ad should run: Google, Meta, TikTok, Pinterest or Snapchat.', suggestion: '' },
+    platform_unknown: { message: 'Choose where the ad should run: Google, Meta, TikTok, Pinterest, Snapchat or ChatGPT.', suggestion: '' },
     type_unknown: { message: 'This Google campaign type can’t be published by CAMO.', suggestion: 'Use Search, Performance Max or Demand Gen.' },
     goal_unknown: { message: 'Choose what the ad should achieve.', suggestion: '' },
     structure_range: { message: 'Choose 1 to 5 ad sets or ad groups, with 1 to 5 ads in each.', suggestion: 'Use a smaller number of ads.' },
@@ -156,6 +171,8 @@
     meta_ratio: 'Meta shows feed images between 1.91:1 (wide) and 4:5 (tall). Meta may crop this image in some placements.',
     pin_wide: 'Pins look best tall (2:3). A wide image shows smaller in the Pinterest feed.',
     pin_tall: 'Pinterest cuts off Pins taller than 1:2.1 in the feed. Use a less tall image if the bottom matters.',
+    chatgpt_small: 'ChatGPT Ads needs images of at least 640 × 640 pixels. Use a larger image, or ChatGPT will reject the ad.',
+    chatgpt_square: 'ChatGPT shows the image in a small card. A square image works best; other shapes may be cropped.',
     snap_frame: 'Snapchat ads fill the phone screen (9:16). When you publish, CAMO places this image whole on a blurred full-screen background — a tall 9:16 image fills the screen best.',
   };
   // Objectives the old Create offered that the publish code can't honour.
@@ -224,7 +241,7 @@
       } else {
         var ti = typeInfo(p, campaignType);
         ok = !!ti && ti.formats.indexOf(f) !== -1;
-        if (!ok) reasonKey = p === 'meta' && f === 'video' ? 'format_meta_video' : (p === 'tiktok' && f === 'image' ? 'format_tiktok_image' : (p === 'snapchat' && f === 'text' ? 'format_snapchat_text' : null));
+        if (!ok) reasonKey = p === 'meta' && f === 'video' ? 'format_meta_video' : (p === 'tiktok' && f === 'image' ? 'format_tiktok_image' : (p === 'snapchat' && f === 'text' ? 'format_snapchat_text' : (p === 'chatgpt' ? 'format_chatgpt_image' : null)));
         type = pi.defaultType;
       }
       var r = reasonKey ? REASONS[reasonKey] : null;
@@ -278,12 +295,13 @@
     if (!fmt) { fmt = ti.formats[0]; normalized.push('format'); }
     if (p === 'google' && type === 'SEARCH' && fmt === 'image' && opts.legacy) { fmt = 'text'; normalized.push('format'); }
     if (goal && ti.goals.indexOf(goal) === -1) {
-      add(p === 'tiktok' || p === 'snapchat' ? p + '_goal' : 'goal_type', 'goal', p === 'tiktok' || p === 'snapchat' ? p + '_goal_' + goal : (type === 'PERFORMANCE_MAX' ? 'pmax_goal' : 'objective_unsupported'));
+      add(p === 'tiktok' || p === 'snapchat' || p === 'chatgpt' ? p + '_goal' : 'goal_type', 'goal', p === 'tiktok' || p === 'snapchat' || p === 'chatgpt' ? p + '_goal_' + goal : (type === 'PERFORMANCE_MAX' ? 'pmax_goal' : 'objective_unsupported'));
     }
     if (ti.formats.indexOf(fmt) === -1) {
       var fk = p === 'meta' && fmt === 'video' ? 'format_meta_video'
         : p === 'tiktok' ? 'format_tiktok_image'
         : p === 'snapchat' ? 'format_snapchat_text'
+        : p === 'chatgpt' ? 'format_chatgpt_image'
         : p === 'google' && fmt === 'video' ? 'format_google_video'
         : p === 'google' && type === 'SEARCH' ? 'format_google_text_only'
         : p === 'google' ? 'format_google_image_only'
@@ -415,6 +433,9 @@
     } else if (p === 'pinterest') {
       if (list.some(function (i) { return i.width / i.height > 1.01; })) out.push({ code: 'pin_wide', message: IMAGE_REASONS.pin_wide });
       if (list.some(function (i) { return i.height / i.width > 2.1; })) out.push({ code: 'pin_tall', message: IMAGE_REASONS.pin_tall });
+    } else if (p === 'chatgpt') {
+      if (list.some(function (i) { return i.width < 640 || i.height < 640; })) out.push({ code: 'chatgpt_small', message: IMAGE_REASONS.chatgpt_small });
+      else if (list.some(function (i) { return Math.abs(i.width / i.height - 1) > 0.02; })) out.push({ code: 'chatgpt_square', message: IMAGE_REASONS.chatgpt_square });
     } else if (p === 'snapchat') {
       if (list.some(function (i) { return Math.abs(i.width / i.height - 0.5625) > 0.02; })) out.push({ code: 'snap_frame', message: IMAGE_REASONS.snap_frame });
     }
@@ -536,7 +557,7 @@
     if (!t) return [];
     state = state || {};
     var out = [];
-    var plats = { google: /\bgoogle\b/, meta: /\b(meta|facebook|instagram)\b/, tiktok: /\btik\s?tok\b/, pinterest: /\bpinterest\b/, snapchat: /\bsnap(chat)?\b/ };
+    var plats = { google: /\bgoogle\b/, meta: /\b(meta|facebook|instagram)\b/, tiktok: /\btik\s?tok\b/, pinterest: /\bpinterest\b/, snapchat: /\bsnap(chat)?\b/, chatgpt: /\b(chat\s?gpt|openai)\b/ };
     Object.keys(plats).forEach(function (k) {
       if (k !== state.platform && plats[k].test(t) && /\b(on|for|run|publish|use|post|advertise)\b/.test(t)) out.push({ kind: 'platform', message: 'Your note mentions ' + PLATFORMS[k].label + '. The ad is made for ' + (PLATFORMS[state.platform] ? PLATFORMS[state.platform].label : 'the platform you chose') + ' — change that in step 2 if you meant another platform.' });
     });

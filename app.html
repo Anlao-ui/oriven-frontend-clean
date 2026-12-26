@@ -1537,6 +1537,7 @@
           <article class="adp-card adp-card--tiktok" id="conCardTiktok" data-platform="tiktok" aria-label="TikTok Ads"></article>
           <article class="adp-card adp-card--pinterest" id="conCardPinterest" data-platform="pinterest" aria-label="Pinterest Ads"></article>
           <article class="adp-card adp-card--snapchat" id="conCardSnapchat" data-platform="snapchat" aria-label="Snapchat Ads"></article>
+          <article class="adp-card adp-card--chatgpt" id="conCardChatgpt" data-platform="chatgpt" aria-label="ChatGPT Ads"></article>
         </div>
 
       </div>
@@ -2273,7 +2274,7 @@
     // reads c.manual, so an existing CAMO-generated campaign — which
     // never has this field — is completely unaffected by any of this).
 
-    var _MC_PLAT_LABELS = { google:'Google Ads', meta:'Meta Ads', tiktok:'TikTok Ads', linkedin:'LinkedIn Ads', pinterest:'Pinterest Ads', snapchat:'Snapchat Ads' };
+    var _MC_PLAT_LABELS = { google:'Google Ads', meta:'Meta Ads', tiktok:'TikTok Ads', linkedin:'LinkedIn Ads', pinterest:'Pinterest Ads', snapchat:'Snapchat Ads', chatgpt:'ChatGPT Ads' };
     var _MC_STATUS_LABELS = { active:'Active', paused:'Paused', draft:'Draft', completed:'Completed', archived:'Archived' };
 
     function _mcEsc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -4634,6 +4635,9 @@
       ],
       snapchat: [
         { key:'snap', label:'Full screen', orient:'tall' }
+      ],
+      chatgpt: [
+        { key:'chat', label:'Chat card', orient:'square' }
       ]
     };
     function _awPlacementsFor(pkg, plat){
@@ -4758,6 +4762,7 @@
       tiktok:    { headline:['tiktokAds','hook'], description:['tiktokAds','script'], cta:['tiktokAds','cta'] },
       pinterest: { headline:['pinterestAds','title'], description:['pinterestAds','description'], cta:['pinterestAds','cta'] },
       snapchat:  { headline:['snapchatAds','headline'], cta:['snapchatAds','cta'] },
+      chatgpt:   { headline:['chatgptAds','headline'], primaryText:['chatgptAds','primaryText'] },
       google:    {}
     };
     var AW_EDIT_MAX = { headline: 120, primaryText: 600, description: 800, cta: 30, campaignName: 200, audience: 300 };
@@ -4790,7 +4795,7 @@
         if(v === String(cur == null ? '' : cur)){ close(); return; }
         _awSnapshot(key);
         _awSetPath(_awState.pkg, path, v);
-        if(key === 'audience'){ ['metaAds','tiktokAds','pinterestAds','snapchatAds'].forEach(function(k){ if(_awState.pkg[k]) _awState.pkg[k].targetAudience = v; }); }
+        if(key === 'audience'){ ['metaAds','tiktokAds','pinterestAds','snapchatAds','chatgptAds'].forEach(function(k){ if(_awState.pkg[k]) _awState.pkg[k].targetAudience = v; }); }
         if(key !== 'campaignName' && key !== 'audience'){ _awState.pkg.editedCopy = Object.assign({}, _awState.pkg.editedCopy || {}); _awState.pkg.editedCopy[key] = true; }
         _awPersist();
         _awRenderAll();
@@ -7951,6 +7956,7 @@ var _STATUS_CLS    = { draft:'clib-status-draft', generated:'clib-status-generat
 var _GOAL_CLS = { Sales:'cc3-goal-sales', Leads:'cc3-goal-leads', Traffic:'cc3-goal-traffic', Awareness:'cc3-goal-awareness' };
 
 var _PLAT_ICONS = {
+  chatgpt: '<svg viewBox="0 0 12 12" fill="none" width="11" height="11" style="flex-shrink:0" aria-hidden="true"><rect width="12" height="12" rx="3" fill="#10a37f"/><path d="M3 3.6c0-.5.4-.9.9-.9h4.2c.5 0 .9.4.9.9v3c0 .5-.4.9-.9.9H5.6L4 8.9V7.5h-.1c-.5 0-.9-.4-.9-.9v-3z" fill="white"/></svg>',
   snapchat: '<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="11" height="11" style="flex-shrink:0"><rect width="12" height="12" rx="3" fill="#FFFC00"/><path d="M6 2.5c1.25 0 2.15.95 2.15 2.2v1.05l.75.2-.55.55c.3.65.85 1.05 1.35 1.25-.45.4-1.1.4-1.5.55-.2.4-.6.8-2.2.8s-2-.4-2.2-.8c-.4-.15-1.05-.15-1.5-.55.5-.2 1.05-.6 1.35-1.25l-.55-.55.75-.2V4.7c0-1.25.9-2.2 2.15-2.2z" fill="#FFFFFF" stroke="#171725" stroke-width=".55" stroke-linejoin="round"/></svg>',
   google: '<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="11" height="11" style="flex-shrink:0"><path d="M10.9 6.1c0-.4 0-.8-.1-1.1H6v2.1h2.8a2.4 2.4 0 0 1-1 1.5v1.2h1.7c1-1 1.4-2.3 1.4-3.7z" fill="#4285F4"/><path d="M6 11c1.4 0 2.6-.5 3.5-1.3l-1.7-1.3a3.2 3.2 0 0 1-1.8.5 3.2 3.2 0 0 1-3-2.1H1.3v1.3A5.3 5.3 0 0 0 6 11z" fill="#269B62"/><path d="M3 6.8a3.1 3.1 0 0 1 0-1.6V3.9H1.3a5.3 5.3 0 0 0 0 4.2L3 6.8z" fill="#C77716"/><path d="M6 2.7c.8 0 1.5.3 2 .8L9.6 1.9A5.3 5.3 0 0 0 1.3 3.9L3 5.2a3.2 3.2 0 0 1 3-2.5z" fill="#EA4335"/></svg>',
   meta:   '<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" width="11" height="11" style="flex-shrink:0"><rect width="12" height="12" rx="3" fill="#1877F2"/><path d="M8.1 6a2.1 2.1 0 1 0-4.2 0c0 1 .7 1.8 1.7 2V7H4.7V6h.9V5.3c0-.6.3-.9.9-.9h.5V5.2h-.4c-.2 0-.2.1-.2.3V6h.7L7 7H6.4v1c1-.2 1.7-1 1.7-2z" fill="white"/></svg>',
@@ -7967,7 +7973,7 @@ function _renderCampCard(c){
   var goalCls = _GOAL_CLS[goal] || 'cc3-goal-sales';
   var platAttr = c.platform ? ' data-platform="'+_esc(c.platform)+'"' : '';
   var platIcon = _PLAT_ICONS[c.platform] || '';
-  var platName = {google:'Google Ads',meta:'Meta Ads',tiktok:'TikTok Ads',linkedin:'LinkedIn Ads',pinterest:'Pinterest Ads',snapchat:'Snapchat Ads'}[c.platform] || (c.platformLabel || c.platform || '');
+  var platName = {google:'Google Ads',meta:'Meta Ads',tiktok:'TikTok Ads',linkedin:'LinkedIn Ads',pinterest:'Pinterest Ads',snapchat:'Snapchat Ads',chatgpt:'ChatGPT Ads'}[c.platform] || (c.platformLabel || c.platform || '');
   var creativeLabel = isManual ? _mcCreativeSummary(c) : (c.creativeMode === 'videos' ? 'Video' : 'Images');
   var d = new Date(c.created);
   var dateStr = d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -8063,7 +8069,7 @@ function _renderCampCard(c){
    just appended after the known ones. A provider group renders ONLY
    when it has at least one real pending campaign — no empty "Google Ads
    (0 campaigns)" sections, no fabricated groups. */
-var LAUNCH_PROVIDER_ORDER = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'];
+var LAUNCH_PROVIDER_ORDER = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat', 'chatgpt'];
 
 /* Ad Library pass — real search + platform + status filtering over the
    same real pending-campaign list. Status filter uses the exact real
@@ -8385,6 +8391,7 @@ function _launchFormatLabel(camp, r){
     else if (p === 'tiktok') f = 'Video';
     else if (p === 'pinterest') f = ((pkg.pinterestAds || {}).creativeType === 'video') ? 'Video' : 'Image';
     else if (p === 'snapchat') f = ((pkg.snapchatAds || {}).creativeType === 'video' || pkg.creativeFormat === 'video') ? 'Video' : 'Image';
+    else if (p === 'chatgpt') f = 'Image';
     else f = 'Image';
   }
   return _LAUNCH_FMT_KEY[f] ? _LT(_LAUNCH_FMT_KEY[f]) : f;
@@ -8441,7 +8448,7 @@ function _renderLaunchCard(c){
 // {platform} contract, now protected by a real server-side idempotency
 // lock (server.js _acquirePublishLock/_releasePublishLock).
 // ════════════════════════════════════════════════════════════════
-var LC_PLATFORM_NAMES = { google:'Google Ads', meta:'Meta Ads', tiktok:'TikTok Ads', pinterest:'Pinterest Ads', snapchat:'Snapchat Ads' };
+var LC_PLATFORM_NAMES = { google:'Google Ads', meta:'Meta Ads', tiktok:'TikTok Ads', pinterest:'Pinterest Ads', snapchat:'Snapchat Ads', chatgpt:'ChatGPT Ads' };
 // Launch text in the user's language (js/launchI18n.js).
 function _LT(k, v){ return window.orvTx ? window.orvTx(k, v) : k; }
 var _lcState = { campId: null, camp: null, fields: null, checks: [], setupStatus: null, launching: false, selectedCheckKey: null };
@@ -8461,7 +8468,7 @@ window._launchBackToSelect = function(){
 function _launchExtractFields(pkg, platform){
   pkg = pkg || {};
   var s = pkg.strategy || {};
-  var platKey = { google:'googleAds', meta:'metaAds', tiktok:'tiktokAds', pinterest:'pinterestAds', snapchat:'snapchatAds' }[platform] || 'metaAds';
+  var platKey = { google:'googleAds', meta:'metaAds', tiktok:'tiktokAds', pinterest:'pinterestAds', snapchat:'snapchatAds', chatgpt:'chatgptAds' }[platform] || 'metaAds';
   var m = pkg[platKey] || {};
   var visualConcepts = pkg.visualConcepts || [];
   var imageUrl = m.imageUrl || m.uploadedImageUrl ||
@@ -8796,7 +8803,7 @@ function _lqFmtDate(iso){
 // existing API path, and is the correct fix for the fake-pause trust
 // problem: a real network call and a real response, never a local-only
 // status flip pretending to be one.
-var LQ_LIVE_PLATFORM_LABEL = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads' };
+var LQ_LIVE_PLATFORM_LABEL = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads', chatgpt: 'ChatGPT Ads' };
 function _lqRenderControlSelectedLive(camp){
   var el = document.getElementById('lqControlCol');
   if (!el) return;
@@ -9196,6 +9203,19 @@ function _launchAdPreviewCardHtml(platform, m, imageUrl, campaignName, media){
       '<div class="lw-adp-tt-overlay">' +
         '<div class="lw-adp-tt-hook">' + (snHl ? _prfEsc(snHl.length > 34 ? snHl.slice(0, 33) + '…' : snHl) : '<span class="lw-adp-empty">' + _prfEsc(_LT('lch_noHeadline')) + '</span>') + '</div>' +
         '<button type="button" class="lw-adp-snap-cta" disabled>' + (m.cta ? _prfEsc(m.cta) : _prfEsc(_LT('lch_noCta'))) + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+  if (platform === 'chatgpt') {
+    // ChatGPT chat card: image, title (≤ 50) and text (≤ 100) with the
+    // website, shown under an answer in a ChatGPT conversation.
+    var cgT = m.headline || '', cgB = m.primaryText || '';
+    return '<div class="lw-adp-card lw-adp-chatgpt">' +
+      '<div class="lw-adp-cg-spon">' + _prfEsc(_LT('lch_sponsored')) + '</div>' +
+      '<div class="lw-adp-cg-row">' + imgHtml +
+        '<div class="lw-adp-cg-txt"><div class="lw-adp-cg-title">' + (cgT ? _prfEsc(cgT.length > 50 ? cgT.slice(0, 49) + '…' : cgT) : '<span class="lw-adp-empty">' + _prfEsc(_LT('lch_noHeadline')) + '</span>') + '</div>' +
+        '<div class="lw-adp-cg-body">' + (cgB ? _prfEsc(cgB.length > 100 ? cgB.slice(0, 99) + '…' : cgB) : '<span class="lw-adp-empty">' + _prfEsc(_LT('lch_noPrimary')) + '</span>') + '</div>' +
+        (media && media.destinationUrl ? '<div class="lw-adp-cg-url">' + _prfEsc(String(media.destinationUrl).replace(/^https?:\/\//, '').split(/[\/?#]/)[0]) + '</div>' : '') + '</div>' +
       '</div>' +
     '</div>';
   }
@@ -9710,7 +9730,8 @@ var _CRP_STATUS_MAP = {
   meta:      { ACTIVE:'Active', PAUSED:'Paused', ARCHIVED:'Archived', DELETED:'Deleted', IN_PROCESS:'In Review', DISAPPROVED:'Disapproved', PAYMENT_ERROR:'Payment Error', UNKNOWN:'Unknown' },
   tiktok:    { ENABLE:'Active', DISABLE:'Paused', DELETE:'Deleted' },
   pinterest: { RUNNING:'Active', PAUSED:'Paused', NOT_STARTED:'Not started', COMPLETED:'Completed', ADVERTISER_DISABLED:'Disabled', ARCHIVED:'Archived', DRAFT:'Draft', DELETED_DRAFT:'Deleted' },
-  snapchat:  { ACTIVE:'Active', PAUSED:'Paused', DELETED:'Deleted' }
+  snapchat:  { ACTIVE:'Active', PAUSED:'Paused', DELETED:'Deleted' },
+  chatgpt:   { ACTIVE:'Active', PAUSED:'Paused', ARCHIVED:'Archived', IN_REVIEW:'In review' }
 };
 function _crpStatusLabel(camp, liveRow){
   if (liveRow && liveRow.status) {
@@ -11742,7 +11763,7 @@ window.admPublishCampaign = function(campId, accountId, accountName, accountExtr
         for (var k = 0; k < _campaigns.length; k++) if (_campaigns[k].id === campId && !_campaigns[k].destinationAccountId) { _campaigns[k].destinationAccountId = accountId; _campaigns[k].destinationAccountName = accountName || accountId; _saveCamps(); }
       }
       if (typeof initAdsManager === 'function') initAdsManager();
-      var _platLabel = { google:'Google Ads', meta:'Meta Ads', tiktok:'TikTok Ads', pinterest:'Pinterest Ads', snapchat:'Snapchat Ads' }[platform] || platform;
+      var _platLabel = { google:'Google Ads', meta:'Meta Ads', tiktok:'TikTok Ads', pinterest:'Pinterest Ads', snapchat:'Snapchat Ads', chatgpt:'ChatGPT Ads' }[platform] || platform;
       if (typeof toast === 'function') {
         if (_res.kind === 'published' || _res.kind === 'already') { if (typeof window.notifAllowed !== 'function' || window.notifAllowed('notifPublish')) toast((_res.kind === 'already' ? 'Already on ' : 'Created on ') + _platLabel + ' — paused until you activate it.', 'ok'); }
         else toast(_res.out.title + ': ' + _res.out.message, 'error');
@@ -12075,7 +12096,7 @@ window._orvUpdateCampPkg = function(id, pkg) {
     if(_campaigns[_i].id === id){
       _campaigns[_i].pkg = pkg;
       var _pl = pkg.platform || _campaigns[_i].platform;
-      var mk = _pl==='meta'?'meta-ads':_pl==='tiktok'?'tiktok-ads':_pl==='pinterest'?'pinterest-ads':_pl==='snapchat'?'snapchat-ads':'google-ads';
+      var mk = _pl==='meta'?'meta-ads':_pl==='tiktok'?'tiktok-ads':_pl==='pinterest'?'pinterest-ads':_pl==='snapchat'?'snapchat-ads':_pl==='chatgpt'?'chatgpt-ads':'google-ads';
       if(_campaigns[_i].generated && _campaigns[_i].generated[mk]){
         _campaigns[_i].generated[mk].data = pkg;
       }
@@ -13413,7 +13434,8 @@ window._launchRepaint = function(){
         meta: !!(window._metaConnected || (pd.meta && pd.meta.connected)),
         tiktok: !!(window._tiktokConnected || (pd.tiktok && pd.tiktok.connected)),
         pinterest: !!(pd.pinterest && pd.pinterest.connected),
-        snapchat: !!(pd.snapchat && pd.snapchat.connected)
+        snapchat: !!(pd.snapchat && pd.snapchat.connected),
+        chatgpt: !!(pd.chatgpt && pd.chatgpt.connected)
       };
     },
     enumerable: true
@@ -14925,6 +14947,8 @@ window._conCreatePinterestAdAccount = function() {
 };
 
 window.conConnect = function(platform) {
+  // ChatGPT Ads has no sign-in page: the card asks for an API key instead.
+  if (platform === 'chatgpt') { if (typeof window.orvAdpChatgptKey === 'function') window.orvAdpChatgptKey(); return; }
   var cap = platform === 'tiktok' ? 'Tiktok' : platform.charAt(0).toUpperCase() + platform.slice(1);
   var btn = document.getElementById('conBtn' + cap);
   if (btn) { btn.textContent = typeof t==='function'?t('toastConnectingEllipsis'):'Connecting…'; btn.disabled = true; }
@@ -14949,7 +14973,7 @@ window.conConnect = function(platform) {
 };
 
 window.conDisconnect = function(platform) {
-  var names = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads' };
+  var names = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads', chatgpt: 'ChatGPT Ads' };
   orvWorkspace.flow.confirmDisconnect(platform, function(){
     return apiFetch('/api/' + platform + '/disconnect', { method: 'POST' }).then(function(r) {
       if (!r.ok) return { ok: false, title: 'Couldn’t disconnect', message: 'CAMO still has access to ' + (names[platform] || platform) + '. Try again.' };
@@ -14973,7 +14997,7 @@ window._prfActivePlatform = (function() {
 window._prfAllCampaigns = [];
 window._prfPlatKpis = {};
 
-var _PRF_PLAT_LABELS = { all: 'All Platforms', google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads' };
+var _PRF_PLAT_LABELS = { all: 'All Platforms', google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads', chatgpt: 'ChatGPT Ads' };
 
 /* Time range — dropdown replaces the old 3-pill selector; CUSTOM reveals
    two native date inputs instead of duplicating a picker that doesn't
@@ -15006,7 +15030,7 @@ function PRF_T(key, vars, fallback) {
   if (vars) Object.keys(vars).forEach(function(v) { s = s.split('{' + v + '}').join(vars[v] == null ? '' : vars[v]); });
   return s;
 }
-var PRF_PLATFORMS = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'];
+var PRF_PLATFORMS = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat', 'chatgpt'];
 var PRF_TIMEOUT_MS = 30000;
 var _prfState = {
   owner: null,             // user id the loaded data belongs to
@@ -15125,6 +15149,10 @@ function _prfStatusInfo(platform, row) {
     // Snap campaign status is ACTIVE | PAUSED; delivery_status lists issues (e.g. INVALID_NOT_EFFECTIVE_ACTIVE).
     var dl = (row.delivery_status || []).join(' ');
     key = raw === 'PAUSED' ? 'paused' : raw === 'DELETED' ? 'archived' : raw === 'ACTIVE' ? (/INVALID|REJECT|NO_ACTIVE/.test(dl) ? 'issue' : 'enabled') : 'unknown';
+  } else if (platform === 'chatgpt') {
+    // OpenAI campaign status active | paused | archived; serving_issues lists why it doesn't deliver.
+    var si = (row.serving_issues || []).length;
+    key = raw === 'PAUSED' ? 'paused' : raw === 'ARCHIVED' ? 'archived' : /REVIEW/.test(raw) ? 'in_review' : raw === 'ACTIVE' ? (si ? 'issue' : 'enabled') : 'unknown';
   }
   var labelKey = { active: 'cmpStActive', enabled: 'cmpStEnabled', paused: 'cmpStPaused', in_review: 'cmpStInReview', issue: 'cmpStIssue', limited: 'cmpStLimited', ended: 'cmpStEnded', archived: 'cmpStArchived', unknown: 'cmpStUnknown' }[key];
   var fb = { active: 'Active', enabled: 'Enabled', paused: 'Paused', in_review: 'In review', issue: 'Issue detected', limited: 'Limited', ended: 'Ended', archived: 'Archived', unknown: 'Status unavailable' }[key];
@@ -15184,6 +15212,7 @@ window.initAdsDashboard = function() { window.prfInit(); };
    page family) so the switcher matches the rest of the app rather than
    inventing a second icon set. */
 var _PRF_PLAT_ICONS = {
+  chatgpt: '<svg viewBox="0 0 12 12" fill="none" width="13" height="13" style="flex-shrink:0" aria-hidden="true"><rect width="12" height="12" rx="3" fill="#10a37f"/><path d="M3 3.6c0-.5.4-.9.9-.9h4.2c.5 0 .9.4.9.9v3c0 .5-.4.9-.9.9H5.6L4 8.9V7.5h-.1c-.5 0-.9-.4-.9-.9v-3z" fill="white"/></svg>',
   snapchat: '<svg viewBox="0 0 12 12" fill="none" width="13" height="13" style="flex-shrink:0" aria-hidden="true"><rect width="12" height="12" rx="3" fill="#FFFC00"/><path d="M6 2.5c1.25 0 2.15.95 2.15 2.2v1.05l.75.2-.55.55c.3.65.85 1.05 1.35 1.25-.45.4-1.1.4-1.5.55-.2.4-.6.8-2.2.8s-2-.4-2.2-.8c-.4-.15-1.05-.15-1.5-.55.5-.2 1.05-.6 1.35-1.25l-.55-.55.75-.2V4.7c0-1.25.9-2.2 2.15-2.2z" fill="#FFFFFF" stroke="#171725" stroke-width=".55" stroke-linejoin="round"/></svg>',
   google: '<svg viewBox="0 0 12 12" fill="none" width="13" height="13" style="flex-shrink:0"><path d="M10.9 6.1c0-.4 0-.8-.1-1.1H6v2.1h2.8a2.4 2.4 0 0 1-1 1.5v1.2h1.7c1-1 1.4-2.3 1.4-3.7z" fill="#4285F4"/><path d="M6 11c1.4 0 2.6-.5 3.5-1.3l-1.7-1.3a3.2 3.2 0 0 1-1.8.5 3.2 3.2 0 0 1-3-2.1H1.3v1.3A5.3 5.3 0 0 0 6 11z" fill="#269B62"/><path d="M3 6.8a3.1 3.1 0 0 1 0-1.6V3.9H1.3a5.3 5.3 0 0 0 0 4.2L3 6.8z" fill="#C77716"/><path d="M6 2.7c.8 0 1.5.3 2 .8L9.6 1.9A5.3 5.3 0 0 0 1.3 3.9L3 5.2a3.2 3.2 0 0 1 3-2.5z" fill="#EA4335"/></svg>',
   meta:   '<svg viewBox="0 0 12 12" fill="none" width="13" height="13" style="flex-shrink:0"><rect width="12" height="12" rx="3" fill="#1877F2"/><path d="M8.1 6a2.1 2.1 0 1 0-4.2 0c0 1 .7 1.8 1.7 2V7H4.7V6h.9V5.3c0-.6.3-.9.9-.9h.5V5.2h-.4c-.2 0-.2.1-.2.3V6h.7L7 7H6.4v1c1-.2 1.7-1 1.7-2z" fill="white"/></svg>',
@@ -15324,10 +15353,10 @@ window.prfSwitchPlatform = function(platform, byUser) {
   _prfSyncCampaignsSection(platform);
 };
 
-var _PRF_ADM_PREFIX = { google: 'G', meta: 'M', tiktok: 'T', pinterest: 'P', snapchat: 'S' };
+var _PRF_ADM_PREFIX = { google: 'G', meta: 'M', tiktok: 'T', pinterest: 'P', snapchat: 'S', chatgpt: 'C' };
 // Real per-provider hierarchy (Meta: /api/meta/adsets + /ads; Pinterest:
 // /api/pinterest/ad-groups + /ads; Google/TikTok: campaigns only).
-var PRF_HIERARCHY_SUPPORT = { google: ['campaigns'], meta: ['campaigns', 'adsets', 'ads'], tiktok: ['campaigns'], pinterest: ['campaigns', 'adsets', 'ads'], snapchat: ['campaigns', 'adsets', 'ads'] };
+var PRF_HIERARCHY_SUPPORT = { google: ['campaigns'], meta: ['campaigns', 'adsets', 'ads'], tiktok: ['campaigns'], pinterest: ['campaigns', 'adsets', 'ads'], snapchat: ['campaigns', 'adsets', 'ads'], chatgpt: ['campaigns'] };
 var PRF_HIERARCHY_LABELS = { campaigns: 'Campaigns', adsets: 'Ad Sets', ads: 'Ads' };
 function _prfHierarchyLabel(level) { return PRF_T('cmpLevel_' + level, null, PRF_HIERARCHY_LABELS[level] || level); }
 window._prfHierarchy = window._prfHierarchy || 'campaigns';
@@ -15576,6 +15605,19 @@ var _PRF_PARSE = {
     });
     var kpi = o ? Object.assign(_prfEmptyKpi(), { spend: _prfNum(o.spend), impr: _prfNum(o.impressions), clicks: _prfNum(o.clicks), conv: null, cpm: _prfNum(o.cpm), cpc: _prfNum(o.cpc) }) : null;
     return { rows: rows, kpi: kpi, currency: (d.account && d.account.currency) || null, rangeUsed: d.date_range && d.date_range.clamped ? 'LAST_90_DAYS' : null, metricsMissing: !o };
+  },
+  // ChatGPT Ads: per-campaign totals from OpenAI's insights. Conversions only
+  // when OpenAI reports them (null otherwise, never 0).
+  chatgpt: function(d) {
+    var o = d.overview;
+    var rows = (d.campaigns || []).map(function(c) {
+      var m = c.metrics || null;
+      return { platform: 'chatgpt', id: String(c.campaign_id), name: c.campaign_name, status: c.status, serving_issues: c.serving_issues || null,
+        spend: m ? _prfNum(m.spend) : null, impressions: m ? _prfNum(m.impressions) : null, clicks: m ? _prfNum(m.clicks) : null, conv: m && m.conversions != null ? _prfNum(m.conversions) : null, convVal: null,
+        reach: null, budget: _prfNum(c.daily_budget), lifetimeBudget: _prfNum(c.lifetime_budget), metricsLevel: m ? 'campaign' : 'none' };
+    });
+    var kpi = o ? Object.assign(_prfEmptyKpi(), { spend: _prfNum(o.spend), impr: _prfNum(o.impressions), clicks: _prfNum(o.clicks), conv: o.conversions != null ? _prfNum(o.conversions) : null, cpm: _prfNum(o.cpm), cpc: _prfNum(o.cpc), cpa: o.cpa != null ? _prfNum(o.cpa) : null }) : null;
+    return { rows: rows, kpi: kpi, currency: (d.account && d.account.currency) || null, rangeUsed: d.date_range && d.date_range.clamped ? 'LAST_90_DAYS' : null, metricsMissing: !o };
   }
 };
 var _PRF_BASE = {
@@ -15583,14 +15625,16 @@ var _PRF_BASE = {
   meta: '/api/meta/campaigns?include_all=1&',
   tiktok: '/api/tiktok/overview?',
   pinterest: '/api/pinterest/overview?',
-  snapchat: '/api/snapchat/overview?'
+  snapchat: '/api/snapchat/overview?',
+  chatgpt: '/api/chatgpt/overview?'
 };
 var _PRF_URL = {
   google: function() { return _PRF_BASE.google + _prfRangeParams(); },
   meta: function() { return _PRF_BASE.meta + _prfRangeParams(); },
   tiktok: function() { return _PRF_BASE.tiktok + _prfRangeParams(); },
   pinterest: function() { return _PRF_BASE.pinterest + _prfRangeParams(); },
-  snapchat: function() { return _PRF_BASE.snapchat + _prfRangeParams(); }
+  snapchat: function() { return _PRF_BASE.snapchat + _prfRangeParams(); },
+  chatgpt: function() { return _PRF_BASE.chatgpt + _prfRangeParams(); }
 };
 // Campaign Comparison (js/campaignComparison.js) reads exactly this page's
 // data — same endpoints, same parsing (null = not reported), same
@@ -16284,7 +16328,7 @@ function _prfLoadChartSeries(plat, campaignId) {
      fetch, never fabricate a series. Real connection state still drives
      which honest empty state shows (not-connected vs connected-but-no-
      history-endpoint-yet). */
-  if (plat === 'tiktok' || plat === 'snapchat') { _prfLoadAnalyticsSeries(plat, campaignId); return; }
+  if (plat === 'tiktok' || plat === 'snapchat' || plat === 'chatgpt') { _prfLoadAnalyticsSeries(plat, campaignId); return; }
   /* Real connection state, not just "is this a valid platform name" — a
      single platform tab (google/meta/pinterest) previously always queried
      its kpi-series endpoint regardless of window._prfConnectedPlatforms, so
@@ -18252,7 +18296,7 @@ window._bizGoToPage = function(tab){
 // ══════════════════════════════════════════════════════════════════
 var _bmapData = { health: null, validate: null, learnings: [], connections: {}, competitors: [], audiences: [], memoryItems: [], website: null };
 
-var BMAP_PLATFORM_LABELS = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads' };
+var BMAP_PLATFORM_LABELS = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads', chatgpt: 'ChatGPT Ads' };
 
 // (window.bmapLoad is defined once, near bizLoadOverview below, as an
 // alias to the real merged loader — see that definition's own comment.)
@@ -18710,6 +18754,7 @@ function _bizIntelModel(){
   if(conn.tiktok) sources.push('TikTok Ads');
   if(conn.pinterest) sources.push('Pinterest Ads');
   if(conn.snapchat) sources.push('Snapchat Ads');
+  if(conn.chatgpt) sources.push('ChatGPT Ads');
   if((_bmapData.learnings || []).length) sources.push('CAMO learning');
 
   return {
@@ -18870,7 +18915,7 @@ function _bicStatus(kind, m){
 // platforms (true / false from /api/{platform}/status, null = unknown —
 // shown as a hollow mark, never as connected). The card's aria-label
 // already carries the summary, so the strip itself is decorative.
-var _BIC_PLAT_SHORT = { google: 'Google', meta: 'Meta', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat' };
+var _BIC_PLAT_SHORT = { google: 'Google', meta: 'Meta', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat', chatgpt: 'ChatGPT' };
 function _bicPlatStrip(plats){
   return '<div class="bic-card-plats" aria-hidden="true">' + plats.map(function(p){
     var st = p.connected === true ? 'on' : (p.connected === false ? 'off' : 'unknown');
@@ -19236,7 +19281,8 @@ function bizLoadOverview(){
     apiFetch('/api/meta/status').catch(function(){ return { ok:false }; }),
     apiFetch('/api/tiktok/status').catch(function(){ return { ok:false }; }),
     apiFetch('/api/pinterest/status').catch(function(){ return { ok:false }; }),
-    apiFetch('/api/snapchat/status').catch(function(){ return { ok:false }; })
+    apiFetch('/api/snapchat/status').catch(function(){ return { ok:false }; }),
+    apiFetch('/api/chatgpt/status').catch(function(){ return { ok:false }; })
   ]).then(function(results){
     _bmapData = {
       health: (results[0].ok && results[0].data) ? results[0].data : null,
@@ -19253,10 +19299,11 @@ function bizLoadOverview(){
         meta: _bmConnState(results[8]),
         tiktok: _bmConnState(results[9]),
         pinterest: _bmConnState(results[10]),
-        snapchat: _bmConnState(results[11])
+        snapchat: _bmConnState(results[11]),
+        chatgpt: _bmConnState(results[12])
       }
     };
-    ['google','meta','tiktok','pinterest','snapchat'].forEach(function(p){ if (typeof window._orvSetConn === 'function') window._orvSetConn(p, _bmapData.connections[p]); });
+    ['google','meta','tiktok','pinterest','snapchat','chatgpt'].forEach(function(p){ if (typeof window._orvSetConn === 'function') window._orvSetConn(p, _bmapData.connections[p]); });
     /* CAMO 1.0 Global Context Engine (Epic 1) — cache into the shared
        context so the AI chat already knows the business's overall health
        without a second fetch, once this page has loaded it. Unchanged
@@ -20005,12 +20052,12 @@ var _ADM_PLAT_LABELS = { all:'All Platforms', google:'Google Ads', meta:'Meta Ad
    connection: true / false from a real /api/{platform}/status response,
    null while unknown (not checked yet, or the check failed). Read by
    Settings, Control Center and the Platforms page; never guessed. */
-window._orvConnStatus = window._orvConnStatus || { google: null, meta: null, tiktok: null, pinterest: null, snapchat: null };
+window._orvConnStatus = window._orvConnStatus || { google: null, meta: null, tiktok: null, pinterest: null, snapchat: null, chatgpt: null };
 window._orvSetConn = function(platform, state){
   if(!(platform in window._orvConnStatus)) return;
   window._orvConnStatus[platform] = (state === true || state === false) ? state : null;
 };
-var _ADM_PLAT_LINKS  = { google:'https://ads.google.com/', meta:'https://adsmanager.facebook.com/', tiktok:'https://ads.tiktok.com/', pinterest:'https://ads.pinterest.com/', snapchat:'https://ads.snapchat.com/' };
+var _ADM_PLAT_LINKS  = { google:'https://ads.google.com/', meta:'https://adsmanager.facebook.com/', tiktok:'https://ads.tiktok.com/', pinterest:'https://ads.pinterest.com/', snapchat:'https://ads.snapchat.com/', chatgpt:'https://ads.openai.com/' };
 
 /* ── Sidebar platform shortcuts (Navbar Redesign, Final Polish) ────────
    Compact links under Campaigns. Real connection state (same
@@ -20051,7 +20098,7 @@ function _orvPlatShortcutRow(p, label, connected){
    _orvLauncherPlatData rather than re-fetching every time it opens. */
 var _orvLauncherPlatData = null;
 function _orvFetchPlatStatus(){
-  var PLATS = [['google','Google Ads'],['meta','Meta Ads'],['tiktok','TikTok Ads'],['pinterest','Pinterest Ads'],['snapchat','Snapchat Ads']];
+  var PLATS = [['google','Google Ads'],['meta','Meta Ads'],['tiktok','TikTok Ads'],['pinterest','Pinterest Ads'],['snapchat','Snapchat Ads'],['chatgpt','ChatGPT Ads']];
   return Promise.all(PLATS.map(function(p){
     return apiFetch('/api/' + p[0] + '/status').then(function(r){ var st = (r.ok && r.data) ? !!r.data.connected : null; if (typeof window._orvSetConn === 'function') window._orvSetConn(p[0], st); return { p: p[0], label: p[1], connected: st === true }; })
       .catch(function(){ if (typeof window._orvSetConn === 'function') window._orvSetConn(p[0], null); return { p: p[0], label: p[1], connected: false }; });

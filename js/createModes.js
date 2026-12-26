@@ -48,8 +48,9 @@
     tiktok: { name: 'TikTok Ads', levels: ['Campaign', 'Ad group', 'Ad'], unit: 'ad group', units: 'ad groups', fmt: 'Vertical video ads in the TikTok feed', key: 'tiktokAds' },
     pinterest: { name: 'Pinterest Ads', levels: ['Campaign', 'Ad group', 'Pin'], unit: 'ad group', units: 'ad groups', fmt: 'Image or video Pins', key: 'pinterestAds' },
     snapchat: { name: 'Snapchat Ads', levels: ['Campaign', 'Ad squad', 'Ad'], unit: 'ad squad', units: 'ad squads', fmt: 'Full-screen vertical image or video', key: 'snapchatAds' },
+    chatgpt: { name: 'ChatGPT Ads', levels: ['Campaign', 'Ad group', 'Ad'], unit: 'ad group', units: 'ad groups', fmt: 'Chat cards with an image in ChatGPT conversations', key: 'chatgptAds' },
   };
-  var ORDER = ['meta', 'google', 'tiktok', 'pinterest', 'snapchat'];
+  var ORDER = ['meta', 'google', 'tiktok', 'pinterest', 'snapchat', 'chatgpt'];
   var GOAL_LABEL = { Sales: 'Sales', Leads: 'Leads', Traffic: 'Website traffic', Awareness: 'Brand awareness' };
   var GTYPE = { SEARCH: 'Search (text ads)', DISPLAY: 'Display (responsive image ads)', DEMAND_GEN_VIDEO: 'YouTube video ads (Demand Gen)', DEMAND_GEN: 'Demand Gen (image)', PERFORMANCE_MAX: 'Performance Max' };
   var GTYPE_HELP = {
@@ -64,7 +65,7 @@
   var TIKTOK_CTAS = ['Learn more', 'Shop now', 'Sign up', 'Contact us', 'Download', 'Book now', 'Order now', 'Get quote'];
   var META_CATS = [['', 'None of these'], ['HOUSING', 'Housing'], ['EMPLOYMENT', 'Employment'], ['FINANCIAL_PRODUCTS_SERVICES', 'Financial products and services'], ['ISSUES_ELECTIONS_POLITICS', 'Social issues, elections or politics']];
   // Limits the server enforces too (services/campaignSpec.js G, G_DISPLAY, G_DGV, STRUCTURE_LIMITS, snapchat LIMITS).
-  var LIM = { rsaH: 30, rsaD: 90, rsaMinH: 3, rsaMaxH: 15, rsaMinD: 2, rsaMaxD: 4, pmaxLong: 90, dgH: 40, dgMax: 5, dispH: 30, dispMax: 5, dispLong: 90, callout: 25, ttText: 100, pinTitle: 100, pinDesc: 800, snapHead: 34, snapBrand: 32 };
+  var LIM = { rsaH: 30, rsaD: 90, rsaMinH: 3, rsaMaxH: 15, rsaMinD: 2, rsaMaxD: 4, pmaxLong: 90, dgH: 40, dgMax: 5, dispH: 30, dispMax: 5, dispLong: 90, callout: 25, ttText: 100, pinTitle: 100, pinDesc: 800, snapHead: 34, snapBrand: 32, cgTitle: 50, cgTitleMin: 3, cgBody: 100, cgHints: 50 };
   var STRUCT = {
     meta: { groups: 20, ads: 50, note: 'Meta allows up to 50 ads per ad set; CAMO publishes up to 20 ad sets per campaign.' },
     google: { groups: 20, ads: 3, note: 'Google Ads serves at most 3 responsive search ads per ad group; CAMO publishes up to 20 ad groups.' },
@@ -73,6 +74,7 @@
     tiktok: { groups: 20, ads: 20, note: 'TikTok allows up to 20 ads per ad group; CAMO publishes up to 20 ad groups.' },
     pinterest: { groups: 20, ads: 10, note: 'CAMO publishes up to 20 ad groups with 10 Pins each.' },
     snapchat: { groups: 10, ads: 10, note: 'CAMO publishes up to 10 ad squads with 10 ads each (Snapchat needs 5 per day for each ad squad).' },
+    chatgpt: { groups: 10, ads: 10, note: 'CAMO publishes up to 10 ad groups with 10 ads each.' },
   };
   var STEPS = ['Platform', 'Campaign', 'Audience & delivery', 'Ads', 'Review'];
 
@@ -238,7 +240,7 @@
       return '<label class="crm-goal' + (g.available ? '' : ' is-off') + '"><input type="radio" name="crmGoal" data-crm="goal" value="' + g.goal + '"' + (d.goal === g.goal ? ' checked' : '') + (g.available ? '' : ' disabled') + '><b>' + esc(g.label || GOAL_LABEL[g.goal]) + '</b>' + (g.available ? '' : '<small>' + esc(g.reason || 'Not available on this platform in CAMO.') + '</small>') + '</label>';
     }).join('') + '</div></fieldset>';
     h += field('Daily budget' + (p === 'snapchat' ? ' (split over the ad squads)' : p === 'google' || p === 'pinterest' ? ' (campaign)' : ' (per ' + PLAT[p].unit + ')'), '<input class="crm-in crm-in--num" data-crm="budget" inputmode="decimal" value="' + esc(d.budget) + '" data-bud-day>' + window.orvBudgetMonth.note(d.budget), true,
-      'In your ad account’s currency. CAMO never spends more than you set.' + (p === 'tiktok' ? ' TikTok requires more than 20 per day per ad group (USD/EUR/GBP).' : p === 'snapchat' ? ' Snapchat requires at least 5 per day for each ad squad.' : ''));
+      'In your ad account’s currency. CAMO never spends more than you set.' + (p === 'tiktok' ? ' TikTok requires more than 20 per day per ad group (USD/EUR/GBP).' : p === 'snapchat' ? ' Snapchat requires at least 5 per day for each ad squad.' : p === 'chatgpt' ? ' ChatGPT Ads requires at least 1 per day.' : ''));
     if (p === 'meta') {
       h += '<fieldset class="crm-fs"><legend>Special ad category <i>required</i></legend><p class="crm-help">Meta requires you to say whether the ad is about one of these. Ads in a category have restricted targeting.</p><div class="crm-goals">' +
         META_CATS.map(function (c) { return '<label class="crm-goal"><input type="radio" name="crmCat" data-crm="specialCat" value="' + c[0] + '"' + (d.specialCat === c[0] ? ' checked' : '') + '><b>' + esc(c[1]) + '</b></label>'; }).join('') + '</div></fieldset>';
@@ -256,13 +258,14 @@
         return '<label class="crm-chip' + (sel.indexOf(c.iso) >= 0 ? ' is-on' : '') + '"><input type="checkbox" data-crm-country="' + c.iso + '"' + (sel.indexOf(c.iso) >= 0 ? ' checked' : '') + '>' + esc(c.name) + '</label>';
       }).join('') + '</div></fieldset>';
     } else h += field('Countries (two-letter codes)', '<input class="crm-in" data-crm="countries" value="' + esc(d.countries) + '" placeholder="e.g. NL, BE">', true, help + ' The full list loads from your account connection.');
-    h += field('Languages', '<input class="crm-in" data-crm="languages" value="' + esc(d.languages) + '" placeholder="Optional — e.g. nl, en (all languages when empty)">', false, 'Language codes, separated by commas.');
-    h += '<div class="crm-row">' + field('Minimum age', '<input class="crm-in crm-in--num" data-crm="ageMin" inputmode="numeric" value="' + esc(d.ageMin) + '">', true) + field('Maximum age', '<input class="crm-in crm-in--num" data-crm="ageMax" inputmode="numeric" value="' + esc(d.ageMax) + '">', true, p === 'meta' ? '65 means 65 and older.' : p === 'tiktok' ? 'TikTok targets age groups (18–24, 25–34, …); the range is matched to them.' : '') + '</div>';
+    if (p !== 'chatgpt') h += field('Languages', '<input class="crm-in" data-crm="languages" value="' + esc(d.languages) + '" placeholder="Optional — e.g. nl, en (all languages when empty)">', false, 'Language codes, separated by commas.');
+    if (p !== 'chatgpt') h += '<div class="crm-row">' + field('Minimum age', '<input class="crm-in crm-in--num" data-crm="ageMin" inputmode="numeric" value="' + esc(d.ageMin) + '">', true) + field('Maximum age', '<input class="crm-in crm-in--num" data-crm="ageMax" inputmode="numeric" value="' + esc(d.ageMax) + '">', true, p === 'meta' ? '65 means 65 and older.' : p === 'tiktok' ? 'TikTok targets age groups (18–24, 25–34, …); the range is matched to them.' : '') + '</div>';
     if (p === 'meta') {
       h += field('Placements', '<select class="crm-in" data-crm="placement"><option value="automatic"' + (d.placement === 'automatic' ? ' selected' : '') + '>Facebook and Instagram (automatic)</option><option value="instagram_only"' + (d.placement === 'instagram_only' ? ' selected' : '') + '>Instagram only</option><option value="facebook_only"' + (d.placement === 'facebook_only' ? ' selected' : '') + '>Facebook only</option></select>', true, 'Instagram only needs an Instagram account linked to your Page.');
       h += '<div class="crm-row">' + field('Beneficiary (EU ads)', '<input class="crm-in" data-crm="dsaBeneficiary" maxlength="120" value="' + esc(d.dsaBeneficiary) + '" placeholder="Who benefits from the ad">', false) + field('Payer (EU ads)', '<input class="crm-in" data-crm="dsaPayor" maxlength="120" value="' + esc(d.dsaPayor) + '" placeholder="Who pays for the ad">', false, 'Required by Meta when you target an EU country. Your business name is used when empty.') + '</div>';
     } else if (p === 'tiktok') h += '<p class="crm-help">Placement: the TikTok feed. (TikTok image ads only run on other placements, which CAMO doesn’t publish to.)</p>';
     else if (p === 'snapchat') h += '<p class="crm-help">Placement: Snapchat (automatic placements).</p>';
+    else if (p === 'chatgpt') h += '<p class="crm-help">Placement: ChatGPT (web, iOS and Android). ChatGPT Ads has no age or language targeting, so CAMO only sends the countries.</p>';
     return h;
   }
 
@@ -287,7 +290,8 @@
     var h = '<section class="crm-group" data-gi="' + gi + '" aria-label="' + esc(cap(P.unit) + ' ' + (gi + 1)) + '"><header class="crm-group__h"><b>' + esc(cap(P.unit) + ' ' + (gi + 1)) + '</b>' +
       (d.groups.length > 1 ? '<button type="button" class="crm-link" data-crm-rmgroup="' + gi + '">Remove ' + esc(P.unit) + '</button>' : '') + '</header>';
     h += '<div class="crm-row">' + field(cap(P.unit) + ' name', '<input class="crm-in" data-crm-g="' + gi + ':name" maxlength="200" value="' + esc(g.name) + '" placeholder="Optional — named after the campaign">') +
-      (k === 'gsearch' || k === 'gdisplay' ? '<span></span>' : '<div class="crm-row crm-row--tight">' + field('Age from', '<input class="crm-in crm-in--num" data-crm-g="' + gi + ':ageMin" inputmode="numeric" value="' + esc(g.ageMin) + '" placeholder="' + esc(d.ageMin) + '">') + field('to', '<input class="crm-in crm-in--num" data-crm-g="' + gi + ':ageMax" inputmode="numeric" value="' + esc(g.ageMax) + '" placeholder="' + esc(d.ageMax) + '">') + '</div>') + '</div>';
+      (k === 'gsearch' || k === 'gdisplay' || p === 'chatgpt' ? '<span></span>' : '<div class="crm-row crm-row--tight">' + field('Age from', '<input class="crm-in crm-in--num" data-crm-g="' + gi + ':ageMin" inputmode="numeric" value="' + esc(g.ageMin) + '" placeholder="' + esc(d.ageMin) + '">') + field('to', '<input class="crm-in crm-in--num" data-crm-g="' + gi + ':ageMax" inputmode="numeric" value="' + esc(g.ageMax) + '" placeholder="' + esc(d.ageMax) + '">') + '</div>') + '</div>';
+    if (p === 'chatgpt') h += field('Context hints (one per line)', '<textarea class="crm-in" data-crm-g="' + gi + ':keywords" rows="3" placeholder="Someone asks which candles are safe for a small apartment&#10;Looking for a handmade gift under 30 euros">' + esc(g.keywords) + '</textarea>', false, 'Conversations this ad fits, in plain sentences. OpenAI uses them to decide where the ad shows. Optional, but strongly recommended.');
     if (k === 'gsearch') h += field('Keywords for this ad group (one per line)', '<textarea class="crm-in" data-crm-g="' + gi + ':keywords" rows="3" placeholder="soy candles&#10;handmade candles">' + esc(g.keywords) + '</textarea>', true, 'Up to 20 per ad group, with the match type chosen above.');
     h += '<div class="crm-ads">' + g.ads.map(function (a, ai) { return adHtml(a, gi, ai); }).join('') + '</div>';
     h += '<div class="crm-add"><button type="button" class="crm-btn" data-crm-addad="' + gi + '"' + (g.ads.length >= L.ads ? ' disabled' : '') + '>+ Add ad</button><small>' + g.ads.length + ' of ' + L.ads + ' ads</small></div></section>';
@@ -332,6 +336,10 @@
       body += field('Pin description', ta('pinDescription', 3, '', 800), false, count(a.pinDescription, LIM.pinDesc, 'Up to 800 characters.', true));
       body += field('Alt text', inp('altText', 500, 'Describe the image for people using screen readers'), false);
       body += d.creative === 'video' ? upload(a, gi, ai, 'video', 'video', 'Video', true, 'MP4, MOV or WEBM, up to 12 MB in CAMO. 2:3 or 9:16 works best.') : upload(a, gi, ai, 'image', 'image', 'Image', true, '2:3 (e.g. 1000 × 1500 px) works best.');
+    } else if (p === 'chatgpt') {
+      body += field('Title', inp('headline', 50), true, count(a.headline, LIM.cgTitle, '3 to 50 characters.', true));
+      body += field('Text', ta('primaryText', 2, 'One or two short sentences', 100), true, count(a.primaryText, LIM.cgBody, 'Up to 100 characters.', true));
+      body += upload(a, gi, ai, 'image', 'image', 'Image', true, 'JPG, PNG or WEBP, at least 640 × 640 px. Square works best.');
     } else if (p === 'snapchat') {
       body += field('Headline', inp('headline', 34), true, count(a.headline, LIM.snapHead, 'Up to 34 characters.', true));
       body += field('Call to action', sel('cta', SNAP_CTAS, a.cta || 'MORE'), true);
@@ -411,6 +419,7 @@
       if (!b || b <= 0) e.push('Set a daily budget above 0.');
       else if (p === 'tiktok' && b <= 20) e.push('TikTok needs a daily budget above 20.');
       else if (p === 'snapchat' && b < 5) e.push('Snapchat needs a daily budget of at least 5.');
+      else if (p === 'chatgpt' && b < 1) e.push('ChatGPT Ads needs a daily budget of at least 1.');
       if (p === 'meta' && d.specialCat == null) e.push('Say whether the ad is in a special ad category (or choose “None of these”).');
     }
     if (step === 3) {
@@ -461,6 +470,7 @@
       if (!ds.length || ds.length > LIM.dgMax || ds.some(function (x) { return x.length > LIM.rsaD; })) e.push('1 to 5 descriptions of up to 90 characters.');
     } else if (p === 'tiktok') { if (!a.adText.trim() || a.adText.length > LIM.ttText) e.push('ad text of up to 100 characters.'); if (!a.video) e.push('upload a video — TikTok ads are videos.'); }
     else if (p === 'pinterest') { if (!a.title.trim() || a.title.length > LIM.pinTitle) e.push('a Pin title of up to 100 characters.'); if (a.pinDescription.length > LIM.pinDesc) e.push('keep the description to 800 characters.'); if (d.creative === 'video' ? !a.video : !a.image) e.push('upload ' + (d.creative === 'video' ? 'a video.' : 'an image.')); }
+    else if (p === 'chatgpt') { var ct = a.headline.trim(); if (ct.length < LIM.cgTitleMin || ct.length > LIM.cgTitle) e.push('a title of 3 to 50 characters.'); if (!a.primaryText.trim() || a.primaryText.length > LIM.cgBody) e.push('text of up to 100 characters.'); if (!a.image) e.push('upload an image.'); }
     else if (p === 'snapchat') { if (!a.headline.trim() || a.headline.length > LIM.snapHead) e.push('a headline of up to 34 characters.'); if (d.creative === 'video' ? !a.video : !a.image) e.push('upload ' + (d.creative === 'video' ? 'a video.' : 'an image.')); }
     return e;
   }
@@ -490,6 +500,7 @@
     else if (p === 'tiktok') Object.assign(o, { adText: a.adText.trim(), cta: a.cta || 'Learn more', videoUrl: a.video ? a.video.url : undefined });
     else if (p === 'pinterest') Object.assign(o, { title: a.title.trim(), pinDescription: a.pinDescription.trim(), altText: a.altText.trim() }, media());
     else if (p === 'snapchat') Object.assign(o, { headline: a.headline.trim(), cta: a.cta || 'MORE' }, media());
+    else if (p === 'chatgpt') Object.assign(o, { headline: a.headline.trim(), primaryText: a.primaryText.trim(), imageUrl: a.image ? a.image.url : undefined });
     Object.keys(o).forEach(function (x) { if (o[x] === undefined) delete o[x]; });
     return o;
   }
@@ -508,6 +519,7 @@
           if (g.ageMin !== '' && g.ageMin != null && isFinite(parseInt(g.ageMin, 10))) x.ageMin = parseInt(g.ageMin, 10);
           if (g.ageMax !== '' && g.ageMax != null && isFinite(parseInt(g.ageMax, 10))) x.ageMax = parseInt(g.ageMax, 10);
           if (k === 'gsearch') x.keywords = nl(g.keywords).map(function (t) { return { text: t, matchType: d.matchType }; });
+          if (p === 'chatgpt' && nl(g.keywords).length) x.keywords = nl(g.keywords).slice(0, LIM.cgHints);
           return x;
         });
         pkg.campaignStructure = { groups: d.groups.length, adsPerGroup: Math.max.apply(null, d.groups.map(function (g) { return g.ads.length; })) };
@@ -548,6 +560,9 @@
       } else if (p === 'snapchat') {
         Object.assign(o, { brandName: d.brandName.trim(), headline: first.headline, cta: first.cta, creativeType: d.creative, imageUrl: first.imageUrl, videoUrl: first.videoUrl });
         pkg.inputs.format = d.creative;
+      } else if (p === 'chatgpt') {
+        Object.assign(o, { headline: first.headline, primaryText: first.primaryText, imageUrl: first.imageUrl, finalUrl: d.url.trim() });
+        pkg.inputs.format = 'image';
       }
       // Every ad's copy as concepts too, for the places that read concepts (My Creatives, Chat).
       if (allAds.length && p !== 'google') pkg.concepts = allAds.map(function (a, i) { return { angle: 'manual-' + (i + 1), cta: a.cta, hook: a.adText, adCopy: { headline: a.headline || a.title || a.adText || '', primaryText: a.primaryText || a.pinDescription || a.adText || '', description: a.description || '' } }; });
@@ -569,7 +584,7 @@
   function saveDraft() {
     if (typeof window._orvStoreCampaign !== 'function') { if (typeof orvToast === 'function') orvToast('Campaigns isn’t ready yet — try again in a moment.', 'warn'); return; }
     var d = M.d, p = d.platform, pkg = buildPkg();
-    var modKey = { meta: 'meta-ads', google: 'google-ads', tiktok: 'tiktok-ads', pinterest: 'pinterest-ads', snapchat: 'snapchat-ads' }[p];
+    var modKey = { meta: 'meta-ads', google: 'google-ads', tiktok: 'tiktok-ads', pinterest: 'pinterest-ads', snapchat: 'snapchat-ads', chatgpt: 'chatgpt-ads' }[p];
     var gen = {}; gen[modKey] = { ready: true, data: pkg };
     var list = typeof window._orvGetCampaigns === 'function' ? window._orvGetCampaigns() : [];
     var existing = M.editId ? list.filter(function (c) { return c.id === M.editId; })[0] : null;

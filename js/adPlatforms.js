@@ -15,6 +15,9 @@
      Pinterest  ad account
      Snapchat   ad account → Public Profile ID (optional, typed in: Snap's
                 Public Profile list API is allow-listed)
+     ChatGPT    API key (no OAuth: OpenAI's Ads API uses one key per ad
+                account, made in Ads Manager → Settings → API keys). The key
+                is posted once to /api/chatgpt/connect and never comes back.
    Only the current step is open; finished steps show as one summary line
    with "Change". A changed ad account clears what belongs to it (server).
 
@@ -31,16 +34,18 @@
 (function () {
   'use strict';
 
-  var ORDER = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'];
-  var CAP = { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat' };
-  var NAME = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads' };
-  var SHORT = { google: 'Google', meta: 'Meta', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat' };
+  var ORDER = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat', 'chatgpt'];
+  var CAP = { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat', chatgpt: 'Chatgpt' };
+  var NAME = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads', chatgpt: 'ChatGPT Ads' };
+  var SHORT = { google: 'Google', meta: 'Meta', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat', chatgpt: 'ChatGPT' };
   var LOGO = {
     google: '<svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M18.2 10.1c0-.6 0-1.2-.1-1.7H10v3.2h4.6a3.9 3.9 0 0 1-1.7 2.6v2.1h2.8c1.6-1.5 2.5-3.7 2.5-6.2z" fill="#4285F4"/><path d="M10 18.6c2.3 0 4.3-.8 5.7-2.1l-2.8-2.2c-.8.5-1.7.8-2.9.8-2.2 0-4.1-1.5-4.8-3.6H2.4v2.2A8.6 8.6 0 0 0 10 18.6z" fill="#269B62"/><path d="M5.2 11.5a5.2 5.2 0 0 1 0-3.3V6H2.4a8.6 8.6 0 0 0 0 7.7l2.8-2.2z" fill="#C77716"/><path d="M10 4.6c1.3 0 2.4.4 3.3 1.3l2.5-2.5A8.6 8.6 0 0 0 10 1.4 8.6 8.6 0 0 0 2.4 6l2.8 2.2C5.9 6.1 7.8 4.6 10 4.6z" fill="#EA4335"/></svg>',
     meta: '<svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#1877F2"/><path d="M13.5 10a3.5 3.5 0 1 0-7 0c0 1.7 1.2 3.2 2.8 3.5v-2.4H7.9V10h1.4V8.9c0-.8.5-1.3 1.3-1.3l.9.1v1.2H11c-.4 0-.5.2-.5.5V10h1.1l-.2 1.1H10.5v2.4c1.6-.3 3-1.8 3-3.5z" fill="white"/></svg>',
     tiktok: '<svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M13.3 5.8h-1.5v6.1a1.25 1.25 0 1 1-1.8-1.1V9.3a3.75 3.75 0 1 0 3.3 3.7V8.3c.5.4 1.2.6 1.9.6V7.4c-.9 0-1.9-.7-1.9-.7z" fill="white"/></svg>',
     pinterest: '<svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.66 7.86 6.4 9.27-.09-.79-.17-2 .04-2.86.19-.78 1.23-4.96 1.23-4.96s-.31-.63-.31-1.55c0-1.45.84-2.54 1.89-2.54.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.89 1.54 1.89 1.85 0 3.09-2.38 3.09-5.2 0-2.14-1.44-3.75-4.07-3.75-2.97 0-4.82 2.22-4.82 4.7 0 .85.25 1.46.64 1.92.18.21.2.3.14.55-.05.19-.16.65-.21.83-.07.27-.28.37-.52.27-1.44-.59-2.11-2.16-2.11-3.93 0-2.92 2.46-6.43 7.35-6.43 3.93 0 6.51 2.84 6.51 5.9 0 4.04-2.24 7.06-5.55 7.06-1.11 0-2.16-.6-2.51-1.28l-.7 2.71c-.21.85-.62 1.9-.94 2.57.71.21 1.45.32 2.22.32 5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="white"/></svg>',
-    snapchat: '<svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>'
+    snapchat: '<svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M10 3.6c2.2 0 3.7 1.6 3.7 3.8v1.8l1.3.35-.95.95c.5 1.1 1.45 1.8 2.3 2.15-.75.65-1.9.7-2.55.95-.35.7-1 1.35-3.8 1.35s-3.45-.65-3.8-1.35c-.65-.25-1.8-.3-2.55-.95.85-.35 1.8-1.05 2.3-2.15l-.95-.95 1.3-.35V7.4c0-2.2 1.5-3.8 3.7-3.8z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>',
+    // A neutral chat-bubble mark (not OpenAI's logo).
+    chatgpt: '<svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4.5 5.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5.6c0 1-.8 1.7-1.7 1.7H9.2l-3 2.6v-2.6h-0c-1 0-1.7-.8-1.7-1.7V5.2z" fill="#fff"/><circle cx="7.6" cy="8" r=".9" fill="#10a37f"/><circle cx="10" cy="8" r=".9" fill="#10a37f"/><circle cx="12.4" cy="8" r=".9" fill="#10a37f"/></svg>'
   };
 
   // The real steps per platform (see the header).
@@ -49,7 +54,8 @@
     meta:      [{ key: 'account', label: 'Ad account' }, { key: 'page', label: 'Facebook Page', noun: 'Facebook Page' }, { key: 'pixel', label: 'Pixel', optional: true }],
     tiktok:    [{ key: 'account', label: 'Advertiser account' }, { key: 'identity', label: 'Identity' }],
     pinterest: [{ key: 'account', label: 'Ad account' }],
-    snapchat:  [{ key: 'account', label: 'Ad account' }, { key: 'profile', label: 'Public Profile', noun: 'Public Profile', optional: true }]
+    snapchat:  [{ key: 'account', label: 'Ad account' }, { key: 'profile', label: 'Public Profile', noun: 'Public Profile', optional: true }],
+    chatgpt:   [{ key: 'account', label: 'Ad account' }]
   };
 
   // ── state ──
@@ -75,7 +81,7 @@
   function failText(p, r, what) {
     var st = r && r.status;
     var server = r && r.data && r.data.error;
-    if (st === 401) return SHORT[p] + ' no longer accepts CAMO’s access. Reconnect to continue.';
+    if (st === 401) return p === 'chatgpt' ? (server || 'ChatGPT Ads no longer accepts this API key. Paste a new key.') : SHORT[p] + ' no longer accepts CAMO’s access. Reconnect to continue.';
     if (st === 429) return SHORT[p] + ' is limiting requests right now. Try again in a minute.';
     if (st === 403) return server || ('CAMO doesn’t have permission to read your ' + what + '. Reconnect and approve all requested permissions.');
     if (st === 404) return server || (NAME[p] + ' isn’t connected.');
@@ -87,7 +93,7 @@
   // ── reading the status bodies ──
   function accountsOf(p, d) {
     if (!d) return [];
-    var raw = p === 'google' ? d.google_ads_accounts : p === 'meta' ? d.meta_ads_accounts : p === 'tiktok' ? d.tiktok_ads_accounts : p === 'pinterest' ? d.pinterest_ads_accounts : d.snapchat_ads_accounts;
+    var raw = p === 'google' ? d.google_ads_accounts : p === 'meta' ? d.meta_ads_accounts : p === 'tiktok' ? d.tiktok_ads_accounts : p === 'pinterest' ? d.pinterest_ads_accounts : p === 'chatgpt' ? d.chatgpt_ads_accounts : d.snapchat_ads_accounts;
     return normAccounts(p, raw);
   }
   function normAccounts(p, raw) {
@@ -100,6 +106,7 @@
       if (p === 'meta') return { id: String(a.account_id || ''), name: a.account_name || a.account_id, sub: String(a.account_id || '').replace(/^act_/, 'Account ') + (a.currency ? ' · ' + a.currency : '') + (a.status === 2 ? ' · Disabled' : '') };
       if (p === 'tiktok') return { id: String(a.account_id || ''), name: a.account_name || a.account_id, sub: 'Advertiser ID ' + a.account_id + (a.currency ? ' · ' + a.currency : '') };
       if (p === 'pinterest') return { id: String(a.id || ''), name: a.name || a.id, sub: 'Ad account ' + a.id + (a.currency ? ' · ' + a.currency : '') };
+      if (p === 'chatgpt') return { id: String(a.id || ''), name: a.name || a.id, sub: 'Ad account ' + a.id + (a.currency ? ' · ' + a.currency : '') + (a.status && a.status !== 'active' ? ' · ' + a.status : '') };
       return { id: String(a.id || ''), name: a.name || a.id, sub: (a.organization_name ? a.organization_name + ' · ' : '') + (a.currency || '') + (a.status && a.status !== 'ACTIVE' ? ' · ' + a.status : '') };
     }).filter(function (a) { return a.id; });
   }
@@ -159,6 +166,7 @@
     if (p === 'tiktok') window._activeTadsAccount = act;
     if (p === 'pinterest') window._activePinAccount = act;
     if (p === 'snapchat') window._activeSnapAccount = act;
+    if (p === 'chatgpt') window._activeChatgptAccount = act;
   }
   function invalidate(p) {
     if (window.orvSpec && window.orvSpec.invalidatePlatform) { try { window.orvSpec.invalidatePlatform(p); } catch (_) {} }
@@ -166,7 +174,7 @@
   }
 
   // ── loading ──
-  var STATUS_EP = { google: '/api/google/status', meta: '/api/meta/status', tiktok: '/api/tiktok/status', pinterest: '/api/pinterest/status', snapchat: '/api/snapchat/status' };
+  var STATUS_EP = { google: '/api/google/status', meta: '/api/meta/status', tiktok: '/api/tiktok/status', pinterest: '/api/pinterest/status', snapchat: '/api/snapchat/status', chatgpt: '/api/chatgpt/status' };
   function fetchStatus(p, opts) {
     opts = opts || {};
     var st = S[p];
@@ -224,7 +232,7 @@
     if (p === 'tiktok' && selection(p, 'account') && !st.liveLoaded.identity) { st.liveLoaded.identity = true; loadList(p, 'identity'); }
   }
   var LIST_EP = {
-    account: { google: '/api/google/accounts', meta: '/api/meta/accounts', tiktok: '/api/tiktok/accounts', pinterest: '/api/pinterest/accounts', snapchat: '/api/snapchat/accounts' },
+    account: { google: '/api/google/accounts', meta: '/api/meta/accounts', tiktok: '/api/tiktok/accounts', pinterest: '/api/pinterest/accounts', snapchat: '/api/snapchat/accounts', chatgpt: '/api/chatgpt/accounts' },
     page: { meta: '/api/meta/pages' }, pixel: { meta: '/api/meta/pixels' }, identity: { tiktok: '/api/tiktok/identities' }
   };
   var LIST_WHAT = { account: 'ad accounts', page: 'Facebook Pages', pixel: 'Pixels', identity: 'TikTok identities' };
@@ -432,8 +440,48 @@
       '<button type="button" class="adp-set" data-adp="profile" data-p="' + p + '"' + (st.busy ? ' disabled' : '') + '>' + (st.busy === 'profile' ? 'Saving…' : (sel ? 'Update' : 'Save')) + '</button></div>' +
       (st.profileError ? '<div class="adp-err" role="alert"><span>' + esc(st.profileError) + '</span></div>' : '');
   }
+  // ChatGPT Ads: paste the API key (made in Ads Manager → Settings → API
+  // keys). The value is sent once and cleared; it is never shown again.
+  var CGPT_KEYS_URL = 'https://ads.openai.com/settings';
+  function keyFormHtml(p, mode) {
+    var st = S[p];
+    var intro = mode === 'reauth'
+      ? (st.reauthReason || 'ChatGPT Ads no longer accepts the saved API key. Paste a new key for this ad account.')
+      : mode === 'add' ? 'Paste the API key of another ChatGPT Ads ad account. Each key belongs to one ad account.'
+      : 'ChatGPT Ads connects with an API key instead of a sign-in. Create one in Ads Manager → Settings → API keys, then paste it here. Each key belongs to one ad account.';
+    return '<p class="adp-text' + (mode === 'reauth' ? ' adp-text--warn' : '') + '">' + esc(intro) + '</p>' +
+      '<div class="adp-form adp-form--key"><label class="adp-sr" for="adpCgptKey">ChatGPT Ads API key</label>' +
+      '<input type="password" class="adp-input" id="adpCgptKey" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste your API key"' + (st.busy ? ' disabled' : '') + '>' +
+      '<button type="button" class="adp-set" data-adp="cgpt-key" data-p="' + p + '"' + (st.busy ? ' disabled' : '') + '>' + (st.busy === 'key' ? 'Checking…' : 'Connect') + '</button></div>' +
+      (st.keyError ? '<div class="adp-err" role="alert"><span>' + esc(st.keyError) + '</span></div>' : '') +
+      '<p class="adp-small adp-muted">CAMO checks the key with ChatGPT Ads, keeps it on CAMO’s server only and never shows it again. <a href="' + CGPT_KEYS_URL + '" target="_blank" rel="noopener noreferrer">Open Ads Manager → API keys</a></p>';
+  }
+  function saveKey(p) {
+    var st = S[p];
+    var input = document.getElementById('adpCgptKey');
+    if (!input || st.busy) return;
+    var key = input.value.trim();
+    if (!key) { st.keyError = 'Paste your ChatGPT Ads API key first.'; render(p); return; }
+    input.value = '';
+    st.busy = 'key'; st.keyError = null; render(p);
+    api('/api/chatgpt/connect', { method: 'POST', body: JSON.stringify({ apiKey: key }) }).then(function (r) {
+      key = null;
+      st.busy = null;
+      if (!r.ok) { st.keyError = (r.data && r.data.error) || 'CAMO couldn’t check this key. Try again.'; render(p); return; }
+      st.keyError = null; st.addingKey = false; st.reauthReason = null;
+      invalidate(p);
+      toastMsg('ChatGPT Ads connected: ' + ((r.data.account && r.data.account.name) || 'ad account'), 'ok');
+      if (window.orvWorkspace && window.orvWorkspace._clearApiCache) { try { window.orvWorkspace._clearApiCache(); } catch (_) {} }
+      fetchStatus(p, { quiet: true });
+      try { document.dispatchEvent(new CustomEvent('adp:connected', { detail: { platform: p } })); } catch (_) {}
+    }).catch(function () { key = null; st.busy = null; st.keyError = 'Network error. Nothing was saved. Try again.'; render(p); });
+  }
+
   function bodyHtml(p) {
     var st = S[p];
+    if (p === 'chatgpt' && (st.phase === 'off' || st.phase === 'reauth' || (st.phase === 'on' && st.addingKey))) {
+      return keyFormHtml(p, st.phase === 'reauth' ? 'reauth' : st.phase === 'on' ? 'add' : 'new') + (st.phase === 'on' ? '<button type="button" class="adp-link" data-adp="cgpt-cancel" data-p="' + p + '">Cancel</button>' : '');
+    }
     if (st.phase === 'loading') return '<div class="adp-skel" aria-label="Loading"><i></i><i></i><i></i></div>';
     if (st.phase === 'unavailable') return p === 'google'
       ? '<p class="adp-text">Connecting Google Ads will be available soon. Google is reviewing CAMO’s access first. You can already use the other platforms.</p>'
@@ -466,6 +514,12 @@
   function footHtml(p) {
     var st = S[p];
     var cap = CAP[p];
+    if (p === 'chatgpt') {
+      if (st.phase === 'off' || st.phase === 'loading') return '';
+      if (st.phase === 'unknown') return '<button type="button" class="adp-btn" data-adp="status" data-p="' + p + '">Try again</button>';
+      return (st.phase === 'on' && !st.addingKey ? '<button type="button" class="adp-btn" data-adp="cgpt-add" data-p="' + p + '">Add another ad account</button>' : '') +
+        '<button type="button" class="adp-btn adp-btn--quiet" id="conBtn' + cap + 'Disc" onclick="conDisconnect(\'' + p + '\')">' + esc(tr('conDisconnectBtn', 'Disconnect')) + '</button>';
+    }
     if (st.phase === 'off' || st.phase === 'unknown') return '<button type="button" class="adp-btn adp-btn--primary" id="conBtn' + cap + '" onclick="conConnect(\'' + p + '\')">' + esc(tr('conConnect' + cap + 'Btn', 'Connect ' + NAME[p] + ' →')) + '</button>';
     if (st.phase === 'unavailable') return '<button type="button" class="adp-btn" disabled>Coming soon</button>';
     if (st.phase === 'loading') return '';
@@ -510,11 +564,15 @@
     else if (act === 'retry') loadList(p, step);
     else if (act === 'status') fetchStatus(p);
     else if (act === 'profile') saveProfile(p);
+    else if (act === 'cgpt-key') saveKey(p);
+    else if (act === 'cgpt-add') { st.addingKey = true; st.keyError = null; render(p); var ki = document.getElementById('adpCgptKey'); if (ki) ki.focus(); }
+    else if (act === 'cgpt-cancel') { st.addingKey = false; st.keyError = null; render(p); }
     else if (act === 'create') { st.createOpen = !st.createOpen; render(p); }
     else if (act === 'refresh') { st.liveLoaded = {}; st.missing = {}; fetchStatus(p, { quiet: true }); }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target && e.target.id === 'adpSnapProfile') { e.preventDefault(); saveProfile('snapchat'); }
+    if (e.key === 'Enter' && e.target && e.target.id === 'adpCgptKey') { e.preventDefault(); saveKey('chatgpt'); }
   });
   // Open a step's list as soon as it becomes the current step.
   function ensureStepList(p) {
@@ -639,6 +697,13 @@
   };
   window.conSetActivePage = function (pageId) { return choose('meta', 'page', String(pageId)); };
   window.conSaveSnapProfile = function () { saveProfile('snapchat'); };
+  // "Connect" / "Connect another login" for ChatGPT Ads: open its card on the key form.
+  window.orvAdpChatgptKey = function () {
+    var st = S.chatgpt; if (!st) return;
+    if (st.phase === 'on') st.addingKey = true;
+    openDetail('chatgpt');
+    setTimeout(function () { var ki = document.getElementById('adpCgptKey'); if (ki) try { ki.focus(); } catch (_) {} }, 0);
+  };
   window._conMarkUnknown = function (p) { if (S[p]) { S[p].phase = 'unknown'; publish(p); render(p); } };
 
   window.initIntegrations = function () {

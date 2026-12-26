@@ -40,7 +40,7 @@
 }
 /* 2026-12: every card is the same neutral app card (like the Dashboard's
    Performance / Top campaigns); only the logo keeps the platform's colours. */
-.adp-card--google, .adp-card--meta, .adp-card--tiktok, .adp-card--pinterest, .adp-card--snapchat {
+.adp-card--google, .adp-card--meta, .adp-card--tiktok, .adp-card--pinterest, .adp-card--snapchat, .adp-card--chatgpt {
   --adp-bg: var(--og-card, #F2F2FA); --adp-ink: #171725; --adp-ink-2: rgba(23, 23, 37, .66);
   --adp-btn: #7041C8; --adp-btn-ink: #FFFFFF; --adp-tile: #FFFFFF; --adp-line: rgba(112, 65, 200, .22);
 }
@@ -161,6 +161,7 @@
 .adp-card--tiktok .adp-card__logo { background: #111114; }
 .adp-card--pinterest .adp-card__logo { background: #E60023; }
 .adp-card--snapchat .adp-card__logo { background: #FFFC00; }
+.adp-card--chatgpt .adp-card__logo { background: #10A37F; }
 .adp-card__open:hover, .adp-btn:hover:not(:disabled) { background: rgba(112, 65, 200, .08); }
 .adp-btn--primary:hover:not(:disabled) { background: #5D3AA8; filter: none; }
 
@@ -181,6 +182,7 @@
 .adp-tile__logo--tiktok { background: #111114; }
 .adp-tile__logo--pinterest { background: #E60023; }
 .adp-tile__logo--snapchat { background: #FFFC00; }
+.adp-tile__logo--chatgpt { background: #10A37F; }
 .adp-tile .adp-pill { box-shadow: inset 0 0 0 1px rgba(23, 23, 37, .08); }
 .adp-tile__name { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
 .adp-tile__k { margin-top: 6px; font-size: 11px; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: rgba(23, 23, 37, .55); }
@@ -208,7 +210,8 @@
 #bizPanelConnections[data-adp-view="meta"] .adp-card--meta,
 #bizPanelConnections[data-adp-view="tiktok"] .adp-card--tiktok,
 #bizPanelConnections[data-adp-view="pinterest"] .adp-card--pinterest,
-#bizPanelConnections[data-adp-view="snapchat"] .adp-card--snapchat { display: flex; height: auto; min-height: 0; max-width: 760px; }
+#bizPanelConnections[data-adp-view="snapchat"] .adp-card--snapchat,
+#bizPanelConnections[data-adp-view="chatgpt"] .adp-card--chatgpt { display: flex; height: auto; min-height: 0; max-width: 760px; }
 #bizPanelConnections[data-adp-view]:not([data-adp-view="grid"]) .adp-card__body { overflow: visible; }
 #bizPanelConnections[data-adp-view]:not([data-adp-view="grid"]) .adp-list { max-height: 340px; }
 

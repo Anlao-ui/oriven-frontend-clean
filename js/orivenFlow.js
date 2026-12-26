@@ -42,16 +42,17 @@
   F.esc = esc;
   // Text in the user's language (js/flowI18n.js).
   function TX(k, v) { return window.orvTx ? window.orvTx(k, v) : k; }
-  var PLAT = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads' };
-  var PROVIDER = { google: 'Google', meta: 'Meta', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat' };
-  var PK = { google: 'googleAds', meta: 'metaAds', tiktok: 'tiktokAds', pinterest: 'pinterestAds', snapchat: 'snapchatAds' };
+  var PLAT = { google: 'Google Ads', meta: 'Meta Ads', tiktok: 'TikTok Ads', pinterest: 'Pinterest Ads', snapchat: 'Snapchat Ads', chatgpt: 'ChatGPT Ads' };
+  var PROVIDER = { google: 'Google', meta: 'Meta', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat', chatgpt: 'ChatGPT' };
+  var PK = { google: 'googleAds', meta: 'metaAds', tiktok: 'tiktokAds', pinterest: 'pinterestAds', snapchat: 'snapchatAds', chatgpt: 'chatgptAds' };
   F.PLAT = PLAT;
   var HIER = {
     google: ['ofl_hCampaign', 'ofl_hAdGroup', 'ofl_hRsa'],
     meta: ['ofl_hCampaign', 'ofl_hAdSet', 'ofl_hAd'],
     tiktok: ['ofl_hCampaign', 'ofl_hAdGroup', 'ofl_hAd'],
     pinterest: ['ofl_hCampaign', 'ofl_hAdGroup', 'ofl_hPin'],
-    snapchat: ['ofl_hCampaign', 'ofl_hAdSquad', 'ofl_hAd']
+    snapchat: ['ofl_hCampaign', 'ofl_hAdSquad', 'ofl_hAd'],
+    chatgpt: ['ofl_hCampaign', 'ofl_hAdGroup', 'ofl_hAd']
   };
 
   function costs() { return (typeof window.CREDIT_COSTS === 'object' && window.CREDIT_COSTS) || {}; }
@@ -81,7 +82,9 @@
     meta: { min: 1 }, tiktok: { min: 20.01, label: 'ofl_moreThan20' }, pinterest: { min: 1 },
     // Snapchat: at least 5 per ad squad per day (Snap Ads API); the campaign
     // budget is split over its ad squads, so the spec checks the split too.
-    snapchat: { min: 5 }
+    snapchat: { min: 5 },
+    // ChatGPT Ads: campaign daily spend limit of at least 1 (OpenAI Ads API).
+    chatgpt: { min: 1 }
   };
   function looseNumber(v) {
     if (v == null || v === '') return null;
@@ -158,7 +161,7 @@
   // platform field, then pkg.websiteUrl / strategy.websiteUrl. Google
   // rejects a missing URL; Meta/TikTok/Pinterest would fall back to a
   // placeholder domain, so CAMO treats a missing URL as a blocker.
-  var URL_FIELD = { google: 'finalUrl', meta: 'finalUrl', tiktok: 'finalUrl', pinterest: 'destinationUrl', snapchat: 'finalUrl' };
+  var URL_FIELD = { google: 'finalUrl', meta: 'finalUrl', tiktok: 'finalUrl', pinterest: 'destinationUrl', snapchat: 'finalUrl', chatgpt: 'finalUrl' };
   P.url = function (pkg, p) {
     pkg = pkg || {};
     var s = strat(pkg), o = platObj(pkg, p);
@@ -263,6 +266,21 @@
       } else {
         var snp = platObj(pkg, 'snapchat', true);
         field(TX('ofl_hAd'), 'headline', TX('ofl_headline'), function () { return snp.headline; }, function (v) { snp.headline = v; }, { max: 34, note: TX('ofl_snapHeadlineNote') });
+      }
+      return out;
+    }
+    if (p === 'chatgpt') {
+      // ChatGPT chat card: a title (50 characters) and a short text (100).
+      if (concepts.length) {
+        concepts.forEach(function (c, i) {
+          var grp = TX('ofl_variantN', { n: i + 1 });
+          field(grp, 'headline' + i, TX('ofl_headline'), function () { return conceptCopy(c).headline || o.headline; }, function (v) { conceptCopy(c).headline = v; }, { max: 50 });
+          field(grp, 'primary' + i, TX('ofl_primaryText'), function () { return conceptCopy(c).primaryText || o.primaryText; }, function (v) { conceptCopy(c).primaryText = v; }, { max: 100, multiline: true });
+        });
+      } else {
+        var cg = platObj(pkg, 'chatgpt', true);
+        field(TX('ofl_hAd'), 'headline', TX('ofl_headline'), function () { return cg.headline; }, function (v) { cg.headline = v; }, { max: 50 });
+        field(TX('ofl_hAd'), 'primaryText', TX('ofl_primaryText'), function () { return cg.primaryText; }, function (v) { cg.primaryText = v; }, { max: 100, multiline: true });
       }
       return out;
     }

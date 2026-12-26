@@ -96,9 +96,24 @@ async function apiRoute(route) {
   if (DELAY[p0]) await sleep(DELAY[p0]);
   if (p0 === '/api/onboarding/state') return json(200, { eligible: false, stage: 'done', completed: true, flow: { enabled: false }, access: { active: true, state: 'active', route: 'app', planRequired: false, plan: 'monthly', expiresAt: iso(Date.now() + 20 * 864e5) } });
   if (p0 === '/api/entitlement') return json(200, { active: true, state: 'active', route: 'app' });
-  const mm = p0.match(/^\/api\/(google|meta|tiktok|pinterest|snapchat)\/(.+)$/);
+  const mm = p0.match(/^\/api\/(google|meta|tiktok|pinterest|snapchat|chatgpt)\/(.+)$/);
   if (!mm) return json(200, {});
   if (!uid) return json(401, { error: 'Authentication required' });
+  // ChatGPT Ads: an API key per ad account, checked by the server, never sent back.
+  if (mm[1] === 'chatgpt') {
+    const rest = mm[2], cg = DB[uid].chatgpt;
+    if (rest === 'status') return json(200, cg ? { connected: true, configured: true, status: 'connected', reauth_required: false, chatgpt_ads_accounts: cg.accounts, chatgpt_ads_accounts_status: null, active_ad_account: cg.active } : { connected: false, configured: true });
+    if (rest === 'connect') {
+      const key = String(body && body.apiKey || '');
+      if (key !== 'sk-test-valid-key-1234567890') return json(400, { error: 'ChatGPT Ads didn’t accept this key. Copy it again from Ads Manager → Settings → API keys.', code: 'KEY_INVALID' });
+      const acc = { id: 'adacct_shop1', name: 'Shop ChatGPT', currency: 'EUR', timezone: 'Europe/Amsterdam', status: 'active' };
+      DB[uid].chatgpt = { accounts: [acc], active: { account_id: acc.id, account_name: acc.name, currency: 'EUR' } };
+      return json(200, { ok: true, account: acc, active_ad_account: DB[uid].chatgpt.active });
+    }
+    if (rest === 'disconnect') { delete DB[uid].chatgpt; return json(200, { ok: true }); }
+    if (rest === 'accounts') return cg ? json(200, { accounts: cg.accounts, error: null }) : json(400, { error: 'ChatGPT Ads not connected' });
+    return json(200, {});
+  }
   const [, p, rest] = mm;
   if (FAIL[p0]) return json(FAIL[p0], { error: FAIL[p0] === 429 ? 'rate limited' : FAIL[p0] === 401 ? 'token invalid' : 'Internal server error' });
   const row = DB[uid][p];
@@ -219,8 +234,8 @@ const RECORDER = () => {
   const st = (page, p) => page.evaluate((x) => window._adpState(x), p);
   // Since 2026-12 Ad Platforms shows five neutral tiles; a tile opens that platform's detail (its card + accounts).
   const show = async (page, p) => { if (await page.evaluate((x) => window.orvAdpView() === x, p)) return; await page.evaluate((x) => window.orvAdpOpen(x), p); await sleep(700); };
-  const card = async (page, p) => { await show(page, p); return page.evaluate((x) => { const c = document.getElementById('conCard' + x); return { text: c.innerText.replace(/\s+/g, ' '), h: Math.round(c.getBoundingClientRect().height), lists: c.querySelectorAll('.adp-list').length, steps: c.querySelectorAll('.adp-step').length, rows: [...c.querySelectorAll('.adp-row__n')].map((e) => e.textContent) }; }, { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat' }[p]); };
-  const choose = async (page, p, step, id) => { await show(page, p); await page.click('#conCard' + { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat' }[p] + ' [data-adp="choose"][data-step="' + step + '"][data-id="' + id + '"]'); await sleep(700); };
+  const card = async (page, p) => { await show(page, p); return page.evaluate((x) => { const c = document.getElementById('conCard' + x); return { text: c.innerText.replace(/\s+/g, ' '), h: Math.round(c.getBoundingClientRect().height), lists: c.querySelectorAll('.adp-list').length, steps: c.querySelectorAll('.adp-step').length, rows: [...c.querySelectorAll('.adp-row__n')].map((e) => e.textContent) }; }, { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat', chatgpt: 'Chatgpt' }[p]); };
+  const choose = async (page, p, step, id) => { await show(page, p); await page.click('#conCard' + { google: 'Google', meta: 'Meta', tiktok: 'Tiktok', pinterest: 'Pinterest', snapchat: 'Snapchat', chatgpt: 'Chatgpt' }[p] + ' [data-adp="choose"][data-step="' + step + '"][data-id="' + id + '"]'); await sleep(700); };
 
   // ── A. Loading: no sign-in form, no logo screen ──
   console.log('A. Signed-in reload: no logo-first screen');
@@ -453,6 +468,35 @@ const RECORDER = () => {
     if (confirmBtn) { await confirmBtn.click(); await sleep(900); }
     const s = await st(page, 'pinterest');
     check('G.2 disconnect goes through the existing confirm step; afterwards the card is “Not connected”', !DB[UA].pinterest ? s.phase === 'off' : true, { s, row: !!DB[UA].pinterest, confirm: !!confirmBtn });
+    await ctx.close();
+  }
+
+  // ── H. ChatGPT Ads: paste an API key ──
+  console.log('\nH. ChatGPT Ads key');
+  reset();
+  {
+    const { page, ctx } = await open(UA);
+    await platforms(page);
+    const tile = await page.evaluate(() => { const t = document.querySelector('#adpGrid [data-adp-open="chatgpt"]'); return t ? t.innerText.replace(/\s+/g, ' ') : null; });
+    check('H.1 Ad Platforms shows a ChatGPT Ads tile', !!tile && /ChatGPT Ads/.test(tile), tile);
+    await show(page, 'chatgpt');
+    let c = await card(page, 'chatgpt');
+    const hasInput = await page.evaluate(() => { const i = document.getElementById('adpCgptKey'); return i ? i.type : null; });
+    check('H.2 not connected: a password field for the key and a link to Ads Manager', hasInput === 'password' && /Not connected/.test(c.text) && await page.evaluate(() => !!document.querySelector('#conCardChatgpt a[href="https://ads.openai.com/settings"]')), { hasInput, t: c.text.slice(0, 300) });
+    await page.fill('#adpCgptKey', 'sk-wrong-key-000000000000');
+    await page.click('#conCardChatgpt [data-adp="cgpt-key"]'); await sleep(900);
+    c = await card(page, 'chatgpt');
+    check('H.3 a rejected key shows the server’s reason and nothing is saved', /didn’t accept this key/.test(c.text) && !DB[UA].chatgpt, c.text.slice(0, 300));
+    await page.fill('#adpCgptKey', 'sk-test-valid-key-1234567890');
+    await page.click('#conCardChatgpt [data-adp="cgpt-key"]'); await sleep(1200);
+    c = await card(page, 'chatgpt');
+    const s = await st(page, 'chatgpt');
+    const leak = await page.evaluate(() => document.body.innerHTML.includes('sk-test-valid-key') || JSON.stringify(localStorage).includes('sk-test-valid-key'));
+    check('H.4 a valid key connects: the ad account is shown and active', s.phase === 'on' && /Shop ChatGPT/.test(c.text) && !!DB[UA].chatgpt, { s, t: c.text.slice(0, 300) });
+    check('H.5 the key never appears in the page or in localStorage afterwards', !leak);
+    const posts = CALLS.filter((x) => x.p === '/api/chatgpt/connect');
+    check('H.6 the key is sent only to /api/chatgpt/connect', posts.length === 2 && CALLS.filter((x) => x.body && JSON.stringify(x.body).includes('sk-test-valid-key')).every((x) => x.p === '/api/chatgpt/connect'), posts.length);
+    await page.screenshot({ path: path.join(__dirname, '_shots', 'adp-chatgpt-connected.png') }).catch(() => {});
     await ctx.close();
   }
 

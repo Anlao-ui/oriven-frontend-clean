@@ -91,7 +91,7 @@
     fetchFor(camp, p, keyOf(camp, p), true);
   };
   S.invalidatePlatform = function (p) { epoch[p] = (epoch[p] || 0) + 1; };
-  S.invalidateAll = function () { ['meta', 'google', 'tiktok', 'pinterest', 'snapchat'].forEach(S.invalidatePlatform); };
+  S.invalidateAll = function () { ['meta', 'google', 'tiktok', 'pinterest', 'snapchat', 'chatgpt'].forEach(S.invalidatePlatform); };
   S.reset = function () { cache = {}; inflight = {}; epoch = {}; liveDone = {}; nonce = {}; };
   S.peek = function (camp) { var c = camp && cache[camp.id]; return c ? c.res : null; };
   // The previous answer for exactly this campaign content, while its re-check
@@ -106,7 +106,7 @@
   S.errors = function (res) { return (res && res.issues || []).filter(function (i) { return i.level === 'error'; }); };
 
   // ── Labels ───────────────────────────────────────────────────────
-  var PLAT = { meta: 'Meta', google: 'Google Ads', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat' };
+  var PLAT = { meta: 'Meta', google: 'Google Ads', tiktok: 'TikTok', pinterest: 'Pinterest', snapchat: 'Snapchat', chatgpt: 'ChatGPT Ads' };
   var CAT_KEYS = ['HOUSING', 'EMPLOYMENT', 'FINANCIAL_PRODUCTS_SERVICES', 'ISSUES_ELECTIONS_POLITICS'];
   function catLabel(c) { return CAT_KEYS.indexOf(c) >= 0 ? T('ocs_cat_' + c) : pretty(c); }
   var BADGE = {
@@ -198,7 +198,7 @@
     }
 
     // Overview / objective
-    var goals = p === 'snapchat' ? ['Traffic', 'Awareness'] : p === 'tiktok' && choices ? choices.tiktokGoals : (choices ? choices.goals : ['Sales', 'Leads', 'Traffic', 'Awareness']);
+    var goals = p === 'chatgpt' ? ['Traffic'] : p === 'snapchat' ? ['Traffic', 'Awareness'] : p === 'tiktok' && choices ? choices.tiktokGoals : (choices ? choices.goals : ['Sales', 'Leads', 'Traffic', 'Awareness']);
     var structure = groupsText(p, spec.adGroups.length) + ' · ' +
       adsText(spec.adGroups.reduce(function (n, g) { return n + (g.ads ? g.ads.length : 0); }, 0));
     var inCreate = '<span class="ocs-badge ocs-b-auto">' + esc(T('ocs_chosenInCreate')) + '</span>';
@@ -250,6 +250,7 @@
       p === 'meta' ? row(T('ocs_advantage'), esc(T(spec.targeting.advantageAudience ? 'ocs_advOn' : 'ocs_advOff')), autoBadge('auto'), '<p class="ocs-note">' + esc(T('ocs_countriesHard')) + '</p>') : '',
       p === 'tiktok' ? row(T('ocs_placement'), esc(T('ocs_ttFeed')), autoBadge('auto')) : '',
       p === 'snapchat' ? row(T('ocs_placement'), esc(T('ocs_snapPlacement')), autoBadge('auto')) : '',
+      p === 'chatgpt' ? row(T('ocs_placement'), esc(T('ocs_cgPlacement')), autoBadge('auto')) : '',
       p === 'google' && spec.campaignType === 'SEARCH' ? row(T('ocs_networks'), esc(T('ocs_searchNetworks')), autoBadge('auto')) : '',
       spec.suggestions && spec.suggestions.audienceDescription ? row(T('ocs_audienceIdea'), esc(spec.suggestions.audienceDescription), autoBadge('ai'), '<p class="ocs-note">' + esc(T('ocs_audienceIdeaNote')) + '</p>') : ''
     ].join(''), cList.length ? cList.map(countryName).join(', ') : T('ocs_countryNeeded'));
@@ -268,6 +269,7 @@
       fieldIssues(/^(assets\.(headlines|descriptions|squareImage|landscapeImage)|creative|pin\.)/),
       p === 'tiktok' ? row(T('ocs_format'), spec.creative.format === 'VIDEO' ? esc(T('ocs_videoWithCover')) : '<span class="ocs-miss">' + esc(T('ocs_videoNeeded')) + '</span>', badge(spec.creative.format === 'VIDEO' ? 'auto' : 'unsupported', /^creative\.video/)) : '',
       p === 'snapchat' ? row(T('ocs_format'), esc(T(spec.creative.format === 'VIDEO' ? 'ocs_snapFormatVideo' : 'ocs_snapFormatImage')), autoBadge('auto'), fieldIssues(/^creative\./)) : '',
+      p === 'chatgpt' ? row(T('ocs_format'), esc(T('ocs_cgFormat')), autoBadge('auto'), fieldIssues(/^creative\./)) : '',
       p === 'google' && spec.campaignType === 'PERFORMANCE_MAX' ? row(T('ocs_landscape'), spec.assets.landscapeImageUrl ? esc(T('ocs_landscapeReady')) : '<span class="ocs-miss">' + esc(T('ocs_missing')) + '</span>', badge(spec.assets.landscapeImageUrl ? 'auto' : 'missing', /^assets\.landscapeImage/)) : '',
       canGroups && spec.adGroups.length < 5 ? editor('addGroup', '<label class="ocs-lbl">' + esc(T('ocs_name')) + '<input class="ofd-input" name="groupName" maxlength="80" placeholder="' + esc(T('ocs_groupPh_' + meta_(p), { n: spec.adGroups.length + 1 })) + '"></label>' +
         (hasAge ? '<div class="ocs-pair"><label class="ocs-lbl">' + esc(T('ocs_agesFrom')) + select('gAgeMin', ageOpts, spec.targeting.ageMin) + '</label><label class="ocs-lbl">' + esc(T('ocs_toLower')) + select('gAgeMax', ageOpts, spec.targeting.ageMax) + '</label></div>' : '') +
@@ -296,7 +298,7 @@
       trk.push(row(T('ocs_convActions'), spec.tracking.needsConversion ? (ca == null ? esc(T('ocs_couldntBeChecked')) : ca ? esc(T('ocs_activeInAccount', { n: ca })) : '<span class="ocs-miss">' + esc(T('ocs_noneInAccount')) + '</span>') : esc(T('ocs_notNeededFor', { goal: goalLabel(spec.campaign.goal) })),
         badge(spec.tracking.needsConversion ? (ca ? 'auto' : 'missing') : 'auto', /^tracking\.conversion/), fieldIssues(/^tracking\.conversion/) + (spec.tracking.needsConversion ? '<p class="ocs-note">' + esc(T('ocs_gConvNote')) + '</p>' : '')));
     } else {
-      trk.push(row(T('ocs_convTracking'), esc(T(p === 'snapchat' ? 'ocs_snapNoConv' : 'ocs_ttNoConv')), autoBadge('unsupported')));
+      trk.push(row(T('ocs_convTracking'), esc(T(p === 'snapchat' ? 'ocs_snapNoConv' : p === 'chatgpt' ? 'ocs_cgNoConv' : 'ocs_ttNoConv')), autoBadge('unsupported')));
     }
     html += section('tracking', T('ocs_convTracking'), trk.join(''));
 
