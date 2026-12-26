@@ -79,7 +79,7 @@ module.exports = {
 </ul>
 
 <h2>Where CAMO fits</h2>
-<p>CAMO gives each client a <a href="/ad-management-software-for-agencies/">separate workspace</a> with their brand, ad accounts and campaigns. It creates ads in that client’s style, builds campaigns for Google, Meta, TikTok, Pinterest and Snapchat that start paused, and makes a PDF report per client. You don’t pay per client.</p>`,
+<p>CAMO gives each client a <a href="/ad-management-software-for-agencies/">separate workspace</a> with their brand, ad accounts and campaigns. It creates ads in that client’s style, builds campaigns for Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT that start paused, and makes a PDF report per client. You don’t pay per client.</p>`,
   faq: [
     ['Can I run Facebook ads for a client from my own ad account?', '<p>It’s better not to. The history, audiences and pixel data then stay with you, and a problem in one client’s ads can affect the others. Work in the client’s own ad account with partner access.</p>'],
     ['Should the client pay for the ads, or should I?', '<p>Usually the client, with their own payment method on their own ad account. You invoice only your fee. Paying ad spend yourself means you carry the risk if a client pays late.</p>'],

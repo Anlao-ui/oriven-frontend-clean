@@ -10,16 +10,16 @@ module.exports = {
   kind: 'commercial',
   lastmod: '2026-10-09',
   title: 'Cross-Platform Ad Management Software | CAMO',
-  ogTitle: 'Manage Google, Meta, TikTok, Pinterest and Snapchat ads in one workspace',
+  ogTitle: 'Manage Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT ads in one workspace',
   // Keyword map 2026-11: primary "cross-platform ad management software";
   // secondary "advertising management software", "ad management software for
   // small business", "multi-channel advertising software", "manage Google and
   // Meta ads in one place". The one page for that cluster (no other page targets it).
-  description: 'Ad management software for small teams: plan, create, launch and follow Google, Meta, TikTok, Pinterest and Snapchat ads from one workspace, with one brief per campaign.',
+  description: 'Ad management software for small teams: plan, create, launch and follow Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT ads from one workspace.',
   crumb: 'Cross-platform ad management',
   teaser: 'One brief, adapted per platform, launched and followed from one workspace.',
   eyebrow: 'Cross-platform advertising',
-  h1: 'Manage Google, Meta, TikTok, Pinterest and Snapchat ads from one workspace',
+  h1: 'Manage Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT ads from one workspace',
   lede: 'Write one brief and CAMO adapts it to each platform’s formats and campaign structures. Launch when each draft is ready, then follow every campaign’s results side by side.',
   secondary: { href: '/product', label: 'See supported platforms' },
   heroNote: 'Creating, launching and tracking campaigns are included in every plan.',
@@ -62,7 +62,7 @@ module.exports = {
   <h3>Does it act on your campaigns, or only report on them?</h3>
   <p>Reporting tools pull data from your ad accounts into one dashboard. Management tools also create, publish or change campaigns through each platform’s API. CAMO does both for the five platforms above: it creates and publishes campaigns, shows their results in <a href="/campaigns">one ads dashboard</a>, and can pause, resume or adjust them with <a href="/ppc-automation-software/">rules you control</a>.</p>
   <h3>Which ad platforms does it cover?</h3>
-  <p>Coverage differs a lot between tools. CAMO covers Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads. It doesn’t manage Microsoft Advertising, LinkedIn Ads or Amazon Ads; if those are central to your mix, choose a tool that does.</p>
+  <p>Coverage differs a lot between tools. CAMO covers Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads. It doesn’t manage Microsoft Advertising, LinkedIn Ads or Amazon Ads; if those are central to your mix, choose a tool that does.</p>
   <h3>Who is it built for?</h3>
   <p>Enterprise platforms are usually sold through a sales call and priced for large budgets. Tools for small teams should let you start on your own, explain what they’ll change and show their price. CAMO is self-serve, with <a href="/pricing">published prices</a>: ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month, cancel any time.</p>
   <h3>How does it handle measurement?</h3>
@@ -76,12 +76,12 @@ module.exports = {
   <h2 id="who-h">Who it’s for</h2>
   <div class="sp-grid sp-grid-2">
     <div class="sp-card"><h3>Small businesses and founders</h3><p>You know your product, not every ad platform’s editor. Start from a description of what you sell and get campaigns built in each platform’s own structure.</p></div>
-    <div class="sp-card"><h3>Marketers running several channels</h3><p>Keep briefs, naming, tracking and results for Google, Meta, TikTok, Pinterest and Snapchat in one place instead of five tabs and a spreadsheet.</p></div>
+    <div class="sp-card"><h3>Marketers running several channels</h3><p>Keep briefs, naming, tracking and results for Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT in one place instead of five tabs and a spreadsheet.</p></div>
   </div>
 </div></section>`,
   faq: [
     ['Can I manage Google Ads and Meta Ads together in CAMO?', '<p>Yes. Connect both accounts, create campaigns for each from the same workspace, publish them through each platform’s API, and follow their results side by side in Campaigns.</p>'],
-    ['Does CAMO combine conversions from different platforms into one number?', '<p>No. Google, Meta, TikTok, Pinterest and Snapchat each attribute conversions in their own way, so adding them up would double-count. CAMO shows each platform’s reported results side by side instead.</p>'],
+    ['Does CAMO combine conversions from different platforms into one number?', '<p>No. Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT each attribute conversions in their own way, so adding them up would double-count. CAMO shows each platform’s reported results side by side instead.</p>'],
     ['Do I need an existing ad account on each platform?', '<p>You connect your own ad accounts through each platform’s sign-in. Campaigns are published to, and billed by, those accounts. CAMO charges only for its own plan and credits.</p>'],
     ['Does CAMO publish campaigns automatically?', '<p>No. Launching is always a manual step. Each draft shows its readiness, and you choose when to publish.</p>'],
     ['Is cross-platform management included in every plan?', '<p>Yes. Both plans include Control Center, Research, Create, Launch, Campaigns and Automations, and both let you invite people; Monthly renews until you cancel, Annual is paid once.</p>'],

@@ -448,8 +448,12 @@
     var intro = mode === 'reauth'
       ? (st.reauthReason || 'ChatGPT Ads no longer accepts the saved API key. Paste a new key for this ad account.')
       : mode === 'add' ? 'Paste the API key of another ChatGPT Ads ad account. Each key belongs to one ad account.'
-      : 'ChatGPT Ads connects with an API key instead of a sign-in. Create one in Ads Manager → Settings → API keys, then paste it here. Each key belongs to one ad account.';
-    return '<p class="adp-text' + (mode === 'reauth' ? ' adp-text--warn' : '') + '">' + esc(intro) + '</p>' +
+      : 'ChatGPT Ads connects with your own API key instead of a sign-in. Each key belongs to one ad account.';
+    var how = mode === 'new' ? '<ol class="adp-steps-how">' +
+      '<li>No ChatGPT Ads account yet? <a href="https://ads.openai.com/" target="_blank" rel="noopener noreferrer">Create one at ads.openai.com</a> and add a payment method.</li>' +
+      '<li>In Ads Manager, open <a href="' + CGPT_KEYS_URL + '" target="_blank" rel="noopener noreferrer">Settings → API keys</a> and create a key.</li>' +
+      '<li>Copy the key and paste it below.</li></ol>' : '';
+    return '<p class="adp-text' + (mode === 'reauth' ? ' adp-text--warn' : '') + '">' + esc(intro) + '</p>' + how +
       '<div class="adp-form adp-form--key"><label class="adp-sr" for="adpCgptKey">ChatGPT Ads API key</label>' +
       '<input type="password" class="adp-input" id="adpCgptKey" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste your API key"' + (st.busy ? ' disabled' : '') + '>' +
       '<button type="button" class="adp-set" data-adp="cgpt-key" data-p="' + p + '"' + (st.busy ? ' disabled' : '') + '>' + (st.busy === 'key' ? 'Checking…' : 'Connect') + '</button></div>' +

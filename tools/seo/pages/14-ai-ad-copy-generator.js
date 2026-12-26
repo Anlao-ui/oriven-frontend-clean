@@ -28,7 +28,7 @@ module.exports = {
     <li><strong>What it writes:</strong> headlines, primary text, descriptions, hooks and calls to action, plus Google Ads keywords, callouts and structured snippets.</li>
     <li><strong>In your voice:</strong> written from your business profile and website, not from a generic template.</li>
     <li><strong>Within the limits:</strong> checked against the platform’s rules before you save, such as 30-character Google headlines and 90-character descriptions.</li>
-    <li><strong>Ready to run:</strong> the copy lands in a campaign on Google, Meta, TikTok, Pinterest or Snapchat, created paused.</li>
+    <li><strong>Ready to run:</strong> the copy lands in a campaign on Google, Meta, TikTok, Pinterest, Snapchat or ChatGPT, created paused.</li>
   </ul>
 </div></section>
 

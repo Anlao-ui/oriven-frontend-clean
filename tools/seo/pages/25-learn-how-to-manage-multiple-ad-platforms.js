@@ -74,7 +74,7 @@ module.exports = {
 
 <h2>How CAMO supports this</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-campaigns-800.webp" alt="The CAMO Campaigns screen with performance by platform, campaign and date range" width="800" height="450" loading="lazy" decoding="async"><figcaption>Campaigns in CAMO: performance pulled from each ad platform, in one place. (Screenshot from the product.)</figcaption></figure>
-<p>CAMO is built around this workflow. Your business and brand context lives in Control Center and informs every campaign; Create adapts one brief into each platform’s structure for Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads; Planning includes naming and UTM templates; Launch shows each draft’s readiness before you publish; Campaigns shows each platform’s results side by side; and Control Center lists what needs your attention. See <a href="/cross-platform-ad-management/">cross-platform ad management</a>.</p>`,
+<p>CAMO is built around this workflow. Your business and brand context lives in Control Center and informs every campaign; Create adapts one brief into each platform’s structure for Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads; Planning includes naming and UTM templates; Launch shows each draft’s readiness before you publish; Campaigns shows each platform’s results side by side; and Control Center lists what needs your attention. See <a href="/cross-platform-ad-management/">cross-platform ad management</a>.</p>`,
   faq: [
     ['Can I run Google and Facebook ads at the same time?', '<p>Yes, and they work well next to each other: Google Search catches people who are looking, Facebook and Instagram make new people aware of you. Make sure each one has enough budget to learn from.</p>'],
     ['How many ad platforms should a small business run?', '<p>Usually one or two, chosen by where your customers are and how they buy. Add a platform when you can fund enough spend on it to learn, not just to be present.</p>'],
@@ -82,5 +82,5 @@ module.exports = {
     ['What is a good UTM naming convention?', '<p>One that’s consistent and lower-case, for example utm_source=google or meta, utm_medium=cpc or paid_social, and utm_campaign matching your campaign naming pattern.</p>'],
   ],
   related: ['/cross-platform-ad-management/', '/learn/how-to-run-ads-for-clients/', '/learn/google-ads-vs-meta-ads/', '/learn/what-is-an-ai-advertising-platform/'],
-  cta: { title: 'Put every platform in one workspace', text: 'Create, launch and track Google, Meta, TikTok, Pinterest and Snapchat campaigns from one workspace.', label: 'Get started' },
+  cta: { title: 'Put every platform in one workspace', text: 'Create, launch and track Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT campaigns from one workspace.', label: 'Get started' },
 };

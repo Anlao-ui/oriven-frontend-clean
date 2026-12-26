@@ -17,7 +17,7 @@ module.exports = {
   // Keyword map 2026-12: primary "ad management software for agencies";
   // secondary "manage ads for multiple clients", "multi-client ads
   // dashboard", "ads tool for freelancers", "facebook ads tool for agencies".
-  description: 'For freelancers and small agencies: a separate workspace per client, Google, Meta, TikTok, Pinterest and Snapchat campaigns, and a PDF report per client. No cost per client.',
+  description: 'For freelancers and small agencies: a workspace per client, Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT campaigns, and a PDF report per client.',
   crumb: 'For freelancers and agencies',
   teaser: 'A separate workspace per client, up to 50, with no extra cost per client.',
   eyebrow: 'For freelancers and small agencies',
@@ -38,7 +38,7 @@ module.exports = {
     <div class="sp-card"><span class="sp-tag">Workspaces</span><h3>A separate workspace per client</h3><p>Each client has their own ad accounts, campaigns, brand, research and automations. What you do in one workspace doesn’t show up in another. Switch between clients from one account.</p></div>
     <div class="sp-card"><span class="sp-tag">Pricing</span><h3>No cost per client</h3><p>Create up to 50 workspaces on any plan. They share the credits of your one plan, so a new client doesn’t mean a new bill. Archive a workspace when a client leaves.</p></div>
     <div class="sp-card"><span class="sp-tag">Create</span><h3>Ads in each client’s voice</h3><p>Each workspace keeps its own business and brand context, so the image ads, video ads and copy CAMO makes fit that client, not the last one you worked on.</p></div>
-    <div class="sp-card"><span class="sp-tag">Launch</span><h3>Five platforms, one workflow</h3><p>Build campaigns for Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads in each platform’s own structure. Campaigns are created paused; you choose when they go live.</p></div>
+    <div class="sp-card"><span class="sp-tag">Launch</span><h3>Five platforms, one workflow</h3><p>Build campaigns for Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads in each platform’s own structure. Campaigns are created paused; you choose when they go live.</p></div>
     <div class="sp-card"><span class="sp-tag">Reports</span><h3>A PDF report per client</h3><p>Download a report of a workspace for last month, this month, or the last 7, 30 or 90 days, in English, Dutch, German, French, Spanish or Portuguese. Figures come straight from the ad platforms.</p></div>
     <div class="sp-card"><span class="sp-tag">Team</span><h3>Invite your team or your client</h3><p>On both plans, invite up to 10 people per workspace as Owner, Editor or Viewer. A Viewer can look but not change anything, which suits a client who wants to follow along.</p></div>
   </div>

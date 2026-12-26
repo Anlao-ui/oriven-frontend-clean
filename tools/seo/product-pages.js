@@ -154,7 +154,7 @@ const D = {
     pages: [
       { id: 'adstudio', name: 'Campaign Studio', status: 'live', mock: 'adstudio',
         lead: 'Every campaign you made in CAMO, per platform, with its readiness and the way to launch it.',
-        can: ['Each campaign marked published, ready to launch, ready with warnings, blocked or failed', 'A pre-flight check for what the platform needs (account, budget, targeting, tracking and creative), with what blocks a campaign', 'Launch to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API; campaigns are created paused', 'Open a campaign in Campaign Builder to adjust its structure, targeting, budget and ads first'],
+        can: ['Each campaign marked published, ready to launch, ready with warnings, blocked or failed', 'A pre-flight check for what the platform needs (account, budget, targeting, tracking and creative), with what blocks a campaign', 'Launch to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads or ChatGPT Ads through each platform’s official API; campaigns are created paused', 'Open a campaign in Campaign Builder to adjust its structure, targeting, budget and ads first'],
         where: 'Campaigns → Campaign Studio. Launching needs a connected ad account.' },
       { id: 'simulator', name: 'Ad Simulator', status: 'live', mock: 'simulator',
         lead: 'Try budgets, platforms and assumptions before you spend real money.',
@@ -290,7 +290,7 @@ const SOLUTIONS = [
     text: 'Get a marketing plan built around your business in Overview, with tasks that open the place where each one is done, so the ads you make start from what you planned. You still review every step.',
     path: ['AI Plans &amp; Tasks', 'Tasks', 'Creative Studio'], links: [['/business', 'Explore Overview'], ['/create', 'Explore Creative Studio']] },
   { id: 'ads', page: '/solutions/advertising-campaigns', n: '04', title: 'Advertising and campaign workflows',
-    text: 'Create image and video ads in Creative Studio, check them in Campaign Studio against what each platform needs, and launch to Google, Meta, TikTok, Pinterest or Snapchat, created paused. Then follow the results in Analytics.',
+    text: 'Create image and video ads in Creative Studio, check them in Campaign Studio against what each platform needs, and launch to Google, Meta, TikTok, Pinterest, Snapchat or ChatGPT, created paused. Then follow the results in Analytics.',
     path: ['Creative Studio', 'Campaigns', 'Analytics'], links: [['/launch', 'Explore Campaigns'], ['/campaigns', 'Explore Analytics']] },
   { id: 'structure', page: '/solutions/structured-automation', n: '05', title: 'More structure, less repetitive work',
     text: 'Schedules switch published campaigns on or off at set times. Rules watch spend, cost per result or ROAS and notify you, ask first or act within limits you set. Automation History shows what happened. Building and launching campaigns stays manual.',

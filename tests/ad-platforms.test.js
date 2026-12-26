@@ -481,6 +481,8 @@ const RECORDER = () => {
     check('H.1 Ad Platforms shows a ChatGPT Ads tile', !!tile && /ChatGPT Ads/.test(tile), tile);
     await show(page, 'chatgpt');
     let c = await card(page, 'chatgpt');
+    await page.screenshot({ path: path.join(__dirname, '_shots', 'adp-chatgpt-key-form.png') }).catch(() => {});
+    check('H.2b the card explains how to get a key: create an account and open Settings → API keys', await page.evaluate(() => !!document.querySelector('#conCardChatgpt .adp-steps-how a[href="https://ads.openai.com/"]') && document.querySelectorAll('#conCardChatgpt .adp-steps-how li').length === 3));
     const hasInput = await page.evaluate(() => { const i = document.getElementById('adpCgptKey'); return i ? i.type : null; });
     check('H.2 not connected: a password field for the key and a link to Ads Manager', hasInput === 'password' && /Not connected/.test(c.text) && await page.evaluate(() => !!document.querySelector('#conCardChatgpt a[href="https://ads.openai.com/settings"]')), { hasInput, t: c.text.slice(0, 300) });
     await page.fill('#adpCgptKey', 'sk-wrong-key-000000000000');

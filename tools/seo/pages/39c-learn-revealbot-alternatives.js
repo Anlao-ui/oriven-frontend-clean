@@ -36,7 +36,7 @@ module.exports = {
     <tr><td>Madgicx</td><td>AI ads management and analytics for Meta</td><td>Meta (Google and TikTok in reports)</td><td>Yes, AI creatives</td></tr>
     <tr><td>Optmyzr</td><td>PPC management, search first</td><td>Google Ads, Microsoft, Amazon, Meta, LinkedIn, TikTok</td><td>No</td></tr>
     <tr><td>AdEspresso</td><td>Create, split-test and analyze Facebook ads</td><td>Facebook and Instagram</td><td>Campaign builder; no AI creative listed</td></tr>
-    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat</td><td>Yes, copy and creative from a brief</td></tr>
+    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat, ChatGPT</td><td>Yes, copy and creative from a brief</td></tr>
   </tbody>
 </table></div>
 
@@ -66,7 +66,7 @@ module.exports = {
 
 <h2>5. CAMO: when you need the ads made, not only automated</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The CAMO Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in CAMO: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
-<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, and follow results in <a href="/campaigns">one ads dashboard</a>. <a href="/ppc-automation-software/">Automations</a> pause, resume or adjust daily budgets within limits you set, notify you, or ask for approval first, with a log of every change. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
+<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads or ChatGPT Ads through each platform’s official API, and follow results in <a href="/campaigns">one ads dashboard</a>. <a href="/ppc-automation-software/">Automations</a> pause, resume or adjust daily budgets within limits you set, notify you, or ask for approval first, with a log of every change. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
 <p><strong>Consider it if</strong> you’re a small team that wants the whole loop in one place and a price that doesn’t grow with your ad spend. <strong>Keep in mind</strong> that it doesn’t match Birch for automation at volume: its rules work on Google Ads and Meta Ads, there’s no bulk launching from spreadsheets, and it doesn’t manage bids.</p>
 
 <h2>How to decide</h2>

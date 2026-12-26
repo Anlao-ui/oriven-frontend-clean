@@ -148,13 +148,13 @@ async function main() {
   const car0 = await page.evaluate(() => document.querySelector('[data-lv-car-n]').textContent);
   await page.click('[data-lv-car-prev]'); await page.waitForTimeout(700);
   const car1 = await page.evaluate(() => ({ n: document.querySelector('[data-lv-car-n]').textContent, slides: document.querySelectorAll('.lv-car__slide').length, center: document.querySelectorAll('.lv-car__slide.is-center').length, side: document.querySelectorAll('.lv-car__slide.is-side').length, scroll: (() => { const t = document.querySelector('.lv-car'); return t.scrollWidth > t.clientWidth && getComputedStyle(t).overflowX !== 'hidden'; })() }));
-  check('ad carousel: 11 example ads, one in the centre and two beside it, the left arrow steps back (wrapping round), no scrollbar', car1.n === String(car0 === '1' ? 11 : +car0 - 1) && car1.slides === 11 && car1.center === 1 && car1.side === 2 && !car1.scroll, [car0, car1]);
+  check('ad carousel: 12 example ads, one in the centre and two beside it, the left arrow steps back (wrapping round), no scrollbar', car1.n === String(car0 === '1' ? 12 : +car0 - 1) && car1.slides === 12 && car1.center === 1 && car1.side === 2 && !car1.scroll, [car0, car1]);
   // Analytics: an interactive Performance Overview with simulated data, entirely in the page.
   const reqA = served.length;
   await scrollTo(page, 'analytics'); await page.waitForTimeout(500);
   const pvRead = () => page.evaluate(() => ({ sel: [...document.querySelectorAll('[data-pv]')].filter((t) => t.getAttribute('aria-selected') === 'true').map((t) => t.dataset.pv), vals: [...document.querySelectorAll('[data-pv-m]')].map((t) => t.dataset.pvM + '=' + t.querySelector('[data-pv-v]').textContent), line: document.querySelector('[data-pv-line]').getAttribute('d'), ct: document.querySelector('[data-pv-ct]').textContent, tag: (document.querySelector('.lv-pv__tag') || {}).textContent, imgs: document.querySelectorAll('#analytics img').length }));
   const pv0 = await pvRead();
-  check('analytics: the Performance Overview preview replaces the screenshots: five platforms, Google Ads selected, six figures (Spend, Impressions, Clicks, Conversions, ROAS, CPA), a drawn chart, labelled sample data', pv0.sel.join() === 'google' && pv0.vals.map((v) => v.split('=')[0]).join() === 'spend,impressions,clicks,conversions,roas,cpa' && pv0.vals.every((v) => /=.+\d/.test(v)) && pv0.line.length > 100 && pv0.tag === 'Sample data' && pv0.imgs === 0 && (await page.evaluate(() => document.querySelectorAll('[data-pv]').length)) === 5, pv0);
+  check('analytics: the Performance Overview preview replaces the screenshots: six platforms, Google Ads selected, six figures (Spend, Impressions, Clicks, Conversions, ROAS, CPA), a drawn chart, labelled sample data', pv0.sel.join() === 'google' && pv0.vals.map((v) => v.split('=')[0]).join() === 'spend,impressions,clicks,conversions,roas,cpa' && pv0.vals.every((v) => /=.+\d/.test(v)) && pv0.line.length > 100 && pv0.tag === 'Sample data' && pv0.imgs === 0 && (await page.evaluate(() => document.querySelectorAll('[data-pv]').length)) === 6, pv0);
   await page.click('[data-pv="meta"]'); await page.waitForTimeout(800);
   const pv1 = await pvRead();
   check('analytics: choosing Meta Ads highlights it and updates every figure and the chart', pv1.sel.join() === 'meta' && pv1.vals.every((v, i) => v !== pv0.vals[i]) && pv1.line !== pv0.line, [pv0.vals, pv1.vals]);
@@ -195,7 +195,7 @@ async function main() {
   await scrollTo(page, 'faq'); await page.waitForTimeout(200);
   await page.locator('#faq summary', { hasText: 'Which advertising platforms are supported?' }).click();
   const qa = await page.evaluate(() => { const d = [...document.querySelectorAll('#faq details')].find((x) => /Which advertising platforms/.test(x.querySelector('summary').textContent)); return { open: d.open, text: d.textContent }; });
-  check('FAQ opens on click and answers with the supported platforms', qa.open && /Google Ads, Meta Ads \(Facebook and Instagram\), TikTok Ads, Pinterest Ads and Snapchat Ads/.test(qa.text), qa);
+  check('FAQ opens on click and answers with the supported platforms', qa.open && /Google Ads, Meta Ads \(Facebook and Instagram\), TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads/.test(qa.text), qa);
   await page.focus('#faq details:nth-of-type(1) summary'); await page.keyboard.press('Enter');
   check('FAQ is keyboard-operable', await page.evaluate(() => document.querySelectorAll('#faq details')[0].open));
 
@@ -236,7 +236,7 @@ async function main() {
   console.log('── F. Reduced motion / no JS / mobile / contrast ──');
   ({ ctx, page, errors } = await open({ ctx: { reducedMotion: 'reduce' } }));
   await page.waitForTimeout(600);
-  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, field: !!h.querySelector('canvas[data-field="hero"]'), flow: h.querySelectorAll('.lv-hub [class*="lv-hub__node--"]').length === 5 && !!h.querySelector('.lv-hub__camo') && !h.querySelector('figcaption') }; });
+  const rm = await page.evaluate(() => { const h = document.querySelector('[data-chx-hero]'); return { done: h.classList.contains('chx-done'), anims: h.getAnimations({ subtree: true }).length, field: !!h.querySelector('canvas[data-field="hero"]'), flow: h.querySelectorAll('.lv-hub [class*="lv-hub__node--"]').length === 6 && !!h.querySelector('.lv-hub__camo') && !h.querySelector('figcaption') }; });
   check('reduced motion: the hero (dot field, message, platform circles) is shown at once, with no animation at all', rm.done && rm.anims === 0 && rm.field && rm.flow, rm);
   check('reduced motion: no entrance motion, content visible', await page.evaluate(() => !document.getElementById('ik-home').classList.contains('ik-motion') && [...document.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1')));
   await ctx.close();

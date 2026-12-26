@@ -91,7 +91,7 @@ async function main() {
     });
     check(width + ' px: headline centred, on two lines', h.lines === 2 && h.align === 'center' && Math.abs(h.centre) <= 1, h);
     check(width + ' px: "Get started" full width and above the fold', h.ctaBottom < h.vh && h.ctaW >= h.vw - 2 * 24 - 2, h);
-    check(width + ' px: the hero shows CAMO in its circle above the five platform circles, on screen', !h.flow && h.platforms === 6, h);
+    check(width + ' px: the hero shows CAMO in its circle above the six platform circles, on screen', !h.flow && h.platforms === 7, h);
     check(width + ' px: hero fills the screen under the navbar, copy + platform circles vertically centred', h.heroTop === 64 && Math.abs(h.hero - (h.vh - 64)) <= 1 && Math.abs(h.above - h.below) <= 6, h);
     await ctx.close();
   }
@@ -125,7 +125,7 @@ async function main() {
   {
     const { ctx, page } = await open(1440, '/', 900);
     const d = await page.evaluate(() => ({ plats: [...document.querySelectorAll('.chx-hero2 .lv-hub__camo, .chx-hero2 .lv-hub [class*="lv-hub__node--"]')].filter((e) => e.getBoundingClientRect().height > 0).length, lines: document.querySelectorAll('.chx-hero2 .lv-hub__line').length, cap: !!document.querySelector('.chx-hero2 figcaption') }));
-    check('desktop: the hero shows CAMO and the five platform circles joined by five lines, no caption', d.plats === 6 && d.lines === 5 && !d.cap, d);
+    check('desktop: the hero shows CAMO and the six platform circles joined by six lines, no caption', d.plats === 7 && d.lines === 6 && !d.cap, d);
     const hd = await page.evaluate(() => { const h = document.querySelector('.chx-hero2').getBoundingClientRect(), i = document.querySelector('.chx-hero2__in').getBoundingClientRect(); return { top: Math.round(h.top), h: Math.round(h.height), vh: innerHeight, above: Math.round(i.top - h.top), below: Math.round(h.bottom - i.bottom) }; });
     check('desktop 1440×900: hero fills the screen under the navbar, content vertically centred', hd.top === 64 && Math.abs(hd.h - (hd.vh - 64)) <= 1 && Math.abs(hd.above - hd.below) <= 6, hd);
     await ctx.close();

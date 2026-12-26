@@ -201,7 +201,8 @@
       meta: { name: 'Meta Ads', spend: 33.6, cpm: 13.9, ctr: 0.029, cvr: 0.037, aov: 52, ph: 1.9, ch: { spend: 0.11, impressions: 0.15, clicks: 0.08, conversions: 0.18, roas: 0.05, cpa: -0.06 } },
       tiktok: { name: 'TikTok Ads', spend: 13.9, cpm: 4.55, ctr: 0.016, cvr: 0.011, aov: 48, ph: 3.1, ch: { spend: 0.22, impressions: 0.31, clicks: 0.19, conversions: 0.14, roas: -0.04, cpa: 0.07 } },
       pinterest: { name: 'Pinterest Ads', spend: 6.4, cpm: 6.2, ctr: 0.015, cvr: 0.014, aov: 61, ph: 4.4, ch: { spend: 0.03, impressions: 0.02, clicks: 0.05, conversions: 0.09, roas: 0.06, cpa: -0.06 } },
-      snapchat: { name: 'Snapchat Ads', spend: 4.6, cpm: 1.3, ctr: 0.037, cvr: 0.0026, aov: 45, ph: 5.6, ch: { spend: 0.09, impressions: 0.12, clicks: 0.1, conversions: 0.04, roas: -0.05, cpa: 0.05 } }
+      snapchat: { name: 'Snapchat Ads', spend: 4.6, cpm: 1.3, ctr: 0.037, cvr: 0.0026, aov: 45, ph: 5.6, ch: { spend: 0.09, impressions: 0.12, clicks: 0.1, conversions: 0.04, roas: -0.05, cpa: 0.05 } },
+      chatgpt: { name: 'ChatGPT Ads', spend: 8.2, cpm: 24.5, ctr: 0.041, cvr: 0.034, aov: 57, ph: 2.6, ch: { spend: 0.14, impressions: 0.12, clicks: 0.17, conversions: 0.2, roas: 0.08, cpa: -0.07 } }
     };
     var M = {
       spend: { label: 'Spend', per: 'Spend per day', lowerIsBetter: null },

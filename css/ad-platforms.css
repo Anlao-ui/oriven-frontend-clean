@@ -220,3 +220,8 @@
 @media (max-width: 520px) { .adp-grid { grid-template-columns: 1fr; } .adp-tile { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .adp-tile { transition: none; } .adp-tile:hover { transform: none; } }
 @media (forced-colors: active) { .adp-tile { border: 1px solid CanvasText; } }
+
+/* ChatGPT Ads: how to get an API key. */
+.adp-steps-how { margin: 4px 0 12px; padding-left: 20px; font-size: 13px; line-height: 1.55; color: var(--adp-ink-2, rgba(23, 23, 37, .66)); }
+.adp-steps-how li { margin: 2px 0; }
+.adp-steps-how a { color: var(--adp-btn, #7041C8); font-weight: 600; }

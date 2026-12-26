@@ -95,6 +95,7 @@ module.exports = {
     '/product/tiktok-ads': { name: 'CAMO for TikTok Ads', description: 'Vertical video ads prepared in CAMO and created on TikTok paused, ready for review.' },
     '/product/pinterest-ads': { name: 'CAMO for Pinterest Ads', description: 'Pins, campaigns and country targeting prepared in CAMO and created on Pinterest paused.' },
     '/product/snapchat-ads': { name: 'CAMO for Snapchat Ads', description: 'Full-screen image and video Snap Ads prepared in CAMO and created on Snapchat paused, with campaign reporting.' },
+    '/product/chatgpt-ads': { name: 'CAMO for ChatGPT Ads', description: 'Chat-card ads for ChatGPT prepared in CAMO and created through the OpenAI Ads API paused, with campaign reporting.' },
     '/business': { name: 'Control Center', description: 'Your dashboard, marketing plan and business context in one place.' },
   },
 };

@@ -57,7 +57,7 @@ module.exports = {
   <div class="sp-grid">
     <div class="sp-card"><span class="sp-tag">Research</span><h3>Market and audience research</h3><p>Investigate your market, competitors and audience before you spend, with sources.</p></div>
     <div class="sp-card"><span class="sp-tag">Create</span><h3>AI ad generator</h3><p>Ad copy, images and video from a short brief. See the <a href="/ai-ad-generator/">AI ad generator</a>.</p></div>
-    <div class="sp-card"><span class="sp-tag">Launch</span><h3>Five ad platforms</h3><p>Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads, created paused through their official APIs.</p></div>
+    <div class="sp-card"><span class="sp-tag">Launch</span><h3>Five ad platforms</h3><p>Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads, created paused through their official APIs.</p></div>
     <div class="sp-card"><span class="sp-tag">Campaigns</span><h3>One performance view</h3><p>Spend, clicks, conversions and return across platforms, side by side.</p></div>
     <div class="sp-card"><span class="sp-tag">Automations</span><h3>Rules you control</h3><p>Schedules and rules that pause, resume or adjust budgets within your limits. See <a href="/ppc-automation-software/">PPC automation</a>.</p></div>
     <div class="sp-card"><span class="sp-tag">Chat</span><h3>CAMO Chat</h3><p>AI assistants you can ask about your advertising and your next step.</p></div>

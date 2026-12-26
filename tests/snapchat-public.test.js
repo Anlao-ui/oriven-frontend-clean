@@ -44,10 +44,10 @@ const srv = http.createServer((q, r) => {
       logos: Array.from(document.querySelectorAll('#integrations .ik-int .lv-int__logo use')).map((u) => u.getAttribute('href')),
       drawn: Array.from(document.querySelectorAll('#integrations .ik-int .lv-int__logo')).filter((x) => x.getBoundingClientRect().width >= 16).length,
       oldNet: !!document.querySelector('#integrations .ik-net'),
-      netNodes: ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'].filter((k) => document.querySelector('#integrations .ik-net .lv-net__node--' + k + ' use[href="#lv-g-' + k + '"]')),
+      netNodes: ['google', 'meta', 'tiktok', 'pinterest', 'snapchat', 'chatgpt'].filter((k) => document.querySelector('#integrations .ik-net .lv-net__node--' + k + ' use[href="#lv-g-' + k + '"]')),
       snapHref: (document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more') || {}).getAttribute && document.querySelector('#integrations .ik-int[data-int="snapchat"] .ik-int__more').getAttribute('href'), overflow: document.documentElement.scrollWidth - innerWidth }));
-    const ids = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat'];
-    check(w + ' · five platform rows in order, each with its official logo, beside the CAMO network (CAMO centre, five platforms)', d.rows.join() === ids.join() && d.logos.join() === ids.map((k) => '#lv-g-' + k).join() && d.drawn === 5 && d.oldNet && d.netNodes.join() === ids.join(), d);
+    const ids = ['google', 'meta', 'tiktok', 'pinterest', 'snapchat', 'chatgpt'];
+    check(w + ' · six platform rows in order, each with its logo, beside the CAMO network (CAMO centre, six platforms)', d.rows.join() === ids.join() && d.logos.join() === ids.map((k) => '#lv-g-' + k).join() && d.drawn === 6 && d.oldNet && d.netNodes.join() === ids.join(), d);
     check(w + ' · Snapchat row links to its product page; nothing scrolls sideways', d.snapHref === '/product/snapchat-ads' && d.overflow <= 0, d);
     await page.close();
   }
@@ -65,7 +65,7 @@ const srv = http.createServer((q, r) => {
   check('sitemap lists /product/snapchat-ads', /\/product\/snapchat-ads</.test(sitemap));
   const home = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8'), product = fs.readFileSync(path.join(ROOT, 'product.html'), 'utf8');
   check('"Five platforms." on /product, no "Four platforms." left', /Five platforms\./.test(product) && !/Four platforms\./.test(product + home));
-  check('homepage FAQ names all five platforms', /TikTok Ads, Pinterest Ads and Snapchat Ads/.test(home));
+  check('homepage FAQ names all six platforms', /TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads/.test(home));
   check('no Snapchat targeting suggestions are claimed anywhere (Audience Builder suggests for Meta, Google, TikTok and Pinterest only)', !/Targeting suggestions for[^.<]*Snapchat/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')));
   check('no page errors', !errors.length, errors);
   console.log(`\n${pass + fail} checks run, ${pass} passed, ${fail} failed.`);

@@ -19,7 +19,7 @@ module.exports = {
   teaser: 'Turn a short brief into ad copy, images or video, then launch it on five ad platforms.',
   eyebrow: 'AI ad generator',
   h1: 'The AI ad generator that also launches your ads',
-  lede: 'Describe your product in a few answers. CAMO writes the ad copy in your brand voice, makes the image or video, checks everything against the platform’s rules and sends the finished ad to Google, Meta, TikTok, Pinterest or Snapchat, created paused until you switch it on.',
+  lede: 'Describe your product in a few answers. CAMO writes the ad copy in your brand voice, makes the image or video, checks everything against the platform’s rules and sends the finished ad to Google, Meta, TikTok, Pinterest, Snapchat or ChatGPT, created paused until you switch it on.',
   secondary: { href: '/create', label: 'Tour Creative Studio' },
   heroNote: 'Every plan includes the AI ad generator, from ' + F.fromPrice + ' for your first 14 days.',
   body: `
@@ -27,7 +27,7 @@ module.exports = {
   <h2 id="tldr-h">In short</h2>
   <ul>
     <li><strong>What it makes:</strong> ad copy, AI images and short video ads, sized and written for the platform you choose.</li>
-    <li><strong>Where they go:</strong> straight into a campaign on Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads or Snapchat Ads, created paused.</li>
+    <li><strong>Where they go:</strong> straight into a campaign on Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads, Snapchat Ads or ChatGPT Ads, created paused.</li>
     <li><strong>What it costs:</strong> a complete image ad uses ${C.imageAd} credits and a video ad ${C.videoAd}. Monthly (${F.euro(M.price)} a month) includes ${M.credits} a month: room for up to ${Math.floor(M.creditCount / C.imageAd)} complete image ads.</li>
     <li><strong>Start for ${F.fromPrice}:</strong> your first 14 days on Monthly, then ${F.monthlyPrice} a month. Cancel any time, or pay ${F.annualPrice} once for a year.</li>
   </ul>
@@ -84,7 +84,7 @@ module.exports = {
 </div></section>`,
   faq: [
     ['What is an AI ad generator?', '<p>An AI ad generator is software that writes ad copy and creates ad images or videos from a short description of your product. CAMO goes one step further: it also builds the campaign and publishes it to the ad platform, created paused.</p>'],
-    ['Which ad platforms does the CAMO AI ad generator support?', '<p>Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads and Snapchat Ads, all through each platform’s official API. On Meta, CAMO publishes image ads; video ads go to TikTok and Snapchat.</p>'],
+    ['Which ad platforms does the CAMO AI ad generator support?', '<p>Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads, all through each platform’s official API. On Meta, CAMO publishes image ads; video ads go to TikTok and Snapchat.</p>'],
     ['How much does it cost to make an ad with AI?', '<p>A complete image ad uses ' + C.imageAd + ' credits and a video ad ' + C.videoAd + '. Credits come with your plan: Monthly costs ' + F.euro(M.price) + ' a month and includes ' + M.credits + ' a month. You can cancel any time.</p>'],
     ['Is there a free AI ad generator plan?', '<p>No. CAMO has no free plan. New customers pay ' + F.fromPrice + ' for their first 14 days on Monthly, with the full product included, then ' + F.monthlyPrice + ' a month until they cancel.</p>'],
     ['Can I edit what the AI makes?', '<p>Yes. Every line of copy and every setting can be changed before you save, and you can switch between AI and manual creation at any point without losing your work.</p>'],

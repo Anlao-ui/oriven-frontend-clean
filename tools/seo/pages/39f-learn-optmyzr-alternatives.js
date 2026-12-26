@@ -34,7 +34,7 @@ module.exports = {
     <tr><td>Google Ads rules and scripts</td><td>Native automation inside Google Ads</td><td>Google Ads</td><td>Simple rules, or teams who can write code</td></tr>
     <tr><td>Birch</td><td>Automation rules and bulk launch</td><td>Meta, Google, TikTok, Snapchat</td><td>Paid social at volume</td></tr>
     <tr><td>Madgicx</td><td>AI ads management and analytics for Meta</td><td>Meta (Google and TikTok in reports)</td><td>Meta-focused advertisers</td></tr>
-    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat</td><td>Small teams on several platforms</td></tr>
+    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat, ChatGPT</td><td>Small teams on several platforms</td></tr>
   </tbody>
 </table></div>
 
@@ -60,7 +60,7 @@ module.exports = {
 
 <h2>4. CAMO: when you want the whole loop, not a specialist</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-autopilot-800.webp" alt="The CAMO Automations screen with automation rules for connected campaigns" width="800" height="450" loading="lazy" decoding="async"><figcaption>Automations in CAMO: rules you write, with the limits you set. (Screenshot from the product.)</figcaption></figure>
-<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads, follow results in <a href="/campaigns">one ads dashboard</a>, and use <a href="/ppc-automation-software/">Automations</a> to pause, resume or adjust budgets on Google Ads and Meta Ads within limits you set. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
+<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads or ChatGPT Ads, follow results in <a href="/campaigns">one ads dashboard</a>, and use <a href="/ppc-automation-software/">Automations</a> to pause, resume or adjust budgets on Google Ads and Meta Ads within limits you set. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
 <p><strong>Consider it if</strong> you want to make and launch ads on several platforms without being a PPC specialist. <strong>Keep in mind</strong> that it is far less deep on search than Optmyzr: no bid management, no Shopping feed tools, no Microsoft or Amazon Ads.</p>
 
 <h2>How to decide</h2>
@@ -72,7 +72,7 @@ module.exports = {
 <p>New to automation? Start with <a href="/learn/how-to-automate-google-ads-safely/">how to automate Google Ads safely</a>.</p>`,
   faq: [
     ['Is there a free alternative to Optmyzr?', '<p>Google Ads’ own automated rules and scripts cost nothing beyond your ad spend. They need more manual setup, and scripts need someone who can write code.</p>'],
-    ['Which Optmyzr alternative is best for social ads?', '<p>Birch is built for automation on Meta, TikTok, Snapchat and Google; Madgicx focuses on Meta; CAMO creates, launches and follows campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads.</p>'],
+    ['Which Optmyzr alternative is best for social ads?', '<p>Birch is built for automation on Meta, TikTok, Snapchat and Google; Madgicx focuses on Meta; CAMO creates, launches and follows campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads.</p>'],
     ['Does CAMO replace Optmyzr for search campaigns?', '<p>Not for a search-heavy account. CAMO creates and launches Google Ads campaigns and runs rules on them, but it has no bid management, Shopping feed tools or Microsoft Ads support.</p>'],
   ],
   related: ['/learn/revealbot-alternatives/', '/ppc-automation-software/', '/learn/what-is-ppc-automation/'],

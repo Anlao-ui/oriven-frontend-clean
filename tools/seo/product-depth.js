@@ -44,7 +44,7 @@ const D = {
     intro: 'Create Ads turns what you know about your product into a complete draft for one ad platform: the campaign structure, the copy for every ad, and the image or video creative, in the format that platform expects.',
     steps: [
       ['Describe what you advertise.', 'A product, an offer, who it’s for. Your business profile (name, brand, website) is added automatically, and you can bring in findings from Research.'],
-      ['Choose a platform, goal and format.', 'Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads; Sales, Leads, Traffic or Awareness; image or video; and how many ad sets or ad groups and ads you want.'],
+      ['Choose a platform, goal and format.', 'Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads or ChatGPT Ads; Sales, Leads, Traffic or Awareness; image or video; and how many ad sets or ad groups and ads you want.'],
       ['Review the draft.', 'Headlines, primary text, descriptions and calls to action for each ad; for Google Search, keywords, negative keywords, callouts and sitelinks. Every field is editable and shows a character counter.'],
       ['Generate the creative.', 'One image or video per ad slot, sized for the platform. You can attach your own image or product photo instead.'],
       ['Send it to Campaign Studio.', 'Nothing is published from Creative Studio. Campaign Studio checks the campaign and creates it on the platform paused.'],
@@ -103,7 +103,7 @@ const D = {
     title: 'See every platform’s results in one place',
     intro: 'Analytics pulls performance directly from each connected ad platform, so you can compare platforms, campaigns and ads without switching between five dashboards.',
     steps: [
-      ['Connect your ad accounts.', 'Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads, under Ad Platforms.'],
+      ['Connect your ad accounts.', 'Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads, under Ad Platforms.'],
       ['Choose a view.', 'Filter by platform, campaign and date range; read spend, clicks, conversions and the other metrics each platform reports.'],
       ['Act on what you see.', 'Pause or resume Google Ads, Meta Ads, Pinterest Ads and Snapchat Ads campaigns from CAMO, with a confirmation first.'],
       ['Automate what repeats.', 'Turn a check you do every week into an automation rule.'],
@@ -141,7 +141,7 @@ const D = {
     steps: [
       ['Add your business profile.', 'Name, website, industry, country, products, audiences and competitors.'],
       ['Set your brand identity.', 'Logo, colours and tone of voice, used when copy and creative are generated.'],
-      ['Connect your ad accounts.', 'Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads, through each platform’s official sign-in.'],
+      ['Connect your ad accounts.', 'Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads, through each platform’s official sign-in.'],
       ['Let the other sections use it.', 'Research uses your country and website; Creative Studio uses your brand; Campaign Studio uses your country and business name as defaults you can change.'],
     ],
     fig: shot('overview', 'The CAMO Dashboard: performance across connected platforms, what needs attention and the connected ad platforms', 'The Dashboard, in the sample workspace. Screenshot from the product.'),
@@ -237,6 +237,23 @@ const D = {
     faq: [
       ['Do I need a Snapchat business account?', 'Yes. You need a Snap Business Manager account with an ad account and a payment method.'],
       ['Can I pause Snapchat campaigns from CAMO?', 'Yes, from Campaigns, after a confirmation, and with Automations rules you switch on.'],
+    ],
+    links: [['/learn/ad-character-limits/', 'Ad character limits'], ['/learn/how-to-test-ad-creatives/', 'How to test ad creatives'], ['/cross-platform-ad-management/', 'Cross-platform ad management']],
+  },
+  'product-chatgpt-ads': {
+    tag: 'In detail',
+    title: 'What CAMO builds on ChatGPT',
+    intro: 'CAMO creates ChatGPT campaigns through the OpenAI Ads API, paused: your image, a Traffic campaign with your daily budget, ad groups with context hints, and chat-card ads that link to your page.',
+    steps: [
+      ['Connect.', 'Create an ad account at ads.openai.com, create an API key under Settings → API keys and paste it in CAMO under Ad Platforms → ChatGPT Ads. Each ad account has its own key.'],
+      ['Campaign and ad groups.', 'A Traffic campaign that pays per click, with your daily budget (at least 1) and the countries you choose; each ad group carries context hints describing the conversations your ad fits.'],
+      ['Chat-card ad.', 'Your image (at least 640 × 640 pixels, square works best), a title of up to 50 characters, a text of up to 100 and your page with tracking parameters.'],
+    ],
+    who: ['Businesses people ask ChatGPT about: products, services and local providers', 'Brands that want to test a new channel next to Google and Meta'],
+    know: ['You connect with an API key from ChatGPT Ads Manager; a one-click sign-in is not available yet', 'Traffic campaigns only for now; Sales and Leads need conversion tracking CAMO can’t set up yet', 'No age or language targeting: ChatGPT Ads targets by country', 'OpenAI reviews new ads before they deliver'],
+    faq: [
+      ['Where do I get the API key?', 'In ChatGPT Ads Manager (ads.openai.com) under Settings → API keys. Paste it in CAMO under Ad Platforms → ChatGPT Ads.'],
+      ['Can I pause ChatGPT campaigns from CAMO?', 'Yes, from Campaigns, after a confirmation.'],
     ],
     links: [['/learn/ad-character-limits/', 'Ad character limits'], ['/learn/how-to-test-ad-creatives/', 'How to test ad creatives'], ['/cross-platform-ad-management/', 'Cross-platform ad management']],
   },

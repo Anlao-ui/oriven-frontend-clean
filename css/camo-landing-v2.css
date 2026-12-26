@@ -176,6 +176,18 @@
 #ik-home .lv-ad__pby .lv-ad__av { width: 24px; height: 24px; font-size: 11px; }
 #ik-home .lv-ad__pby small { color: var(--text-2, #4F4F5A); }
 #ik-home .lv-ad__gtext { padding: 12px 14px 14px; }
+/* ChatGPT chat card: a question, the answer, then the sponsored card. */
+#ik-home .lv-ad__card--chat { padding: 16px 16px 14px; background: #FFFFFF; }
+#ik-home .lv-ad__cq { margin: 0 0 12px auto; max-width: 82%; padding: 9px 13px; border-radius: 16px 16px 4px 16px; background: #F1F1F4; font-size: 13px; line-height: 1.4; color: #171725; }
+#ik-home .lv-ad__ca { margin: 0 0 14px; font-size: 13px; line-height: 1.5; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-ad__cs { border: 1px solid var(--line, #E6E5ED); border-radius: 12px; padding: 10px 12px 12px; }
+#ik-home .lv-ad__cs > small { display: block; margin-bottom: 8px; font-size: 11px; color: var(--text-3, #8A8A96); }
+#ik-home .lv-ad__crow { display: flex; gap: 12px; align-items: flex-start; }
+#ik-home .lv-ad__card--chat .lv-ad__crow img { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 10px; object-fit: cover; }
+#ik-home .lv-ad__crow > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#ik-home .lv-ad__crow b { font-size: 13.5px; line-height: 1.3; color: #171725; }
+#ik-home .lv-ad__crow > span > span { font-size: 12.5px; line-height: 1.4; color: var(--text-2, #4F4F5A); }
+#ik-home .lv-ad__crow small { font-size: 11.5px; color: var(--text-3, #8A8A96); }
 #ik-home .lv-ad__gtag { margin: 0 0 4px; font-size: 11.5px; color: var(--text-2, #4F4F5A); }
 #ik-home .lv-ad__gtag b { color: var(--text, #171725); }
 #ik-home .lv-ad__gh { display: block; font-size: 16px; line-height: 1.25; }
@@ -430,7 +442,7 @@
 }
 @media (max-width: 640px) {
   #ik-home .lv-pv { padding: 16px 14px; border-radius: 16px; }
-  #ik-home .lv-pv__tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+  #ik-home .lv-pv__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; }
   #ik-home .lv-pv__tab { padding: 8px 2px; font-size: 11.5px; }
   #ik-home .lv-pv__ads { display: none; }
   #ik-home .lv-pv__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }

@@ -35,7 +35,7 @@ module.exports = {
     <tr><td>Madgicx</td><td>AI ads management and analytics for Meta</td><td>Meta (Google and TikTok in reports)</td><td>Yes</td></tr>
     <tr><td>Birch</td><td>Automation rules and bulk launching</td><td>Meta, Google, TikTok, Snapchat</td><td>No</td></tr>
     <tr><td>Predis.ai</td><td>AI video, UGC and image ads</td><td>Creative export for most social ad platforms</td><td>Yes, does not launch campaigns</td></tr>
-    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat</td><td>Yes, from a brief</td></tr>
+    <tr><td>CAMO</td><td>Research, create, launch, follow and automate</td><td>Google Ads, Meta, TikTok, Pinterest, Snapchat, ChatGPT</td><td>Yes, from a brief</td></tr>
   </tbody>
 </table></div>
 
@@ -65,7 +65,7 @@ module.exports = {
 
 <h2>5. CAMO: when you advertise on more than Facebook and Instagram</h2>
 <figure class="sp-figure"><img src="/assets/films/posters/film-campaigns-800.webp" alt="The CAMO Campaigns screen: tabs for each ad platform, spend over time, and delivery, traffic and conversion metrics for the last 30 days" width="800" height="450" loading="lazy" decoding="async"><figcaption>Campaigns in CAMO: each connected ad platform’s results in one place, with a sample business. (Screenshot from the product.)</figcaption></figure>
-<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads or Snapchat Ads through each platform’s official API, follow the results in <a href="/campaigns">one ads dashboard</a>, and let <a href="/ppc-automation-software/">rules you control</a> handle routine changes. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
+<p>CAMO is an AI advertising platform for small teams. You <a href="/research">research</a> your market, <a href="/create">create</a> a campaign with copy and creative from a short brief, check and publish it from <a href="/launch">Launch</a> to Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads or ChatGPT Ads through each platform’s official API, follow the results in <a href="/campaigns">one ads dashboard</a>, and let <a href="/ppc-automation-software/">rules you control</a> handle routine changes. Plans start at ${F.fromPrice} for your first 14 days, then ${F.monthlyPrice} a month; cancel any time, or pay ${F.annualPrice} once for a year.</p>
 <p><strong>Consider it if</strong> you want one workspace for several ad platforms, with AI making the first version of the ads. <strong>Keep in mind</strong> that it has no client-approval workflow for agencies like AdEspresso’s, publishes image ads on Meta (not video yet), and has no split-testing module of its own.</p>
 
 <h2>How to decide</h2>
@@ -77,7 +77,7 @@ module.exports = {
 <p>Comparing more tools? See our overview of <a href="/learn/best-ai-advertising-tools-for-small-business/">AI advertising software for small businesses</a>.</p>`,
   faq: [
     ['Does AdEspresso support Google Ads or TikTok?', '<p>AdEspresso’s own website describes it as a tool for Facebook and Instagram ads and doesn’t list Google Ads or TikTok as supported platforms. Check with AdEspresso for current details.</p>'],
-    ['Which AdEspresso alternative works on Google, Meta and TikTok?', '<p>Birch manages Meta, Google, TikTok and Snapchat; CAMO creates, launches and follows campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads and Snapchat Ads.</p>'],
+    ['Which AdEspresso alternative works on Google, Meta and TikTok?', '<p>Birch manages Meta, Google, TikTok and Snapchat; CAMO creates, launches and follows campaigns on Google Ads, Meta Ads, TikTok Ads, Pinterest Ads, Snapchat Ads and ChatGPT Ads.</p>'],
     ['Is there a free alternative to AdEspresso?', '<p>Meta Ads Manager, with Advantage+ and built-in A/B testing, costs nothing beyond your ad spend. Most third-party tools are paid; CAMO is paid-only, from ' + F.fromPrice + ' for your first 14 days, then ' + F.monthlyPrice + ' a month; cancel any time.</p>'],
   ],
   related: ['/learn/madgicx-alternatives/', '/learn/revealbot-alternatives/', '/learn/how-to-create-facebook-and-instagram-ads-with-ai/'],

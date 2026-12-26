@@ -8,7 +8,7 @@ module.exports = {
   lastmod: '2026-12-10',
   title: 'Learn AI Advertising: Guides and How-Tos | CAMO',
   ogTitle: 'CAMO Learn: practical advertising guides',
-  description: 'Practical guides to AI advertising: creating and testing ads, competitor research, PPC automation, and Google, Meta, TikTok, Pinterest and Snapchat ads.',
+  description: 'Practical guides to AI advertising: creating and testing ads, competitor research, PPC automation, and Google, Meta, TikTok, Pinterest, Snapchat and ChatGPT ads.',
   crumb: 'Learn',
   teaser: 'Guides to AI advertising, PPC automation and ad platforms.',
   eyebrow: 'Learn',
@@ -74,7 +74,7 @@ module.exports = {
   faq: [
     ['What is CAMO?', `<p>${F.canonical}</p>`],
     ['How does CAMO work?', '<p>You describe your business once in Control Center. In Create, you write a short brief and choose a platform; CAMO builds a campaign in that platform’s structure, with ad copy, targeting and image or video creative. Launch shows whether each draft is ready and publishes it to your own ad account when you choose. Campaigns tracks results, and Automations can schedule campaigns and apply rules you set.</p>'],
-    ['Who is CAMO designed for?', '<p>Freelance ad specialists and small agencies who run ads for several clients on Google, Meta, TikTok, Pinterest or Snapchat. Each client gets a separate workspace, up to 50, with no extra cost per client. Businesses that advertise for themselves use it too, with one workspace.</p>'],
+    ['Who is CAMO designed for?', '<p>Freelance ad specialists and small agencies who run ads for several clients on Google, Meta, TikTok, Pinterest, Snapchat or ChatGPT. Each client gets a separate workspace, up to 50, with no extra cost per client. Businesses that advertise for themselves use it too, with one workspace.</p>'],
     ['Can CAMO create image and video ads?', `<p>Yes. Create generates image ads and video ads in each platform’s formats. A complete image ad uses ${F.costs.imageAd} credits and a video ad ${F.costs.videoAd} credits.</p>`],
     ['Which ad platforms does CAMO support?', '<p>Google Ads (Search, Performance Max and Demand Gen), Meta Ads (Facebook and Instagram), TikTok Ads and Pinterest Ads. Campaigns are created and published through each platform’s official API. Automations work with campaigns in your connected ad accounts; what they can change depends on the platform and how the campaign is set up.</p>'],
     ['Does CAMO have a free plan?', '<p>No. CAMO is paid-only. ' + F.planLine.replace('Every plan includes the full product: ', 'Every plan includes the full product (') .replace('CAMO Chat. ', 'CAMO Chat). ') + '</p>'],
