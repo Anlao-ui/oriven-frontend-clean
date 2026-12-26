@@ -161,7 +161,7 @@
 .adp-card--tiktok .adp-card__logo { background: #111114; }
 .adp-card--pinterest .adp-card__logo { background: #E60023; }
 .adp-card--snapchat .adp-card__logo { background: #FFFC00; }
-.adp-card--chatgpt .adp-card__logo { background: #10A37F; }
+.adp-card--chatgpt .adp-card__logo { background: #0D0D0D; }
 .adp-card__open:hover, .adp-btn:hover:not(:disabled) { background: rgba(112, 65, 200, .08); }
 .adp-btn--primary:hover:not(:disabled) { background: #5D3AA8; filter: none; }
 
@@ -182,7 +182,7 @@
 .adp-tile__logo--tiktok { background: #111114; }
 .adp-tile__logo--pinterest { background: #E60023; }
 .adp-tile__logo--snapchat { background: #FFFC00; }
-.adp-tile__logo--chatgpt { background: #10A37F; }
+.adp-tile__logo--chatgpt { background: #0D0D0D; }
 .adp-tile .adp-pill { box-shadow: inset 0 0 0 1px rgba(23, 23, 37, .08); }
 .adp-tile__name { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
 .adp-tile__k { margin-top: 6px; font-size: 11px; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: rgba(23, 23, 37, .55); }

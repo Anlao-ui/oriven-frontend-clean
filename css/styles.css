@@ -35781,7 +35781,7 @@ body.dark-mode .con-logo-google { background: rgba(23, 23, 37, .07); border-colo
 .con-logo-tiktok { background: #000; border: 1px solid rgba(255,255,255,.12); }
 .con-logo-pinterest { background: #E60023; }
 .con-logo-snapchat { background: #FFFC00; }
-.con-logo-chatgpt { background: #10A37F; }
+.con-logo-chatgpt { background: #0D0D0D; }
 /* Snapchat card: optional Public Profile ID for the selected ad account. */
 .con-snap-profile { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 .con-snap-profile-lbl { font-size: 12px; font-weight: 600; color: var(--charcoal); }
