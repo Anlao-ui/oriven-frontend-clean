@@ -8831,6 +8831,7 @@ function _lqRenderControlSelectedLive(camp){
     if (ps.kind === 'paused' || ps.kind === 'unknown') btns.push('<button type="button" class="lqc-action-btn lqc-action-btn-live" id="lqcLiveActBtn" onclick="_lqLiveToggle(\'' + id + '\',\'resume\')">' + _esc(_LT('lch_activate')) + '</button>');
     if (ps.kind === 'active' || ps.kind === 'unknown') btns.push('<button type="button" class="lqc-action-btn' + (ps.kind === 'active' ? ' lqc-action-btn-live' : '') + '" onclick="_lqLiveToggle(\'' + id + '\',\'pause\')">' + _esc(_LT('lch_pause')) + '</button>');
     btns.push('<button type="button" class="lqc-action-btn" onclick="_crpOpenFromLive(\'' + _esc(camp.platform) + '\',\'' + _esc(String(camp.platformCampaignId)) + '\',\'' + _esc(camp.name || '') + '\',\'' + _esc(camp.status || '') + '\',\'' + _esc(camp.publishedAt || '') + '\')">' + _esc(_LT('lch_viewActivity')) + '</button>');
+    if (camp.platform === 'google') btns.push('<button type="button" class="lqc-action-btn" onclick="_lqMaxCpc(\'' + id + '\')">' + _esc(_LT('lch_maxCpc')) + '</button>');
     btns.push('<button type="button" class="lqc-action-btn lqc-action-btn-secondary" onclick="_lqCloseModal();_launchOpenInCampaigns(\'' + id + '\')">' + _esc(_LT('lch_openInCampaigns')) + '</button>');
     actionsHtml = btns.join('');
   } else if (ps.kind === 'archived') {
@@ -8853,6 +8854,51 @@ function _lqRenderControlSelectedLive(camp){
       '<div class="lqc-action-row" id="lqcActionRow">' + actionsHtml + '</div>' +
     '</div>';
 }
+
+// Max per click on a live Google campaign (Maximize Clicks bid limit).
+// Reads the current limit and budget from Google first; PATCH
+// /api/google/campaign/:id { max_cpc } refuses other bid strategies and
+// amounts above the daily budget.
+window._lqMaxCpc = function(campId){
+  var camps = window._orvGetCampaigns ? window._orvGetCampaigns() : [];
+  var camp = camps.filter(function(c){ return c.id === campId; })[0];
+  var F = window.orvWorkspace && orvWorkspace.flow;
+  if (!camp || !camp.platformCampaignId || !F) return;
+  var gid = encodeURIComponent(String(camp.platformCampaignId));
+  apiFetch('/api/google/campaign/' + gid).then(function(r){
+    var c = r.ok && r.data && r.data.campaign;
+    if (!c) { F.confirm({ title: _LT('lch_maxCpcTitle'), body: '<p>' + _esc((r.data && r.data.error) || _LT('lch_maxCpcLoadFail')) + '</p>', confirmLabel: _LT('lch_close') }); return; }
+    var cur = c.currency || '';
+    var budget = c.budget_micros ? c.budget_micros / 1e6 : null;
+    var money = function(v){ return (Math.round(v * 100) / 100).toFixed(2) + (cur ? ' ' + cur : ''); };
+    if (c.bidding_type !== 'TARGET_SPEND') { F.confirm({ title: _LT('lch_maxCpcTitle'), body: '<p>' + _esc(_LT('lch_maxCpcNotMc')) + '</p>', confirmLabel: _LT('lch_close') }); return; }
+    var start = c.max_cpc != null ? c.max_cpc : (budget ? Math.max(0.01, Math.round(budget * 0.2 * 100) / 100) : '');
+    var d = F.dialog({ title: _LT('lch_maxCpcTitle'), eyebrow: 'Google Ads · ' + (camp.name || ''),
+      body: '<form class="ofd-form" novalidate>' +
+        '<p class="ofd-hint">' + _esc(_LT('lch_maxCpcBody', { budget: budget != null ? money(budget) : '—' })) + '</p>' +
+        '<p class="ofd-hint">' + _esc(_LT('lch_maxCpcNow', { amount: c.max_cpc != null ? money(c.max_cpc) : _LT('lch_maxCpcNone') })) + '</p>' +
+        '<label class="ofd-lbl" for="lqMaxCpc">' + _esc(_LT('lch_maxCpc')) + (cur ? ' (' + _esc(cur) + ')' : '') + '</label>' +
+        '<input id="lqMaxCpc" class="ofd-input" type="number" inputmode="decimal" min="0.01" step="0.01" value="' + _esc(String(start)) + '" aria-describedby="lqMaxCpcErr" data-autofocus>' +
+        '<p class="ofd-err" id="lqMaxCpcErr" role="alert" hidden></p></form>',
+      actions: [{ label: _LT('lch_maxCpcCancel'), kind: 'ghost', onClick: function(a){ a.close(false); } }, { label: _LT('lch_maxCpcApply'), kind: 'primary', onClick: apply }] });
+    var inp = d.el.querySelector('#lqMaxCpc'), err = d.el.querySelector('#lqMaxCpcErr');
+    d.el.querySelector('form').addEventListener('submit', function(e){ e.preventDefault(); apply(d); });
+    function apply(api){
+      var v = parseFloat(String(inp.value).replace(',', '.'));
+      var tx = function(k){ return window.orvTx ? window.orvTx(k) : k; };
+      var msg = !isFinite(v) || v < 0.01 ? tx('ofl_maxCpcInvalid') : (budget && v > budget ? tx('ofl_maxCpcAboveBudget') : null);
+      if (msg) { err.textContent = msg; err.hidden = false; inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
+      v = Math.round(v * 100) / 100;
+      api.busy(true);
+      apiFetch('/api/google/campaign/' + gid, { method: 'PATCH', body: JSON.stringify({ max_cpc: v, campaignName: camp.name || null }) }).then(function(r2){
+        api.busy(false);
+        if (!r2.ok) { err.textContent = _LT('lch_maxCpcNotSaved') + ' ' + ((r2.data && r2.data.error) || ''); err.hidden = false; return; }
+        api.close(true);
+        if (typeof window.orvToast === 'function') window.orvToast(_LT('lch_maxCpcSaved', { amount: money(v) }), 'ok');
+      }).catch(function(){ api.busy(false); err.textContent = _LT('lch_maxCpcNotSaved'); err.hidden = false; });
+    }
+  }).catch(function(){ F.confirm({ title: _LT('lch_maxCpcTitle'), body: '<p>' + _esc(_LT('lch_maxCpcLoadFail')) + '</p>', confirmLabel: _LT('lch_close') }); });
+};
 
 // Real pause/resume — calls the actual platform API and only updates the
 // local record from a genuine, confirmed response.

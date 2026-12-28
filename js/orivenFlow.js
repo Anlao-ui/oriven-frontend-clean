@@ -840,6 +840,10 @@
     var limits = P.budgetLimits(currency);
     var prevOv = camp.pkg.spec && camp.pkg.spec.overrides;
     var confirmedAmount = prevOv && prevOv.budgetConfirmedAmount != null ? Number(prevOv.budgetConfirmedAmount) : null;
+    // Google Search/Display Traffic = Maximize Clicks: the server sends a max
+    // CPC bid limit (the user's, else a fifth of the daily budget).
+    var cpcOn = maxCpcApplies(camp.pkg, p);
+    var startCpc = cpcOn && prevOv && prevOv.maxCpc != null ? prevOv.maxCpc : '';
     var d = F.dialog({
       title: TX('ofl_setDailyBudget'), eyebrow: PLAT[p] || p,
       body:
@@ -848,6 +852,11 @@
           '<div class="ofd-money"><input id="ofdBudget" class="ofd-input" type="number" inputmode="decimal" min="' + rule.min + '" step="0.01" value="' + esc(start) + '" data-bud-day aria-describedby="ofdBudgetHint ofdBudgetErr" data-autofocus>' +
           '<span class="ofd-money-unit" id="ofdBudgetUnit">' + esc(currency ? TX('ofl_curPerDay', { currency: currency }) : TX('ofl_perDay')) + '</span></div>' + window.orvBudgetMonth.note(start, currency) +
           '<p class="ofd-hint" id="ofdBudgetHint">' + esc(budgetHint(p, b)) + '</p>' +
+          (cpcOn ?
+            '<label class="ofd-lbl" for="ofdMaxCpc">' + esc(TX('ofl_maxCpc')) + '</label>' +
+            '<div class="ofd-money"><input id="ofdMaxCpc" class="ofd-input" type="number" inputmode="decimal" min="0.01" step="0.01" value="' + esc(startCpc) + '" aria-describedby="ofdMaxCpcHint ofdBudgetErr">' +
+            '<span class="ofd-money-unit" id="ofdMaxCpcUnit">' + esc(currency ? TX('ofl_curPerClick', { currency: currency }) : TX('ofl_perClick')) + '</span></div>' +
+            '<p class="ofd-hint" id="ofdMaxCpcHint">' + esc(TX('ofl_maxCpcHint')) + '</p>' : '') +
           '<label class="ofd-check" id="ofdBudgetConfirmRow" hidden><input type="checkbox" id="ofdBudgetConfirm"> <span id="ofdBudgetConfirmText"></span></label>' +
           '<p class="ofd-err" id="ofdBudgetErr" role="alert" hidden></p>' +
         '</form>',
@@ -858,9 +867,16 @@
     });
     var input = d.el.querySelector('#ofdBudget');
     var errEl = d.el.querySelector('#ofdBudgetErr');
+    var cpcInput = d.el.querySelector('#ofdMaxCpc');
+    function cpcPlaceholder() {
+      if (!cpcInput) return;
+      var v = parseFloat(String(input.value).replace(',', '.'));
+      cpcInput.placeholder = isFinite(v) && v > 0 ? TX('ofl_maxCpcAuto', { amount: Math.max(0.01, Math.round(v * 0.2 * 100) / 100) }) : '';
+    }
+    cpcPlaceholder(); input.addEventListener('input', cpcPlaceholder);
     d.el.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); save(d); });
     F.account(p).then(function (acct) {
-      if (acct && acct.currency) { currency = acct.currency; limits = P.budgetLimits(acct.currency); var u = d.el.querySelector('#ofdBudgetUnit'); if (u) u.textContent = TX('ofl_curPerDay', { currency: acct.currency }); window.orvBudgetMonth.refresh(input, acct.currency); }
+      if (acct && acct.currency) { currency = acct.currency; limits = P.budgetLimits(acct.currency); var u = d.el.querySelector('#ofdBudgetUnit'); if (u) u.textContent = TX('ofl_curPerDay', { currency: acct.currency }); var uc = d.el.querySelector('#ofdMaxCpcUnit'); if (uc) uc.textContent = TX('ofl_curPerClick', { currency: acct.currency }); window.orvBudgetMonth.refresh(input, acct.currency); }
       // TikTok's fixed minimum (more than 20) applies to USD/EUR/GBP accounts;
       // for other currencies TikTok sets its own minimum, checked when publishing.
       if (p === 'tiktok' && acct && acct.currency && ['USD', 'EUR', 'GBP'].indexOf(String(acct.currency).toUpperCase()) === -1) { rule = { min: 1 }; input.setAttribute('min', '1'); }
@@ -883,15 +899,31 @@
         msg = TX('ofl_budgetHighNote', { limit: limits.confirmAbove.toLocaleString() + ' ' + cur });
       }
       if (msg) { errEl.textContent = msg; errEl.hidden = false; input.setAttribute('aria-invalid', 'true'); if (!(high && !confirmed)) input.focus(); return; }
+      var cpc = null;
+      if (cpcInput && String(cpcInput.value).trim() !== '') {
+        cpc = parseFloat(String(cpcInput.value).replace(',', '.'));
+        var cpcMsg = !isFinite(cpc) || cpc < 0.01 ? TX('ofl_maxCpcInvalid') : (cpc > v ? TX('ofl_maxCpcAboveBudget') : null);
+        if (cpcMsg) { errEl.textContent = cpcMsg; errEl.hidden = false; cpcInput.setAttribute('aria-invalid', 'true'); cpcInput.focus(); return; }
+        cpc = Math.round(cpc * 100) / 100;
+      }
       var fresh = F.findCampaign(campId);
       var pkg = clone(fresh.pkg);
       P.setBudget(pkg, p, v, rule.min, high ? true : undefined);
+      if (cpcInput) { var ovc = pkg.spec.overrides; if (cpc != null) ovc.maxCpc = cpc; else delete ovc.maxCpc; }
       F.savePackage(campId, pkg);
       api.close(true);
       toast(TX('ofl_budgetSaved', { amount: v }), 'ok');
       if (opts.onSaved) opts.onSaved(v);
     }
   };
+  // Same rule as the server (services/campaignSpec.js): Google Search or
+  // Display with the Traffic goal bids with Maximize Clicks.
+  function maxCpcApplies(pkg, p) {
+    if (p !== 'google' || ['SEARCH', 'DISPLAY'].indexOf(googleType(pkg)) === -1) return false;
+    var g = String((pkg.strategy && pkg.strategy.goal) || pkg.goal || '');
+    return !g || /traffic/i.test(g);
+  }
+  F.maxCpcApplies = maxCpcApplies;
   function budgetHint(p, b) {
     var sug = b && b.suggestion ? ' ' + TX('ofl_budgetSuggested', { amount: b.suggestion }) : '';
     if (p === 'tiktok') return TX('ofl_budgetHintTt') + sug;
