@@ -8832,6 +8832,7 @@ function _lqRenderControlSelectedLive(camp){
     if (ps.kind === 'active' || ps.kind === 'unknown') btns.push('<button type="button" class="lqc-action-btn' + (ps.kind === 'active' ? ' lqc-action-btn-live' : '') + '" onclick="_lqLiveToggle(\'' + id + '\',\'pause\')">' + _esc(_LT('lch_pause')) + '</button>');
     btns.push('<button type="button" class="lqc-action-btn" onclick="_crpOpenFromLive(\'' + _esc(camp.platform) + '\',\'' + _esc(String(camp.platformCampaignId)) + '\',\'' + _esc(camp.name || '') + '\',\'' + _esc(camp.status || '') + '\',\'' + _esc(camp.publishedAt || '') + '\')">' + _esc(_LT('lch_viewActivity')) + '</button>');
     if (camp.platform === 'google') btns.push('<button type="button" class="lqc-action-btn" onclick="_lqMaxCpc(\'' + id + '\')">' + _esc(_LT('lch_maxCpc')) + '</button>');
+    btns.push('<button type="button" class="lqc-action-btn" onclick="_lqDaily(\'' + id + '\')">' + _esc(_LT('lch_daily')) + '</button>');
     btns.push('<button type="button" class="lqc-action-btn lqc-action-btn-secondary" onclick="_lqCloseModal();_launchOpenInCampaigns(\'' + id + '\')">' + _esc(_LT('lch_openInCampaigns')) + '</button>');
     actionsHtml = btns.join('');
   } else if (ps.kind === 'archived') {
@@ -8854,6 +8855,46 @@ function _lqRenderControlSelectedLive(camp){
       '<div class="lqc-action-row" id="lqcActionRow">' + actionsHtml + '</div>' +
     '</div>';
 }
+
+// Daily results of a live campaign: GET /api/analytics/series for this one
+// campaign, every day from its publish date (at most 90 days) to today,
+// straight from the platform, with a totals row — to check against the
+// platform's own reports day by day.
+window._lqDaily = function(campId){
+  var camps = window._orvGetCampaigns ? window._orvGetCampaigns() : [];
+  var camp = camps.filter(function(c){ return c.id === campId; })[0];
+  var F = window.orvWorkspace && orvWorkspace.flow;
+  if (!camp || !camp.platformCampaignId || !F) return;
+  var ymd = function(d){ return d.toISOString().slice(0, 10); };
+  var today = new Date(), until = ymd(today);
+  var start = camp.publishedAt ? new Date(camp.publishedAt) : new Date(today.getTime() - 29 * 864e5);
+  if (isNaN(start.getTime())) start = new Date(today.getTime() - 29 * 864e5);
+  if (today.getTime() - start.getTime() > 89 * 864e5) start = new Date(today.getTime() - 89 * 864e5);
+  var since = ymd(start);
+  var platLabel = LQ_LIVE_PLATFORM_LABEL[camp.platform] || camp.platform;
+  var d = F.dialog({ wide: true, title: _LT('lch_daily'), eyebrow: platLabel + ' · ' + (camp.name || ''),
+    body: '<p class="ofd-hint">' + _esc(_LT('lch_dailyNote', { platform: platLabel })) + '</p><div id="lqDailyBody"><p class="ofd-hint">' + _esc(_LT('lch_dLoading')) + '</p></div>',
+    actions: [{ label: _LT('lch_close'), kind: 'primary', onClick: function(a){ a.close(true); } }] });
+  var box = d.el.querySelector('#lqDailyBody');
+  var q = 'platform=' + encodeURIComponent(camp.platform) + '&campaignId=' + encodeURIComponent(String(camp.platformCampaignId)) + '&since=' + since + '&until=' + until;
+  Promise.all([apiFetch('/api/analytics/series?' + q), F.account(camp.platform)]).then(function(res){
+    var r = res[0], acct = res[1] || {};
+    var rows = r && r.ok && r.data && Array.isArray(r.data.series) ? r.data.series : null;
+    if (!rows) { box.innerHTML = '<p class="ofd-err">' + _esc((r && r.data && r.data.error) || _LT('lch_dLoadFail')) + '</p>'; return; }
+    if (!rows.length) { box.innerHTML = '<p class="ofd-hint">' + _esc(_LT('lch_dEmpty')) + '</p>'; return; }
+    var cur = acct.currency || '';
+    var money = function(v){ return (Math.round(v * 100) / 100).toFixed(2) + (cur ? ' ' + cur : ''); };
+    var ctr = function(c, i){ return i ? (c / i * 100).toFixed(2) + '%' : '—'; };
+    var day = function(s){ var t = new Date(s + 'T12:00:00Z'); return isNaN(t.getTime()) ? s : t.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); };
+    var tot = { i: 0, c: 0, s: 0 };
+    var body = rows.map(function(x){
+      tot.i += x.impressions || 0; tot.c += x.clicks || 0; tot.s += x.spend || 0;
+      return '<tr><td>' + _esc(day(x.date)) + '</td><td>' + (x.impressions || 0).toLocaleString() + '</td><td>' + (x.clicks || 0).toLocaleString() + '</td><td>' + ctr(x.clicks || 0, x.impressions || 0) + '</td><td>' + _esc(money(x.spend || 0)) + '</td></tr>';
+    }).join('');
+    box.innerHTML = '<div class="lq-daily-wrap"><table class="lq-daily"><thead><tr><th>' + _esc(_LT('lch_dDate')) + '</th><th>' + _esc(_LT('lch_dImpr')) + '</th><th>' + _esc(_LT('lch_dClicks')) + '</th><th>' + _esc(_LT('lch_dCtr')) + '</th><th>' + _esc(_LT('lch_dSpend')) + '</th></tr></thead><tbody>' + body +
+      '</tbody><tfoot><tr><td>' + _esc(_LT('lch_dTotal')) + '</td><td>' + tot.i.toLocaleString() + '</td><td>' + tot.c.toLocaleString() + '</td><td>' + ctr(tot.c, tot.i) + '</td><td>' + _esc(money(tot.s)) + '</td></tr></tfoot></table></div>';
+  }).catch(function(){ box.innerHTML = '<p class="ofd-err">' + _esc(_LT('lch_dLoadFail')) + '</p>'; });
+};
 
 // Max per click on a live Google campaign (Maximize Clicks bid limit).
 // Reads the current limit and budget from Google first; PATCH
@@ -9924,7 +9965,9 @@ function _crpFetchPerformance(camp){
   return apiFetch('/api/meta/campaigns').then(function(res){
     if (!res.ok || !res.data || !Array.isArray(res.data.campaigns)) return null;
     var nameLc = (camp.name || '').toLowerCase();
-    return res.data.campaigns.find(function(c){ return (c.campaign_name || '').toLowerCase() === nameLc; }) || null;
+    var hit = res.data.campaigns.find(function(c){ return (c.campaign_name || '').toLowerCase() === nameLc; }) || null;
+    if (hit && !hit.currency && res.data.currency) hit = Object.assign({}, hit, { currency: res.data.currency });
+    return hit;
   }).catch(function(){ return null; });
 }
 var _CRP_METRIC_LABELS = { spend:'Spend', impressions:'Impressions', reach:'Reach', clicks:'Clicks', ctr:'CTR', cpc:'CPC', cpm:'CPM', conversions:'Conversions', frequency:'Frequency' };
@@ -9938,7 +9981,8 @@ function _crpRenderPerformance(metrics){
   if (!rows.length) { el.innerHTML = '<div class="crp-empty crp-empty-inline"><p>Performance data is not available for this campaign yet.</p></div>'; return; }
   el.innerHTML = '<div class="crp-perf-note">Live snapshot — not a historical trend.</div>' + rows.map(function(k){
     var v = metrics[k];
-    var display = (k === 'spend') ? ('$' + Number(v).toFixed(2)) : (k === 'ctr') ? (Number(v)*100).toFixed(2) + '%' : (k === 'cpc' || k === 'cpm') ? ('$' + Number(v).toFixed(2)) : (k === 'frequency') ? Number(v).toFixed(2) : Number(v).toLocaleString();
+    var cur = metrics.currency ? ' ' + metrics.currency : '';
+    var display = (k === 'spend') ? (Number(v).toFixed(2) + cur) : (k === 'ctr') ? (Number(v)*100).toFixed(2) + '%' : (k === 'cpc' || k === 'cpm') ? (Number(v).toFixed(2) + cur) : (k === 'frequency') ? Number(v).toFixed(2) : Number(v).toLocaleString();
     return '<div class="crp-perf-row"><div class="crp-perf-label">' + _CRP_METRIC_LABELS[k] + '</div><div class="crp-perf-value">' + display + '</div></div>';
   }).join('');
 }
