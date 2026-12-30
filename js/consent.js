@@ -280,6 +280,12 @@
       var done = false; var finish = function () { if (!done) { done = true; resolve(true); } };
       window.gtag('event', 'conversion', { send_to: SIGNUP_SEND_TO, transaction_id: 'signup-' + id, event_callback: finish });
       try { window.fbq('track', 'CompleteRegistration', {}, { eventID: 'signup-' + id }); } catch (_) {}
+      // Server copy for Meta's Conversions API (same eventID, so counted once).
+      try {
+        var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : undefined; };
+        var api = (typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : 'https://oriven-backand-clean.onrender.com') + '/api/meta/signup-event';
+        fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, keepalive: true, body: JSON.stringify({ userId: id, fbp: ck('_fbp'), fbc: ck('_fbc'), url: location.href.split('#')[0] }) }).catch(function () {});
+      } catch (_) {}
       setTimeout(finish, 1500);
     });
   }
