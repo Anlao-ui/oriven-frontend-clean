@@ -113,8 +113,8 @@ export const analytics = {
 
   check('no page errors from the snippet', true);
   // Blocked by the fence and expected: the site's own page-view beacon (/api/t)
-  // and the Google Ads tag that "Accept all" loads.
-  check('nothing else left the browser (HeyCatch answered by the test)', fence.blocked.filter((u) => !/\/api\/t$|localhost:5500|googletagmanager\.com/.test(u)).length === 0, fence.blocked.slice(0, 5));
+  // and the Google Ads tag and Meta Pixel that "Accept all" loads.
+  check('nothing else left the browser (HeyCatch answered by the test)', fence.blocked.filter((u) => !/\/api\/t$|localhost:5500|googletagmanager\.com|connect\.facebook\.net/.test(u)).length === 0, fence.blocked.slice(0, 5));
   await browser.close();
   done();
 })().catch((e) => { console.error(e); process.exit(1); });
